@@ -14,6 +14,8 @@ packages/
   ui/             Shared design tokens (colours, fonts) and components
   content/        Site data, Sanity client and content queries (with placeholders when the CMS isn't connected)
   config/         Shared TypeScript settings
+supabase/
+  migrations/     Database tables and security rules for accounts
 ```
 
 A future `apps/mobile` (Expo) will reuse `ui` and `content`.
@@ -71,6 +73,27 @@ The site runs without Sanity (it shows placeholder content), so connect it whene
 | Testimonies | `/testimonies` (only when *Approved* is ticked) |
 | Pages | Statement of Faith, Where Your Gift Goes, Publish With Us, Privacy, Terms |
 
+## Accounts (Supabase)
+
+Readers and partners share one free account: sign up with email and password (or a one-time email link), save daily keys, and pick up reading where they left off. Partner Login uses the same account; giving history joins it in Sprint 5.
+
+| Address | Purpose |
+|---|---|
+| `/account` | Dashboard: continue reading, saved keys, profile, partnership |
+| `/account/sign-in` · `/account/sign-up` | Sign in · create an account |
+| `/account/forgot-password` → `/account/reset-password` | Password reset by email |
+| `/auth/confirm` | Where links in Supabase emails land |
+
+Public pages stay fully cached: the "Sign in / My account" link, the *Save* button on keys and reading tracking all run in the browser. Until the Supabase variables are set, account pages show "coming soon" and the sign-in link is hidden.
+
+**Setting up Supabase**
+
+1. Create a project at [supabase.com](https://supabase.com) (Frankfurt, `eu-central-1`, is the closest region to Zambia).
+2. Run `supabase/migrations/20261202000000_accounts.sql` in the dashboard's **SQL Editor**. It creates the `profiles`, `reading_progress`, `chapters_read` and `saved_keys` tables, with row level security so each person can only see their own data.
+3. In **Authentication → URL Configuration**, set *Site URL* to your live address and add `https://<your-site>/auth/confirm` and `http://localhost:3000/auth/confirm` under *Redirect URLs*.
+4. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Project Settings → API) to Vercel and redeploy.
+5. Before launch, set up custom email sending (Authentication → Emails → SMTP, e.g. with Resend). Supabase's built-in sender is limited to a few emails an hour and is meant for testing only.
+
 ## DKSE (Divine Keys for Spiritual Exploits)
 
 DKSE lives under `/read`:
@@ -95,8 +118,8 @@ Each daily key has a title, the key itself (a short statement), a scripture refe
 | 1 | Design system, layout, Home page, page skeletons | ✅ Done |
 | 2 | Sanity CMS: Watch, Bookstore, Missions, Articles, Testimonies, pages | ✅ Done — connect Sanity |
 | 3 | DKSE rebuilt under `/read`: volumes, chapters, daily keys | ✅ Done |
-| 4 | Accounts (Supabase): sign-up, reading progress, Partner Login | Next |
-| 5 | Giving (mobile money + card), newsletter, prayer and contact forms | |
+| 4 | Accounts (Supabase): sign-up, reading progress, saved keys, Partner Login | ✅ Code done — Supabase project pending |
+| 5 | Giving (mobile money + card), newsletter, prayer and contact forms | Next |
 | 6 | PWA and offline reading, SEO, analytics, launch | |
 
 Content shown in `[brackets]` is placeholder text, to be replaced from the CMS.

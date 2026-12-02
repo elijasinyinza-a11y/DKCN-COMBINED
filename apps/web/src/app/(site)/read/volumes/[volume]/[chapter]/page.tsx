@@ -5,6 +5,7 @@ import { Container, Eyebrow } from "@dkcn/ui";
 import { chapterHref, getChapter, volumeHref } from "@dkcn/content";
 import { RichText } from "@/components/cms/RichText";
 import { EmptyState } from "@/components/cms/EmptyState";
+import { ReadingTracker } from "@/components/dkse/ReadingTracker";
 
 type Props = { params: Promise<{ volume: string; chapter: string }> };
 
@@ -24,6 +25,7 @@ export default async function ChapterPage({ params }: Props) {
   if (!c) notFound();
   return (
     <article>
+      <ReadingTracker volume={c.volume} chapter={{ slug: c.slug, number: c.number, title: c.title }} />
       <header className="border-b border-line bg-sand">
         <Container className="flex max-w-[760px] flex-col gap-4 py-12">
           <Link href={volumeHref(c.volume)} className="text-sm">

@@ -10,6 +10,7 @@ import {
 } from "@dkcn/content";
 import { RichText } from "@/components/cms/RichText";
 import { ShareKey } from "./ShareKey";
+import { SaveKeyButton } from "./SaveKeyButton";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -23,7 +24,10 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
           <Eyebrow tone="light">{isToday ? "Today's Key" : "Daily Key"} · {formatDate(dailyKey.date, { weekday: true })}</Eyebrow>
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{dailyKey.title}</h1>
           <p className="font-display text-2xl leading-snug text-gold-pale sm:text-3xl">&ldquo;{dailyKey.key}&rdquo;</p>
-          <ShareKey url={`${siteUrl}${keyHref(dailyKey.date)}`} text={`${dailyKey.title} — "${dailyKey.key}"`} tone="dark" />
+          <div className="flex flex-wrap items-center gap-2.5">
+            {!dailyKey._id.startsWith("p-") && <SaveKeyButton date={dailyKey.date} title={dailyKey.title} />}
+            <ShareKey url={`${siteUrl}${keyHref(dailyKey.date)}`} text={`${dailyKey.title} — "${dailyKey.key}"`} tone="dark" />
+          </div>
         </Container>
       </section>
 
