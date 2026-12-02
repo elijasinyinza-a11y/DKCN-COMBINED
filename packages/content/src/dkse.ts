@@ -1,0 +1,186 @@
+/**
+ * Divine Keys for Spiritual Exploits (DKSE): volumes, chapters and daily keys.
+ * Keys dated after today (Zambia time) are never returned, so they can be
+ * scheduled in advance without appearing early.
+ */
+import { sanityFetch, type SanityImage } from "./sanity";
+import type { RichText } from "./types";
+
+export const DKSE_TIME_ZONE = "Africa/Lusaka";
+
+/** Today's date in Zambia as YYYY-MM-DD. */
+export function todayInZambia(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: DKSE_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+export const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
+
+export type VolumeRef = { _id: string; number: number; title: string; slug: string };
+
+export type DailyKey = {
+  _id: string;
+  date: string;
+  title: string;
+  key: string;
+  scripture?: string;
+  scriptureText?: string;
+  body?: RichText;
+  declaration?: string;
+  chapter?: { title: string; slug: string; number: number; volume: VolumeRef };
+};
+
+export type DailyKeySummary = Pick<DailyKey, "_id" | "date" | "title" | "key" | "scripture">;
+
+export type DkseVolume = VolumeRef & {
+  subtitle?: string;
+  period?: string;
+  cover?: SanityImage;
+  description?: string;
+  chapterCount?: number;
+  bookSlug?: string;
+};
+
+export type DkseChapterSummary = { _id: string; number: number; title: string; slug: string; scripture?: string; summary?: string };
+
+export type DkseChapter = DkseChapterSummary & {
+  body?: RichText;
+  volume: VolumeRef;
+  prev?: { number: number; title: string; slug: string } | null;
+  next?: { number: number; title: string; slug: string } | null;
+};
+
+/** Where a key's own page lives. */
+export const keyHref = (date: string) => `/read/keys/${date}`;
+export const volumeHref = (v: { slug: string }) => `/read/volumes/${v.slug}`;
+export const chapterHref = (volumeSlug: string, chapterSlug: string) => `/read/volumes/${volumeSlug}/${chapterSlug}`;
+
+// ---------- Placeholders (until Sanity is connected) ----------
+
+const placeholderVolume: DkseVolume = {
+  _id: "p-vol-1",
+  number: 1,
+  title: "[Volume title]",
+  slug: "volume-1",
+  period: "[Edition]",
+  description: "[Volume description]",
+  chapterCount: 3,
+};
+
+const placeholderChapters: DkseChapterSummary[] = [1, 2, 3].map((n) => ({
+  _id: `p-ch-${n}`,
+  number: n,
+  title: `[Chapter ${n} title]`,
+  slug: `chapter-${n}`,
+  scripture: "[Scripture reference]",
+}));
+
+function placeholderKey(date: string): DailyKey {
+  return {
+    _id: "p-key",
+    date,
+    title: "[Title of today's key]",
+    key: "[Today's key — a short statement from Divine Keys for Spiritual Exploits.]",
+    scripture: "[Scripture reference]",
+    scriptureText: "[Scripture text]",
+    declaration: "[Prayer or declaration]",
+  };
+}
+
+// ---------- Queries ----------
+
+const volumeRef = `_id, number, title, "slug": slug.current`;
+const keySummary = `_id, date, title, key, scripture`;
+const keyFull = `${keySummary}, scriptureText, body, declaration,
+  "chapter": chapter->{title, "slug": slug.current, number, "volume": volume->{${volumeRef}}}`;
+
+/** The key for today, or the most recent earlier one if none is scheduled today. */
+export async function getTodaysKey(): Promise<DailyKey | null> {
+  const today = todayInZambia();
+  return sanityFetch(
+    `*[_type == "dailyKey" && date <= $today] | order(date desc)[0]{${keyFull}}`,
+    { today },
+    placeholderKey(today),
+  );
+}
+
+export async function getKeyByDate(date: string): Promise<DailyKey | null> {
+  const today = todayInZambia();
+  if (!isIsoDate(date) || date > today) return null;
+  return sanityFetch(
+    `*[_type == "dailyKey" && date == $date][0]{${keyFull}}`,
+    { date },
+    date === today ? placeholderKey(today) : null,
+  );
+}
+
+export async function getAdjacentKeys(date: string): Promise<{ prev: DailyKeySummary | null; next: DailyKeySummary | null }> {
+  const today = todayInZambia();
+  return sanityFetch(
+    `{
+      "prev": *[_type == "dailyKey" && date < $date] | order(date desc)[0]{${keySummary}},
+      "next": *[_type == "dailyKey" && date > $date && date <= $today] | order(date asc)[0]{${keySummary}}
+    }`,
+    { date, today },
+    { prev: null, next: null },
+  );
+}
+
+/** Published keys, newest first. */
+export async function getPastKeys(page = 1, perPage = 30): Promise<{ keys: DailyKeySummary[]; total: number }> {
+  const today = todayInZambia();
+  const start = Math.max(0, (page - 1) * perPage);
+  return sanityFetch(
+    `{
+      "keys": *[_type == "dailyKey" && date <= $today] | order(date desc)[$start...$end]{${keySummary}},
+      "total": count(*[_type == "dailyKey" && date <= $today])
+    }`,
+    { today, start, end: start + perPage },
+    { keys: [], total: 0 },
+  );
+}
+
+export function getVolumes(): Promise<DkseVolume[]> {
+  return sanityFetch(
+    `*[_type == "dkseVolume"] | order(number asc){
+      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current,
+      "chapterCount": count(*[_type == "dkseChapter" && references(^._id)])
+    }`,
+    {},
+    [placeholderVolume],
+  );
+}
+
+export function getVolume(slug: string): Promise<(DkseVolume & { chapters: DkseChapterSummary[] }) | null> {
+  return sanityFetch(
+    `*[_type == "dkseVolume" && slug.current == $slug][0]{
+      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current,
+      "chapters": *[_type == "dkseChapter" && references(^._id)] | order(number asc){
+        _id, number, title, "slug": slug.current, scripture, summary
+      }
+    }`,
+    { slug },
+    slug === placeholderVolume.slug ? { ...placeholderVolume, chapters: placeholderChapters } : null,
+  );
+}
+
+export function getChapter(volumeSlug: string, chapterSlug: string): Promise<DkseChapter | null> {
+  const ph = volumeSlug === placeholderVolume.slug ? placeholderChapters.find((c) => c.slug === chapterSlug) : undefined;
+  const fallback: DkseChapter | null = ph
+    ? {
+        ...ph,
+        volume: placeholderVolume,
+        prev: placeholderChapters.find((c) => c.number === ph.number - 1) ?? null,
+        next: placeholderChapters.find((c) => c.number === ph.number + 1) ?? null,
+      }
+    : null;
+  return sanityFetch(
+    `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume][0]{
+      _id, number, title, "slug": slug.current, scripture, summary, body,
+      "volume": volume->{${volumeRef}},
+      "prev": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number < ^.number] | order(number desc)[0]{number, title, "slug": slug.current},
+      "next": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number > ^.number] | order(number asc)[0]{number, title, "slug": slug.current}
+    }`,
+    { volume: volumeSlug, chapter: chapterSlug },
+    fallback,
+  );
+}

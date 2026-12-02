@@ -62,12 +62,30 @@ The site runs without Sanity (it shows placeholder content), so connect it whene
 | Section | Shows on |
 |---|---|
 | Site settings | "Next broadcast" badge on the home page |
+| DKSE → Daily keys | Home page card, `/read/today`, `/read/keys` (schedule ahead — future keys stay hidden until their day, Zambia time) |
+| DKSE → Volumes and chapters | `/read/volumes` and the chapter reader |
 | Watch → episodes | Home, `/watch`, Moments of Wisdom, On Demand (paste a YouTube link) |
 | Articles | `/read/articles` |
 | Bookstore | Home (featured book), `/bookstore` |
 | Missions → areas and stories | Home, `/missions` |
 | Testimonies | `/testimonies` (only when *Approved* is ticked) |
 | Pages | Statement of Faith, Where Your Gift Goes, Publish With Us, Privacy, Terms |
+
+## DKSE (Divine Keys for Spiritual Exploits)
+
+DKSE lives under `/read`:
+
+| Address | What it shows |
+|---|---|
+| `/read` | DKSE home: today's key, the library, recent keys |
+| `/read/today` | Today's key (or the most recent one if none is scheduled today) |
+| `/read/keys` · `/read/keys/2027-01-15` | Archive of past keys · one day's key, with previous/next |
+| `/read/volumes` · `/read/volumes/<volume>` | The library · a volume and its chapters |
+| `/read/volumes/<volume>/<chapter>` | Chapter reader with previous/next chapter |
+
+Each daily key has a title, the key itself (a short statement), a scripture reference and text, a reflection, a prayer or declaration, and an optional link to the chapter it comes from. Keys can be shared on WhatsApp or Facebook, or by copying the link. The Studio refuses two keys on the same date.
+
+**Moving content from the old DKSE app:** add each volume, its chapters and the scheduled keys in the Studio before deleting the old app, then redirect `dkse-app.vercel.app` to `/read` (Vercel → old project → Settings → Domains / Redirects).
 
 ## Build sequence
 
@@ -76,8 +94,8 @@ The site runs without Sanity (it shows placeholder content), so connect it whene
 | 0 | Monorepo, Vercel, domains | ✅ Repo ready — connect Vercel |
 | 1 | Design system, layout, Home page, page skeletons | ✅ Done |
 | 2 | Sanity CMS: Watch, Bookstore, Missions, Articles, Testimonies, pages | ✅ Done — connect Sanity |
-| 3 | DKSE rebuilt under `/read`: volumes, chapters, daily keys | Next |
-| 4 | Accounts (Supabase): sign-up, reading progress, Partner Login | |
+| 3 | DKSE rebuilt under `/read`: volumes, chapters, daily keys | ✅ Done |
+| 4 | Accounts (Supabase): sign-up, reading progress, Partner Login | Next |
 | 5 | Giving (mobile money + card), newsletter, prayer and contact forms | |
 | 6 | PWA and offline reading, SEO, analytics, launch | |
 

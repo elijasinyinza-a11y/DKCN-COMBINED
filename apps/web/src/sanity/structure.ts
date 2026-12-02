@@ -8,6 +8,36 @@ export const structure: StructureResolver = (S) =>
       S.listItem().title("Site settings").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
       S.divider(),
       S.listItem()
+        .title("DKSE")
+        .child(
+          S.list()
+            .title("Divine Keys for Spiritual Exploits")
+            .items([
+              S.listItem()
+                .title("Daily keys")
+                .child(S.documentTypeList("dailyKey").title("Daily keys").defaultOrdering([{ field: "date", direction: "desc" }])),
+              S.listItem()
+                .title("Volumes")
+                .child(S.documentTypeList("dkseVolume").title("Volumes").defaultOrdering([{ field: "number", direction: "asc" }])),
+              S.listItem()
+                .title("Chapters by volume")
+                .child(
+                  S.documentTypeList("dkseVolume")
+                    .title("Choose a volume")
+                    .defaultOrdering([{ field: "number", direction: "asc" }])
+                    .child((volumeId) =>
+                      S.documentList()
+                        .title("Chapters")
+                        .schemaType("dkseChapter")
+                        .filter('_type == "dkseChapter" && volume._ref == $volumeId')
+                        .params({ volumeId })
+                        .defaultOrdering([{ field: "number", direction: "asc" }])
+                        .initialValueTemplates([S.initialValueTemplateItem("dkseChapter-in-volume", { volumeId })]),
+                    ),
+                ),
+            ]),
+        ),
+      S.listItem()
         .title("Watch")
         .child(
           S.list()

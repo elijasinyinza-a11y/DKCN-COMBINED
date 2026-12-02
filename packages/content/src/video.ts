@@ -11,9 +11,16 @@ export function episodeHref(e: { programme: string; slug: string }): string {
 }
 
 /** Format an ISO date (YYYY-MM-DD) for display; passes placeholders through. */
-export function formatDate(date?: string): string {
+export function formatDate(date?: string, opts: { weekday?: boolean } = {}): string {
   if (!date) return "";
-  const d = new Date(date);
+  // Date-only strings are calendar days: format them at noon UTC so no time zone shifts the day.
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T12:00:00Z` : date);
   if (Number.isNaN(d.getTime())) return date;
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lusaka" });
+  return d.toLocaleDateString("en-GB", {
+    ...(opts.weekday ? { weekday: "long" as const } : {}),
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }

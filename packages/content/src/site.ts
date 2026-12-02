@@ -42,6 +42,8 @@ export const mainNav: NavGroup[] = [
     children: [
       { label: "Divine Keys for Spiritual Exploits", href: "/read" },
       { label: "Today's Key", href: "/read/today" },
+      { label: "Past Keys", href: "/read/keys" },
+      { label: "Volumes", href: "/read/volumes" },
       { label: "Articles", href: "/read/articles" },
     ],
   },

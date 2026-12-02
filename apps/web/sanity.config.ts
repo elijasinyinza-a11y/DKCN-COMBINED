@@ -14,7 +14,17 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // Site settings is a single document: hide it from "create new".
-    templates: (templates) => templates.filter((t) => t.schemaType !== "siteSettings"),
+    templates: (templates) => [
+      ...templates.filter((t) => t.schemaType !== "siteSettings"),
+      // New chapter created from inside a volume's list starts linked to it.
+      {
+        id: "dkseChapter-in-volume",
+        title: "Chapter in this volume",
+        schemaType: "dkseChapter",
+        parameters: [{ name: "volumeId", type: "string" }],
+        value: (params: { volumeId: string }) => ({ volume: { _type: "reference", _ref: params.volumeId } }),
+      },
+    ],
   },
   document: {
     actions: (actions, ctx) =>

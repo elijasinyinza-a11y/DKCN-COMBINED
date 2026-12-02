@@ -13,14 +13,3 @@ export const destinationTiles: Tile[] = [
   { tag: "Serve", title: "Global Missions", text: "Evangelism, outreach and humanitarian work.", href: "/missions" },
   { tag: "Give", title: "Partner with Us", text: "Give once or partner monthly.", href: "/partner" },
 ];
-
-export type DailyKey = { date: string; excerpt: string; href: string };
-
-/** Sprint 3: replace with the real daily-key query. */
-export async function getDailyKey(): Promise<DailyKey> {
-  return {
-    date: "[Date]",
-    excerpt: "[Today's key — a short extract from Divine Keys for Spiritual Exploits.]",
-    href: "/read/today",
-  };
-}

@@ -1,0 +1,79 @@
+import { defineField, defineType } from "sanity";
+import { imageWithAlt, richText, slugFrom } from "./shared";
+
+/** A DKSE volume (one edition of the handbook). */
+export const dkseVolume = defineType({
+  name: "dkseVolume",
+  title: "DKSE volume",
+  type: "document",
+  fields: [
+    defineField({ name: "number", title: "Volume number", type: "number", validation: (r) => r.required().integer().min(1) }),
+    defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+    slugFrom(),
+    defineField({ name: "subtitle", type: "string" }),
+    defineField({ name: "period", title: "Edition / period", type: "string", description: "e.g. January–June 2027" }),
+    imageWithAlt("cover", "Cover"),
+    defineField({ name: "description", type: "text", rows: 3 }),
+    defineField({ name: "book", title: "Bookstore listing", type: "reference", to: [{ type: "book" }], description: "Optional: link to the print edition in the bookstore." }),
+  ],
+  orderings: [{ title: "Volume number", name: "number", by: [{ field: "number", direction: "asc" }] }],
+  preview: {
+    select: { number: "number", title: "title", period: "period", media: "cover" },
+    prepare: ({ number, title, period, media }) => ({ title: `Vol. ${number ?? "?"} — ${title ?? ""}`, subtitle: period, media }),
+  },
+});
+
+/** A chapter inside a volume. */
+export const dkseChapter = defineType({
+  name: "dkseChapter",
+  title: "DKSE chapter",
+  type: "document",
+  fields: [
+    defineField({ name: "volume", type: "reference", to: [{ type: "dkseVolume" }], validation: (r) => r.required() }),
+    defineField({ name: "number", title: "Chapter number", type: "number", validation: (r) => r.required().integer().min(1) }),
+    defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+    slugFrom(),
+    defineField({ name: "scripture", title: "Key scripture (reference)", type: "string", description: "e.g. Isaiah 22:22" }),
+    defineField({ name: "summary", type: "text", rows: 2 }),
+    richText(),
+  ],
+  orderings: [{ title: "Chapter number", name: "number", by: [{ field: "number", direction: "asc" }] }],
+  preview: {
+    select: { number: "number", title: "title", vol: "volume.number" },
+    prepare: ({ number, title, vol }) => ({ title: `${number ?? "?"}. ${title ?? ""}`, subtitle: vol ? `Volume ${vol}` : undefined }),
+  },
+});
+
+/** The key for one day. Only keys dated today or earlier are shown on the site. */
+export const dailyKey = defineType({
+  name: "dailyKey",
+  title: "Daily key",
+  type: "document",
+  fields: [
+    defineField({
+      name: "date",
+      type: "date",
+      description: "The day this key appears (Zambia time). Schedule ahead freely — future keys stay hidden until their day.",
+      validation: (r) =>
+        r.required().custom(async (value, ctx) => {
+          if (!value) return true;
+          const id = (ctx.document?._id ?? "").replace(/^drafts\./, "");
+          const client = ctx.getClient({ apiVersion: "2025-10-01" });
+          const clash = await client.fetch<number>(
+            `count(*[_type == "dailyKey" && date == $date && !(_id in [$id, $draft])])`,
+            { date: value, id, draft: `drafts.${id}` },
+          );
+          return clash > 0 ? "Another key is already scheduled for this date." : true;
+        }),
+    }),
+    defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "key", title: "The key", type: "text", rows: 3, description: "The short statement shown on the home page.", validation: (r) => r.required().max(320) }),
+    defineField({ name: "scripture", title: "Scripture reference", type: "string", description: "e.g. Matthew 16:19" }),
+    defineField({ name: "scriptureText", title: "Scripture text", type: "text", rows: 3, description: "Include the translation, e.g. (KJV)." }),
+    richText("body", "Reflection"),
+    defineField({ name: "declaration", title: "Prayer or declaration", type: "text", rows: 4 }),
+    defineField({ name: "chapter", title: "From chapter (optional)", type: "reference", to: [{ type: "dkseChapter" }] }),
+  ],
+  orderings: [{ title: "Date, newest first", name: "dateDesc", by: [{ field: "date", direction: "desc" }] }],
+  preview: { select: { title: "title", subtitle: "date" } },
+});
