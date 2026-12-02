@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@dkcn/ui/styles.css";
+
+/* Scan shared UI components for class names. */
+@source "../../../../packages/ui/src";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+  a {
+    color: var(--color-gold-deep);
+    text-decoration: none;
+  }
+  a:hover {
+    color: #4e3205;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}

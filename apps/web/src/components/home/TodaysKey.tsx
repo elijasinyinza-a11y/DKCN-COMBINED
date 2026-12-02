@@ -1,0 +1,29 @@
+import { Container } from "@dkcn/ui";
+import { getDailyKey } from "@dkcn/content";
+import { Button } from "@/components/Button";
+
+export async function TodaysKey() {
+  const key = await getDailyKey();
+  return (
+    <Container>
+      <section
+        aria-labelledby="todays-key"
+        className="-mt-12 flex flex-wrap items-center gap-8 rounded-2xl border border-line bg-white px-8 py-9 shadow-[0_12px_32px_rgba(20,17,13,0.08)] sm:px-11"
+      >
+        <div className="flex flex-col gap-1.5">
+          <h2 id="todays-key" className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+            Today&apos;s Key
+          </h2>
+          <span className="font-display text-3xl font-bold">{key.date}</span>
+          <span className="text-[13px] text-subtle">From Divine Keys for Spiritual Exploits</span>
+        </div>
+        <blockquote className="min-w-0 flex-[1_1_400px] font-display text-2xl leading-snug text-[#2b2620]">
+          &ldquo;{key.excerpt}&rdquo;
+        </blockquote>
+        <Button href={key.href} variant="dark">
+          Read the full key →
+        </Button>
+      </section>
+    </Container>
+  );
+}

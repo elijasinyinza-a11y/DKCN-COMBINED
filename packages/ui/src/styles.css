@@ -1,0 +1,27 @@
+/*
+ * DKCN design tokens — shared by the website, and later the mobile app.
+ * Consumed by Tailwind v4 via @theme, so each token becomes a utility
+ * (e.g. bg-ink, text-gold, font-display).
+ */
+@theme {
+  --color-ink: #14110d;
+  --color-ink-soft: #2a231a;
+  --color-ink-line: #3e3426;
+  --color-ivory: #fbf8f2;
+  --color-sand: #f1e8d6;
+  --color-stone: #e3d7bf;
+  --color-line: #e8dfcd;
+  --color-text: #1c1a17;
+  --color-muted: #5e5649;
+  --color-subtle: #6b6355;
+  --color-cream: #f6efe2;
+  --color-cream-muted: #cfc4ae;
+  --color-gold: #92600a;
+  --color-gold-deep: #7a4f08;
+  --color-gold-soft: #c9a65e;
+  --color-gold-pale: #f0d9a6;
+  --color-live: #e0533d;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
