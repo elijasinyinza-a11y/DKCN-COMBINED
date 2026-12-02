@@ -1,0 +1,88 @@
+import type { SanityImage } from "./sanity";
+
+/** Portable Text from the CMS (rendered by the app's RichText component). */
+export type RichText = Array<{ _type: string; _key: string; [key: string]: unknown }>;
+
+export type Programme = "moments-of-wisdom" | "teaching" | "news";
+
+export const programmeLabels: Record<Programme, string> = {
+  "moments-of-wisdom": "Moments of Wisdom",
+  teaching: "Teaching",
+  news: "DKCN News",
+};
+
+export type Episode = {
+  _id: string;
+  title: string;
+  slug: string;
+  programme: Programme;
+  date: string;
+  videoUrl?: string;
+  summary?: string;
+  thumbnail?: SanityImage;
+  body?: RichText;
+};
+
+export type Book = {
+  _id: string;
+  title: string;
+  slug: string;
+  author?: string;
+  edition?: string;
+  cover?: SanityImage;
+  description?: string;
+  body?: RichText;
+  formats?: Array<"print" | "digital">;
+  priceZmw?: number;
+  buyUrl?: string;
+  featured?: boolean;
+};
+
+export type MissionArea = {
+  _id: string;
+  title: string;
+  slug: string;
+  summary: string;
+  image?: SanityImage;
+  body?: RichText;
+};
+
+export type MissionStory = {
+  _id: string;
+  title: string;
+  slug: string;
+  date: string;
+  excerpt?: string;
+  image?: SanityImage;
+  body?: RichText;
+  area?: { title: string; slug: string };
+};
+
+export type Article = {
+  _id: string;
+  title: string;
+  slug: string;
+  date: string;
+  excerpt?: string;
+  image?: SanityImage;
+  body?: RichText;
+};
+
+export type Testimony = {
+  _id: string;
+  name: string;
+  location?: string;
+  text: string;
+  date?: string;
+};
+
+export type CmsPage = {
+  title: string;
+  intro?: string;
+  body?: RichText;
+};
+
+export type SiteSettings = {
+  nextBroadcast?: string;
+  liveStreamUrl?: string;
+};

@@ -14,16 +14,6 @@ export const destinationTiles: Tile[] = [
   { tag: "Give", title: "Partner with Us", text: "Give once or partner monthly.", href: "/partner" },
 ];
 
-export type MissionArea = { slug: string; title: string; text: string };
-
-export const missionAreas: MissionArea[] = [
-  { slug: "evangelism", title: "Global Evangelism", text: "Crusades that carry the message of the Kingdom." },
-  { slug: "outreach", title: "Community Outreach", text: "Programmes that serve communities where they are." },
-  { slug: "humanitarian", title: "Humanitarian Work", text: "Food security, clean water, sanitation and medical access." },
-  { slug: "scholarships", title: "Scholarships", text: "Support for university students." },
-  { slug: "kingdom-financing", title: "Kingdom Financing", text: "Promoting Kingdom financing in the church." },
-];
-
 export type DailyKey = { date: string; excerpt: string; href: string };
 
 /** Sprint 3: replace with the real daily-key query. */
@@ -33,16 +23,4 @@ export async function getDailyKey(): Promise<DailyKey> {
     excerpt: "[Today's key — a short extract from Divine Keys for Spiritual Exploits.]",
     href: "/read/today",
   };
-}
-
-export type Episode = { slug: string; title: string; date: string };
-
-/** Sprint 2: replace with the CMS query for Moments of Wisdom episodes. */
-export async function getLatestEpisodes(): Promise<Episode[]> {
-  return [
-    { slug: "latest", title: "[Episode title]", date: "[Date]" },
-    { slug: "previous-1", title: "[Previous episode title]", date: "[Date]" },
-    { slug: "previous-2", title: "[Previous episode title]", date: "[Date]" },
-    { slug: "previous-3", title: "[Previous episode title]", date: "[Date]" },
-  ];
 }

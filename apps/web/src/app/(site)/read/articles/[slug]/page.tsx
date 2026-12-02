@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Container, Eyebrow } from "@dkcn/ui";
+import { formatDate, getArticle } from "@dkcn/content";
+import { Media } from "@/components/cms/Media";
+import { RichText } from "@/components/cms/RichText";
+
+type Props = { params: Promise<{ slug: string }> };
+
+/** Pages are rendered on first visit, then cached and refreshed by revalidation. */
+export function generateStaticParams() {
+  return [];
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const a = await getArticle((await params).slug);
+  return a ? { title: a.title, description: a.excerpt } : {};
+}
+
+export default async function ArticlePage({ params }: Props) {
+  const article = await getArticle((await params).slug);
+  if (!article) notFound();
+  return (
+    <Container className="py-14">
+      <Link href="/read/articles" className="text-sm">
+        ← Articles
+      </Link>
+      <article className="mt-8 flex flex-col gap-6">
+        <Eyebrow>{formatDate(article.date)}</Eyebrow>
+        <h1 className="max-w-4xl font-display text-4xl font-semibold leading-tight sm:text-5xl">{article.title}</h1>
+        {article.image?.asset && <Media image={article.image} width={1200} priority />}
+        <RichText value={article.body} />
+      </article>
+    </Container>
+  );
+}

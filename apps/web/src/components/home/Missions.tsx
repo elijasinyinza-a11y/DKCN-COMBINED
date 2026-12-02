@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { Container, Eyebrow, Placeholder } from "@dkcn/ui";
-import { missionAreas } from "@dkcn/content";
+import { Container, Eyebrow } from "@dkcn/ui";
+import { getMissionAreas } from "@dkcn/content";
+import { Media } from "@/components/cms/Media";
 
-export function Missions() {
+export async function Missions() {
+  const areas = await getMissionAreas();
   return (
     <section aria-labelledby="missions" className="py-24">
       <Container>
@@ -18,11 +20,11 @@ export function Missions() {
           </Link>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {missionAreas.slice(0, 4).map((m) => (
-            <Link key={m.slug} href={`/missions/${m.slug}`} className="flex flex-col gap-3.5 text-text hover:text-text">
-              <Placeholder label="[Photo]" className="aspect-[4/3]" />
+          {areas.slice(0, 4).map((m) => (
+            <Link key={m._id} href={`/missions/${m.slug}`} className="flex flex-col gap-3.5 text-text hover:text-text">
+              <Media image={m.image} label="[Photo]" width={560} />
               <span className="font-display text-[26px] font-bold">{m.title}</span>
-              <span className="text-[15px] leading-relaxed text-muted">{m.text}</span>
+              <span className="text-[15px] leading-relaxed text-muted">{m.summary}</span>
             </Link>
           ))}
         </div>

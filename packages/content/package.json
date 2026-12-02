@@ -3,10 +3,19 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc --noEmit" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "devDependencies": {
     "@dkcn/config": "workspace:*",
+    "@types/node": "^22.20.7",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.17.0",
+    "@sanity/image-url": "^2.2.0"
   }
 }
