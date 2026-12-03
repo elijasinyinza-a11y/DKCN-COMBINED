@@ -5,7 +5,8 @@ import { isSupabaseConfigured, supabaseKey, supabaseUrl } from "./config";
 /** Refreshes the auth session cookie on account routes. */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
-  if (!isSupabaseConfigured) return response;
+  // The home page is public and cached: no session work needed there.
+  if (!isSupabaseConfigured || request.nextUrl.pathname === "/") return response;
 
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
