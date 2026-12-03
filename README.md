@@ -75,7 +75,7 @@ The site runs without Sanity (it shows placeholder content), so connect it whene
 
 ## Accounts (Supabase)
 
-Readers and partners share one free account: sign up with email and password (or a one-time email link), save daily keys, and pick up reading where they left off. Partner Login uses the same account; giving history joins it in Sprint 5.
+Readers and partners share one free account: sign up with email and password (or a one-time email link), save daily keys, and pick up reading where they left off. Partner Login uses the same account, and the account page shows the person's giving history and monthly partnership.
 
 | Address | Purpose |
 |---|---|
@@ -93,6 +93,33 @@ Public pages stay fully cached: the "Sign in / My account" link, the *Save* butt
 3. In **Authentication → URL Configuration**, set *Site URL* to your live address and add `https://<your-site>/auth/confirm` and `http://localhost:3000/auth/confirm` under *Redirect URLs*.
 4. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Project Settings → API) to Vercel and redeploy.
 5. Before launch, set up custom email sending (Authentication → Emails → SMTP, e.g. with Resend). Supabase's built-in sender is limited to a few emails an hour and is meant for testing only.
+
+## Forms, email and giving (Sprint 5)
+
+| Address | What it does |
+|---|---|
+| `/prayer` · `/contact` | Saved in Supabase (`prayer_requests`, `contact_messages`) and emailed to the team |
+| Home page "Stay connected" | Newsletter signup, confirmed by email (`/newsletter/confirm`, `/newsletter/unsubscribe`) |
+| `/testimonies` | "Share your testimony" form: saved, and added to the Studio unapproved when `SANITY_API_WRITE_TOKEN` is set |
+| `/partner/give` · `/partner` | One-time gifts and monthly partnership in ZMW through Flutterwave (mobile money Airtel/MTN/Zamtel, or card) |
+| `/partner/give/thank-you` | Where Flutterwave returns givers; the payment is verified with Flutterwave before it's shown as paid |
+| `/partner/give/renew/<token>` | Monthly one-tap payment link emailed to mobile money partners |
+| `/api/payments/flutterwave` | Payment webhook (checks the `verif-hash` header, then re-verifies the transaction) |
+| `/api/cron/partnership-reminders` | Daily at 08:00 Zambia time (`apps/web/vercel.json`): emails mobile money partners whose gift is due |
+
+**How giving works.** The server records a pending gift, then sends the giver to Flutterwave's hosted page. When Flutterwave reports the payment (webhook or return page), the site asks Flutterwave for the real amount and status and only then marks the gift paid and emails a receipt. Amounts from the browser are never trusted. Monthly card partners are charged automatically on a Flutterwave payment plan (one plan per amount, created on first use). Mobile money can't be auto-debited, so mobile money partners get a monthly reminder email with a one-tap link. Guests can give; anyone who later creates an account with the same email sees those gifts once the email is confirmed. Signed-in partners can stop a partnership from `/account`.
+
+**Designations:** General, Global Missions, and each mission area from the Studio. **Suggested amounts:** Studio → Site settings → *Suggested giving amounts* (defaults K50, K100, K200, K500).
+
+**Spam protection:** hidden honeypot field, a per-visitor limit (5 an hour; a one-way hash of the IP is stored, never the IP itself), and Cloudflare Turnstile when its keys are set.
+
+**Setup** (all optional at build time; each feature shows "coming soon" or skips email until set):
+
+1. Run `supabase/migrations/20261203000000_forms_and_giving.sql` (already applied to the DKCN project).
+2. In Vercel add `SUPABASE_SECRET_KEY` (Supabase → Project Settings → API Keys → *Secret key*) as a **Secret**. This switches on the forms.
+3. **Email:** verify a sending domain in Resend, then add `RESEND_API_KEY`, `EMAIL_FROM`, `TEAM_INBOX_EMAIL` (and optionally `PRAYER_INBOX_EMAIL`, `EMAIL_REPLY_TO`). Use the same Resend account for Supabase Auth: Supabase → Authentication → Emails → SMTP settings (host `smtp.resend.com`, port 465, user `resend`, password = the Resend API key).
+4. **Giving:** open a Flutterwave business account in DKCN's name, then add `FLW_SECRET_KEY` and `FLW_WEBHOOK_HASH` as **Secret**s. In Flutterwave → Settings → Webhooks set the URL to `https://<your-site>/api/payments/flutterwave` and the secret hash to the same value as `FLW_WEBHOOK_HASH`. Test with Flutterwave's test keys first.
+5. Add `CRON_SECRET` (any long random string) for the monthly reminder job.
 
 ## DKSE (Divine Keys for Spiritual Exploits)
 
@@ -119,7 +146,7 @@ Each daily key has a title, the key itself (a short statement), a scripture refe
 | 2 | Sanity CMS: Watch, Bookstore, Missions, Articles, Testimonies, pages | ✅ Done — connect Sanity |
 | 3 | DKSE rebuilt under `/read`: volumes, chapters, daily keys | ✅ Done |
 | 4 | Accounts (Supabase): sign-up, reading progress, saved keys, Partner Login | ✅ Code done — Supabase project pending |
-| 5 | Giving (mobile money + card), newsletter, prayer and contact forms | Next |
+| 5 | Giving (mobile money + card), newsletter, prayer, contact and testimony forms, email | ✅ Code done — add keys (see *Forms, email and giving*) |
 | 6 | PWA and offline reading, SEO, analytics, launch | |
 
 Content shown in `[brackets]` is placeholder text, to be replaced from the CMS.

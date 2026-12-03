@@ -32,6 +32,13 @@ export const testimony = defineType({
       initialValue: false,
       description: "Only approved testimonies are shown.",
     }),
+    defineField({
+      name: "submittedEmail",
+      title: "Submitted by (email)",
+      type: "string",
+      readOnly: true,
+      description: "Filled in when someone shares a testimony on the website. Never shown on the site.",
+    }),
   ],
   preview: { select: { title: "name", subtitle: "location" } },
 });
@@ -68,6 +75,14 @@ export const siteSettings = defineType({
       description: 'Shown in the home page badge, e.g. "Sundays at 18:00 CAT".',
     }),
     defineField({ name: "liveStreamUrl", title: "Live stream link", type: "url" }),
+    defineField({
+      name: "givingAmounts",
+      title: "Suggested giving amounts (ZMW)",
+      type: "array",
+      of: [{ type: "number", validation: (r) => r.required().integer().min(1) }],
+      description: "Buttons on the Give and Partner pages, in kwacha. Givers can always type their own amount. Leave empty to use K50, K100, K200, K500.",
+      validation: (r) => r.max(6),
+    }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
 });

@@ -85,4 +85,6 @@ export type CmsPage = {
 export type SiteSettings = {
   nextBroadcast?: string;
   liveStreamUrl?: string;
+  /** Suggested amounts in ZMW for the giving pages (edited in Site settings). */
+  givingAmounts?: number[];
 };

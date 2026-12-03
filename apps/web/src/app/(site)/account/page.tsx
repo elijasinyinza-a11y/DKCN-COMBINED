@@ -9,6 +9,8 @@ import { ProfileForm } from "@/components/account/ProfileForm";
 import { Button } from "@/components/Button";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { cancelPartnership } from "@/lib/payments/actions";
+import { formatKwacha } from "@/lib/payments/designations";
 
 export const metadata: Metadata = { title: "My account", robots: { index: false } };
 
@@ -22,22 +24,38 @@ type Progress = {
   updated_at: string;
 };
 
-export default async function AccountPage({ searchParams }: { searchParams: Promise<{ updated?: string }> }) {
+type Gift = { id: string; amount: number; designation_label: string; kind: string; status: string; paid_at: string | null; created_at: string };
+type Partnership = { id: string; amount: number; designation_label: string; method: string; status: string; next_reminder_on: string | null };
+
+const giftDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "Africa/Lusaka" });
+
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ updated?: string; partnership?: string }> }) {
   if (!isSupabaseConfigured) return <AccountsComingSoon />;
   const user = await getCurrentUser();
   if (!user) redirect("/account/sign-in?next=/account");
 
   const supabase = await createClient();
-  const [{ data: profile }, { data: progress }, { data: saved }, { data: reads }] = await Promise.all([
+  const [{ data: profile }, { data: progress }, { data: saved }, { data: reads }, { data: gifts }, { data: partnerships }] = await Promise.all([
     supabase.from("profiles").select("full_name, phone, country").eq("id", user.id).maybeSingle(),
     supabase.from("reading_progress").select("*").order("updated_at", { ascending: false }).limit(6),
     supabase.from("saved_keys").select("key_date, title").order("created_at", { ascending: false }).limit(50),
     supabase.from("chapters_read").select("volume_slug"),
+    supabase
+      .from("gifts")
+      .select("id, amount, designation_label, kind, status, paid_at, created_at")
+      .eq("status", "successful")
+      .order("paid_at", { ascending: false })
+      .limit(24),
+    supabase.from("partnerships").select("id, amount, designation_label, method, status, next_reminder_on").eq("status", "active"),
   ]);
+  const giftList = (gifts ?? []) as Gift[];
+  const yearNow = new Date().getFullYear();
+  const totalThisYear = giftList.filter((g) => g.paid_at && new Date(g.paid_at).getFullYear() === yearNow).reduce((sum, g) => sum + Number(g.amount), 0);
   const readCount = new Map<string, number>();
   (reads ?? []).forEach((r: { volume_slug: string }) => readCount.set(r.volume_slug, (readCount.get(r.volume_slug) ?? 0) + 1));
   const firstName = profile?.full_name?.split(" ")[0];
-  const updated = (await searchParams).updated === "password";
+  const sp = await searchParams;
+  const updated = sp.updated === "password";
 
   return (
     <>
@@ -59,6 +77,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_380px]">
         <div className="flex flex-col gap-12">
           {updated && <FormMessage message="Your new password is saved." />}
+          {sp.partnership === "cancelled" && <FormMessage message="Your monthly partnership has been stopped. Thank you for all you've given." />}
+          {sp.partnership === "error" && <FormMessage error="We couldn't stop your card partnership just now. Please try again, or contact us." />}
 
           <section aria-labelledby="continue">
             <h2 id="continue" className="mb-4 font-display text-3xl font-semibold">
@@ -118,6 +138,37 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               </div>
             )}
           </section>
+
+          <section aria-labelledby="giving">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+              <h2 id="giving" className="font-display text-3xl font-semibold">
+                My giving
+              </h2>
+              {totalThisYear > 0 && <span className="text-sm text-muted">{formatKwacha(totalThisYear)} given in {yearNow}</span>}
+            </div>
+            {giftList.length ? (
+              <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white">
+                {giftList.map((g) => (
+                  <li key={g.id} className="flex flex-wrap items-center justify-between gap-2 p-5">
+                    <span className="flex flex-col gap-0.5">
+                      <span className="font-semibold text-text">{g.designation_label}</span>
+                      <span className="text-xs text-subtle">
+                        {giftDate(g.paid_at ?? g.created_at)} · {g.kind === "one_time" ? "One-time gift" : "Monthly partnership"}
+                      </span>
+                    </span>
+                    <span className="font-display text-xl font-bold">{formatKwacha(Number(g.amount))}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
+                Gifts you make with this email address will appear here.{" "}
+                <Link href="/partner/give" className="font-semibold">
+                  Give →
+                </Link>
+              </div>
+            )}
+          </section>
         </div>
 
         <aside className="flex flex-col gap-6">
@@ -134,12 +185,38 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <h2 id="partnership" className="font-display text-2xl font-bold">
               Partnership
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-cream-muted">
-              Monthly partnership and your giving history will appear here once online giving opens.
-            </p>
-            <Button href="/partner" variant="outline-light" className="mt-5">
-              About partnership
-            </Button>
+            {(partnerships as Partnership[] | null)?.length ? (
+              <ul className="mt-4 flex flex-col gap-4">
+                {(partnerships as Partnership[]).map((p) => (
+                  <li key={p.id} className="rounded-xl border border-ink-line p-4">
+                    <p className="font-display text-xl font-bold">{formatKwacha(Number(p.amount))} a month</p>
+                    <p className="text-sm text-cream-muted">{p.designation_label}</p>
+                    <p className="mt-1 text-xs text-cream-muted">
+                      {p.method === "card"
+                        ? "Card, charged automatically each month"
+                        : `Mobile money${p.next_reminder_on ? `, next reminder ${giftDate(`${p.next_reminder_on}T12:00:00Z`)}` : ""}`}
+                    </p>
+                    <details className="mt-3 text-sm">
+                      <summary className="cursor-pointer font-semibold text-gold-pale">Stop this partnership</summary>
+                      <form action={cancelPartnership} className="mt-2 flex flex-col items-start gap-2">
+                        <input type="hidden" name="id" value={p.id} />
+                        <span className="text-cream-muted">No further monthly gifts or reminders. Past gifts stay in your history.</span>
+                        <button type="submit" className="min-h-10 rounded-lg border border-gold-soft px-4 font-semibold text-gold-pale hover:bg-white/5">
+                          Yes, stop it
+                        </button>
+                      </form>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <>
+                <p className="mt-2 text-sm leading-relaxed text-cream-muted">Partner monthly by mobile money or card to carry the message further.</p>
+                <Button href="/partner" variant="outline-light" className="mt-5">
+                  Become a partner
+                </Button>
+              </>
+            )}
           </section>
         </aside>
       </Container>
