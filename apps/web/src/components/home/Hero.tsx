@@ -1,9 +1,9 @@
 import { Container, Placeholder } from "@dkcn/ui";
-import { getSiteSettings, site } from "@dkcn/content";
+import { getSiteSettings, getTodaysKey, keyHref, site } from "@dkcn/content";
 import { Button } from "@/components/Button";
 
 export async function Hero() {
-  const settings = await getSiteSettings();
+  const [settings, todaysKey] = await Promise.all([getSiteSettings(), getTodaysKey()]);
   return (
     <section className="bg-ink text-cream">
       <Container className="flex flex-wrap items-center gap-14 pb-28 pt-20 lg:pt-24">
@@ -16,7 +16,7 @@ export async function Hero() {
           <p className="max-w-xl text-lg leading-relaxed text-cream-muted">{site.mission}</p>
           <div className="flex flex-wrap gap-3.5">
             <Button href="/watch/live">Watch Live</Button>
-            <Button href="/read/today" variant="outline-light">
+            <Button href={todaysKey ? keyHref(todaysKey.date) : "/read"} variant="outline-light">
               Unlock Today&apos;s Key
             </Button>
           </div>

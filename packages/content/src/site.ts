@@ -8,9 +8,7 @@ export const site = {
   mission:
     "To enable believers to fulfil their God-ordained purpose through a deeper interaction with the Holy Spirit.",
   objectives: [
-    "To champion global evangelism.",
     "To advance Kingdom culture in communities.",
-    "To promote Kingdom financing in the church.",
     "To demonstrate Kingdom relevance to the world.",
   ],
 } as const;

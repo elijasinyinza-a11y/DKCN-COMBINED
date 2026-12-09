@@ -132,8 +132,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             ) : (
               <div className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
                 Tap <strong>Save</strong> on any daily key to keep it here.{" "}
-                <Link href="/read/today" className="font-semibold">
-                  Today&apos;s key →
+                <Link href="/read" className="font-semibold">
+                  Go to the daily keys →
                 </Link>
               </div>
             )}

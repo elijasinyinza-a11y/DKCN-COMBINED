@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { getAdjacentKeys, getKeyByDate, todayInZambia } from "@dkcn/content";
+import { getAdjacentKeys, getKeyByDate, getTodaysKey, keyHref, todayInZambia } from "@dkcn/content";
 import { KeyView } from "@/components/dkse/KeyView";
 
 type Props = { params: Promise<{ date: string }> };
@@ -17,7 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function KeyPage({ params }: Props) {
   const { date } = await params;
-  if (date === "today") redirect("/read/today");
+  if (date === "today") {
+    const latest = await getTodaysKey();
+    if (!latest) notFound();
+    redirect(keyHref(latest.date));
+  }
   const dailyKey = await getKeyByDate(date);
   if (!dailyKey || dailyKey.date > todayInZambia()) notFound();
   const { prev, next } = await getAdjacentKeys(dailyKey.date);

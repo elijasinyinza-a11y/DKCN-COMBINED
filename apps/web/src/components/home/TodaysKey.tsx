@@ -1,5 +1,5 @@
 import { Container } from "@dkcn/ui";
-import { formatDate, getTodaysKey, todayInZambia } from "@dkcn/content";
+import { formatDate, getTodaysKey, keyHref, todayInZambia } from "@dkcn/content";
 import { Button } from "@/components/Button";
 
 export async function TodaysKey() {
@@ -20,7 +20,7 @@ export async function TodaysKey() {
           <span className="text-[13px] text-subtle">From Divine Keys for Spiritual Exploits</span>
         </div>
         <blockquote className="min-w-0 flex-[1_1_400px] font-display text-2xl leading-snug text-[#2b2620]">&ldquo;{key.key}&rdquo;</blockquote>
-        <Button href="/read/today" variant="dark">
+        <Button href={keyHref(key.date)} variant="dark">
           Read the full key →
         </Button>
       </section>

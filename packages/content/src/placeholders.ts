@@ -25,9 +25,6 @@ export const placeholderBooks: Book[] = [
 
 /** Mission areas from the DKCN Concept Document (Global Missions). */
 export const placeholderMissionAreas: MissionArea[] = [
-  { _id: "p-ma-1", slug: "evangelism", title: "Global Evangelism", summary: "Crusades that carry the message of the Kingdom." },
   { _id: "p-ma-2", slug: "outreach", title: "Community Outreach", summary: "Programmes that serve communities where they are." },
   { _id: "p-ma-3", slug: "humanitarian", title: "Humanitarian Work", summary: "Food security, clean water, sanitation and medical access." },
-  { _id: "p-ma-4", slug: "scholarships", title: "Scholarships", summary: "Support for university students." },
-  { _id: "p-ma-5", slug: "kingdom-financing", title: "Kingdom Financing", summary: "Promoting Kingdom financing in the church." },
 ];

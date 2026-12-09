@@ -10,6 +10,6 @@ export const destinationTiles: Tile[] = [
   { tag: "Watch", title: "Moments of Wisdom", text: "Our weekly teaching programme.", href: "/watch/moments-of-wisdom" },
   { tag: "Read", title: "Divine Keys for Spiritual Exploits", text: "Read the series and unlock your daily key.", href: "/read" },
   { tag: "Shop", title: "Bookstore", text: "Books from Divine Keys Publishing, in print and digital.", href: "/bookstore" },
-  { tag: "Serve", title: "Global Missions", text: "Evangelism, outreach and humanitarian work.", href: "/missions" },
+  { tag: "Serve", title: "Global Missions", text: "Community outreach and humanitarian work.", href: "/missions" },
   { tag: "Give", title: "Partner with Us", text: "Give once or partner monthly.", href: "/partner" },
 ];

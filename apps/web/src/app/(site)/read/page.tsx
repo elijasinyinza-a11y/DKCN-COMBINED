@@ -15,6 +15,7 @@ export default async function ReadPage() {
   const [todaysKey, volumes, { keys: recent }] = await Promise.all([getTodaysKey(), getVolumes(), getPastKeys(1, 6)]);
   const earlier = recent.filter((k) => k._id !== todaysKey?._id).slice(0, 4);
   const isToday = todaysKey?.date === todayInZambia();
+  const todayHref = todaysKey ? keyHref(todaysKey.date) : "/read/volumes";
 
   return (
     <>
@@ -27,7 +28,7 @@ export default async function ReadPage() {
               Read the series and unlock a new key every day. Free to read, with a new volume twice a year.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button href="/read/today">Unlock today&apos;s key</Button>
+              <Button href={todayHref}>Unlock today&apos;s key</Button>
               <Button href="/read/volumes" variant="outline-light">
                 Browse the library
               </Button>
@@ -35,7 +36,7 @@ export default async function ReadPage() {
           </div>
           {todaysKey && (
             <Link
-              href="/read/today"
+              href={todayHref}
               className="flex min-w-0 flex-[1_1_360px] flex-col gap-4 rounded-2xl border border-ink-line bg-ink-soft p-8 text-cream hover:border-gold-soft hover:text-cream"
             >
               <Eyebrow tone="light">
@@ -62,12 +63,7 @@ export default async function ReadPage() {
       {earlier.length > 0 && (
         <section className="bg-sand">
           <Container className="py-16">
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-4xl font-semibold">Recent keys</h2>
-              <Link href="/read/keys" className="text-[15px] font-semibold">
-                All past keys →
-              </Link>
-            </div>
+            <h2 className="mb-8 font-display text-4xl font-semibold">Recent keys</h2>
             <div className="grid gap-5 sm:grid-cols-2">
               {earlier.map((k) => (
                 <Link key={k._id} href={keyHref(k.date)} className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-6 text-text hover:border-gold-soft hover:text-text">

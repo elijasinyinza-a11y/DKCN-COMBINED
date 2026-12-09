@@ -64,7 +64,7 @@ The site runs without Sanity (it shows placeholder content), so connect it whene
 | Section | Shows on |
 |---|---|
 | Site settings | "Next broadcast" badge on the home page |
-| DKSE → Daily keys | Home page card, `/read/today`, `/read/keys` (schedule ahead — future keys stay hidden until their day, Zambia time) |
+| DKSE → Daily keys | Home page card, `/read`, each key's own page (schedule ahead — future keys stay hidden until their day, Zambia time) |
 | DKSE → Volumes and chapters | `/read/volumes` and the chapter reader |
 | Watch → episodes | Home, `/watch`, Moments of Wisdom, On Demand (paste a YouTube link) |
 | Articles | `/read/articles` |
@@ -128,8 +128,7 @@ DKSE lives under `/read`:
 | Address | What it shows |
 |---|---|
 | `/read` | DKSE home: today's key, the library, recent keys |
-| `/read/today` | Today's key (or the most recent one if none is scheduled today) |
-| `/read/keys` · `/read/keys/2027-01-15` | Archive of past keys · one day's key, with previous/next |
+| `/read/keys/2027-01-15` | One day's key, with previous/next (`/read/keys/today` jumps to the latest key) |
 | `/read/volumes` · `/read/volumes/<volume>` | The library · a volume and its chapters |
 | `/read/volumes/<volume>/<chapter>` | Chapter reader with previous/next chapter |
 

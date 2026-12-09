@@ -10,7 +10,7 @@ import { Button } from "@/components/Button";
 
 export const metadata: Metadata = {
   title: "Global Missions",
-  description: "Reaching the areas of need through evangelism, outreach and humanitarian work.",
+  description: "Reaching the areas of need through community outreach and humanitarian work.",
 };
 
 export default async function MissionsPage() {
@@ -20,7 +20,7 @@ export default async function MissionsPage() {
       <PageHeader
         eyebrow="Divine Keys Global Missions"
         title="Reaching the areas of need"
-        intro="The ministry arm of DKCN: crusades, community outreach, scholarships, and humanitarian work in vulnerable communities."
+        intro="The ministry arm of DKCN: community outreach and humanitarian work in vulnerable communities."
       />
       <Container className="py-14">
         <h2 className="mb-6 font-display text-3xl font-semibold">Where we serve</h2>

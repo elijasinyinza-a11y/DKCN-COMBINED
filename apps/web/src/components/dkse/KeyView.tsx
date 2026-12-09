@@ -80,9 +80,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
               <span className="font-display text-xl font-bold">{next.title}</span>
             </Link>
           ) : (
-            <Link href="/read/keys" className="flex flex-col items-end justify-center rounded-xl border border-dashed border-line p-5 text-right text-[15px] font-semibold">
-              All past keys →
-            </Link>
+            <span />
           )}
         </nav>
       </Container>
