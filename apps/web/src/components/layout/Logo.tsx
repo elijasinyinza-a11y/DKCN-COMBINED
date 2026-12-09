@@ -3,7 +3,7 @@ import { KeyMark } from "@dkcn/ui";
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="Divine Keys Christian Network — home">
+    <Link href="/" className="flex items-center gap-3">
       <KeyMark className="text-gold" />
       <span className="flex flex-col leading-[1.05]">
         <span className={`font-display text-2xl font-bold tracking-[0.04em] ${light ? "text-cream" : "text-text"}`}>

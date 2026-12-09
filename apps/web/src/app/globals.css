@@ -7,6 +7,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* Keep focused and anchored elements clear of the sticky header. */
+    scroll-padding-top: 6rem;
   }
   body {
     background: var(--color-ivory);
@@ -24,4 +26,22 @@
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
+}
+
+/* Respect "reduce motion" settings. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Escape closes the desktop dropdowns until focus or the pointer moves on. */
+nav[data-dismissed="true"] li > ul {
+  visibility: hidden !important;
+  opacity: 0 !important;
 }

@@ -13,7 +13,7 @@ function Choice({ name, value, checked, onChange, children }: { name: string; va
   return (
     <label
       className={`flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 text-center text-[15px] font-semibold transition-colors ${
-        checked ? "border-gold bg-gold text-white" : "border-[#cdbfa3] bg-white text-text hover:border-gold"
+        checked ? "border-gold bg-gold text-white" : "border-[#8f826b] bg-white text-text hover:border-gold"
       }`}
     >
       <input type="radio" name={name} value={value} checked={checked} onChange={() => onChange(value)} className="sr-only" />
@@ -87,7 +87,7 @@ export function GiveForm({
               value={custom}
               onChange={(e) => setCustom(e.target.value.replace(/[^\d.]/g, ""))}
               placeholder="Amount"
-              className="min-h-11 w-40 rounded-lg border border-[#cdbfa3] bg-white px-4 text-[15px]"
+              className="min-h-11 w-40 rounded-lg border border-[#8f826b] bg-white px-4 text-[15px]"
             />
           </div>
         )}
@@ -101,7 +101,7 @@ export function GiveForm({
           id="designation"
           name="designation"
           defaultValue={f.designation || designations[0]?.value}
-          className="min-h-11 rounded-lg border border-[#cdbfa3] bg-white px-4 text-[15px] text-text"
+          className="min-h-11 rounded-lg border border-[#8f826b] bg-white px-4 text-[15px] text-text"
         >
           {designations.map((d) => (
             <option key={d.value} value={d.value}>

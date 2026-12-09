@@ -32,7 +32,7 @@ export function NewsletterForm() {
               autoComplete="email"
               placeholder="you@example.com"
               defaultValue={state.fields?.email}
-              className="min-h-11 min-w-0 flex-[1_1_240px] rounded-lg border border-[#cdbfa3] bg-white px-4 text-[15px]"
+              className="min-h-11 min-w-0 flex-[1_1_240px] rounded-lg border border-[#8f826b] bg-white px-4 text-[15px]"
             />
             <button
               type="submit"

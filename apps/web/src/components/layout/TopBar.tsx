@@ -5,7 +5,7 @@ import { AccountLink } from "@/components/account/AccountLink";
 
 export function TopBar() {
   return (
-    <div className="bg-ink text-[13px] text-[#e9dfc9]">
+    <nav aria-label="Quick links" className="bg-ink text-[13px] text-[#e9dfc9]">
       <Container className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 py-2">
         {utilityLinks.filter((l) => l.href !== "/partner/login").map((l) => (
           <Link key={l.href} href={l.href} className="text-[#e9dfc9] hover:text-white">
@@ -20,6 +20,6 @@ export function TopBar() {
           Give
         </Link>
       </Container>
-    </div>
+    </nav>
   );
 }

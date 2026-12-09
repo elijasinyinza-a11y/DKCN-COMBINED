@@ -3,13 +3,15 @@ import { Container } from "@dkcn/ui";
 import { mainNav } from "@dkcn/content";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import { DismissMenus } from "./DismissMenus";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur">
       <Container className="flex items-center justify-between gap-6 py-4">
         <Logo />
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav id="main-nav" aria-label="Main" className="hidden lg:block">
+          <DismissMenus navId="main-nav" />
           <ul className="flex items-center gap-1">
             {mainNav.map((group, i) => (
               <li key={group.label} className="group relative">

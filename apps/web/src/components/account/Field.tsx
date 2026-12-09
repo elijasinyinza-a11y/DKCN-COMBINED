@@ -9,10 +9,11 @@ export function Field({ label, id, hint, ...input }: InputHTMLAttributes<HTMLInp
       <input
         id={id}
         name={id}
-        className="min-h-11 rounded-lg border border-[#cdbfa3] bg-white px-4 text-[15px] text-text focus:border-gold"
+        className="min-h-11 rounded-lg border border-[#8f826b] bg-white px-4 text-[15px] text-text focus:border-gold"
+        aria-describedby={hint ? `${id}-hint` : undefined}
         {...input}
       />
-      {hint && <span className="text-xs text-subtle">{hint}</span>}
+      {hint && <span id={`${id}-hint`} className="text-xs text-muted">{hint}</span>}
     </div>
   );
 }

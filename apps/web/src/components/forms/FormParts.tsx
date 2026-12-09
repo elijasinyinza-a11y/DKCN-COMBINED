@@ -3,7 +3,7 @@
 import Script from "next/script";
 import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
-const inputClass = "min-h-11 rounded-lg border border-[#cdbfa3] bg-white px-4 text-[15px] text-text focus:border-gold";
+const inputClass = "min-h-11 rounded-lg border border-[#8f826b] bg-white px-4 text-[15px] text-text focus:border-gold";
 
 export function TextField({
   label,
@@ -17,8 +17,8 @@ export function TextField({
       <label htmlFor={id} className="text-sm font-semibold text-text">
         {label} {optional && <span className="font-normal text-subtle">(optional)</span>}
       </label>
-      <input id={id} name={id} className={inputClass} {...input} />
-      {hint && <span className="text-xs text-subtle">{hint}</span>}
+      <input id={id} name={id} className={inputClass} aria-describedby={hint ? `${id}-hint` : undefined} {...input} />
+      {hint && <span id={`${id}-hint`} className="text-xs text-muted">{hint}</span>}
     </div>
   );
 }
@@ -34,8 +34,8 @@ export function TextArea({
       <label htmlFor={id} className="text-sm font-semibold text-text">
         {label}
       </label>
-      <textarea id={id} name={id} rows={6} className={`${inputClass} py-3 leading-relaxed`} {...rest} />
-      {hint && <span className="text-xs text-subtle">{hint}</span>}
+      <textarea id={id} name={id} rows={6} className={`${inputClass} py-3 leading-relaxed`} aria-describedby={hint ? `${id}-hint` : undefined} {...rest} />
+      {hint && <span id={`${id}-hint`} className="text-xs text-muted">{hint}</span>}
     </div>
   );
 }
