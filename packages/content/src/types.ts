@@ -85,6 +85,8 @@ export type CmsPage = {
 export type SiteSettings = {
   nextBroadcast?: string;
   liveStreamUrl?: string;
+  /** Large photo in the home page hero (falls back to a default stock photo). */
+  heroImage?: SanityImage;
   /** Suggested amounts in ZMW for the giving pages (edited in Site settings). */
   givingAmounts?: number[];
 };

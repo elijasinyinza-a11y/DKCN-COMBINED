@@ -1,9 +1,18 @@
-import { Container, Placeholder } from "@dkcn/ui";
-import { getSiteSettings, getTodaysKey, keyHref, site } from "@dkcn/content";
+import Image from "next/image";
+import { Container } from "@dkcn/ui";
+import { getSiteSettings, getTodaysKey, imageUrl, keyHref, site } from "@dkcn/content";
 import { Button } from "@/components/Button";
+
+/** Default hero photo: "Megachurch worship" by Nathan Fertig, Unsplash License. */
+const DEFAULT_HERO = {
+  src: "https://images.unsplash.com/photo-1573152958734-1922c188fba3?auto=format&fit=crop&w=1200&h=900&q=75",
+  alt: "A congregation in worship with hands raised before a lit stage",
+};
 
 export async function Hero() {
   const [settings, todaysKey] = await Promise.all([getSiteSettings(), getTodaysKey()]);
+  const studioSrc = imageUrl(settings.heroImage, 1200, 900);
+  const hero = studioSrc ? { src: studioSrc, alt: settings.heroImage?.alt ?? DEFAULT_HERO.alt } : DEFAULT_HERO;
   return (
     <section className="bg-ink text-cream">
       <Container className="flex flex-wrap items-center gap-14 pb-28 pt-20 lg:pt-24">
@@ -21,7 +30,15 @@ export async function Hero() {
             </Button>
           </div>
         </div>
-        <Placeholder dark label="[Hero image — worship or broadcast photo]" className="aspect-[4/3] min-w-0 flex-[1_1_380px] border border-ink-line" />
+        <Image
+          src={hero.src}
+          alt={hero.alt}
+          width={1200}
+          height={900}
+          priority
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="aspect-[4/3] min-w-0 flex-[1_1_380px] rounded-xl border border-ink-line object-cover"
+        />
       </Container>
     </section>
   );

@@ -75,6 +75,10 @@ export const siteSettings = defineType({
       description: 'Shown in the home page badge, e.g. "Sundays at 18:00 CAT".',
     }),
     defineField({ name: "liveStreamUrl", title: "Live stream link", type: "url" }),
+    {
+      ...imageWithAlt("heroImage", "Home page hero image"),
+      description: "The large photo at the top of the home page. Landscape works best. Leave empty to use the default worship photo.",
+    },
     defineField({
       name: "givingAmounts",
       title: "Suggested giving amounts (ZMW)",
