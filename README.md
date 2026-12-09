@@ -98,7 +98,7 @@ Public pages stay fully cached: the "Sign in / My account" link, the *Save* butt
 
 | Address | What it does |
 |---|---|
-| `/prayer` · `/contact` | Saved in Supabase (`prayer_requests`, `contact_messages`) and emailed to the team |
+| `/contact` | Saved in Supabase (`contact_messages`) and emailed to the team |
 | Home page "Stay connected" | Newsletter signup, confirmed by email (`/newsletter/confirm`, `/newsletter/unsubscribe`) |
 | `/testimonies` | "Share your testimony" form: saved, and added to the Studio unapproved when `SANITY_API_WRITE_TOKEN` is set |
 | `/partner/give` · `/partner` | One-time gifts and monthly partnership in ZMW through Flutterwave (mobile money Airtel/MTN/Zamtel, or card) |
@@ -117,7 +117,7 @@ Public pages stay fully cached: the "Sign in / My account" link, the *Save* butt
 
 1. Run `supabase/migrations/20261203000000_forms_and_giving.sql` (already applied to the DKCN project).
 2. In Vercel add `SUPABASE_SECRET_KEY` (Supabase → Project Settings → API Keys → *Secret key*) as a **Secret**. This switches on the forms.
-3. **Email:** verify a sending domain in Resend, then add `RESEND_API_KEY`, `EMAIL_FROM`, `TEAM_INBOX_EMAIL` (and optionally `PRAYER_INBOX_EMAIL`, `EMAIL_REPLY_TO`). Use the same Resend account for Supabase Auth: Supabase → Authentication → Emails → SMTP settings (host `smtp.resend.com`, port 465, user `resend`, password = the Resend API key).
+3. **Email:** verify a sending domain in Resend, then add `RESEND_API_KEY`, `EMAIL_FROM`, `TEAM_INBOX_EMAIL` (and optionally `EMAIL_REPLY_TO`). Use the same Resend account for Supabase Auth: Supabase → Authentication → Emails → SMTP settings (host `smtp.resend.com`, port 465, user `resend`, password = the Resend API key).
 4. **Giving:** open a Flutterwave business account in DKCN's name, then add `FLW_SECRET_KEY` and `FLW_WEBHOOK_HASH` as **Secret**s. In Flutterwave → Settings → Webhooks set the URL to `https://<your-site>/api/payments/flutterwave` and the secret hash to the same value as `FLW_WEBHOOK_HASH`. Test with Flutterwave's test keys first.
 5. Add `CRON_SECRET` (any long random string) for the monthly reminder job.
 
@@ -145,7 +145,7 @@ Each daily key has a title, the key itself (a short statement), a scripture refe
 | 2 | Sanity CMS: Watch, Bookstore, Missions, Articles, Testimonies, pages | ✅ Done — connect Sanity |
 | 3 | DKSE rebuilt under `/read`: volumes, chapters, daily keys | ✅ Done |
 | 4 | Accounts (Supabase): sign-up, reading progress, saved keys, Partner Login | ✅ Code done — Supabase project pending |
-| 5 | Giving (mobile money + card), newsletter, prayer, contact and testimony forms, email | ✅ Code done — add keys (see *Forms, email and giving*) |
+| 5 | Giving (mobile money + card), newsletter, contact and testimony forms, email | ✅ Code done — add keys (see *Forms, email and giving*) |
 | 6 | PWA and offline reading, SEO, analytics, launch | |
 
 Content shown in `[brackets]` is placeholder text, to be replaced from the CMS.

@@ -11,9 +11,8 @@ const replyTo = process.env.EMAIL_REPLY_TO ?? "";
 
 export const isEmailConfigured = apiKey.startsWith("re_") && from.includes("@");
 
-/** Where team notifications go. Prayer requests can go to a separate inbox. */
+/** Where team notifications go. */
 export const teamInbox = process.env.TEAM_INBOX_EMAIL ?? "";
-export const prayerInbox = process.env.PRAYER_INBOX_EMAIL || teamInbox;
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 

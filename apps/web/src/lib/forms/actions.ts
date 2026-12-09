@@ -4,7 +4,7 @@ import { createClient as createSanityClient } from "@sanity/client";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sanityConfig, isSanityConfigured } from "@dkcn/content";
 import { getAdminClient } from "@/lib/supabase/admin";
-import { button, esc, isEmailConfigured, layout, prayerInbox, sendEmail, siteUrl, teamInbox } from "@/lib/email";
+import { button, esc, isEmailConfigured, layout, sendEmail, siteUrl, teamInbox } from "@/lib/email";
 import { isBot, isRateLimited, passesTurnstile, visitorHash } from "@/lib/spam";
 
 export type FormResult = { ok?: boolean; error?: string; message?: string; fields?: Record<string, string> };
@@ -32,56 +32,6 @@ async function guard(fd: FormData, table: string, max = 5): Promise<Guard> {
 const row = (label: string, value: string) =>
   value ? `<p style="margin:0 0 8px"><strong>${esc(label)}:</strong> ${esc(value)}</p>` : "";
 const block = (text: string) => `<p style="white-space:pre-line;background:#FBF8F2;padding:16px;border-radius:8px">${esc(text)}</p>`;
-
-// ---------- Prayer request ----------
-
-export async function submitPrayerRequest(_: FormResult, fd: FormData): Promise<FormResult> {
-  const fields = {
-    name: str(fd, "name", 120),
-    email: str(fd, "email", 254),
-    phone: str(fd, "phone", 30),
-    request: str(fd, "request", 5000),
-  };
-  const wantsContact = fd.get("wants_contact") === "on";
-  const confidential = fd.get("share") !== "on";
-  if (!fields.request) return { error: "Please write your prayer request.", fields };
-  if (fields.email && !isEmail(fields.email)) return { error: "That email address doesn't look right.", fields };
-  if (wantsContact && !fields.email && !fields.phone) return { error: "Add an email or phone number so we can reach you.", fields };
-
-  const g = await guard(fd, "prayer_requests");
-  if (g.stop) return { ...g.stop, fields: g.stop.ok ? undefined : fields };
-
-  const { error } = await g.db.from("prayer_requests").insert({
-    name: fields.name || null,
-    email: fields.email || null,
-    phone: fields.phone || null,
-    request: fields.request,
-    confidential,
-    wants_contact: wantsContact,
-    ip_hash: g.ipHash,
-  });
-  if (error) {
-    console.error("[prayer] insert failed", error.message);
-    return { ...failed, fields };
-  }
-
-  await sendEmail({
-    to: prayerInbox,
-    subject: `Prayer request${fields.name ? ` from ${fields.name}` : ""}`,
-    replyTo: fields.email || undefined,
-    html: layout(
-      "New prayer request",
-      row("Name", fields.name || "Not given") +
-        row("Email", fields.email) +
-        row("Phone", fields.phone) +
-        row("Wants a call or message", wantsContact ? "Yes" : "No") +
-        row("May be shared with the prayer team", confidential ? "No — keep confidential" : "Yes") +
-        block(fields.request),
-    ),
-    text: `Prayer request\nName: ${fields.name || "Not given"}\nEmail: ${fields.email}\nPhone: ${fields.phone}\nWants contact: ${wantsContact ? "Yes" : "No"}\nShare with team: ${confidential ? "No" : "Yes"}\n\n${fields.request}`,
-  });
-  return { ok: true, message: "Thank you. Your prayer request has been received, and our team will be praying with you." };
-}
 
 // ---------- Contact ----------
 

@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/read/today", destination: "/read", permanent: true },
       { source: "/read/keys", destination: "/read", permanent: true },
+      { source: "/prayer", destination: "/contact", permanent: true },
       { source: "/missions/:area(evangelism|scholarships|kingdom-financing)", destination: "/missions", permanent: true },
     ];
   },
