@@ -17,7 +17,6 @@ export type NavLink = { label: string; href: string };
 export type NavGroup = { label: string; href: string; children: NavLink[] };
 
 export const utilityLinks: NavLink[] = [
-  { label: "Prayer Request", href: "/prayer" },
   { label: "Testimonies", href: "/testimonies" },
   { label: "Contact", href: "/contact" },
   { label: "Partner Login", href: "/partner/login" },

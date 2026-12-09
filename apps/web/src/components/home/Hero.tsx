@@ -25,8 +25,8 @@ export async function Hero() {
           <p className="max-w-xl text-lg leading-relaxed text-cream-muted">{site.mission}</p>
           <div className="flex flex-wrap gap-3.5">
             <Button href="/watch/live">Watch Live</Button>
-            <Button href="/prayer" variant="outline-light">
-              Request Prayer
+            <Button href="/bookstore" variant="outline-light">
+              Visit the Bookstore
             </Button>
           </div>
         </div>

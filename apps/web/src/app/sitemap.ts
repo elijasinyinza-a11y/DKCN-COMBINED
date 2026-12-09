@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     g.children.forEach((c) => paths.add(c.href));
   }
   utilityLinks.forEach((l) => paths.add(l.href));
+  paths.add("/prayer"); // no longer in the menus, but the page stays live
   legalLinks.forEach((l) => paths.add(l.href));
   const [areas, episodes, books, articles] = await Promise.all([getMissionAreas(), getEpisodes({ limit: 500 }), getBooks(), getArticles(500)]);
   areas.forEach((m) => paths.add(`/missions/${m.slug}`));
