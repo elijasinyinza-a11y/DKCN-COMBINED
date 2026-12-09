@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { formatDate, getArticle } from "@dkcn/content";
+import { formatDate, getArticle, imageUrl, site } from "@dkcn/content";
+import { JsonLd, siteUrl } from "@/components/JsonLd";
 import { Media } from "@/components/cms/Media";
 import { RichText } from "@/components/cms/RichText";
 
@@ -15,7 +16,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await getArticle((await params).slug);
-  return a ? { title: a.title, description: a.excerpt } : {};
+  if (!a) return {};
+  const img = imageUrl(a.image, 1200, 630);
+  return {
+    title: a.title,
+    description: a.excerpt,
+    openGraph: { type: "article", title: a.title, description: a.excerpt, publishedTime: a.date, ...(img ? { images: [{ url: img, width: 1200, height: 630 }] } : {}) },
+  };
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -23,6 +30,18 @@ export default async function ArticlePage({ params }: Props) {
   if (!article) notFound();
   return (
     <Container className="py-14">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.excerpt,
+          datePublished: article.date,
+          image: imageUrl(article.image, 1200, 630) ?? undefined,
+          url: `${siteUrl}/read/articles/${article.slug}`,
+          publisher: { "@type": "Organization", name: site.name, url: siteUrl },
+        }}
+      />
       <Link href="/read/articles" className="text-sm">
         ← Articles
       </Link>

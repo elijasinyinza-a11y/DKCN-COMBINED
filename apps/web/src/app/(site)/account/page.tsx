@@ -7,6 +7,7 @@ import { AccountsComingSoon } from "@/components/account/AuthCard";
 import { FormMessage } from "@/components/account/Field";
 import { ProfileForm } from "@/components/account/ProfileForm";
 import { Button } from "@/components/Button";
+import { SaveForOffline } from "@/components/pwa/SaveForOffline";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { cancelPartnership } from "@/lib/payments/actions";
@@ -115,6 +116,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           </section>
 
           <section aria-labelledby="saved">
+            {saved?.length ? <SaveForOffline urls={saved.map((k: { key_date: string }) => keyHref(k.key_date))} /> : null}
             <h2 id="saved" className="mb-4 font-display text-3xl font-semibold">
               Saved keys
             </h2>

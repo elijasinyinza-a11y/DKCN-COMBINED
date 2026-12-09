@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow, buttonClasses } from "@dkcn/ui";
-import { getBook } from "@dkcn/content";
+import { getBook, imageUrl } from "@dkcn/content";
+import { JsonLd, siteUrl } from "@/components/JsonLd";
 import { BookCover } from "@/components/cms/BookCover";
 import { RichText } from "@/components/cms/RichText";
 
@@ -15,7 +16,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = await getBook((await params).book);
-  return b ? { title: b.title, description: b.description } : {};
+  if (!b) return {};
+  const img = imageUrl(b.cover, 800);
+  return { title: b.title, description: b.description, openGraph: { title: b.title, description: b.description, ...(img ? { images: [img] } : {}) } };
 }
 
 const formatLabel = { print: "Print", digital: "Digital" } as const;
@@ -25,6 +28,22 @@ export default async function BookPage({ params }: Props) {
   if (!book) notFound();
   return (
     <Container className="py-14">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Book",
+          name: book.title,
+          author: book.author ? { "@type": "Person", name: book.author } : undefined,
+          bookEdition: book.edition,
+          description: book.description,
+          image: imageUrl(book.cover, 800) ?? undefined,
+          url: `${siteUrl}/bookstore/${book.slug}`,
+          publisher: { "@type": "Organization", name: "Divine Keys Publishing" },
+          ...(book.priceZmw != null
+            ? { offers: { "@type": "Offer", price: book.priceZmw, priceCurrency: "ZMW", url: book.buyUrl ?? `${siteUrl}/bookstore/${book.slug}` } }
+            : {}),
+        }}
+      />
       <Link href="/bookstore" className="text-sm">
         ← Bookstore
       </Link>

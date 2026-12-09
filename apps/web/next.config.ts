@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       { source: "/missions/:area(evangelism|scholarships|kingdom-financing)", destination: "/missions", permanent: true },
     ];
   },
+  // The service worker must never be served stale.
+  async headers() {
+    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] }];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
