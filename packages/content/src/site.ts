@@ -41,8 +41,6 @@ export const mainNav: NavGroup[] = [
     href: "/read",
     children: [
       { label: "Divine Keys for Spiritual Exploits", href: "/read" },
-      { label: "Today's Key", href: "/read/today" },
-      { label: "Past Keys", href: "/read/keys" },
       { label: "Volumes", href: "/read/volumes" },
       { label: "Articles", href: "/read/articles" },
     ],
@@ -59,11 +57,8 @@ export const mainNav: NavGroup[] = [
     label: "Missions",
     href: "/missions",
     children: [
-      { label: "Global Evangelism", href: "/missions/evangelism" },
       { label: "Community Outreach", href: "/missions/outreach" },
       { label: "Humanitarian Work", href: "/missions/humanitarian" },
-      { label: "Scholarships", href: "/missions/scholarships" },
-      { label: "Kingdom Financing", href: "/missions/kingdom-financing" },
     ],
   },
   {
