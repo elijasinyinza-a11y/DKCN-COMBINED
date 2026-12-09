@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Container } from "@dkcn/ui";
-import { getSiteSettings, getTodaysKey, imageUrl, keyHref, site } from "@dkcn/content";
+import { getSiteSettings, imageUrl, site } from "@dkcn/content";
 import { Button } from "@/components/Button";
 
 /** Default hero photo: "Megachurch worship" by Nathan Fertig, Unsplash License. */
@@ -10,7 +10,7 @@ const DEFAULT_HERO = {
 };
 
 export async function Hero() {
-  const [settings, todaysKey] = await Promise.all([getSiteSettings(), getTodaysKey()]);
+  const settings = await getSiteSettings();
   const studioSrc = imageUrl(settings.heroImage, 1200, 900);
   const hero = studioSrc ? { src: studioSrc, alt: settings.heroImage?.alt ?? DEFAULT_HERO.alt } : DEFAULT_HERO;
   return (
@@ -25,8 +25,8 @@ export async function Hero() {
           <p className="max-w-xl text-lg leading-relaxed text-cream-muted">{site.mission}</p>
           <div className="flex flex-wrap gap-3.5">
             <Button href="/watch/live">Watch Live</Button>
-            <Button href={todaysKey ? keyHref(todaysKey.date) : "/read"} variant="outline-light">
-              Unlock Today&apos;s Key
+            <Button href="/prayer" variant="outline-light">
+              Request Prayer
             </Button>
           </div>
         </div>
