@@ -1,7 +1,7 @@
 /**
  * Wisdom quotes for the daily keys, from "Wisdom for Living a Victorious Life"
- * by Apostle Elijah Sinyinza. Text exactly as supplied by the author (10 Dec 2026;
- * only the "(1)" marker after each quote removed). Used by the Studio "Daily keys"
+ * by Apostle Elijah Sinyinza. Text as supplied by the author (10 Dec 2026), with the
+ * "(1)" marker after each quote removed and typos fixed with his approval. Used by the Studio "Daily keys"
  * tool, which adds quotes that aren't in the Studio yet and never overwrites edits
  * made there. Add new quotes at the end as the author sends them.
  */
@@ -23,9 +23,9 @@ export const wisdomQuotes: LibraryQuote[] = [
     "number": 1,
     "quote": "Every world is created by words and the birthing place is the mind.",
     "interpretation": [
-      "Whatever we see in life is a product of words translated into tangible products. The magnificent buildings and sky scrapers in the beautiful cities of the world were words in the minds of the creators before they became reality.",
+      "Whatever we see in life is a product of words translated into tangible products. The magnificent buildings and skyscrapers in the beautiful cities of the world were words in the minds of the creators before they became reality.",
       "What do we learn from this?",
-      "It is possible for you to create your own world by being intentional choosing wisely the words you expose your mind to."
+      "It is possible for you to create your own world by being intentional in choosing wisely the words you expose your mind to."
     ]
   },
   {
@@ -49,7 +49,7 @@ export const wisdomQuotes: LibraryQuote[] = [
     "quote": "What is spoken to you by men is likely to impact your life more than what is given to you.",
     "interpretation": [
       "What you receive from a man’s hand has the potential to change your outside conditions. What you hear through a man’s voice on the other hand has the potential to change your thoughts and ultimately transform your life forever. Remember; as a man thinks in his heart, so is he. What you hear is what conditions your heart and determines your thought patterns.",
-      "Between the wisdom of the wise and the wealth of fools therefore, I chose to embrace wisdom."
+      "Between the wisdom of the wise and the wealth of fools therefore, I choose to embrace wisdom."
     ]
   },
   {
@@ -85,7 +85,7 @@ export const wisdomQuotes: LibraryQuote[] = [
     "quote": "Keep operating in your gift until who you are and what you do become inseparable.",
     "interpretation": [
       "Until who you are and what you do become inseparable, you have not lived your life to the fullest.",
-      "Serve your gift to a point where when you name is mentioned people will automatically think about your work and when your work is mentioned, people will automatically think about your name. This is called the law of personal branding."
+      "Serve your gift to a point where when your name is mentioned people will automatically think about your work and when your work is mentioned, people will automatically think about your name. This is called the law of personal branding."
     ]
   },
   {
@@ -161,7 +161,7 @@ export const wisdomQuotes: LibraryQuote[] = [
     "quote": "The paradox of ignorance is that it is hard to get to the place where you begin acknowledging that the reason you are not moving forward is because you don’t know that you don’t know what you need to know for you to move forward.",
     "interpretation": [
       "The above is like a blind man who does not know he is blind and concludes that the darkness he sees is the reality everyone else sees. It takes a double miracle to come out of such levels of ignorance; and the first miracle is the ability to know who you are.",
-      "Self-awareness brings to you to a place where you realize that what you know is not enough to take you where you are supposed to be."
+      "Self-awareness brings you to a place where you realize that what you know is not enough to take you where you are supposed to be."
     ]
   },
   {
@@ -171,11 +171,11 @@ export const wisdomQuotes: LibraryQuote[] = [
     "interpretation": [
       "Anytime you sit to write a vision for your personal life, company, church or family, remember that vision cannot be formulated but can only be conceived.",
       "A vision should be something you see with the eyes of your inner self rather than something you talk your way through. No wonder it is called vision. It’s not what you think but what you see.",
-      "Regarding his vision to bring down the devil from his place, Jesus said “I saw Satan fall from heaven like lightening…” (Luke 10:18)",
+      "Regarding his vision to bring down the devil from his place, Jesus said “I saw Satan fall from heaven like lightning…” (Luke 10:18)",
       "Often times we read this scripture; we want to ask ourselves this question:",
-      "“When did Jesus see the Devil fall from heaven like lightening?”",
+      "“When did Jesus see the Devil fall from heaven like lightning?”",
       "Jesus saw satan fall from heaven when he conceived the vision of redemption through His death on the cross.",
-      "To Jesus, a vision and reality are one and the same thing. What Has seen has become and what has become He has seen."
+      "To Jesus, a vision and reality are one and the same thing. What He has seen has become and what has become He has seen."
     ]
   },
   {
@@ -222,7 +222,7 @@ export const wisdomQuotes: LibraryQuote[] = [
       "The accuracy of your mental maps therefore determines the accuracy of your perceptions.",
       "The gap between perception and reality is what brings about differences in opinion over matters and often leads to arguments.",
       "To those who have endeavored to develop themselves to the point of maturity, perception and reality are one and the same thing.",
-      "It is from such a position that success and failure becomes predictable."
+      "It is from such a position that success and failure become predictable."
     ]
   },
   {
@@ -256,7 +256,7 @@ export const wisdomQuotes: LibraryQuote[] = [
     "number": 27,
     "quote": "An independent life, much as it is sought after by all, simply exposes you to your weaknesses.",
     "interpretation": [
-      "Many people seek to be independent in life. Children who have attained a certain age often feel burdened by their parents’ rules and seek to live by themselves, employees desire to leave their employment and work for themselves, pastor want to leave their spiritual fathers and establish their own churches and so on.",
+      "Many people seek to be independent in life. Children who have attained a certain age often feel burdened by their parents’ rules and seek to live by themselves, employees desire to leave their employment and work for themselves, pastors want to leave their spiritual fathers and establish their own churches and so on.",
       "In as much as it may sound like a good idea to become independent in a specific area of your life, there is wisdom worth considering:",
       "Your independence exposes you to your weaknesses more than it safeguards your life. Before you seek to become independent therefore, ensure you are fully prepared for the demands of independence."
     ]
@@ -284,7 +284,7 @@ export const wisdomQuotes: LibraryQuote[] = [
       "Experience originates from your past work and can only be applied in your present work. Wisdom is acquired in your present life to benefit your future but understanding can visit your past, use it to carry you through your present and help you to prepare for a future yet to be lived.",
       "What is our conclusion then?",
       "I quote the words of Solomon the great wise king:",
-      "Wisdom is the principal thing; therefore, get wisdom: and with all thy getting get understanding (Proverbs4:7)",
+      "Wisdom is the principal thing; therefore, get wisdom: and with all thy getting get understanding (Proverbs 4:7)",
       "Let understanding cause you to stand out in every area of your life."
     ]
   },
