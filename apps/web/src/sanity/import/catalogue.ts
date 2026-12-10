@@ -137,7 +137,7 @@ export const catalogue: CatalogueBook[] = [
     "slug": "truth-untold",
     "title": "Truth Untold",
     "subtitle": "The mystery of the antichrist and the rising prophetic church",
-    "series": "General",
+    "series": "Kingdom Living",
     "description": "A prophetic exploration of the mystery of the antichrist and the rise of the prophetic church in the end times. This book unveils truth the church must understand for this hour.",
     "cover": "/import/covers/truth-untold.jpg"
   },
@@ -145,7 +145,7 @@ export const catalogue: CatalogueBook[] = [
     "slug": "secret-place",
     "title": "The Secret Place of God",
     "subtitle": "Discover the place of intimacy, revelation and power that transforms your life",
-    "series": "General",
+    "series": "Kingdom Living",
     "description": "There is a place of intimacy with God that becomes the source of every spiritual exploit. This book invites you to enter, abide, experience and manifest — discovering the place of intimacy, revelation and power that transforms your life.",
     "cover": "/import/covers/secret-place.jpg"
   },
