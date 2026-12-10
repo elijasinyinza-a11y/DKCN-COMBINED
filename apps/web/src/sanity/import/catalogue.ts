@@ -186,13 +186,17 @@ export const catalogue: CatalogueBook[] = [
     "title": "Business Beyond the Strategic Plan",
     "series": "Wealth and Business",
     "subtitle": "Understanding the 5 Pillars of Organizational Transformation",
-    "cover": "/import/covers/business-beyond-the-strategic-plan.jpg"
+    "cover": "/import/covers/business-beyond-the-strategic-plan.jpg",
+    "description": "To every executive leader in the corporate world, there is business beyond the strategic plan — and discovering this “business” is what will place a mark of distinction on you and separate you from average performers. This book unpacks the five pillars of organisational transformation: leadership, decision making, organisational culture, organisational structure and people management. It is written for directors, managers and students of management and leadership.",
+    "pullQuote": "To grow is spontaneous but to trigger growth is intentional."
   },
   {
     "slug": "termites-in-the-guestroom",
     "title": "Termites in the Guestroom",
     "series": "Wealth and Business",
     "subtitle": "Dealing with poor culture in the workplace",
-    "cover": "/import/covers/termites-in-the-guestroom.jpg"
+    "cover": "/import/covers/termites-in-the-guestroom.jpg",
+    "description": "Just as termites find a way around every obstacle laid in their path, poor culture in the workplace has a way of navigating through deterrent measures and finding expression in different forms. Drawing on a real-life encounter with termites in a newly built house, this book sets out the principles and proven practical methods to identify undesirable cultural traits, understand them, and bring about a positive cultural shift that builds a high-performance team.",
+    "pullQuote": "Culture has a way of navigating through various deterrent measures and finding expression in different formats."
   }
 ];

@@ -16,7 +16,7 @@ const bookId = (b: CatalogueBook) => `book-${b.slug}`;
 const volumeId = (b: CatalogueBook) => `dkseVolume-${b.volume}`;
 
 type Row = { status: "new" | "partial" | "done" | "working" | "error"; note?: string };
-type Existing = { _id: string; hasCover: boolean };
+type Existing = { _id: string; hasCover: boolean; hasText?: boolean };
 
 export function ImportTool() {
   const client = useClient({ apiVersion: "2025-10-01" });
@@ -26,17 +26,19 @@ export function ImportTool() {
 
   const check = useCallback(async () => {
     const ids = catalogue.flatMap((b) => [bookId(b), ...(b.volume ? [volumeId(b)] : [])]);
-    const found = await client.fetch<Existing[]>(`*[_id in $ids || _id in $drafts]{_id, "hasCover": defined(cover.asset)}`, {
+    const found = await client.fetch<Existing[]>(`*[_id in $ids || _id in $drafts]{_id, "hasCover": defined(cover.asset), "hasText": defined(description)}`, {
       ids,
       drafts: ids.map((id) => `drafts.${id}`),
     });
     const has = new Map(found.map((d) => [d._id.replace(/^drafts\./, ""), d.hasCover]));
+    const hasText = new Map(found.map((d) => [d._id.replace(/^drafts\./, ""), d.hasText]));
     const next: Record<string, Row> = {};
     for (const b of catalogue) {
       const bookThere = has.has(bookId(b));
       const volThere = !b.volume || has.has(volumeId(b));
       const covers = !b.cover || (has.get(bookId(b)) !== false && (!b.volume || has.get(volumeId(b)) !== false));
-      next[b.slug] = bookThere && volThere && covers ? { status: "done" } : bookThere || (b.volume && has.has(volumeId(b))) ? { status: "partial" } : { status: "new" };
+      const text = !b.description || hasText.get(bookId(b)) !== false;
+      next[b.slug] = bookThere && volThere && covers && text ? { status: "done" } : bookThere || (b.volume && has.has(volumeId(b))) ? { status: "partial" } : { status: "new" };
     }
     setRows(next);
     setChecked(true);
@@ -78,12 +80,18 @@ export function ImportTool() {
           pullQuote: b.pullQuote,
           featured: !!b.featured && !hasFeatured,
         });
-      } else if (cover && byId.get(bookId(b)) === false) {
-        // Book was imported before its cover existed: add the cover, and any
-        // catalogue text it's missing (never overwrites what's there).
-        tx.patch(bookId(b), (p) =>
-          p.set({ cover }).setIfMissing({ ...(b.subtitle ? { subtitle: b.subtitle } : {}), ...(b.description ? { description: b.description } : {}) }),
-        );
+      } else {
+        // Already imported: add a missing cover and any catalogue text it's
+        // missing. Never overwrites what's there.
+        tx.patch(bookId(b), (p) => {
+          const text = {
+            ...(b.subtitle ? { subtitle: b.subtitle } : {}),
+            ...(b.description ? { description: b.description } : {}),
+            ...(b.pullQuote ? { pullQuote: b.pullQuote } : {}),
+          };
+          const q = p.setIfMissing(text);
+          return cover && byId.get(bookId(b)) === false ? q.set({ cover }) : q;
+        });
       }
       if (b.volume) {
         if (!byId.has(volumeId(b))) {
