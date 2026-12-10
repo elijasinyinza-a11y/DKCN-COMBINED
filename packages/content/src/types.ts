@@ -27,8 +27,11 @@ export type Book = {
   _id: string;
   title: string;
   slug: string;
+  subtitle?: string;
+  series?: string;
   author?: string;
   edition?: string;
+  pullQuote?: string;
   cover?: SanityImage;
   description?: string;
   body?: RichText;

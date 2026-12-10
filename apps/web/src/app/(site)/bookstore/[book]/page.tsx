@@ -50,8 +50,12 @@ export default async function BookPage({ params }: Props) {
       <div className="mt-8 grid items-start gap-12 md:grid-cols-[minmax(0,320px)_1fr]">
         <BookCover book={book} priority />
         <div className="flex flex-col gap-5">
-          <Eyebrow>Divine Keys Publishing{book.edition ? ` · ${book.edition}` : ""}</Eyebrow>
+          <Eyebrow>
+            {book.series ?? "Divine Keys Publishing"}
+            {book.edition ? ` · ${book.edition}` : ""}
+          </Eyebrow>
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{book.title}</h1>
+          {book.subtitle && <p className="-mt-2 font-display text-2xl leading-snug text-muted">{book.subtitle}</p>}
           {book.author && <p className="text-muted">by {book.author}</p>}
           <div className="flex flex-wrap items-center gap-3 text-sm">
             {book.priceZmw != null && <span className="font-display text-3xl font-bold">K{book.priceZmw.toLocaleString("en-ZM")}</span>}
@@ -62,6 +66,11 @@ export default async function BookPage({ params }: Props) {
             ))}
           </div>
           {book.description && <p className="max-w-2xl text-lg leading-relaxed text-muted">{book.description}</p>}
+          {book.pullQuote && (
+            <blockquote className="max-w-2xl border-l-2 border-gold pl-5 font-display text-2xl italic leading-snug text-text">
+              &ldquo;{book.pullQuote}&rdquo;
+            </blockquote>
+          )}
           {book.buyUrl ? (
             <a href={book.buyUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "self-start")}>
               Order this book

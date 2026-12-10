@@ -13,6 +13,7 @@
     "@dkcn/ui": "workspace:*",
     "@sanity/client": "^8.17.0",
     "@sanity/image-url": "^2.2.0",
+    "@sanity/ui": "^4.4.14",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "@vercel/analytics": "^2.0.1",

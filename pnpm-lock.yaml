@@ -29,6 +29,9 @@ importers:
       '@sanity/image-url':
         specifier: ^2.2.0
         version: 2.2.0
+      '@sanity/ui':
+        specifier: ^4.4.14
+        version: 4.4.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@supabase/ssr':
         specifier: ^0.12.7
         version: 0.12.7(@supabase/supabase-js@2.120.0)

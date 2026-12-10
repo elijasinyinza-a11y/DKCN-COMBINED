@@ -4,6 +4,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { schemaTypes } from "./src/sanity/schemaTypes";
 import { structure } from "./src/sanity/structure";
+import { ImportTool } from "./src/sanity/tools/ImportTool";
 
 export default defineConfig({
   name: "dkcn",
@@ -31,4 +32,5 @@ export default defineConfig({
       ctx.schemaType === "siteSettings" ? actions.filter((a) => !["delete", "duplicate", "unpublish"].includes(a.action ?? "")) : actions,
   },
   plugins: [structureTool({ structure })],
+  tools: (prev) => [...prev, { name: "import", title: "Import books", component: ImportTool }],
 });

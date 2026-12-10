@@ -13,7 +13,7 @@ export function VolumeGrid({ volumes }: { volumes: DkseVolume[] }) {
             {v.period ? ` · ${v.period}` : ""}
           </span>
           <span className="font-display text-xl font-bold leading-tight">{v.title}</span>
-          {v.chapterCount != null && <span className="text-sm text-muted">{v.chapterCount} chapters</span>}
+          {v.chapterCount != null && <span className="text-sm text-muted">{v.chapterCount ? `${v.chapterCount} chapters` : "Coming soon"}</span>}
         </Link>
       ))}
     </div>

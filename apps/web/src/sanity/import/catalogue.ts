@@ -1,0 +1,182 @@
+/**
+ * Book catalogue moved from the old DKSE app (src/data/books.js), used by the
+ * Studio Import tool. Covers are in public/import/covers. Text is the approved
+ * copy from that app; edit in the Studio after importing, not here.
+ */
+export type CatalogueBook = {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  series: string;
+  /** DKSE volume number: only these books get a volume in the Read section. */
+  volume?: number;
+  description: string;
+  pullQuote?: string;
+  featured?: boolean;
+  cover: string;
+};
+
+export const catalogueAuthor = "Apostle Elijah Sinyinza";
+
+export const catalogue: CatalogueBook[] = [
+  {
+    "slug": "seed-to-the-sower",
+    "title": "Seed to the Sower and Bread to the Eater",
+    "subtitle": "Revealing God's pathway to divine increase",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 1,
+    "description": "God gives seed to the sower — not to the beggar, not to the wisher, but to the one who has proven faithful. This first volume unveils the principles of sowing that open the door to a life of kingdom increase.",
+    "pullQuote": "God does not give you what you ask for. He gives you what you can manage.",
+    "cover": "/import/covers/seed-to-the-sower.jpg"
+  },
+  {
+    "slug": "money-at-the-gate",
+    "title": "Money at the Gate",
+    "subtitle": "Positioning your life for the end-time wealth transfer",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 2,
+    "description": "God is repositioning His people for the end-time wealth transfer. Your alignment, preparation and obedience are the keys that open the gate. This book unveils the prophetic blueprint for kingdom wealth in these last days.",
+    "pullQuote": "There is money at the gate. Those whose ears are attentive to the prophetic voice will rush to the gate and collect the spoils for the kingdom.",
+    "featured": true,
+    "cover": "/import/covers/money-at-the-gate.jpg"
+  },
+  {
+    "slug": "digital-assets",
+    "title": "Digital Assets and the Kingdom Wealth Transfer",
+    "subtitle": "The changing times and the shifting of wealth",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 3,
+    "description": "Just as wealth was transferred at the gate of Samaria, God is positioning His people at the modern gate — the digital marketplace — for the end-time wealth transfer. A prophetic and practical guide for now.",
+    "pullQuote": "The gate has shifted. What was once physical is now digital — and the righteous must take their position.",
+    "cover": "/import/covers/digital-assets.jpg"
+  },
+  {
+    "slug": "walk-the-narrow-path",
+    "title": "Walk the Narrow Path",
+    "subtitle": "Build the character God trusts with kingdom exploits",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 4,
+    "description": "Before God entrusts you with exploits, He builds your character. This volume walks through the narrow paths of submission, purity, loneliness, isolation, rejection and integrity that prepare you for kingdom trust.",
+    "pullQuote": "The narrow path is not your obstacle to manifestation. It is your gateway to it.",
+    "cover": "/import/covers/walk-the-narrow-path.jpg"
+  },
+  {
+    "slug": "isolated-for-distinction",
+    "title": "Isolated for Distinction",
+    "subtitle": "When God isolates you for your preparation",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 5,
+    "description": "Isolation is not rejection — it is preparation. This volume reveals how God uses seasons of isolation to distinguish you and ready you for the manifestation of His purpose in your life.",
+    "pullQuote": "Isolation is God's formula for distinction.",
+    "cover": "/import/covers/isolated-for-distinction.jpg"
+  },
+  {
+    "slug": "laws-of-money",
+    "title": "Understanding the Laws of Money",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 6,
+    "description": "Money is governed by laws, and understanding them is the difference between striving and increase. This volume unveils the tripartite nature of money and the kingdom principles that govern wealth creation.",
+    "pullQuote": "Money responds to laws, not to labour alone.",
+    "cover": "/import/covers/laws-of-money.jpg"
+  },
+  {
+    "slug": "first-fruits",
+    "title": "The Principle of First Fruits",
+    "subtitle": "A believer's gateway to divine increase",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 7,
+    "description": "The first fruits principle is a believer's gateway to divine increase. This volume unveils the power of honouring God with the first and the benefits that follow those who walk in this kingdom principle.",
+    "pullQuote": "When you honour God with the first, you sanctify the rest.",
+    "cover": "/import/covers/first-fruits.jpg"
+  },
+  {
+    "slug": "wisdom-of-innovation",
+    "title": "The Wisdom of Innovation",
+    "subtitle": "How to use your God-given creative abilities for kingdom success",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 8,
+    "description": "God has placed creative ability in every believer. This volume unveils how to steward your God-given innovation and creativity for kingdom success in the marketplace and beyond.",
+    "cover": "/import/covers/wisdom-of-innovation.jpg"
+  },
+  {
+    "slug": "power-of-the-wilderness",
+    "title": "Power of the Wilderness",
+    "subtitle": "Discovering divine purpose, strength and transformation in life's seasons of preparation",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 9,
+    "description": "The wilderness is not a place of abandonment — it is a place of preparation. This volume reveals the divine purpose, strength and transformation God works in the seasons of wilderness in your life.",
+    "cover": "/import/covers/power-of-the-wilderness.jpg"
+  },
+  {
+    "slug": "wealth-mindset",
+    "title": "Building a Wealth Mindset",
+    "subtitle": "From where you are to where you were created to be",
+    "series": "Wealth and Business Series",
+    "description": "Wealth begins in the mind. This book takes you from where you are to where you were created to be, renewing your thinking and aligning your mindset with God's design for increase.",
+    "cover": "/import/covers/wealth-mindset.jpg"
+  },
+  {
+    "slug": "grow-up-go-up",
+    "title": "Grow Up to Go Up",
+    "subtitle": "16 growth principles to help you succeed in your career",
+    "series": "Personal Growth Series",
+    "description": "Growth precedes elevation. This book shares 16 growth principles to help you grow in character, grow in capacity, and go to greater heights in your career and calling.",
+    "cover": "/import/covers/grow-up-go-up.jpg"
+  },
+  {
+    "slug": "life-beyond-job",
+    "title": "Life Beyond the Job",
+    "subtitle": "25 lessons I learnt from a job loss",
+    "series": "Wealth and Business Series",
+    "description": "A job loss can be the doorway to your true purpose. In this book, Apostle Elijah Sinyinza shares 25 lessons learnt from a job loss — on purpose, freedom, faith, financial independence and legacy.",
+    "cover": "/import/covers/life-beyond-job.jpg"
+  },
+  {
+    "slug": "truth-untold",
+    "title": "Truth Untold",
+    "subtitle": "The mystery of the antichrist and the rising prophetic church",
+    "series": "Prophetic Series",
+    "description": "A prophetic exploration of the mystery of the antichrist and the rise of the prophetic church in the end times. This book unveils truth the church must understand for this hour.",
+    "cover": "/import/covers/truth-untold.jpg"
+  },
+  {
+    "slug": "secret-place",
+    "title": "The Secret Place of God",
+    "subtitle": "Discover the place of intimacy, revelation and power that transforms your life",
+    "series": "Kingdom Living Series",
+    "description": "There is a place of intimacy with God that becomes the source of every spiritual exploit. This book invites you to enter, abide, experience and manifest — discovering the place of intimacy, revelation and power that transforms your life.",
+    "cover": "/import/covers/secret-place.jpg"
+  },
+  {
+    "slug": "ten-success-lessons",
+    "title": "10 Success Lessons Zambian Youths Must Learn from the Chinese",
+    "subtitle": "A growth-focused approach to living a successful life",
+    "series": "Personal Growth Series",
+    "description": "A growth-focused approach to living a successful life. This book draws ten practical success lessons from the Chinese work ethic and mindset that Zambian youths — and any young person — can apply to build a successful future.",
+    "cover": "/import/covers/ten-success-lessons.jpg"
+  },
+  {
+    "slug": "cryptocurrency-ai-beast",
+    "title": "Cryptocurrency, Artificial Intelligence and the Image of the Beast",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 10,
+    "description": "The convergence of cryptocurrency and artificial intelligence is reshaping the financial and political world. This volume unveils the prophetic significance of these technologies and what they mean for the end-time church.",
+    "cover": "/import/covers/cryptocurrency-ai-beast.jpg"
+  },
+  {
+    "slug": "rise-of-craftsman",
+    "title": "The Rise of the Craftsman",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 11,
+    "description": "God is raising craftsmen — people of skill, excellence and divine purpose who will build for the kingdom. This volume explores the spirit of craftsmanship and what it means to be built and sent by God.",
+    "cover": "/import/covers/rise-of-craftsman.jpg"
+  },
+  {
+    "slug": "manifesting-spirit-wisdom",
+    "title": "Manifesting the Spirit of Wisdom",
+    "series": "Divine Keys for Spiritual Exploits",
+    "volume": 12,
+    "description": "The spirit of wisdom is one of the most powerful gifts available to the believer. This volume teaches how to cultivate, walk in, and manifest the spirit of wisdom for kingdom impact in every sphere of life.",
+    "cover": "/import/covers/manifesting-spirit-wisdom.jpg"
+  }
+];

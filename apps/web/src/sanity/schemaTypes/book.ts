@@ -8,10 +8,25 @@ export const book = defineType({
   fields: [
     defineField({ name: "title", type: "string", validation: (r) => r.required() }),
     slugFrom(),
+    defineField({ name: "subtitle", type: "string" }),
+    defineField({
+      name: "series",
+      type: "string",
+      options: {
+        list: [
+          "Divine Keys for Spiritual Exploits",
+          "Wealth and Business Series",
+          "Personal Growth Series",
+          "Prophetic Series",
+          "Kingdom Living Series",
+        ],
+      },
+    }),
     defineField({ name: "author", type: "string" }),
     defineField({ name: "edition", type: "string", description: "e.g. January 2027 edition" }),
     imageWithAlt("cover", "Cover"),
     defineField({ name: "description", title: "Short description", type: "text", rows: 3 }),
+    defineField({ name: "pullQuote", title: "Pull quote", type: "text", rows: 2, description: "A short line from the book, shown on its page. No quotation marks needed." }),
     richText("body", "Full description"),
     defineField({
       name: "formats",
@@ -24,5 +39,5 @@ export const book = defineType({
     defineField({ name: "featured", title: "Feature on the home page", type: "boolean", initialValue: false }),
     defineField({ name: "publishedAt", type: "date" }),
   ],
-  preview: { select: { title: "title", subtitle: "edition", media: "cover" } },
+  preview: { select: { title: "title", subtitle: "series", media: "cover" } },
 });

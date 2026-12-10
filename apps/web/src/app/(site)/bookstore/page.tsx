@@ -23,7 +23,8 @@ export default async function BookstorePage() {
             {books.map((b) => (
               <Link key={b._id} href={`/bookstore/${b.slug}`} className="flex flex-col gap-3 text-text hover:text-text">
                 <BookCover book={b} />
-                <span className="mt-2 font-display text-xl font-bold leading-tight">{b.title}</span>
+                {b.series && <span className="mt-2 text-xs text-subtle">{b.series}</span>}
+                <span className={`font-display text-xl font-bold leading-tight ${b.series ? "" : "mt-2"}`}>{b.title}</span>
                 {b.priceZmw != null && <span className="text-sm text-muted">K{b.priceZmw.toLocaleString("en-ZM")}</span>}
               </Link>
             ))}

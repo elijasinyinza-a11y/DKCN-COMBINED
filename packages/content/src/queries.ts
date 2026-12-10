@@ -17,7 +17,7 @@ import {
 } from "./placeholders";
 
 const episodeFields = `_id, title, "slug": slug.current, programme, date, videoUrl, summary, thumbnail`;
-const bookFields = `_id, title, "slug": slug.current, author, edition, cover, description, formats, priceZmw, buyUrl, featured`;
+const bookFields = `_id, title, "slug": slug.current, subtitle, series, author, edition, pullQuote, cover, description, formats, priceZmw, buyUrl, featured`;
 const areaFields = `_id, title, "slug": slug.current, summary, image`;
 const storyFields = `_id, title, "slug": slug.current, date, excerpt, image, "area": area->{title, "slug": slug.current}`;
 const articleFields = `_id, title, "slug": slug.current, date, excerpt, image`;
@@ -47,7 +47,7 @@ export function getEpisode(slug: string): Promise<Episode | null> {
 
 export function getBooks(): Promise<Book[]> {
   return sanityFetch(
-    `*[_type == "book"] | order(featured desc, publishedAt desc){${bookFields}}`,
+    `*[_type == "book"] | order(featured desc, publishedAt desc, title asc){${bookFields}}`,
     {},
     placeholderBooks,
   );
