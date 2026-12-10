@@ -204,6 +204,8 @@ export const catalogue: CatalogueBook[] = [
     "title": "Realising the African Economic Dream",
     "subtitle": "Dealing with the 7 most deadly prosperity killer diseases",
     "series": "Wealth and Business",
-    "cover": "/import/covers/realising-the-african-economic-dream.jpg"
+    "cover": "/import/covers/realising-the-african-economic-dream.jpg",
+    "description": "Why is Africa poor despite having all these natural resources? This book takes up that vital question and exposes the seven prosperity killer diseases holding the continent back: knowledge deficiency, time syndrome, the cancer of corruption, economic dependency syndrome, inferiority complex, leadership deficiency and fear of failure. Written as a voice of insight, correction and encouragement, it is addressed to every African — to leaders in political office, public service and business, and to entrepreneurs whose role in wealth creation cannot be ignored.",
+    "pullQuote": "Prosperity in all its sense is about developing people and equipping them for a better tomorrow."
   }
 ];
