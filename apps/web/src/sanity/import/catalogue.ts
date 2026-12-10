@@ -111,7 +111,7 @@ export const catalogue: CatalogueBook[] = [
     "slug": "wealth-mindset",
     "title": "Building a Wealth Mindset",
     "subtitle": "From where you are to where you were created to be",
-    "series": "Wealth and Business Series",
+    "series": "Wealth and Business",
     "description": "Wealth begins in the mind. This book takes you from where you are to where you were created to be, renewing your thinking and aligning your mindset with God's design for increase.",
     "cover": "/import/covers/wealth-mindset.jpg"
   },
@@ -119,7 +119,7 @@ export const catalogue: CatalogueBook[] = [
     "slug": "grow-up-go-up",
     "title": "Grow Up to Go Up",
     "subtitle": "16 growth principles to help you succeed in your career",
-    "series": "Personal Growth Series",
+    "series": "General",
     "description": "Growth precedes elevation. This book shares 16 growth principles to help you grow in character, grow in capacity, and go to greater heights in your career and calling.",
     "cover": "/import/covers/grow-up-go-up.jpg"
   },
@@ -127,7 +127,7 @@ export const catalogue: CatalogueBook[] = [
     "slug": "life-beyond-job",
     "title": "Life Beyond the Job",
     "subtitle": "25 lessons I learnt from a job loss",
-    "series": "Wealth and Business Series",
+    "series": "Wealth and Business",
     "description": "A job loss can be the doorway to your true purpose. In this book, Apostle Elijah Sinyinza shares 25 lessons learnt from a job loss — on purpose, freedom, faith, financial independence and legacy.",
     "cover": "/import/covers/life-beyond-job.jpg"
   },
@@ -135,7 +135,7 @@ export const catalogue: CatalogueBook[] = [
     "slug": "truth-untold",
     "title": "Truth Untold",
     "subtitle": "The mystery of the antichrist and the rising prophetic church",
-    "series": "Prophetic Series",
+    "series": "General",
     "description": "A prophetic exploration of the mystery of the antichrist and the rise of the prophetic church in the end times. This book unveils truth the church must understand for this hour.",
     "cover": "/import/covers/truth-untold.jpg"
   },
@@ -143,7 +143,7 @@ export const catalogue: CatalogueBook[] = [
     "slug": "secret-place",
     "title": "The Secret Place of God",
     "subtitle": "Discover the place of intimacy, revelation and power that transforms your life",
-    "series": "Kingdom Living Series",
+    "series": "General",
     "description": "There is a place of intimacy with God that becomes the source of every spiritual exploit. This book invites you to enter, abide, experience and manifest — discovering the place of intimacy, revelation and power that transforms your life.",
     "cover": "/import/covers/secret-place.jpg"
   },
@@ -151,7 +151,7 @@ export const catalogue: CatalogueBook[] = [
     "slug": "ten-success-lessons",
     "title": "10 Success Lessons Zambian Youths Must Learn from the Chinese",
     "subtitle": "A growth-focused approach to living a successful life",
-    "series": "Personal Growth Series",
+    "series": "General",
     "description": "A growth-focused approach to living a successful life. This book draws ten practical success lessons from the Chinese work ethic and mindset that Zambian youths — and any young person — can apply to build a successful future.",
     "cover": "/import/covers/ten-success-lessons.jpg"
   },

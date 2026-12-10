@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow, buttonClasses } from "@dkcn/ui";
-import { getBook, imageUrl } from "@dkcn/content";
+import { bookSection, getBook, imageUrl, volumeHref } from "@dkcn/content";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
 import { BookCover } from "@/components/cms/BookCover";
 import { RichText } from "@/components/cms/RichText";
@@ -26,6 +26,8 @@ const formatLabel = { print: "Print", digital: "Digital" } as const;
 export default async function BookPage({ params }: Props) {
   const book = await getBook((await params).book);
   if (!book) notFound();
+  const section = bookSection(book);
+  const readable = book.volume && book.volume.chapterCount > 0 ? book.volume : null;
   return (
     <Container className="py-14">
       <JsonLd
@@ -35,6 +37,7 @@ export default async function BookPage({ params }: Props) {
           name: book.title,
           author: book.author ? { "@type": "Person", name: book.author } : undefined,
           bookEdition: book.edition,
+          ...(book.volume ? { isPartOf: { "@type": "BookSeries", name: section.title }, position: book.volume.number } : {}),
           description: book.description,
           image: imageUrl(book.cover, 800) ?? undefined,
           url: `${siteUrl}/bookstore/${book.slug}`,
@@ -44,14 +47,17 @@ export default async function BookPage({ params }: Props) {
             : {}),
         }}
       />
-      <Link href="/bookstore" className="text-sm">
-        ← Bookstore
+      <Link href={section.href} className="text-sm">
+        ← {section.title}
       </Link>
       <div className="mt-8 grid items-start gap-12 md:grid-cols-[minmax(0,320px)_1fr]">
         <BookCover book={book} priority />
         <div className="flex flex-col gap-5">
           <Eyebrow>
-            {book.series ?? "Divine Keys Publishing"}
+            <Link href={section.href} className="text-inherit hover:text-inherit hover:underline">
+              {section.key === "general" ? "Divine Keys Publishing" : section.title}
+            </Link>
+            {book.volume ? ` · Volume ${book.volume.number}` : ""}
             {book.edition ? ` · ${book.edition}` : ""}
           </Eyebrow>
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{book.title}</h1>
@@ -71,13 +77,19 @@ export default async function BookPage({ params }: Props) {
               &ldquo;{book.pullQuote}&rdquo;
             </blockquote>
           )}
-          {book.buyUrl ? (
-            <a href={book.buyUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "self-start")}>
-              Order this book
-            </a>
-          ) : (
-            <p className="text-sm text-subtle">Online ordering is coming soon.</p>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {book.buyUrl && (
+              <a href={book.buyUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary")}>
+                Order this book
+              </a>
+            )}
+            {readable && (
+              <Link href={volumeHref(readable)} className={buttonClasses(book.buyUrl ? "outline-dark" : "primary")}>
+                Read free online
+              </Link>
+            )}
+          </div>
+          {!book.buyUrl && <p className="text-sm text-subtle">Online ordering is coming soon.</p>}
           <RichText value={book.body} />
         </div>
       </div>

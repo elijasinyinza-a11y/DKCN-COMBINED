@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@dkcn/ui";
-import { getBooks } from "@dkcn/content";
+import { Container, Eyebrow } from "@dkcn/ui";
+import { bookSections, booksInSection, getBooks } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
-import { BookCover } from "@/components/cms/BookCover";
+import { BookGrid } from "@/components/cms/BookCard";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { Button } from "@/components/Button";
 
@@ -14,25 +14,50 @@ export const metadata: Metadata = {
 
 export default async function BookstorePage() {
   const books = await getBooks();
+  const sections = bookSections.map((s) => ({ ...s, books: booksInSection(books, s.key) })).filter((s) => s.books.length);
   return (
     <>
       <PageHeader eyebrow="Divine Keys Publishing" title="Bookstore" intro="Books from Divine Keys Publishing, in print and digital." />
-      <Container className="py-14">
-        {books.length ? (
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-            {books.map((b) => (
-              <Link key={b._id} href={`/bookstore/${b.slug}`} className="flex flex-col gap-3 text-text hover:text-text">
-                <BookCover book={b} />
-                {b.series && <span className="mt-2 text-xs text-subtle">{b.series}</span>}
-                <span className={`font-display text-xl font-bold leading-tight ${b.series ? "" : "mt-2"}`}>{b.title}</span>
-                {b.priceZmw != null && <span className="text-sm text-muted">K{b.priceZmw.toLocaleString("en-ZM")}</span>}
-              </Link>
+      {sections.length > 1 && (
+        <Container className="pt-10">
+          <nav aria-label="Bookstore sections" className="flex flex-wrap gap-2">
+            {sections.map((s) => (
+              <a
+                key={s.key}
+                href={`#${s.slug}`}
+                className="inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text"
+              >
+                {s.title}
+              </a>
             ))}
-          </div>
-        ) : (
+          </nav>
+        </Container>
+      )}
+      {sections.length ? (
+        sections.map((s, i) => (
+          <section key={s.key} id={s.slug} aria-labelledby={`${s.slug}-title`} className={s.key === "dkse" ? "bg-sand/60" : undefined}>
+            <Container className={`flex flex-col gap-8 py-14 ${i > 0 && s.key !== "dkse" ? "border-t border-line" : ""}`}>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div className="flex max-w-2xl flex-col gap-2">
+                  <Eyebrow>{s.kind === "series" ? "Series" : "Category"}</Eyebrow>
+                  <h2 id={`${s.slug}-title`} className="font-display text-3xl font-semibold sm:text-4xl">
+                    {s.title}
+                  </h2>
+                  <p className="leading-relaxed text-muted">{s.intro}</p>
+                </div>
+                <Link href={s.href} className="text-sm font-semibold">
+                  {s.kind === "series" ? "View the series" : `All ${s.title.toLowerCase()} books`} →
+                </Link>
+              </div>
+              <BookGrid books={s.books} />
+            </Container>
+          </section>
+        ))
+      ) : (
+        <Container className="py-14">
           <EmptyState>Books will appear here.</EmptyState>
-        )}
-      </Container>
+        </Container>
+      )}
       <section className="bg-sand">
         <Container className="flex flex-wrap items-center justify-between gap-6 py-14">
           <div className="max-w-xl">

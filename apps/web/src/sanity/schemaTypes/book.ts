@@ -11,16 +11,11 @@ export const book = defineType({
     defineField({ name: "subtitle", type: "string" }),
     defineField({
       name: "series",
+      title: "Bookstore section",
       type: "string",
-      options: {
-        list: [
-          "Divine Keys for Spiritual Exploits",
-          "Wealth and Business Series",
-          "Personal Growth Series",
-          "Prophetic Series",
-          "Kingdom Living Series",
-        ],
-      },
+      description: "Divine Keys for Spiritual Exploits is the series (shown in volume order); Wealth and Business is a category; anything else goes under General.",
+      options: { list: ["Divine Keys for Spiritual Exploits", "Wealth and Business", "General"], layout: "radio" },
+      initialValue: "General",
     }),
     defineField({ name: "author", type: "string" }),
     defineField({ name: "edition", type: "string", description: "e.g. January 2027 edition" }),

@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { volumeHref, type Book } from "@dkcn/content";
+import { BookCover } from "./BookCover";
+
+/** A book in a Bookstore grid. DKSE volumes show their number and, once chapters exist, a link to read free online. */
+export function BookCard({ book }: { book: Book }) {
+  const vol = book.volume;
+  return (
+    <div className="flex flex-col gap-3">
+      <Link href={`/bookstore/${book.slug}`} className="flex flex-col gap-3 text-text hover:text-text">
+        <BookCover book={book} />
+        {vol && <span className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">Volume {vol.number}</span>}
+        <span className={`font-display text-xl font-bold leading-tight ${vol ? "" : "mt-2"}`}>{book.title}</span>
+        {book.priceZmw != null && <span className="text-sm text-muted">K{book.priceZmw.toLocaleString("en-ZM")}</span>}
+      </Link>
+      {vol && vol.chapterCount > 0 && (
+        <Link href={volumeHref(vol)} className="self-start text-sm font-semibold">
+          Read free online →
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function BookGrid({ books }: { books: Book[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+      {books.map((b) => (
+        <li key={b._id}>
+          <BookCard book={b} />
+        </li>
+      ))}
+    </ul>
+  );
+}

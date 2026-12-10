@@ -32,6 +32,8 @@ export type Book = {
   author?: string;
   edition?: string;
   pullQuote?: string;
+  /** The DKSE volume linked to this book, if any. */
+  volume?: { number: number; slug: string; chapterCount: number } | null;
   cover?: SanityImage;
   description?: string;
   body?: RichText;
