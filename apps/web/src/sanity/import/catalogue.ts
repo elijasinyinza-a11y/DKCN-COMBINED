@@ -213,5 +213,12 @@ export const catalogue: CatalogueBook[] = [
     "title": "Restoring Family Order for Kingdom Prosperity",
     "series": "Kingdom Living",
     "cover": "/import/covers/restoring-family-order-for-kingdom-prosperity.jpg"
+  },
+  {
+    "slug": "managing-from-the-front",
+    "title": "Managing from the Front",
+    "subtitle": "Why business leaders need to pay attention to the front office",
+    "series": "Wealth and Business",
+    "cover": "/import/covers/managing-from-the-front.jpg"
   }
 ];
