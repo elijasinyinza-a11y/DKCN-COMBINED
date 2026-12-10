@@ -198,5 +198,12 @@ export const catalogue: CatalogueBook[] = [
     "cover": "/import/covers/termites-in-the-guestroom.jpg",
     "description": "Just as termites find a way around every obstacle laid in their path, poor culture in the workplace has a way of navigating through deterrent measures and finding expression in different forms. Drawing on a real-life encounter with termites in a newly built house, this book sets out the principles and proven practical methods to identify undesirable cultural traits, understand them, and bring about a positive cultural shift that builds a high-performance team.",
     "pullQuote": "Culture has a way of navigating through various deterrent measures and finding expression in different formats."
+  },
+  {
+    "slug": "realising-the-african-economic-dream",
+    "title": "Realising the African Economic Dream",
+    "subtitle": "Dealing with the 7 most deadly prosperity killer diseases",
+    "series": "Wealth and Business",
+    "cover": "/import/covers/realising-the-african-economic-dream.jpg"
   }
 ];
