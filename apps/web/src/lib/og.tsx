@@ -4,6 +4,7 @@
  * renders with the default font.
  */
 import type { ReactNode } from "react";
+import { logoMarkDataUri, logoMarkSize } from "./logo-data";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -38,17 +39,11 @@ export async function ogFonts(text: string) {
   return fonts.length ? { fonts } : {};
 }
 
-/** The DKCN key mark, drawn to match app/icon.svg. */
-function Mark({ size = 56 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 36 36">
-      <rect width="36" height="36" rx="8" fill="#241F18" />
-      <g fill="none" stroke={gold} strokeWidth="2.4" strokeLinecap="round">
-        <circle cx="11" cy="18" r="6" />
-        <path d="M17 18h14M26.5 18v4.5M30 18v3.5" />
-      </g>
-    </svg>
-  );
+/** The DKCN emblem (dove over an open book). */
+function Mark({ height = 56 }: { height?: number }) {
+  const width = Math.round((height * logoMarkSize.width) / logoMarkSize.height);
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={logoMarkDataUri} width={width} height={height} alt="" />;
 }
 
 /** Dark frame with the DKCN mark at the top and a footer line. */

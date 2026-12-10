@@ -6,7 +6,7 @@
  * - Studio, account, auth and API requests are never cached.
  * Bump VERSION to clear old caches after a change to this file.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `dkcn-pages-${VERSION}`;
 const STATIC = `dkcn-static-${VERSION}`;
 const IMAGES = `dkcn-images-${VERSION}`;
