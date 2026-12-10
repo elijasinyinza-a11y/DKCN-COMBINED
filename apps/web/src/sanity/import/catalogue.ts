@@ -212,13 +212,17 @@ export const catalogue: CatalogueBook[] = [
     "slug": "restoring-family-order-for-kingdom-prosperity",
     "title": "Restoring Family Order for Kingdom Prosperity",
     "series": "Kingdom Living",
-    "cover": "/import/covers/restoring-family-order-for-kingdom-prosperity.jpg"
+    "cover": "/import/covers/restoring-family-order-for-kingdom-prosperity.jpg",
+    "description": "One of the things God is doing in these last days is restoring family order as the birthing place of the end-time kingdom mandate of the church. Why is God raising the family? To prepare the end-time church, He is raising families who will take up the end-time kingdom mandate, usher in kingdom order and bring to pass the prophetic words spoken of old concerning the end-time church.",
+    "pullQuote": "The only institution God has appointed as a perpetual instrument of establishing kingdom purpose on earth is the family."
   },
   {
     "slug": "managing-from-the-front",
     "title": "Managing from the Front",
     "subtitle": "Why business leaders need to pay attention to the front office",
     "series": "Wealth and Business",
-    "cover": "/import/covers/managing-from-the-front.jpg"
+    "cover": "/import/covers/managing-from-the-front.jpg",
+    "description": "If managers are going to succeed and produce extraordinary results as business leaders, they need to learn how to manage business from the front. Born out of real-life lessons documented in the workplace, this book is written to help organisational leaders battling to transform failed organisations into successful ones — to see things as they are, understand the business from the customer's perspective, and make sound business decisions on that basis.",
+    "pullQuote": "Businesses which are likely to thrive in our age and time are those which are more customer-driven as opposed to those which are product or service-driven."
   }
 ];
