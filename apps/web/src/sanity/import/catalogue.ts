@@ -217,6 +217,12 @@ export const catalogue: CatalogueBook[] = [
     "pullQuote": "The only institution God has appointed as a perpetual instrument of establishing kingdom purpose on earth is the family."
   },
   {
+    "slug": "wisdom-for-living-a-victorious-life",
+    "title": "Wisdom for Living a Victorious Life",
+    "series": "Kingdom Living",
+    "cover": "/import/covers/wisdom-for-living-a-victorious-life.jpg"
+  },
+  {
     "slug": "managing-from-the-front",
     "title": "Managing from the Front",
     "subtitle": "Why business leaders need to pay attention to the front office",
