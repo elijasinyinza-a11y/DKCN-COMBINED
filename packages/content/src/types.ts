@@ -94,4 +94,8 @@ export type SiteSettings = {
   heroImage?: SanityImage;
   /** Suggested amounts in ZMW for the giving pages (edited in Site settings). */
   givingAmounts?: number[];
+  /** Social account links (see social.ts). */
+  socials?: import("./social").SocialLinks;
+  /** Ministry WhatsApp number for click-to-chat buttons, international format. */
+  whatsappNumber?: string;
 };

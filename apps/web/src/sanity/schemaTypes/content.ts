@@ -87,6 +87,37 @@ export const siteSettings = defineType({
       description: "Buttons on the Give and Partner pages, in kwacha. Givers can always type their own amount. Leave empty to use K50, K100, K200, K500.",
       validation: (r) => r.max(6),
     }),
+    defineField({
+      name: "socials",
+      title: "Social links",
+      type: "object",
+      description: "Full web addresses starting with https://. Each one appears in the footer and on the Contact page once it's filled in; leave empty to hide it.",
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        { name: "youtube", title: "YouTube channel", type: "url" },
+        { name: "facebook", title: "Facebook page", type: "url" },
+        { name: "whatsappChannel", title: "WhatsApp channel", type: "url" },
+        { name: "instagram", title: "Instagram", type: "url" },
+        { name: "tiktok", title: "TikTok", type: "url" },
+        { name: "x", title: "X (Twitter)", type: "url" },
+        { name: "linkedin", title: "LinkedIn", type: "url" },
+      ].map((f) => defineField({ ...f, validation: (r) => r.uri({ scheme: ["https"] }) })),
+    }),
+    defineField({
+      name: "whatsappNumber",
+      title: "WhatsApp number",
+      type: "string",
+      description:
+        'For the "Chat on WhatsApp" buttons on the Contact page and book pages, in international format, e.g. +260 97 123 4567. Leave empty to hide the buttons.',
+      validation: (r) =>
+        r.custom((v) => {
+          if (!v) return true;
+          const digits = String(v).replace(/\D/g, "");
+          return /^\+?[\d\s()-]+$/.test(String(v)) && digits.length >= 9 && digits.length <= 15
+            ? true
+            : "Use international format with the country code, e.g. +260 97 123 4567.";
+        }),
+    }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
 });

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow, buttonClasses } from "@dkcn/ui";
-import { bookSection, getBook, imageUrl, volumeHref } from "@dkcn/content";
+import { bookSection, getBook, getSiteSettings, imageUrl, volumeHref, whatsappChatHref } from "@dkcn/content";
+import { ShareLinks } from "@/components/ShareLinks";
+import { WhatsAppButton } from "@/components/SocialLinks";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
 import { BookCover } from "@/components/cms/BookCover";
 import { RichText } from "@/components/cms/RichText";
@@ -24,8 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const formatLabel = { print: "Print", digital: "Digital" } as const;
 
 export default async function BookPage({ params }: Props) {
-  const book = await getBook((await params).book);
+  const [book, settings] = await Promise.all([getBook((await params).book), getSiteSettings()]);
   if (!book) notFound();
+  const askHref = whatsappChatHref(settings.whatsappNumber, `Hello DKCN, I'd like to ask about the book "${book.title}".`);
   const section = bookSection(book);
   const readable = book.volume && book.volume.chapterCount > 0 ? book.volume : null;
   return (
@@ -89,8 +92,21 @@ export default async function BookPage({ params }: Props) {
               </Link>
             )}
           </div>
-          {!book.buyUrl && <p className="text-sm text-subtle">Online ordering is coming soon.</p>}
+          {!book.buyUrl && (
+            <p className="text-sm text-subtle">
+              {askHref ? "Online ordering is coming soon. To order a copy now, message us on WhatsApp." : "Online ordering is coming soon."}
+            </p>
+          )}
+          {askHref && (
+            <WhatsAppButton href={askHref} className="self-start">
+              Ask about this book on WhatsApp
+            </WhatsAppButton>
+          )}
           <RichText value={book.body} />
+          <div className="mt-2 flex flex-col gap-3 border-t border-line pt-6">
+            <h2 className="text-sm font-semibold text-text">Share this book</h2>
+            <ShareLinks url={`${siteUrl}/bookstore/${book.slug}`} text={book.subtitle ? `${book.title} — ${book.subtitle}` : book.title} label="Share this book" />
+          </div>
         </div>
       </div>
     </Container>

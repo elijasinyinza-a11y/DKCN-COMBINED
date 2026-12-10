@@ -7,9 +7,9 @@ import { Missions } from "@/components/home/Missions";
 import { PartnerCta } from "@/components/home/PartnerCta";
 import { AppAndNewsletter } from "@/components/home/AppAndNewsletter";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
-import { site } from "@dkcn/content";
+import { activeSocials, getSiteSettings, site } from "@dkcn/content";
 
-const orgLd = {
+const orgLd = (sameAs: string[]) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -21,15 +21,17 @@ const orgLd = {
       description: site.mission,
       url: siteUrl,
       logo: `${siteUrl}/icon-512.png`,
+      ...(sameAs.length ? { sameAs } : {}),
     },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: site.name, url: siteUrl, publisher: { "@id": `${siteUrl}/#organization` } },
   ],
-};
+});
 
-export default function HomePage() {
+export default async function HomePage() {
+  const settings = await getSiteSettings();
   return (
     <>
-      <JsonLd data={orgLd} />
+      <JsonLd data={orgLd(activeSocials(settings).map((s) => s.url))} />
       <Hero />
       <TodaysKey />
       <Destinations />
