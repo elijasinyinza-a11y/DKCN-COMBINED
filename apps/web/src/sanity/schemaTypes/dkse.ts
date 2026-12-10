@@ -66,8 +66,28 @@ export const dailyKey = defineType({
           return clash > 0 ? "Another key is already scheduled for this date." : true;
         }),
     }),
-    defineField({ name: "title", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "key", title: "The key", type: "text", rows: 3, description: "The short statement shown on the home page.", validation: (r) => r.required().max(320) }),
+    defineField({
+      name: "quote",
+      title: "Wisdom quote",
+      type: "reference",
+      to: [{ type: "wisdomQuote" }],
+      description:
+        "Choose a quote from the library and the key, reflection and scripture come from it. Anything typed in the fields below is shown instead of the quote's text.",
+    }),
+    defineField({
+      name: "title",
+      type: "string",
+      description: "Optional with a quote (shown as \"Wisdom Quote N\").",
+      validation: (r) => r.custom((v, ctx) => (v || ctx.document?.quote ? true : "Required unless a wisdom quote is chosen.")),
+    }),
+    defineField({
+      name: "key",
+      title: "The key",
+      type: "text",
+      rows: 3,
+      description: "The short statement shown on the home page. Leave empty to use the quote.",
+      validation: (r) => r.max(320).custom((v, ctx) => (v || ctx.document?.quote ? true : "Required unless a wisdom quote is chosen.")),
+    }),
     defineField({ name: "scripture", title: "Scripture reference", type: "string", description: "e.g. Matthew 16:19" }),
     defineField({ name: "scriptureText", title: "Scripture text", type: "text", rows: 3, description: "Include the translation, e.g. (KJV)." }),
     richText("body", "Reflection"),
@@ -75,5 +95,8 @@ export const dailyKey = defineType({
     defineField({ name: "chapter", title: "From chapter (optional)", type: "reference", to: [{ type: "dkseChapter" }] }),
   ],
   orderings: [{ title: "Date, newest first", name: "dateDesc", by: [{ field: "date", direction: "desc" }] }],
-  preview: { select: { title: "title", subtitle: "date" } },
+  preview: {
+    select: { title: "title", date: "date", n: "quote.number", q: "quote.quote" },
+    prepare: ({ title, date, n, q }) => ({ title: title ?? (n ? `Wisdom Quote ${n} — ${q ?? ""}` : "Untitled key"), subtitle: date }),
+  },
 });

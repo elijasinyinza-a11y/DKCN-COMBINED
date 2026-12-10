@@ -65,6 +65,7 @@ The site runs without Sanity (it shows placeholder content), so connect it whene
 |---|---|
 | Site settings | "Next broadcast" badge on the home page |
 | DKSE → Daily keys | Home page card, `/read`, each key's own page (schedule ahead — future keys stay hidden until their day, Zambia time) |
+| DKSE → Wisdom quotes | The quote library the daily keys are drawn from (*Wisdom for Living a Victorious Life*) |
 | DKSE → Volumes and chapters | `/read/volumes` and the chapter reader |
 | Watch → episodes | Home, `/watch`, Moments of Wisdom, On Demand (paste a YouTube link) |
 | Articles | `/read/articles` |
@@ -134,6 +135,8 @@ DKSE lives under `/read`:
 | `/read/volumes/<volume>/<chapter>` | Chapter reader with previous/next chapter |
 
 Each daily key has a title, the key itself (a short statement), a scripture reference and text, a reflection, a prayer or declaration, and an optional link to the chapter it comes from. Keys can be shared on WhatsApp or Facebook, or by copying the link. The Studio refuses two keys on the same date.
+
+Most keys come from the **wisdom quotes library** (from *Wisdom for Living a Victorious Life*). Quotes are kept in `apps/web/src/sanity/import/wisdomQuotes.ts`; in the Studio, the **Daily keys** tool (top bar) adds any new quotes to the library, never overwriting edits made in the Studio, and **schedules keys**: it fills empty days from a start date with quotes, unused ones first (book order or shuffled), then those used longest ago. A scheduled key only points to its quote, so the title ("Wisdom Quote N"), key, reflection and scripture come from the quote, and a correction to the quote shows everywhere. Anything typed into the key itself is shown instead. Quotes marked not ready stay out of the schedule. Key pages credit the book with a link to its Bookstore page. If a day has no key, the site keeps showing the most recent one.
 
 **Moving content from the old DKSE app:** add each volume, its chapters and the scheduled keys in the Studio before deleting the old app, then redirect `dkse-app.vercel.app` to `/read` (Vercel → old project → Settings → Domains / Redirects).
 

@@ -56,6 +56,16 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
           </section>
         )}
 
+        {dailyKey.source && (
+          <p className="text-[15px] text-muted">
+            From{" "}
+            <Link href={`/bookstore/${dailyKey.source.slug}`} className="font-semibold">
+              <cite className="not-italic">{dailyKey.source.title}</cite>
+            </Link>
+            {dailyKey.source.author ? ` by ${dailyKey.source.author}` : ""}
+          </p>
+        )}
+
         {dailyKey.chapter && (
           <p className="text-[15px] text-muted">
             From{" "}

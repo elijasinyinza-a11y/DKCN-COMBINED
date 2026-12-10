@@ -27,6 +27,8 @@ export type DailyKey = {
   body?: RichText;
   declaration?: string;
   chapter?: { title: string; slug: string; number: number; volume: VolumeRef };
+  /** The book a library quote comes from (Bookstore listing). */
+  source?: { title: string; slug: string; author?: string } | null;
 };
 
 export type DailyKeySummary = Pick<DailyKey, "_id" | "date" | "title" | "key" | "scripture">;
@@ -89,8 +91,14 @@ function placeholderKey(date: string): DailyKey {
 // ---------- Queries ----------
 
 const volumeRef = `_id, number, title, "slug": slug.current`;
-const keySummary = `_id, date, title, key, scripture`;
-const keyFull = `${keySummary}, scriptureText, body, declaration,
+// A key that points to a library quote uses the quote's text unless its own
+// fields are filled in, so corrections to a quote show on every day it's used.
+const keySummary = `_id, date,
+  "title": coalesce(title, "Wisdom Quote " + string(quote->number)),
+  "key": coalesce(key, quote->quote),
+  "scripture": coalesce(scripture, quote->scripture)`;
+const keyFull = `${keySummary}, scriptureText, "body": coalesce(body, quote->interpretation), declaration,
+  "source": quote->book->{title, "slug": slug.current, author},
   "chapter": chapter->{title, "slug": slug.current, number, "volume": volume->{${volumeRef}}}`;
 
 /** The key for today, or the most recent earlier one if none is scheduled today. */

@@ -17,6 +17,9 @@ export const structure: StructureResolver = (S) =>
                 .title("Daily keys")
                 .child(S.documentTypeList("dailyKey").title("Daily keys").defaultOrdering([{ field: "date", direction: "desc" }])),
               S.listItem()
+                .title("Wisdom quotes")
+                .child(S.documentTypeList("wisdomQuote").title("Wisdom quotes").defaultOrdering([{ field: "number", direction: "asc" }])),
+              S.listItem()
                 .title("Volumes")
                 .child(S.documentTypeList("dkseVolume").title("Volumes").defaultOrdering([{ field: "number", direction: "asc" }])),
               S.listItem()
