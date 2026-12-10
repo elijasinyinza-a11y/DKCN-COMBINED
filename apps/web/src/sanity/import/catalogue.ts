@@ -220,7 +220,9 @@ export const catalogue: CatalogueBook[] = [
     "slug": "wisdom-for-living-a-victorious-life",
     "title": "Wisdom for Living a Victorious Life",
     "series": "Kingdom Living",
-    "cover": "/import/covers/wisdom-for-living-a-victorious-life.jpg"
+    "cover": "/import/covers/wisdom-for-living-a-victorious-life.jpg",
+    "description": "Born from years of notebooks filled during reading, observation of nature, encounters with people and meditation on the Scriptures, this small book gathers 100 quotes of life-transforming wisdom. Grouped into four broad categories, each quote is followed by an interpretation that unpacks the wisdom behind it — so you can begin at the start or go straight to the category you need. A resource for everyone determined to dig out every treasure of insight for personal growth, and to become a better and more productive person.",
+    "pullQuote": "A mind you do not first challenge you cannot change."
   },
   {
     "slug": "managing-from-the-front",
