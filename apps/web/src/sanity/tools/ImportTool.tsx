@@ -79,7 +79,11 @@ export function ImportTool() {
           featured: !!b.featured && !hasFeatured,
         });
       } else if (cover && byId.get(bookId(b)) === false) {
-        tx.patch(bookId(b), (p) => p.set({ cover }));
+        // Book was imported before its cover existed: add the cover, and any
+        // catalogue text it's missing (never overwrites what's there).
+        tx.patch(bookId(b), (p) =>
+          p.set({ cover }).setIfMissing({ ...(b.subtitle ? { subtitle: b.subtitle } : {}), ...(b.description ? { description: b.description } : {}) }),
+        );
       }
       if (b.volume) {
         if (!byId.has(volumeId(b))) {

@@ -184,11 +184,15 @@ export const catalogue: CatalogueBook[] = [
   {
     "slug": "business-beyond-the-strategic-plan",
     "title": "Business Beyond the Strategic Plan",
-    "series": "Wealth and Business"
+    "series": "Wealth and Business",
+    "subtitle": "Understanding the 5 Pillars of Organizational Transformation",
+    "cover": "/import/covers/business-beyond-the-strategic-plan.jpg"
   },
   {
     "slug": "termites-in-the-guestroom",
     "title": "Termites in the Guestroom",
-    "series": "Wealth and Business"
+    "series": "Wealth and Business",
+    "subtitle": "Dealing with poor culture in the workplace",
+    "cover": "/import/covers/termites-in-the-guestroom.jpg"
   }
 ];
