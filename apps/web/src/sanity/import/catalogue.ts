@@ -213,7 +213,7 @@ export const catalogue: CatalogueBook[] = [
     "title": "Restoring Family Order for Kingdom Prosperity",
     "series": "Kingdom Living",
     "cover": "/import/covers/restoring-family-order-for-kingdom-prosperity.jpg",
-    "description": "One of the things God is doing in these last days is restoring family order as the birthing place of the end-time kingdom mandate of the church. Why is God raising the family? To prepare the end-time church, He is raising families who will take up the end-time kingdom mandate, usher in kingdom order and bring to pass the prophetic words spoken of old concerning the end-time church.",
+    "description": "One of the things God is doing in these last days is to raise kingdom families as the birthing place for the fulfilment of the end-time prophetic mandate of the church. The first institution God appointed to rule the earth and subdue it was not a business entity, political party or democratic government. It was the family; and as humanity heads towards the end of the age, there is a call for restoration of the ancient family order — in this book Apostle Elijah Sinyinza unveils this mystery encoded throughout the scriptures as prophetic symbolisms and patterns.",
     "pullQuote": "The only institution God has appointed as a perpetual instrument of establishing kingdom purpose on earth is the family."
   },
   {
