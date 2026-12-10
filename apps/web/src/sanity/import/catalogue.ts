@@ -207,5 +207,11 @@ export const catalogue: CatalogueBook[] = [
     "cover": "/import/covers/realising-the-african-economic-dream.jpg",
     "description": "Why is Africa poor despite having all these natural resources? This book takes up that vital question and exposes the seven prosperity killer diseases holding the continent back: knowledge deficiency, time syndrome, the cancer of corruption, economic dependency syndrome, inferiority complex, leadership deficiency and fear of failure. Written as a voice of insight, correction and encouragement, it is addressed to every African — to leaders in political office, public service and business, and to entrepreneurs whose role in wealth creation cannot be ignored.",
     "pullQuote": "Prosperity in all its sense is about developing people and equipping them for a better tomorrow."
+  },
+  {
+    "slug": "restoring-family-order-for-kingdom-prosperity",
+    "title": "Restoring Family Order for Kingdom Prosperity",
+    "series": "Kingdom Living",
+    "cover": "/import/covers/restoring-family-order-for-kingdom-prosperity.jpg"
   }
 ];
