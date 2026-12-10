@@ -1,5 +1,5 @@
 /**
- * Book catalogue moved from the old DKSE app (src/data/books.js), used by the
+ * Book catalogue (mostly moved from the old DKSE app, src/data/books.js), used by the
  * Studio Import tool. Covers are in public/import/covers. Text is the approved
  * copy from that app; edit in the Studio after importing, not here.
  */
@@ -10,10 +10,12 @@ export type CatalogueBook = {
   series: string;
   /** DKSE volume number: only these books get a volume in the Read section. */
   volume?: number;
-  description: string;
+  /** Leave out until approved copy is supplied. */
+  description?: string;
   pullQuote?: string;
   featured?: boolean;
-  cover: string;
+  /** Path under public/import/covers; leave out until the cover file is supplied. */
+  cover?: string;
 };
 
 export const catalogueAuthor = "Apostle Elijah Sinyinza";
@@ -178,5 +180,15 @@ export const catalogue: CatalogueBook[] = [
     "volume": 12,
     "description": "The spirit of wisdom is one of the most powerful gifts available to the believer. This volume teaches how to cultivate, walk in, and manifest the spirit of wisdom for kingdom impact in every sphere of life.",
     "cover": "/import/covers/manifesting-spirit-wisdom.jpg"
+  },
+  {
+    "slug": "business-beyond-the-strategic-plan",
+    "title": "Business Beyond the Strategic Plan",
+    "series": "Wealth and Business"
+  },
+  {
+    "slug": "termites-in-the-guestroom",
+    "title": "Termites in the Guestroom",
+    "series": "Wealth and Business"
   }
 ];

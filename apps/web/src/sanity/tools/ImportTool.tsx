@@ -35,7 +35,7 @@ export function ImportTool() {
     for (const b of catalogue) {
       const bookThere = has.has(bookId(b));
       const volThere = !b.volume || has.has(volumeId(b));
-      const covers = has.get(bookId(b)) !== false && (!b.volume || has.get(volumeId(b)) !== false);
+      const covers = !b.cover || (has.get(bookId(b)) !== false && (!b.volume || has.get(volumeId(b)) !== false));
       next[b.slug] = bookThere && volThere && covers ? { status: "done" } : bookThere || (b.volume && has.has(volumeId(b))) ? { status: "partial" } : { status: "new" };
     }
     setRows(next);
@@ -55,7 +55,7 @@ export function ImportTool() {
       const needCover = (id: string) => !byId.has(id) || byId.get(id) === false;
 
       let assetId: string | null = null;
-      if (needCover(bookId(b)) || (b.volume && needCover(volumeId(b)))) {
+      if (b.cover && (needCover(bookId(b)) || (b.volume && needCover(volumeId(b))))) {
         const res = await fetch(b.cover);
         if (!res.ok) throw new Error(`Cover not found (${b.cover})`);
         const asset = await client.assets.upload("image", await res.blob(), { filename: b.cover.split("/").pop() });
@@ -127,7 +127,7 @@ export function ImportTool() {
         <Stack gap={3}>
           <Heading size={3}>Import books</Heading>
           <Text muted size={2}>
-            Adds the {catalogue.length} books from the old DKSE app: each gets a Bookstore listing with its cover, and the{" "}
+            Adds the {catalogue.length} books in the catalogue: each gets a Bookstore listing with its cover, and the{" "}
             {catalogue.filter((b) => b.volume).length} numbered volumes also get a DKSE volume in the Read section. Anything already in the Studio is left as it
             is. Chapters are added later, one book at a time.
           </Text>
@@ -149,11 +149,16 @@ export function ImportTool() {
               return (
                 <Card key={b.slug} padding={3} borderTop={i > 0}>
                   <Flex gap={3} align="center">
-                    <img src={b.cover} alt="" width={36} height={54} style={{ objectFit: "cover", borderRadius: 2 }} />
+                    {b.cover ? (
+                      <img src={b.cover} alt="" width={36} height={54} style={{ objectFit: "cover", borderRadius: 2 }} />
+                    ) : (
+                      <div style={{ width: 36, height: 54, borderRadius: 2, background: "#14110D" }} />
+                    )}
                     <Stack gap={2} flex={1}>
                       <Text weight="semibold">{b.title}</Text>
                       <Text muted size={1}>
                         {b.volume ? `DKSE Volume ${b.volume}` : b.series}
+                        {b.cover ? "" : " · cover to come"}
                         {row?.note ? ` — ${row.note}` : ""}
                       </Text>
                     </Stack>
