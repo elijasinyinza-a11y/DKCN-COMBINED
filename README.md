@@ -83,6 +83,7 @@ Readers and partners share one free account: sign up with email and password (or
 | `/account/sign-in` · `/account/sign-up` | Sign in · create an account |
 | `/account/forgot-password` → `/account/reset-password` | Password reset by email |
 | `/auth/confirm` | Where links in Supabase emails land |
+| `/account/team` | Team inbox: contact messages (mark as handled, reply by email) and testimonies. Only for emails in `TEAM_EMAILS`, once confirmed; everyone else gets "page not found" |
 
 Public pages stay fully cached: the "Sign in / My account" link, the *Save* button on keys and reading tracking all run in the browser. Until the Supabase variables are set, account pages show "coming soon" and the sign-in link is hidden.
 

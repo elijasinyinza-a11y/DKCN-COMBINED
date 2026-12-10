@@ -12,6 +12,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { cancelPartnership } from "@/lib/payments/actions";
 import { formatKwacha } from "@/lib/payments/designations";
+import { isTeamEmail } from "@/lib/team";
 
 export const metadata: Metadata = { title: "My account", robots: { index: false } };
 
@@ -67,11 +68,21 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <h1 className="font-display text-4xl font-semibold sm:text-5xl">{firstName ? `Welcome, ${firstName}` : "Welcome"}</h1>
             <p className="text-cream-muted">{user.email}</p>
           </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {isTeamEmail(user.email) && (
+              <Link
+                href="/account/team"
+                className="inline-flex min-h-11 items-center rounded-lg bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
+              >
+                Team inbox
+              </Link>
+            )}
           <form action="/auth/sign-out" method="post">
             <button type="submit" className="min-h-11 rounded-lg border border-ink-line px-5 text-sm font-semibold text-cream hover:bg-white/5">
               Sign out
             </button>
           </form>
+          </div>
         </Container>
       </section>
 
