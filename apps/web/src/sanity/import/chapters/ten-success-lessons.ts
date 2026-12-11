@@ -745,7 +745,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a3cdad25f2c2",
-      "text": "Eleven of us were shortlisted to attend interviews and 4 were picked. Now imagine the level of competition. 150 plus against 4 positions; and all these were degree holders who in principle were qualified for the jobs.",
+      "text": "Eleven of us were shortlisted to attend interviews and five were picked. Now imagine the level of competition. 150 plus against five positions; and all these were degree holders who in principle were qualified for the jobs.",
       "marks": []
      }
     ]
