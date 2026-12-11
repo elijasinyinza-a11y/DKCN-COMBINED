@@ -2,6 +2,7 @@ import type { ImportBookChapters } from "./types";
 import * as moneyAtTheGate from "./money-at-the-gate";
 import * as businessBeyondTheStrategicPlan from "./business-beyond-the-strategic-plan";
 import * as termitesInTheGuestroom from "./termites-in-the-guestroom";
+import * as powerOfTheWilderness from "./power-of-the-wilderness";
 
 /**
  * Books whose chapters are ready to import, one entry per converted manuscript.
@@ -9,6 +10,7 @@ import * as termitesInTheGuestroom from "./termites-in-the-guestroom";
  */
 export const bookChapters: ImportBookChapters[] = [
   { volume: moneyAtTheGate.volume, title: "Money at the Gate", chapters: moneyAtTheGate.chapters },
+  { volume: powerOfTheWilderness.volume, title: "The Power of the Wilderness", chapters: powerOfTheWilderness.chapters },
   { book: businessBeyondTheStrategicPlan.book, title: "Business Beyond the Strategic Plan", chapters: businessBeyondTheStrategicPlan.chapters },
   { book: termitesInTheGuestroom.book, title: "Termites in the Guestroom", chapters: termitesInTheGuestroom.chapters },
 ];

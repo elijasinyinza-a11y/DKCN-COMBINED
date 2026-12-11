@@ -1,8 +1,370 @@
 {
   "layout": "chapterWords",
   "title": "The Power of the Wilderness",
-  "frontMatter": ["DEDICATION", "PREFACE"],
+  "frontMatter": [
+    "DEDICATION",
+    "PREFACE"
+  ],
   "introductionTitle": "Signs of the Times",
   "endAt": "PERSONAL STUDY NOTES",
-  "corrections": []
+  "romanLabels": true,
+  "epigraphFirst": true,
+  "corrections": [
+    [
+      "This being the first in the series, I will use",
+      "In this introduction, I will use"
+    ],
+    [
+      "expose and nature the greatness",
+      "expose and nurture the greatness"
+    ],
+    [
+      "in his second letter to the Church at Corinth, ",
+      "in his first letter to the Church at Corinth, “"
+    ],
+    [
+      "nor can he know then,",
+      "nor can he know them,"
+    ],
+    [
+      "When king Nebuchadnezzar threw Daniel into the Den of lions",
+      "When King Darius threw Daniel into the den of lions"
+    ],
+    [
+      "(Daniel 5:8-30)",
+      "(Daniel 3:19-30)"
+    ],
+    [
+      "(Exodus 3:17)",
+      "(Exodus 13:17)"
+    ],
+    [
+      "(John 2:23&24)",
+      "(John 2:23-25)"
+    ],
+    [
+      "when they face war",
+      "when they see war"
+    ],
+    [
+      "“…if they face war…”",
+      "“…if they see war…”"
+    ],
+    [
+      "not forgetting the assembling",
+      "not forsaking the assembling"
+    ],
+    [
+      "“Your fathers ate manna which they did not know about…”",
+      "that God “…fed you in the wilderness with manna, which your fathers did not know…”"
+    ],
+    [
+      "One of the four things we discussed in chapter five",
+      "One of the five things we discussed in chapter five"
+    ],
+    [
+      "(1Chronicles 12:32)",
+      "(1 Chronicles 12:32)"
+    ],
+    [
+      "(2Kings 2:3)",
+      "(2 Kings 2:3)"
+    ],
+    [
+      "(2 King 2:11)",
+      "(2 Kings 2:11)"
+    ],
+    [
+      "(2 Corinthians 5: 2&3)",
+      "(2 Corinthians 5:2-3)"
+    ],
+    [
+      "(2 Timothy 2:15. AMP)",
+      "(2 Timothy 2:15 AMP)"
+    ],
+    [
+      "(Philippians 2:13. KJV)",
+      "(Philippians 2:13 KJV)"
+    ],
+    [
+      "(Exodus 4:27, 7:1&2)",
+      "(Exodus 4:27; 7:1-2)"
+    ],
+    [
+      "(Genesis 2 &3)",
+      "(Genesis 2-3)"
+    ],
+    [
+      "(Genesis 6, 7&8)",
+      "(Genesis 6-8)."
+    ],
+    [
+      "(Hebrews 10:24 & 25)",
+      "(Hebrews 10:24-25)"
+    ],
+    [
+      "(Isaiah 38: 1&2)",
+      "(Isaiah 38:1-2)"
+    ],
+    [
+      "(Luke 17:15&16)",
+      "(Luke 17:15-16)"
+    ],
+    [
+      "(Philippians 3 13&14)",
+      "(Philippians 3:13-14)"
+    ],
+    [
+      "(Psalm 91:1&2)",
+      "(Psalm 91:1-2)"
+    ],
+    [
+      "(Number 33:4)",
+      "(Numbers 33:4)"
+    ],
+    [
+      "(Number 5:2)",
+      "(Numbers 5:2)"
+    ],
+    [
+      "Mathew ",
+      "Matthew "
+    ],
+    [
+      "for His names sake",
+      "for His name’s sake"
+    ],
+    [
+      "under the shadow of the almighty",
+      "under the shadow of the Almighty"
+    ],
+    [
+      "covering of the almighty",
+      "covering of the Almighty"
+    ],
+    [
+      "“…where there not ten cleansed? But where are the nine? “Were",
+      "“…Were there not ten cleansed? But where are the nine? Were"
+    ],
+    [
+      "God’s wilderness is always",
+      "“God’s wilderness is always"
+    ],
+    [
+      "EVERTHING",
+      "EVERYTHING"
+    ],
+    [
+      "CHARATERISTICS",
+      "CHARACTERISTICS"
+    ],
+    [
+      "shadreck Meshach",
+      "Shadrach, Meshach"
+    ],
+    [
+      "Shadreck, Meshach",
+      "Shadrach, Meshach"
+    ],
+    [
+      "person is Ester who",
+      "person is Esther who"
+    ],
+    [
+      "the philistines",
+      "the Philistines"
+    ],
+    [
+      "the philistine,",
+      "the Philistine,"
+    ],
+    [
+      "purity his “materials”",
+      "purify his “materials”"
+    ],
+    [
+      "war is eminent",
+      "war is imminent"
+    ],
+    [
+      "radicle change",
+      "radical change"
+    ],
+    [
+      "look at my cloths",
+      "look at my clothes"
+    ],
+    [
+      "Seek for spiritual Council",
+      "Seek for spiritual counsel"
+    ],
+    [
+      "seek refuge and council",
+      "seek refuge and counsel"
+    ],
+    [
+      "seek council from",
+      "seek counsel from"
+    ],
+    [
+      "clang on to",
+      "clung on to"
+    ],
+    [
+      "chose the way of thanksgiving",
+      "choose the way of thanksgiving"
+    ],
+    [
+      "what you chose to ask",
+      "what you choose to ask"
+    ],
+    [
+      "how you chose to react",
+      "how you choose to react"
+    ],
+    [
+      "temporally discomfort",
+      "temporary discomfort"
+    ],
+    [
+      "It a place where",
+      "It’s a place where"
+    ],
+    [
+      "a place exhortation",
+      "a place of exhortation"
+    ],
+    [
+      "the fact the he",
+      "the fact that he"
+    ],
+    [
+      "to seat comfortably",
+      "to sit comfortably"
+    ],
+    [
+      "ends in futility",
+      "ends in futility."
+    ],
+    [
+      "calmly teachings",
+      "calm teachings"
+    ],
+    [
+      "church Head Quarters",
+      "church headquarters"
+    ],
+    [
+      "a year and half",
+      "a year and a half"
+    ],
+    [
+      "nerve wrecking",
+      "nerve-wracking"
+    ],
+    [
+      "pick the conversation",
+      "pick up the conversation"
+    ],
+    [
+      "got up my feet",
+      "got up on my feet"
+    ],
+    [
+      "there laid before them",
+      "there lay before them"
+    ],
+    [
+      "fine flakes-like",
+      "fine flake-like"
+    ],
+    [
+      "I Immediately",
+      "I immediately"
+    ],
+    [
+      "be rest assured",
+      "rest assured"
+    ],
+    [
+      "600, 000",
+      "600,000"
+    ],
+    [
+      "extra-ordinary",
+      "extraordinary"
+    ],
+    [
+      "direction..",
+      "direction."
+    ],
+    [
+      "“The power of the wilderness.”",
+      "“The Power of the Wilderness.”"
+    ],
+    [
+      "letter to the romans",
+      "letter to the Romans"
+    ],
+    [
+      "fourth Characteristic",
+      "fourth characteristic"
+    ],
+    [
+      "prayer Habits",
+      "prayer habits"
+    ],
+    [
+      "“Divine keys for spiritual exploits”",
+      "“Divine Keys for Spiritual Exploits”"
+    ],
+    [
+      "under which grace you are destined",
+      "under whose grace you are destined"
+    ],
+    [
+      "Elisha’s Test of focus and Persistence",
+      "Elisha’s test of focus and persistence"
+    ],
+    [
+      "The unusual Request",
+      "The unusual request"
+    ],
+    [
+      "Often Comes after supernatural",
+      "Often comes after supernatural"
+    ],
+    [
+      "It often Pushes you",
+      "It often pushes you"
+    ],
+    [
+      "What You Encounter In The Wilderness Targets What You Treasure",
+      "What you encounter in the wilderness targets what you treasure"
+    ],
+    [
+      "It Is Possible To Die In The Wilderness",
+      "It is possible to die in the wilderness"
+    ],
+    [
+      "Be a man/Woman of the Presence",
+      "Be a man/woman of the Presence"
+    ],
+    [
+      "Seek for that One Revelation",
+      "Seek for that one revelation"
+    ],
+    [
+      "They are highly Misunderstood",
+      "They are highly misunderstood"
+    ],
+    [
+      "the giant philistine.",
+      "the giant Philistine."
+    ],
+    [
+      "A bitter Lesson learnt",
+      "A bitter lesson learnt"
+    ]
+  ]
 }

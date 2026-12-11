@@ -17,6 +17,8 @@ Rules:
     numbered subheadings (h3, "(1) …", "(i) …"). Items that run together are a list.
     Long items with text between them are paragraphs starting with their label.
   - Indented paragraphs under an item (no number) are ordinary paragraphs.
+  - "romanLabels": every numbered point is labelled (i), (ii) … (Money at the Gate's style).
+  - "epigraphFirst": the front-matter epigraph opens its part instead of closing it.
   - Drop capitals are joined back to their paragraph; drawings (ornaments) are left out.
   - "corrections" in the JSON fix typos (exact text, applied before headings are cased).
 """
@@ -88,6 +90,9 @@ def convert(z, config):
         n = counters[numId]
         if fmt == "bullet":
             return None, fmt
+        if config.get("romanLabels"):
+            # one style for every numbered point, as in Money at the Gate: (i), (ii) …
+            return f"({cd.roman(n)})", fmt
         lab = cd.roman(n) if "Roman" in fmt else (chr(96 + n) if "Letter" in fmt else str(n))
         if fmt.startswith("upper"):
             lab = lab.upper()
@@ -147,7 +152,11 @@ def convert(z, config):
 
         if state == "front":
             if centred and it["italic"]:
-                add({"style": "blockquote", "spans": [{"text": text, "marks": []}]})
+                block = {"style": "blockquote", "spans": [{"text": text, "marks": []}]}
+                if config.get("epigraphFirst"):
+                    ch["body"].insert(0, block)  # the epigraph opens the part
+                else:
+                    add(block)
             else:
                 add({"style": "normal", "spans": spans})
             continue

@@ -49,21 +49,13 @@ export const chapters: ImportChapter[] = [
    {
     "_type": "block",
     "_key": "9ba4a1a5ce05",
-    "style": "normal",
+    "style": "blockquote",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "71543b3237a8",
-      "text": "The sacrifices of God are a broken spirit, A broken and a contrite heart – These, O God You will not despise ",
-      "marks": [
-       "em"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "7fe90b0d2d8d",
-      "text": "(Psalm 51:17 NKJV)",
+      "text": "A bitter lesson learnt is better than sweet ignorance. It is better to learn in pain than to sit comfortably in the seat of the untaught because the walk of the ignorant ends in futility.",
       "marks": []
      }
     ]
@@ -77,7 +69,15 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "867ec14c80a1",
-      "text": "The Amplified version of the Bible states thus:",
+      "text": "The sacrifices of God are a broken spirit, A broken and a contrite heart – These, O God You will not despise ",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "a5c9b8285061",
+      "text": "(Psalm 51:17 NKJV)",
       "marks": []
      }
     ]
@@ -91,10 +91,8 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "6276d18d7133",
-      "text": "My sacrifice (The sacrifice acceptable) to God is a broken spirit; a broken and contrite heart (broken down with sorrow for sin and humbly and thoroughly penitent), such, O God you will not despise.",
-      "marks": [
-       "em"
-      ]
+      "text": "The Amplified version of the Bible states thus:",
+      "marks": []
      }
     ]
    },
@@ -107,8 +105,10 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ca1b94a9ab41",
-      "text": "A heart which desires to be accepted and used of God has to learn to be broken before him.",
-      "marks": []
+      "text": "My sacrifice (The sacrifice acceptable) to God is a broken spirit; a broken and contrite heart (broken down with sorrow for sin and humbly and thoroughly penitent), such, O God you will not despise.",
+      "marks": [
+       "em"
+      ]
      }
     ]
    },
@@ -121,7 +121,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "34c3b0f4aff6",
-      "text": "The fallen nature of man however denies many of the capacity to genuinely get on their knees and cry out before the LORD as their only source of strength for fulfilment of his divine call upon their lives.",
+      "text": "A heart which desires to be accepted and used of God has to learn to be broken before him.",
       "marks": []
      }
     ]
@@ -135,7 +135,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "dd3c2baf5b1a",
-      "text": "In such moments and alike, God allows hearts to be broken by circumstances so that the strength of man can be overtaken by the strength of God; and where else would such an opportunity to break the stubborn heart of man to a point where he totally gives up on his strength for the strength of God be presented best except in the “wilderness?”",
+      "text": "The fallen nature of man however denies many of the capacity to genuinely get on their knees and cry out before the LORD as their only source of strength for fulfilment of his divine call upon their lives.",
       "marks": []
      }
     ]
@@ -149,7 +149,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "672c444b271f",
-      "text": "The fact that you and I are called to demonstrate the goodness of God as co-labourers in his divine work of reconciling the world back to his Godly nature and standard qualifies us as worthy candidates to wilderness encounters as a means of preparation for greater works in Him.",
+      "text": "In such moments and alike, God allows hearts to be broken by circumstances so that the strength of man can be overtaken by the strength of God; and where else would such an opportunity to break the stubborn heart of man to a point where he totally gives up on his strength for the strength of God be presented best except in the “wilderness?”",
       "marks": []
      }
     ]
@@ -157,13 +157,13 @@ export const chapters: ImportChapter[] = [
    {
     "_type": "block",
     "_key": "5ac325b1353d",
-    "style": "blockquote",
+    "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "35ff55570a7b",
-      "text": "A bitter Lesson learnt is better than sweet ignorance. It is better to learn in pain than to seat comfortably in the seat of the untaught because the walk of the ignorant ends in futility",
+      "text": "The fact that you and I are called to demonstrate the goodness of God as co-labourers in his divine work of reconciling the world back to his Godly nature and standard qualifies us as worthy candidates to wilderness encounters as a means of preparation for greater works in Him.",
       "marks": []
      }
     ]
@@ -185,7 +185,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "3822cf515f7f",
-      "text": "This being the first in the series, I will use some reasonable space to briefly give a backdrop of this intriguing series of discoveries meant to expose and nature the greatness which the LORD has deposited in your spirit for the season.",
+      "text": "In this introduction, I will use some reasonable space to briefly give a backdrop of this intriguing series of discoveries meant to expose and nurture the greatness which the LORD has deposited in your spirit for the season.",
       "marks": []
      }
     ]
@@ -213,13 +213,13 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8bc33114e365",
-      "text": "What you are about to read is not for mental comprehension rather it is for spiritual consumption and as the apostle Paul wrote in his second letter to the Church at Corinth, ",
+      "text": "What you are about to read is not for mental comprehension rather it is for spiritual consumption and as the apostle Paul wrote in his first letter to the Church at Corinth, “",
       "marks": []
      },
      {
       "_type": "span",
       "_key": "4815ea4e2427",
-      "text": "…the natural man does not receive the things of the Spirit of God, for they are foolishness to him; nor can he know then, because they are spiritually discerned.”",
+      "text": "…the natural man does not receive the things of the Spirit of God, for they are foolishness to him; nor can he know them, because they are spiritually discerned.”",
       "marks": [
        "em"
       ]
@@ -325,7 +325,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "41a2c817e30f",
-      "text": "For example, when God was about to purge the world of the perverse generation which had emerged in the days of Noah and transition mankind to a fresh start, he released a new wave of insights which saw Noah build an Ark as a place of refuge to those who were ready to walk in the obedience of the impending prophetic warnings of destruction (Genesis 6, 7&8)",
+      "text": "For example, when God was about to purge the world of the perverse generation which had emerged in the days of Noah and transition mankind to a fresh start, he released a new wave of insights which saw Noah build an Ark as a place of refuge to those who were ready to walk in the obedience of the impending prophetic warnings of destruction (Genesis 6-8).",
       "marks": []
      }
     ]
@@ -565,7 +565,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "643f8458d682",
-      "text": "Of the sons of Issachar, scripture tells us they had an understanding of the times and because they possessed such rare traits, they knew how to match season with action. (1Chronicles 12:32).",
+      "text": "Of the sons of Issachar, scripture tells us they had an understanding of the times and because they possessed such rare traits, they knew how to match season with action. (1 Chronicles 12:32).",
       "marks": []
      }
     ]
@@ -777,7 +777,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8aa034711e60",
-      "text": "I remember the day so vividly as if it happened yesterday. It was on 24th October 2014 and the church was scheduled to hold an Independence Day overnight service at the church Head Quarters in Kitwe, one of the central business towns of the Copperbelt province of Zambia.",
+      "text": "I remember the day so vividly as if it happened yesterday. It was on 24th October 2014 and the church was scheduled to hold an Independence Day overnight service at the church headquarters in Kitwe, one of the central business towns of the Copperbelt province of Zambia.",
       "marks": []
      }
     ]
@@ -861,7 +861,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "41a3f65cb925",
-      "text": " He calmly asked holding the microphone down so that no one else could pick the conversation except those who sat close to me.",
+      "text": " He calmly asked holding the microphone down so that no one else could pick up the conversation except those who sat close to me.",
       "marks": []
      }
     ]
@@ -875,7 +875,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "14b16f23c444",
-      "text": "Nodding my head, I quickly stretched my hand in response to the gesture, got up my feet and stood close enough to get the message he was about to deliver to me. My heart began racing fast within me as I did not know exactly what to expect at that particular moment.",
+      "text": "Nodding my head, I quickly stretched my hand in response to the gesture, got up on my feet and stood close enough to get the message he was about to deliver to me. My heart began racing fast within me as I did not know exactly what to expect at that particular moment.",
       "marks": []
      }
     ]
@@ -1013,7 +1013,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "6d1e9f95117c",
-      "text": "My efforts to elude anticipated vexation did not yield much at this time because I had literally set my focus in the wrong place and nothing unusual seemed to be coming from that direction..",
+      "text": "My efforts to elude anticipated vexation did not yield much at this time because I had literally set my focus in the wrong place and nothing unusual seemed to be coming from that direction.",
       "marks": []
      }
     ]
@@ -1027,7 +1027,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ed4b4d6a7d16",
-      "text": "After a period of over a year and half - during the early months of 2016 - I had almost forgotten about those heart-piercing words when all hell broke loose. Trouble emerged from every corner of my life.",
+      "text": "After a period of over a year and a half - during the early months of 2016 - I had almost forgotten about those heart-piercing words when all hell broke loose. Trouble emerged from every corner of my life.",
       "marks": []
      }
     ]
@@ -1041,7 +1041,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c23e6c00f6d8",
-      "text": "There was nerve wrecking discomfort at work, in my family, business, spiritual life, name it all. Everything seemed to have suddenly hit rock bottom and as if this trouble from around was not enough, I became so restless and started feeling as if life was being squeezed out of me by the minute. I literally felt like a hand had gotten hold of my heart and was squeezing my life out.",
+      "text": "There was nerve-wracking discomfort at work, in my family, business, spiritual life, name it all. Everything seemed to have suddenly hit rock bottom and as if this trouble from around was not enough, I became so restless and started feeling as if life was being squeezed out of me by the minute. I literally felt like a hand had gotten hold of my heart and was squeezing my life out.",
       "marks": []
      }
     ]
@@ -1139,7 +1139,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "42e188e9cdab",
-      "text": "“The power of the wilderness.”",
+      "text": "“The Power of the Wilderness.”",
       "marks": [
        "em"
       ]
@@ -1275,7 +1275,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8c221735b103",
-      "text": "A Price to Everthing",
+      "text": "A Price to Everything",
       "marks": []
      }
     ]
@@ -1345,7 +1345,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "97866ff80a9e",
-      "text": "(1) Elisha’s Test of focus and Persistence",
+      "text": "(i) Elisha’s test of focus and persistence",
       "marks": []
      }
     ]
@@ -1387,7 +1387,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "6e345f979269",
-      "text": "However, because of the insight which Elisha had received from God concerning his master’s departure (2Kings 2:3), he clung onto the man of God and followed him wherever he went until they finally came to the place of uncommon encounters (2 King 2:11).",
+      "text": "However, because of the insight which Elisha had received from God concerning his master’s departure (2 Kings 2:3), he clung onto the man of God and followed him wherever he went until they finally came to the place of uncommon encounters (2 Kings 2:11).",
       "marks": []
      }
     ]
@@ -1429,7 +1429,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8b6037223815",
-      "text": "(2) The unusual Request",
+      "text": "(ii) The unusual request",
       "marks": []
      }
     ]
@@ -1491,7 +1491,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "3b2e2693f13a",
-      "text": "Mathew 20:20-22",
+      "text": "Matthew 20:20-22",
       "marks": [
        "em"
       ]
@@ -1583,7 +1583,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c6505ebca713",
-      "text": "God’s wilderness is always to be preferred to man’s garden. Always remember that the God of the stars is also the God of the scars. Pay the price…”",
+      "text": "“God’s wilderness is always to be preferred to man’s garden. Always remember that the God of the stars is also the God of the scars. Pay the price…”",
       "marks": [
        "em"
       ]
@@ -1599,7 +1599,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c43f377b570a",
-      "text": "Do not despise moments of trouble and discomfort rather be distinguished through them. God is surely getting ready to do something extra-ordinary in your life.",
+      "text": "Do not despise moments of trouble and discomfort rather be distinguished through them. God is surely getting ready to do something extraordinary in your life.",
       "marks": []
      }
     ]
@@ -1727,7 +1727,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "34f25240e48c",
-      "text": "way of the land of the philistines",
+      "text": "way of the land of the Philistines",
       "marks": [
        "strong",
        "em"
@@ -1850,13 +1850,13 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "dde0df6ab414",
-      "text": "When the children of Israel had taken off from the land of imprisonment, being urged by their oppressors to hasten their exit process for fear of extinction under the mighty hand of the Lord, there laid before them three ways from which one was to be chosen for them by the one who led them (although the third one was not really God’s option): ",
+      "text": "When the children of Israel had taken off from the land of imprisonment, being urged by their oppressors to hasten their exit process for fear of extinction under the mighty hand of the Lord, there lay before them three ways from which one was to be chosen for them by the one who led them (although the third one was not really God’s option): ",
       "marks": []
      },
      {
       "_type": "span",
       "_key": "86acd0bb7bac",
-      "text": "The way of the land of the philistines, the way of the wilderness and the way back to Egypt.",
+      "text": "The way of the land of the Philistines, the way of the wilderness and the way back to Egypt.",
       "marks": [
        "em"
       ]
@@ -2097,7 +2097,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c60d43cc4deb",
-      "text": "The exodus moment came after the LORD had executed judgement on all the gods of Egypt. (Number 33:4)",
+      "text": "The exodus moment came after the LORD had executed judgement on all the gods of Egypt. (Numbers 33:4)",
       "marks": []
      }
     ]
@@ -2173,7 +2173,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "aceeeb6c30ea",
-      "text": "“The way of the land of the philistines”",
+      "text": "“The way of the land of the Philistines”",
       "marks": [
        "em"
       ]
@@ -2195,7 +2195,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "3b55825b3e29",
-      "text": "(1) The way of the land of the philistines",
+      "text": "(i) The way of the land of the Philistines",
       "marks": []
      }
     ]
@@ -2209,7 +2209,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e3c377af72c9",
-      "text": "In our walk of destiny, one probable path the Lord is likely to direct us to, is the way of the land of the philistines.",
+      "text": "In our walk of destiny, one probable path the Lord is likely to direct us to, is the way of the land of the Philistines.",
       "marks": []
      }
     ]
@@ -2265,7 +2265,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "71ad976a154a",
-      "text": "when they face war",
+      "text": "when they see war",
       "marks": [
        "strong",
        "em"
@@ -2296,7 +2296,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "518a1875a109",
-      "text": "“…if they face war…”",
+      "text": "“…if they see war…”",
       "marks": [
        "em"
       ]
@@ -2348,7 +2348,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d969c763bce5",
-      "text": "In other words, when you are led by the way of the land of the philistines in your walk of destiny, war is eminent. You cannot avoid it by any means.",
+      "text": "In other words, when you are led by the way of the land of the Philistines in your walk of destiny, war is imminent. You cannot avoid it by any means.",
       "marks": []
      }
     ]
@@ -2362,7 +2362,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "fd9df3da46a2",
-      "text": "What is this way of the land of the philistines we are talking about?",
+      "text": "What is this way of the land of the Philistines we are talking about?",
       "marks": []
      }
     ]
@@ -2390,7 +2390,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e28bd830888f",
-      "text": "Five remarkable biblical characters took this way, defying all odds and emerging victorious at the end. The first three were shadreck Meshach and Abednego who gave themselves up to be thrown into the furnace of fire; paying no attention to the possible anguish which would befall them as the flames ate up and consumed their mortal flesh.",
+      "text": "Five remarkable biblical characters took this way, defying all odds and emerging victorious at the end. The first three were Shadrach, Meshach and Abednego who gave themselves up to be thrown into the furnace of fire; paying no attention to the possible anguish which would befall them as the flames ate up and consumed their mortal flesh.",
       "marks": []
      }
     ]
@@ -2418,7 +2418,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "9787bdb5d512",
-      "text": "The fifth person is Ester who agreed to put her life on the line for the sake of the wellbeing of the Jewish people who were under threat of being annihilated by the wicked hand of Haman. Her tenacity and unshakable faith in her God brought deliverance for her people and subsequent punishment to their enemy.",
+      "text": "The fifth person is Esther who agreed to put her life on the line for the sake of the wellbeing of the Jewish people who were under threat of being annihilated by the wicked hand of Haman. Her tenacity and unshakable faith in her God brought deliverance for her people and subsequent punishment to their enemy.",
       "marks": []
      }
     ]
@@ -2432,7 +2432,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "858b68d3875b",
-      "text": "Men and women who walk the way of the land of the philistines and emerge victorious are those who are ready to put their life on the line for the sake of the gospel.",
+      "text": "Men and women who walk the way of the land of the Philistines and emerge victorious are those who are ready to put their life on the line for the sake of the gospel.",
       "marks": []
      }
     ]
@@ -2446,7 +2446,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "f6d49d2d26af",
-      "text": "It takes absolute trust in God to walk the way of the land of the philistines because when you get to such a place, it is a matter of life and death.",
+      "text": "It takes absolute trust in God to walk the way of the land of the Philistines because when you get to such a place, it is a matter of life and death.",
       "marks": []
      }
     ]
@@ -2502,7 +2502,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "034e87f82f4b",
-      "text": "(2) The way back to Egypt",
+      "text": "(ii) The way back to Egypt",
       "marks": []
      }
     ]
@@ -2516,7 +2516,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "59374e771437",
-      "text": "The way of the land of the philistines, though being the quickest route to the place of fulfilment of purpose, was not God’s preferred direction for this particular group of people because of a serious weakness he saw in them.",
+      "text": "The way of the land of the Philistines, though being the quickest route to the place of fulfilment of purpose, was not God’s preferred direction for this particular group of people because of a serious weakness he saw in them.",
       "marks": []
      }
     ]
@@ -2642,7 +2642,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "754967702fcc",
-      "text": "(3) The way of the wilderness",
+      "text": "(iii) The way of the wilderness",
       "marks": []
      }
     ]
@@ -3158,7 +3158,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "77ed775f361f",
-      "text": "Just as the disease was incurable by the intervention of men, the curse of the law could not be dealt with using human wisdom and skills and just as those who had leprosy were disassociated from the camp of the children of Israel (Number 5:2), the curse of the law disassociated us from the presence of God. (Isaiah 59:2)",
+      "text": "Just as the disease was incurable by the intervention of men, the curse of the law could not be dealt with using human wisdom and skills and just as those who had leprosy were disassociated from the camp of the children of Israel (Numbers 5:2), the curse of the law disassociated us from the presence of God. (Isaiah 59:2)",
       "marks": []
      }
     ]
@@ -3264,7 +3264,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8b205376ec75",
-      "text": "(Luke 17:15&16) and to this action, Jesus gave a statement pointing us to a more superior way of relating with the master in our walk of faith.",
+      "text": "(Luke 17:15-16) and to this action, Jesus gave a statement pointing us to a more superior way of relating with the master in our walk of faith.",
       "marks": []
      }
     ]
@@ -3284,7 +3284,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "64589d30c3a7",
-      "text": "“…where there not ten cleansed? But where are the nine? “Were there not any found who returned to give glory to God except this foreigner?”",
+      "text": "“…Were there not ten cleansed? But where are the nine? Were there not any found who returned to give glory to God except this foreigner?”",
       "marks": [
        "em"
       ]
@@ -3468,7 +3468,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "7103780fde1e",
-      "text": "No matter how challenging some of your encounters might seem to be in your walk of faith, chose the way of thanksgiving. It has the power to navigate you through the other two ways and to keep you from turning back to Egypt and delivering yourself into the hands of Pharaoh.",
+      "text": "No matter how challenging some of your encounters might seem to be in your walk of faith, choose the way of thanksgiving. It has the power to navigate you through the other two ways and to keep you from turning back to Egypt and delivering yourself into the hands of Pharaoh.",
       "marks": []
      }
     ]
@@ -3555,7 +3555,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "db58e7a1caf0",
-      "text": "“the way of the land of the philistines”",
+      "text": "“the way of the land of the Philistines”",
       "marks": [
        "em"
       ]
@@ -3739,7 +3739,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "112968b6e3da",
-      "text": "A typical biblical example we learn this fundamental principle from is the experience Adam and Eve had in the Garden of Eden (Genesis 2 &3).",
+      "text": "A typical biblical example we learn this fundamental principle from is the experience Adam and Eve had in the Garden of Eden (Genesis 2-3).",
       "marks": []
      }
     ]
@@ -3935,7 +3935,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "0fb1b4800886",
-      "text": "(Philippians 2:13. KJV) but the precondition is that we surrender our will to his will before he can cause us to will his will in us and give us the ability to do it and this demand necessitates that we go through wilderness experiences.",
+      "text": "(Philippians 2:13 KJV) but the precondition is that we surrender our will to his will before he can cause us to will his will in us and give us the ability to do it and this demand necessitates that we go through wilderness experiences.",
       "marks": []
      }
     ]
@@ -3949,7 +3949,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "2ae30c217356",
-      "text": "In one of his calmly teachings, Prophet TB Joshua asserted: ",
+      "text": "In one of his calm teachings, Prophet TB Joshua asserted: ",
       "marks": []
      },
      {
@@ -4083,7 +4083,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "19ab8427841e",
-      "text": "These wilderness encounters prepared David for his future decisive battle with Goliath and when the moment came to deal with the philistine, he was strengthened by his past experiences.",
+      "text": "These wilderness encounters prepared David for his future decisive battle with Goliath and when the moment came to deal with the Philistine, he was strengthened by his past experiences.",
       "marks": []
      }
     ]
@@ -4125,7 +4125,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "4d7b1de9e397",
-      "text": "Wilderness experiences come in handy as God’s preferred method to purity his “materials” before he can shape out his artefacts and vessels for divine use.",
+      "text": "Wilderness experiences come in handy as God’s preferred method to purify his “materials” before he can shape out his artefacts and vessels for divine use.",
       "marks": []
      }
     ]
@@ -4245,7 +4245,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "fff922697e6d",
-      "text": " (Mathew 16:24)",
+      "text": " (Matthew 16:24)",
       "marks": []
      }
     ]
@@ -4455,7 +4455,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "835667434223",
-      "text": "What God pointed out as the greatest impediment for the children of Israel to enter the Promised Land through the way of the land of the philistines was that ",
+      "text": "What God pointed out as the greatest impediment for the children of Israel to enter the Promised Land through the way of the land of the Philistines was that ",
       "marks": []
      },
      {
@@ -4491,7 +4491,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "6242af500834",
-      "text": " (Exodus 3:17)",
+      "text": " (Exodus 13:17)",
       "marks": []
      }
     ]
@@ -4740,7 +4740,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a1ef7bcbfde7",
-      "text": " (Mathew 8:23-27)",
+      "text": " (Matthew 8:23-27)",
       "marks": []
      }
     ]
@@ -4782,7 +4782,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "57d56e0af729",
-      "text": "(ix) It a place where God deals with your mind-set",
+      "text": "(ix) It’s a place where God deals with your mind-set",
       "marks": []
      }
     ]
@@ -4838,7 +4838,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "fcb8b01f9e3d",
-      "text": "Before I dress up for the day, I take time to look at my cloths and picture what I would look like in a specific combination and what I see in my mind as the suitable combination for that day is what I will ultimately wear.",
+      "text": "Before I dress up for the day, I take time to look at my clothes and picture what I would look like in a specific combination and what I see in my mind as the suitable combination for that day is what I will ultimately wear.",
       "marks": []
      }
     ]
@@ -4944,7 +4944,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "45dee7a453a8",
-      "text": "With regards to this subject, Paul wrote in his letter to the romans admonishing them not to be conformed to the standards of the world but that they be transformed by the renewing of the mind (Romans 12:2).",
+      "text": "With regards to this subject, Paul wrote in his letter to the Romans admonishing them not to be conformed to the standards of the world but that they be transformed by the renewing of the mind (Romans 12:2).",
       "marks": []
      }
     ]
@@ -5042,7 +5042,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "fdaac70903b0",
-      "text": "Do not despise wilderness experiences. Walk through them. God is getting ready to do something extra-ordinary with your life.",
+      "text": "Do not despise wilderness experiences. Walk through them. God is getting ready to do something extraordinary with your life.",
       "marks": []
      }
     ]
@@ -5092,7 +5092,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "43c600ee1f44",
-      "text": "1. Often Comes after supernatural revelations and encounters",
+      "text": "(i) Often comes after supernatural revelations and encounters",
       "marks": []
      }
     ]
@@ -5120,7 +5120,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ae4dbf2eeeda",
-      "text": "Similarly, after the Baptism of Jesus by John the Baptist, the subsequent descending of the Holy Spirit upon him in form of a dove and ultimate affirmation of Sonship by the Father through a direct voice under open heavens, Jesus was led into the wilderness to be tempted of the devil (Mathew 4:1-11).",
+      "text": "Similarly, after the Baptism of Jesus by John the Baptist, the subsequent descending of the Holy Spirit upon him in form of a dove and ultimate affirmation of Sonship by the Father through a direct voice under open heavens, Jesus was led into the wilderness to be tempted of the devil (Matthew 4:1-11).",
       "marks": []
      }
     ]
@@ -5246,7 +5246,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a46e5c5c554c",
-      "text": "2. They are lonely and unique experiences",
+      "text": "(ii) They are lonely and unique experiences",
       "marks": []
      }
     ]
@@ -5394,7 +5394,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "fe8fd2c52765",
-      "text": "We see a similar experience exhibited in the life of Jesus in that when he was led into the wilderness by the Holy Spirit, there was no man to walk with him. What comforted him and acted as his defence against satan’s sinister schemes was the word of God in him. (Mathew 4)",
+      "text": "We see a similar experience exhibited in the life of Jesus in that when he was led into the wilderness by the Holy Spirit, there was no man to walk with him. What comforted him and acted as his defence against satan’s sinister schemes was the word of God in him. (Matthew 4)",
       "marks": []
      }
     ]
@@ -5422,7 +5422,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "dc8340d77134",
-      "text": "3. It is a place of strange bread",
+      "text": "(iii) It is a place of strange bread",
       "marks": []
      }
     ]
@@ -5470,7 +5470,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "70662260480e",
-      "text": "“Your fathers ate manna which they did not know about…”",
+      "text": "that God “…fed you in the wilderness with manna, which your fathers did not know…”",
       "marks": [
        "em"
       ]
@@ -5492,7 +5492,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "5f369b2d12ef",
-      "text": "Strange as this fine flakes-like substance was to them as it covered the ground after the morning dew had lifted, (Exodus 16:14) it was God’s divine provision for their journey.",
+      "text": "Strange as this fine flake-like substance was to them as it covered the ground after the morning dew had lifted, (Exodus 16:14) it was God’s divine provision for their journey.",
       "marks": []
      }
     ]
@@ -5534,7 +5534,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "79b9c21aba46",
-      "text": "(Mathew 4:4)",
+      "text": "(Matthew 4:4)",
       "marks": []
      }
     ]
@@ -5576,7 +5576,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "eab6775c7ba7",
-      "text": "4. It often Pushes you to your Moses",
+      "text": "(iv) It often pushes you to your Moses",
       "marks": []
      }
     ]
@@ -5590,7 +5590,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e34648370841",
-      "text": "The fourth Characteristic of wilderness experiences is that they push you to the place where you encounter the “Moses” of your life (",
+      "text": "The fourth characteristic of wilderness experiences is that they push you to the place where you encounter the “Moses” of your life (",
       "marks": []
      },
      {
@@ -5632,7 +5632,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e4acfe055e7a",
-      "text": "Scripture records that after God had finished speaking with Moses concerning the deliverance of the Israelites from Egypt, he instructed Aaron to go in the wilderness to meet Moses and get instructions pertaining to his call as a prophet unto Moses (Exodus 4:27, 7:1&2).",
+      "text": "Scripture records that after God had finished speaking with Moses concerning the deliverance of the Israelites from Egypt, he instructed Aaron to go in the wilderness to meet Moses and get instructions pertaining to his call as a prophet unto Moses (Exodus 4:27; 7:1-2).",
       "marks": []
      }
     ]
@@ -5744,7 +5744,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "406676ddfde7",
-      "text": "The day I took the step of faith to obey the silent voice within me, the eyes of my understanding were opened and I Immediately began to comprehend the reason for my existence.",
+      "text": "The day I took the step of faith to obey the silent voice within me, the eyes of my understanding were opened and I immediately began to comprehend the reason for my existence.",
       "marks": []
      }
     ]
@@ -5772,7 +5772,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "6feca96cd7ad",
-      "text": "5. What You Encounter In The Wilderness Targets What You Treasure",
+      "text": "(v) What you encounter in the wilderness targets what you treasure",
       "marks": []
      }
     ]
@@ -5808,7 +5808,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "887d199f44f5",
-      "text": " (Mathew 6:21).",
+      "text": " (Matthew 6:21).",
       "marks": []
      }
     ]
@@ -5892,7 +5892,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8a8a00aab6a4",
-      "text": "6. They do not come with details",
+      "text": "(vi) They do not come with details",
       "marks": []
      }
     ]
@@ -6004,7 +6004,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "52998efc48b3",
-      "text": "7. They awaken you to the time of your existence in God’s calendar of events",
+      "text": "(vii) They awaken you to the time of your existence in God’s calendar of events",
       "marks": []
      }
     ]
@@ -6088,7 +6088,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "2a513079ca0c",
-      "text": "8. It Is Possible To Die In The Wilderness",
+      "text": "(viii) It is possible to die in the wilderness",
       "marks": []
      }
     ]
@@ -6130,7 +6130,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "71a3aa12b9e6",
-      "text": "Out of the 600, 000 men on foot who left Egypt for the Promised Land besides women and children, only two are on record to have entered the Promised Land; Joshua and Caleb (Numbers 14:26-30)",
+      "text": "Out of the 600,000 men on foot who left Egypt for the Promised Land besides women and children, only two are on record to have entered the Promised Land; Joshua and Caleb (Numbers 14:26-30)",
       "marks": []
      }
     ]
@@ -6306,7 +6306,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "1c227daed530",
-      "text": "1. Be a man/Woman of the Presence",
+      "text": "(i) Be a man/woman of the Presence",
       "marks": []
      }
     ]
@@ -6412,7 +6412,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "65bbb0e75dc7",
-      "text": "The writer of one of the Psalms brings clarity to the subject and declares that for one to abide under the protection and covering of the almighty, they have to dwell in the secret place of the Most High:",
+      "text": "The writer of one of the Psalms brings clarity to the subject and declares that for one to abide under the protection and covering of the Almighty, they have to dwell in the secret place of the Most High:",
       "marks": []
      }
     ]
@@ -6426,7 +6426,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a2b2f5c4455b",
-      "text": "He who dwells in the secret place of the Most High Shall abide under the shadow of the almighty. I will say of the LORD, “He is my refuge and my fortress; my God, in him I will trust",
+      "text": "He who dwells in the secret place of the Most High Shall abide under the shadow of the Almighty. I will say of the LORD, “He is my refuge and my fortress; my God, in him I will trust",
       "marks": [
        "em"
       ]
@@ -6434,7 +6434,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "dde2449886cc",
-      "text": ".”(Psalm 91:1&2)",
+      "text": ".”(Psalm 91:1-2)",
       "marks": []
      }
     ]
@@ -6476,7 +6476,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "017208742c34",
-      "text": "After the LORD had pronounced a death sentence to King Hezekiah by the mouth of the Prophet Isaiah, Scripture records that the King faced the wall and prayed to the LORD (Isaiah 38: 1&2)",
+      "text": "After the LORD had pronounced a death sentence to King Hezekiah by the mouth of the Prophet Isaiah, Scripture records that the King faced the wall and prayed to the LORD (Isaiah 38:1-2)",
       "marks": []
      }
     ]
@@ -6504,7 +6504,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "f404ece3e99e",
-      "text": "2. Seek for that One Revelation",
+      "text": "(ii) Seek for that one revelation",
       "marks": []
      }
     ]
@@ -6560,7 +6560,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a5d2f96cb571",
-      "text": "Whilst his master urged him to remain behind on three different occasions as he proceeded to the next destination on a purported assignment from God, the young prophet clang on to his master and followed him wherever he went.",
+      "text": "Whilst his master urged him to remain behind on three different occasions as he proceeded to the next destination on a purported assignment from God, the young prophet clung on to his master and followed him wherever he went.",
       "marks": []
      }
     ]
@@ -6616,7 +6616,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "cb5b6f3c1aef",
-      "text": "3. Pray that God shows you the paths of righteousness",
+      "text": "(iii) Pray that God shows you the paths of righteousness",
       "marks": []
      }
     ]
@@ -6672,7 +6672,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "66d293cae649",
-      "text": "The LORD is my shepherd; I shall not want….He leads me in the paths of righteousness for His names sake ",
+      "text": "The LORD is my shepherd; I shall not want….He leads me in the paths of righteousness for His name’s sake ",
       "marks": [
        "em"
       ]
@@ -6750,7 +6750,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8704b40f15ef",
-      "text": "It could be how you respond to an offensive person, it could be what you chose to ask for in prayer, it could be how you chose to react to a seemingly beneficial but realistically sinful proposition from the people around you",
+      "text": "It could be how you respond to an offensive person, it could be what you choose to ask for in prayer, it could be how you choose to react to a seemingly beneficial but realistically sinful proposition from the people around you",
       "marks": []
      }
     ]
@@ -6778,7 +6778,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e07a0d96ee39",
-      "text": "4. Focus on your call",
+      "text": "(iv) Focus on your call",
       "marks": []
      }
     ]
@@ -6850,7 +6850,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "9e8e8c43a787",
-      "text": "(Philippians 3 13&14)",
+      "text": "(Philippians 3:13-14)",
       "marks": []
      }
     ]
@@ -6892,7 +6892,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d3a607c55a41",
-      "text": "5. Seek for spiritual Council",
+      "text": "(v) Seek for spiritual counsel",
       "marks": []
      }
     ]
@@ -6906,7 +6906,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ad1b712d5c0d",
-      "text": "During the time when David was being pursued by Saul as he sought to kill him and ultimately terminate his divine mandate to take over kingship and establish a throne for the Christ, scripture records that he had to run back to the man who had anointed him as king over Israel to seek refuge and council.",
+      "text": "During the time when David was being pursued by Saul as he sought to kill him and ultimately terminate his divine mandate to take over kingship and establish a throne for the Christ, scripture records that he had to run back to the man who had anointed him as king over Israel to seek refuge and counsel.",
       "marks": []
      }
     ]
@@ -6942,7 +6942,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "f10ab24eea8b",
-      "text": "One sure way to find safety and comfort during wilderness experiences is to seek council from men and women of higher authority in grace.",
+      "text": "One sure way to find safety and comfort during wilderness experiences is to seek counsel from men and women of higher authority in grace.",
       "marks": []
      }
     ]
@@ -6994,18 +6994,18 @@ export const chapters: ImportChapter[] = [
  {
   "number": 6,
   "kind": "chapter",
-  "title": "Charateristics of a Person Who Has Been Through the Wilderness",
-  "slug": "charateristics-of-a-person-who-has-been-through-the-wilderness",
+  "title": "Characteristics of a Person Who Has Been Through the Wilderness",
+  "slug": "characteristics-of-a-person-who-has-been-through-the-wilderness",
   "body": [
    {
     "_type": "block",
-    "_key": "b6a7693a98ff",
+    "_key": "895b2b1fb401",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "9aae3c075717",
+      "_key": "be853fce2052",
       "text": "What characterises a person who has been through wilderness experiences?",
       "marks": []
      }
@@ -7013,13 +7013,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "d882521aff8a",
+    "_key": "ee92d66a903b",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "046953ca64dc",
+      "_key": "85ccf0fb075d",
       "text": "It is critical that we understand this aspect of the subject because some of the benefits of wilderness experiences are deeply engraved in these characteristics.",
       "marks": []
      }
@@ -7027,13 +7027,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "80048c361383",
+    "_key": "19c7f13face6",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "5110fe77778f",
+      "_key": "cef3e0898fd6",
       "text": "Let’s take a brief moment and consider the most prominent ones to cement our conceptual understanding of the power behind these seemingly dreadful but realistically life-transforming experiences.",
       "marks": []
      }
@@ -7041,27 +7041,27 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "d7cc1a451ae1",
+    "_key": "49fcf655a7ba",
     "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "6b322f6ef7bc",
-      "text": "1. They are highly Misunderstood",
+      "_key": "473483dcc9d2",
+      "text": "(i) They are highly misunderstood",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "b004f32d1424",
+    "_key": "126b785051f1",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "87d975c954a7",
+      "_key": "0149e655a6e6",
       "text": "A man or woman who has been through wilderness experiences and emerged victorious is likely to be misunderstood by friends and family because of the intensity of the changes which take place in their character and behaviour.",
       "marks": []
      }
@@ -7069,13 +7069,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "5f132f6df13f",
+    "_key": "668a65479be3",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "f798775ed32b",
+      "_key": "4fd342164dbd",
       "text": "Essentially you do not expect one who has been through fire to exhibit the same characteristics as a common man. There is always a distinction which often becomes evident in speech, choice of activities to indulge in, approach to issues and response to situations.",
       "marks": []
      }
@@ -7083,13 +7083,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "03079a0e7cfd",
+    "_key": "958e42af2ed5",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "f6de72f3ae91",
+      "_key": "2cc671bc64e3",
       "text": "We see such distinctive traits being demonstrated in the life of David.",
       "marks": []
      }
@@ -7097,13 +7097,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "6744a9c7ddce",
+    "_key": "0ca5639ef3f0",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "05d96b5ebae5",
+      "_key": "1c3dc167f552",
       "text": "Whilst on his father’s errand to deliver supplies to his brothers and their captain, David attracted scorn and rejection from the elder brother at his inquisition into the affairs of the battle.",
       "marks": []
      }
@@ -7111,13 +7111,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "4d876c5895f1",
+    "_key": "b0a54a4d8852",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "d582a2daf7fd",
+      "_key": "a857962cdd3d",
       "text": "David had been through the wilderness and his perception of the battle was different from his brothers’ perception.",
       "marks": []
      }
@@ -7125,33 +7125,33 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "f122227b0954",
+    "_key": "4995a5ba3049",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "d260459b9ede",
-      "text": "He knew that the God who had delivered him from the lion and the bear in the wilderness was capable of doing the same with the giant philistine.",
+      "_key": "18cf6aaf48eb",
+      "text": "He knew that the God who had delivered him from the lion and the bear in the wilderness was capable of doing the same with the giant Philistine.",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "d6933eac27c9",
+    "_key": "72611b593852",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "b05efe1514b9",
+      "_key": "bd13e987cdba",
       "text": "The confidence he exuded however was considered as pride by his elder brother Eliab who asserted ",
       "marks": []
      },
      {
       "_type": "span",
-      "_key": "125f3f731abc",
+      "_key": "fcc8d0f863a4",
       "text": "“….I know thy pride and the naughtiness of thine heart…” ",
       "marks": [
        "em"
@@ -7159,7 +7159,7 @@ export const chapters: ImportChapter[] = [
      },
      {
       "_type": "span",
-      "_key": "4793a6789ba3",
+      "_key": "b2ce994af9fe",
       "text": "(1 Samuel 17:28) KJV",
       "marks": []
      }
@@ -7167,13 +7167,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "f3582de4bb7b",
+    "_key": "93745cf747dc",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "39477f71a446",
+      "_key": "66b92d5f698b",
       "text": "Regardless of these discouraging words however, David never lost focus but pursued the matter further until he had brought deliverance to the nation of Israel.",
       "marks": []
      }
@@ -7181,13 +7181,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "1509e1ace1e0",
+    "_key": "47e00ec28e72",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "b3a5c9757c23",
+      "_key": "7aab9b8cc824",
       "text": "As one who has been through fire for the sake of purpose, you will need to understand that the discipline and character you have acquired is likely to drive a wedge of separation between you and your family members as well as close companions.",
       "marks": []
      }
@@ -7195,13 +7195,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "a5eeafd65733",
+    "_key": "5983d9d7bd0b",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "ab1715d7124d",
+      "_key": "2aef744091fa",
       "text": "Do not lose heart when such happens. It is part of the price you have to pay for the work ahead.",
       "marks": []
      }
@@ -7209,27 +7209,27 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "389e85366cb7",
+    "_key": "4c693ab0b5f3",
     "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "8ff0204adcfe",
-      "text": "2. They are cautious of people and situations",
+      "_key": "bcfb01be13da",
+      "text": "(ii) They are cautious of people and situations",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "2e985c66c418",
+    "_key": "e49e89e205f4",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "05c8dada7259",
+      "_key": "52c607fca712",
       "text": "A person who has been through the wilderness is highly cautious of people and tends to enjoy solitude as opposed to uncontrolled social indulgence.",
       "marks": []
      }
@@ -7237,19 +7237,19 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "4d34e0450700",
+    "_key": "2d2f1b148ded",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "426c9d86b157",
+      "_key": "c155f8bfa9e9",
       "text": "To demonstrate the above assertion from a scriptural perspective, John tells us that; ",
       "marks": []
      },
      {
       "_type": "span",
-      "_key": "793deee70152",
+      "_key": "90eb3baa6555",
       "text": "while he ",
       "marks": [
        "em"
@@ -7257,13 +7257,13 @@ export const chapters: ImportChapter[] = [
      },
      {
       "_type": "span",
-      "_key": "10cd3ba0f007",
+      "_key": "82ba12437b4a",
       "text": "(Jesus)",
       "marks": []
      },
      {
       "_type": "span",
-      "_key": "e7c250ef4b38",
+      "_key": "c96d9d37e494",
       "text": " was in Jerusalem at the Passover Festival, many people saw the signs he was performing and believed in his name.",
       "marks": [
        "em"
@@ -7273,13 +7273,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "b34058676fec",
+    "_key": "dbb4e1b12a5f",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "b93f443632be",
+      "_key": "4f237ebdd188",
       "text": "But Jesus would not entrust himself to them, for he knew all people.",
       "marks": [
        "em"
@@ -7289,13 +7289,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "c602e7cccbcc",
+    "_key": "739dfc03a0b7",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "ef6555533a41",
+      "_key": "22bb47900fc6",
       "text": "He did not need any testimony about mankind, for he knew what was in each person. ",
       "marks": [
        "em"
@@ -7303,21 +7303,21 @@ export const chapters: ImportChapter[] = [
      },
      {
       "_type": "span",
-      "_key": "3e261b9d2a4e",
-      "text": "(John 2:23&24)",
+      "_key": "320042fee502",
+      "text": "(John 2:23-25)",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "ff68a6fb4b58",
+    "_key": "b4dadc6539c7",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "3ac9cf1f5f41",
+      "_key": "388d7d007ca8",
       "text": "In your walk of faith, it always matters the company you keep. Wilderness experiences always come in handy to teach you to exercise caution in this area of life.",
       "marks": []
      }
@@ -7325,27 +7325,27 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "4d191fc3a5f2",
+    "_key": "7d15c51f5b65",
     "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "53ec0b0c3fcd",
-      "text": "3. They exercise great patience in their work",
+      "_key": "31fc34f18332",
+      "text": "(iii) They exercise great patience in their work",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "49bb81611628",
+    "_key": "520d07c1a0bc",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "9af6885d42b8",
+      "_key": "f66697440cea",
       "text": "Another of the virtues of a person who has been through the wilderness is patience.",
       "marks": []
      }
@@ -7353,13 +7353,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "4ef93bc13c3d",
+    "_key": "2035fef60790",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "52ea1e59325d",
+      "_key": "5d48f3c08cd1",
       "text": "This attribute develops as a product of acquired insight into this detail that we are not in a position to effect any change around us except God gets involved.",
       "marks": []
      }
@@ -7367,27 +7367,27 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "8f6ac6e49151",
+    "_key": "5ec0259b4625",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "04df72bc43df",
-      "text": "It comes as an assurance of the fact the he who has started a good work in us will bring it to completion (Philippians 1:6).",
+      "_key": "42cfe996a807",
+      "text": "It comes as an assurance of the fact that he who has started a good work in us will bring it to completion (Philippians 1:6).",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "1d1cfc5ba80e",
+    "_key": "d83a3a5e3f66",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "0856d581330f",
+      "_key": "1f09c538c122",
       "text": "When you know you are not in charge of a situation, you quit being impatient and focus on the one who has the power to turn things around.",
       "marks": []
      }
@@ -7395,13 +7395,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "c61a053c6ae1",
+    "_key": "b3c27d336934",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "34999c0c823d",
+      "_key": "059e26872c85",
       "text": "It is in discomforting moments that we learn this fact and get built up to exercise patience whilst pursuing our work with diligence.",
       "marks": []
      }
@@ -7409,27 +7409,27 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "69d3365cb2cf",
+    "_key": "8b6d232cf837",
     "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "d8c34fcf7c72",
-      "text": "4. They become men and women of character",
+      "_key": "d0a894fdab75",
+      "text": "(iv) They become men and women of character",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "3cb1def542a3",
+    "_key": "d9b9c2f44e94",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "425d52d72ee3",
+      "_key": "94ed113d2de5",
       "text": "Of all the virtues built up in a person through wilderness encounters, character stands out to be the most prominent one.",
       "marks": []
      }
@@ -7437,13 +7437,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "13f995c06287",
+    "_key": "5b5539f5be1f",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "752f5f9e2694",
+      "_key": "db6469e5aa7c",
       "text": "This is so because character is one of the cornerstone principles for a life of exploits in God.",
       "marks": []
      }
@@ -7451,13 +7451,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "dd0fb76d04f7",
+    "_key": "3973ab1a38ad",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "0a039b202e89",
+      "_key": "403fd269e951",
       "text": "You cannot possess questionable character and expect to be entrusted with divine treasures. It takes discipline and character to administer the provisions of God in your area of function.",
       "marks": []
      }
@@ -7465,13 +7465,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "7e366cb57778",
+    "_key": "eb12a465f4a4",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "5a98dd747a74",
+      "_key": "1c2b07af1854",
       "text": "As such, wilderness experiences provide suitable conditions for us to be equipped with the right attitude and personal discipline to carry out divine work.",
       "marks": []
      }
@@ -7479,19 +7479,19 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "f22e0ce99223",
+    "_key": "a93ff3e97274",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "6f3a3ba744f1",
+      "_key": "85afb35ce491",
       "text": "Of this integral personal disposition, one writer asserted: ",
       "marks": []
      },
      {
       "_type": "span",
-      "_key": "b912fdfea870",
+      "_key": "05f2e6b42163",
       "text": "“don’t let your talent take you where character cannot keep you.”",
       "marks": [
        "em"
@@ -7501,13 +7501,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "86234af1d162",
+    "_key": "6844e58d650d",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "4d0ba4804b72",
+      "_key": "67b2ba4c434a",
       "text": "Your gifts and talents can take you to high places but your character is what will keep you there.",
       "marks": []
      }
@@ -7515,13 +7515,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "b34d067edab1",
+    "_key": "269b96b7b00a",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "b3b5230bdd88",
+      "_key": "318575bcf743",
       "text": "Many potentially great people have fallen from the place of greatness not because they were not qualified but simply because their character could not keep them on top.",
       "marks": []
      }
@@ -7529,56 +7529,56 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "b1881d0120c9",
+    "_key": "c9cc687630c2",
     "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "11edd2c2bd10",
-      "text": "5. They always come out with life transforming testimonies",
+      "_key": "d909bdc73742",
+      "text": "(v) They always come out with life transforming testimonies",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "087752592345",
+    "_key": "97fca4338e4d",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "0b6165573805",
-      "text": "When king Nebuchadnezzar threw Daniel into the Den of lions, he came out with a testimony that influenced the king to pass a decree throughout his kingdom in honour of the God of Daniel (Daniel 6)",
+      "_key": "a9c98014f510",
+      "text": "When King Darius threw Daniel into the den of lions, he came out with a testimony that influenced the king to pass a decree throughout his kingdom in honour of the God of Daniel (Daniel 6)",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "f24bf2fe2dc3",
+    "_key": "4026f3ed54a3",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "b81af07136fc",
-      "text": "Similarly, when Shadreck, Meshach and Abednego came out of the fiery furnace, their testimony led to a promotion and demanded out of the king a decree of allegiance to their God. (Daniel 5:8-30)",
+      "_key": "c1adff8fa990",
+      "text": "Similarly, when Shadrach, Meshach and Abednego came out of the fiery furnace, their testimony led to a promotion and demanded out of the king a decree of allegiance to their God. (Daniel 3:19-30)",
       "marks": []
      }
     ]
    },
    {
     "_type": "block",
-    "_key": "01e7240638c6",
+    "_key": "a3d0eba27f1e",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "3f876a9d7c13",
-      "text": "A person who has been through fire often bears a testimony potent enough to bring about radicle change in their area of functionality and gives them boldness to confront situations which they could ordinarily not deal with.",
+      "_key": "4bcd6bc59983",
+      "text": "A person who has been through fire often bears a testimony potent enough to bring about radical change in their area of functionality and gives them boldness to confront situations which they could ordinarily not deal with.",
       "marks": []
      }
     ]
@@ -7690,7 +7690,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "3eec2c8a713f",
-      "text": "prayer Habits",
+      "text": "prayer habits",
       "marks": [
        "em"
       ]
@@ -7734,7 +7734,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d6c5d0525ee8",
-      "text": "Because of the nature of experiences encountered in the wilderness, prayer becomes an integral part of your daily life as a way of averting temporally discomfort.",
+      "text": "Because of the nature of experiences encountered in the wilderness, prayer becomes an integral part of your daily life as a way of averting temporary discomfort.",
       "marks": []
      }
     ]
@@ -7868,7 +7868,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "4018357bec2a",
-      "text": "(2 Timothy 2:15. AMP)",
+      "text": "(2 Timothy 2:15 AMP)",
       "marks": []
      }
     ]
@@ -8086,7 +8086,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "89c2155cd197",
-      "text": ". If you are going to remain connected to the man of God under which grace you are destined to prosper, you will need to learn to serve.",
+      "text": ". If you are going to remain connected to the man of God under whose grace you are destined to prosper, you will need to learn to serve.",
       "marks": []
      }
     ],
@@ -8274,7 +8274,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "dc9f3e1bce6e",
-      "text": " (2 Corinthians 5: 2&3)",
+      "text": " (2 Corinthians 5:2-3)",
       "marks": []
      }
     ]
@@ -8446,7 +8446,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "2efd3b8a2bfd",
-      "text": "“And let us consider one another in order to stir up love and good works, not forgetting the assembling of ourselves together, as is the manner of some, but exhorting one another, and so much the more as you see the day approaching.” ",
+      "text": "“And let us consider one another in order to stir up love and good works, not forsaking the assembling of ourselves together, as is the manner of some, but exhorting one another, and so much the more as you see the day approaching.” ",
       "marks": [
        "em"
       ]
@@ -8454,7 +8454,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "81beee629a52",
-      "text": "(Hebrews 10:24 & 25).",
+      "text": "(Hebrews 10:24-25).",
       "marks": []
      }
     ]
@@ -8468,7 +8468,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "510eec9b1896",
-      "text": "A place of gathering is a place exhortation. You cannot afford to neglect this spiritual discipline and expect to shine in your life.",
+      "text": "A place of gathering is a place of exhortation. You cannot afford to neglect this spiritual discipline and expect to shine in your life.",
       "marks": []
      }
     ]
@@ -8552,7 +8552,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "95acc7f3ad8b",
-      "text": "One of the four things we discussed in chapter five as a way of dealing with wilderness experiences was the need to focus on your call.",
+      "text": "One of the five things we discussed in chapter five as a way of dealing with wilderness experiences was the need to focus on your call.",
       "marks": []
      }
     ]
@@ -8624,7 +8624,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "4cf2e49ab191",
-      "text": "Do not at any single moment allow yourself to lose sight of what you have been destined to accomplish in your lifetime. Maintain your focus and be rest assured that God is on your side.",
+      "text": "Do not at any single moment allow yourself to lose sight of what you have been destined to accomplish in your lifetime. Maintain your focus and rest assured that God is on your side.",
       "marks": []
      }
     ]
@@ -8680,7 +8680,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "0be8ab937a67",
-      "text": "“Divine keys for spiritual exploits”",
+      "text": "“Divine Keys for Spiritual Exploits”",
       "marks": [
        "em"
       ]
@@ -8732,7 +8732,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "7eee7939914b",
-      "text": "(Mathew 16:4)",
+      "text": "(Matthew 16:4)",
       "marks": []
      }
     ]
