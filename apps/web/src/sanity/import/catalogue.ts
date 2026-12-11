@@ -111,8 +111,8 @@ export const catalogue: CatalogueBook[] = [
     "series": "Divine Keys for Spiritual Exploits",
     "volume": 8,
     "description": "God has placed creative ability in every believer. This volume unveils how to steward your God-given innovation and creativity for kingdom success in the marketplace and beyond.",
-    "cover": "/import/covers/wisdom-of-innovation-2026-12.jpg",
-    "replacesCovers": ["wisdom-of-innovation.jpg"]
+    "cover": "/import/covers/wisdom-of-innovation-2026-12b.jpg",
+    "replacesCovers": ["wisdom-of-innovation.jpg", "wisdom-of-innovation-2026-12.jpg"]
   },
   {
     "slug": "power-of-the-wilderness",
