@@ -2149,7 +2149,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "870cf9352ae7",
-      "text": "Just because one has grown to a certain level does not entail that another person can automatically contact from them and attain that level of growth.",
+      "text": "Just because one has grown to a certain level, another person cannot automatically contact from them and attain that level of growth.",
       "marks": []
      }
     ]
@@ -7335,7 +7335,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "44f9f5416dae",
-      "text": "As Abraham Lincoln once said: ",
+      "text": "As the saying goes: ",
       "marks": []
      },
      {
