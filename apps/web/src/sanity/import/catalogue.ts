@@ -157,7 +157,8 @@ export const catalogue: CatalogueBook[] = [
     "subtitle": "Discover the place of intimacy, revelation and power that transforms your life",
     "series": "Kingdom Living",
     "description": "There is a place of intimacy with God that becomes the source of every spiritual exploit. This book invites you to enter, abide, experience and manifest — discovering the place of intimacy, revelation and power that transforms your life.",
-    "cover": "/import/covers/secret-place.jpg"
+    "cover": "/import/covers/secret-place-2026-12.jpg",
+    "replacesCovers": ["secret-place.jpg"]
   },
   {
     "slug": "ten-success-lessons",
@@ -181,7 +182,8 @@ export const catalogue: CatalogueBook[] = [
     "series": "Divine Keys for Spiritual Exploits",
     "volume": 11,
     "description": "God is raising craftsmen — people of skill, excellence and divine purpose who will build for the kingdom. This volume explores the spirit of craftsmanship and what it means to be built and sent by God.",
-    "cover": "/import/covers/rise-of-craftsman.jpg"
+    "cover": "/import/covers/rise-of-craftsman-2026-12.jpg",
+    "replacesCovers": ["rise-of-craftsman.jpg"]
   },
   {
     "slug": "manifesting-spirit-wisdom",
@@ -239,7 +241,8 @@ export const catalogue: CatalogueBook[] = [
     "title": "Managing from the Front",
     "subtitle": "Why business leaders need to pay attention to the front office",
     "series": "Wealth and Business",
-    "cover": "/import/covers/managing-from-the-front.jpg",
+    "cover": "/import/covers/managing-from-the-front-2026-12.jpg",
+    "replacesCovers": ["managing-from-the-front.jpg"],
     "description": "If managers are going to succeed and produce extraordinary results as business leaders, they need to learn how to manage business from the front. Born out of real-life lessons documented in the workplace, this book is written to help organisational leaders battling to transform failed organisations into successful ones — to see things as they are, understand the business from the customer's perspective, and make sound business decisions on that basis.",
     "pullQuote": "Businesses which are likely to thrive in our age and time are those which are more customer-driven as opposed to those which are product or service-driven."
   }
