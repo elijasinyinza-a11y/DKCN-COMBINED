@@ -7,8 +7,9 @@ Usage:
   A number targets a DKSE volume (dkseVolume-<n>); anything else is the Bookstore
   slug of another book (book-<slug>), read at /read/books/<slug>.
 
-  If scripts/manuscripts/books/<slug>.json exists, it can choose another layout
-  ("layout": "headings" -> layout_headings.py) and gives each figure its picture and
+  If scripts/manuscripts/books/<slug>.json (volume-<n>.json for a volume) exists, it can
+  choose another layout ("layout": "headings" -> layout_headings.py, "chapterWords" ->
+  layout_chapter_words.py) and gives each figure its picture and
   description, and any table to type in place of a picture of a table.
 
 Rules (from the old DKSE app's importDocx.js, adapted to the manuscripts):
@@ -308,7 +309,8 @@ def convert(path, volume):
 def book_config(target):
     """scripts/manuscripts/books/<slug>.json, for books with their own layout, figures or tables."""
     import os
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "books", f"{target}.json")
+    name = f"volume-{target}" if str(target).isdigit() else target
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "books", f"{name}.json")
     return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
 
 
@@ -328,6 +330,15 @@ if __name__ == "__main__":
 
         parsed, warnings = layout_headings.convert(zipfile.ZipFile(src), config)
         chapters = layout_headings.to_portable_text(parsed, config, lambda *p: key(target, *p))
+        for w in warnings:
+            print("WARNING:", w)
+    elif config and config.get("layout") == "chapterWords":
+        import os
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import layout_chapter_words
+
+        parsed, warnings = layout_chapter_words.convert(zipfile.ZipFile(src), config)
+        chapters = layout_chapter_words.to_portable_text(parsed, lambda *p: key(target, *p))
         for w in warnings:
             print("WARNING:", w)
     else:
