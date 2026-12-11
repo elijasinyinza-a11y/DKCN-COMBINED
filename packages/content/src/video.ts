@@ -7,7 +7,10 @@ export function youtubeId(url?: string): string | null {
 
 /** Where an episode's page lives on the site. */
 export function episodeHref(e: { programme: string; slug: string }): string {
-  return e.programme === "moments-of-wisdom" ? `/watch/moments-of-wisdom/${e.slug}` : `/watch/on-demand/${e.slug}`;
+  if (e.programme === "moments-of-wisdom") return `/watch/moments-of-wisdom/${e.slug}`;
+  if (e.programme === "music-videos") return `/watch/music-videos/${e.slug}`;
+  if (e.programme === "worship") return `/watch/worship/${e.slug}`;
+  return `/watch/on-demand/${e.slug}`;
 }
 
 /** Format an ISO date (YYYY-MM-DD) for display; passes placeholders through. */

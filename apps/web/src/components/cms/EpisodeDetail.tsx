@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { formatDate, getEpisode, getEpisodes, programmeLabels } from "@dkcn/content";
+import { formatDate, getEpisode, getEpisodes, mediaProgrammes, programmeLabels } from "@dkcn/content";
 import { EpisodeCard } from "./EpisodeCard";
 import { Media } from "./Media";
 import { RichText } from "./RichText";
@@ -29,7 +29,16 @@ export async function EpisodeDetail({ slug, backHref, backLabel }: { slug: strin
               {programmeLabels[episode.programme]} · {formatDate(episode.date)}
             </Eyebrow>
             <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{episode.title}</h1>
+            {episode.artist && <p className="text-lg font-semibold text-cream">{episode.artist}</p>}
             {episode.summary && <p className="max-w-3xl text-lg leading-relaxed text-cream-muted">{episode.summary}</p>}
+            {mediaProgrammes.includes(episode.programme) && (
+              <p className="text-sm text-cream-muted">
+                Produced by{" "}
+                <Link href="/media" className="font-semibold text-gold-pale underline underline-offset-2 hover:text-cream">
+                  Divine Keys Media
+                </Link>
+              </p>
+            )}
           </div>
         </Container>
       </section>
@@ -40,7 +49,7 @@ export async function EpisodeDetail({ slug, backHref, backLabel }: { slug: strin
       ) : null}
       {more.length > 0 && (
         <Container className="pb-20 pt-6">
-          <h2 className="mb-6 font-display text-3xl font-semibold">More episodes</h2>
+          <h2 className="mb-6 font-display text-3xl font-semibold">{mediaProgrammes.includes(episode.programme) ? "More to watch" : "More episodes"}</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((e) => (
               <EpisodeCard key={e._id} episode={e} />

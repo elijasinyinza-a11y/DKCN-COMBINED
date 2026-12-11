@@ -11,6 +11,7 @@ export function EpisodeCard({ episode, showProgramme = false }: { episode: Episo
         {formatDate(episode.date)}
       </span>
       <span className="font-display text-2xl font-bold leading-tight">{episode.title}</span>
+      {episode.artist && <span className="-mt-2 text-[15px] text-muted">{episode.artist}</span>}
     </Link>
   );
 }

@@ -150,6 +150,10 @@ Most keys come from the **wisdom quotes library** (from *Wisdom for Living a Vic
 - **Data:** Supabase `orders` (one per checkout, `tx_ref` = `ord_<id>`) and `reading_access` (one row per paid period). The Flutterwave webhook sends `ord_` payments to `lib/payments/orders.ts` and everything else to giving.
 - The online reader currently covers the DKSE volumes; other books join the subscription once their chapters are loaded.
 
+## Divine Keys Media
+
+The media house's page is `/media`: what it produces, its latest productions, and a **Work with us** enquiry for artists, worship groups and singers (the contact form with the subject pre-filled; it lands in the team inbox). Production for artists is a premium service agreed and paid off the platform. Its videos are episodes in the Studio with the programme **Music video** or **Worship service** (plus an optional artist / worship group / worship centre); they appear at `/watch/music-videos` and `/watch/worship`, free to watch, credited "Produced by Divine Keys Media". Live services will use DKCN-TV Live once streaming is added. Films are left out for now.
+
 ## Build sequence
 
 | Sprint | Scope | Status |

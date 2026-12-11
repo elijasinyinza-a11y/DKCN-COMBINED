@@ -31,6 +31,9 @@ export const mainNav: NavGroup[] = [
       { label: "DKCN-TV Live", href: "/watch/live" },
       { label: "On Demand", href: "/watch/on-demand" },
       { label: "DKCN News", href: "/watch/news" },
+      { label: "Music Videos", href: "/watch/music-videos" },
+      { label: "Worship Services", href: "/watch/worship" },
+      { label: "Divine Keys Media", href: "/media" },
     ],
   },
   {

@@ -16,7 +16,7 @@ import {
   placeholderMissionAreas,
 } from "./placeholders";
 
-const episodeFields = `_id, title, "slug": slug.current, programme, date, videoUrl, summary, thumbnail`;
+const episodeFields = `_id, title, "slug": slug.current, programme, date, videoUrl, summary, thumbnail, artist`;
 const bookFields = `_id, title, "slug": slug.current, subtitle, series, author, edition, pullQuote, cover, description, formats, priceZmw, buyUrl, featured, "volume": *[_type == "dkseVolume" && book._ref == ^._id] | order(number asc)[0]{number, "slug": slug.current, "chapterCount": count(*[_type == "dkseChapter" && volume._ref == ^._id])}`;
 const areaFields = `_id, title, "slug": slug.current, summary, image`;
 const storyFields = `_id, title, "slug": slug.current, date, excerpt, image, "area": area->{title, "slug": slug.current}`;
