@@ -33,7 +33,7 @@ export function ChapterReader({
   back: { href: string; label: string };
   /** "Volume 2" or the book's title, for "Subscribe to read the rest of …". */
   restOf: string;
-  chapter: Link_ & { scripture?: string; locked: boolean; body?: RichTextValue; first?: Link_ | null; prev?: Link_ | null; next?: Link_ | null };
+  chapter: Link_ & { scripture?: string; locked: boolean; body?: RichTextValue; freeParts: Link_[]; prev?: Link_ | null; next?: Link_ | null };
   chapterHref: (slug: string) => string;
   /** Bookstore listing, for the paperback. */
   bookSlug?: string | null;
@@ -43,6 +43,8 @@ export function ChapterReader({
   priceFrom: string | null;
 }) {
   const otherFreeBook = freeInFull ? null : freeBook;
+  // After the last free part (chapter 1), invite the reader to subscribe for the rest.
+  const nextIsLocked = !!c.next && !freeInFull && !(c.freeParts ?? []).some((p) => p.slug === c.next?.slug);
   return (
     <article>
       <ReadingTracker volume={progress} chapter={{ slug: c.slug, number: c.number, kind: c.kind, title: c.title }} />
@@ -64,15 +66,15 @@ export function ChapterReader({
             priceFrom={priceFrom}
             bookSlug={bookSlug}
             freeBook={otherFreeBook}
-            first={c.first && c.first.slug !== c.slug ? { ...c.first, href: chapterHref(c.first.slug) } : null}
+            freeParts={(c.freeParts ?? []).map((p) => ({ ...p, href: chapterHref(p.slug) }))}
           />
         ) : c.body?.length ? (
           <RichText value={c.body} />
         ) : (
           <EmptyState>This chapter&apos;s text hasn&apos;t been added yet.</EmptyState>
         )}
-        {!c.locked && !freeInFull && c.next && (
-          <SubscribePanel title="You've read the free chapter" priceFrom={priceFrom} bookSlug={bookSlug} freeBook={otherFreeBook}>
+        {!c.locked && nextIsLocked && (
+          <SubscribePanel title={(c.freeParts ?? []).length > 1 ? "You've read the free chapters" : "You've read the free chapter"} priceFrom={priceFrom} bookSlug={bookSlug} freeBook={otherFreeBook}>
             <p>Subscribe to read the rest of {restOf}.</p>
           </SubscribePanel>
         )}

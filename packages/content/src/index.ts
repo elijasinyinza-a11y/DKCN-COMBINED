@@ -3,6 +3,7 @@ export * from "./home";
 export * from "./types";
 export * from "./queries";
 export * from "./video";
+export * from "./reading";
 export * from "./dkse";
 export * from "./library";
 export * from "./bookstore";

@@ -50,7 +50,7 @@ export default async function VolumePage({ params }: Props) {
           </div>
 
           <h2 className="mt-6 font-display text-3xl font-semibold">Chapters</h2>
-          <ChapterList chapters={volume.chapters} href={(slug) => chapterHref(volume.slug, slug)} isFree={(i) => isChapterFree(volume, i)} />
+          <ChapterList chapters={volume.chapters} href={(slug) => chapterHref(volume.slug, slug)} isFree={(c) => isChapterFree(volume, c, volume.chapters)} />
         </div>
       </div>
     </Container>

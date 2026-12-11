@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
             `<p>${profile?.full_name ? `Dear ${esc(profile.full_name.split(" ")[0])},` : "Dear reader,"}</p>
              <p>Your library subscription ends on <strong>${esc(until)}</strong>. Renew now to keep reading every ebook in the library without a break. Any time left is kept: the new period starts when this one ends.</p>
              ${button(`${siteUrl}/subscribe`, "Renew my subscription")}
-             <p style="font-size:13px;color:#6b6257">The daily key, the featured book and the first chapter of every volume stay free.</p>`,
+             <p style="font-size:13px;color:#6b6257">The daily key, the featured book, and the introduction and chapter 1 of every book stay free.</p>`,
           ),
           text: `Your DKCN library subscription ends on ${until}. Renew: ${siteUrl}/subscribe`,
         });

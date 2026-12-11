@@ -29,7 +29,7 @@ export default async function SubscribePage() {
             <SubscribeForm plans={plans} open={open} />
           ) : (
             <p className="text-lg leading-relaxed text-muted">
-              Subscriptions open soon. Until then, you can read the featured book in full and the first chapter of every volume free.
+              Subscriptions open soon. Until then, you can read the featured book in full, and the introduction and chapter 1 of every other book, free.
             </p>
           )}
         </div>
@@ -44,7 +44,7 @@ export default async function SubscribePage() {
           <ul className="flex list-disc flex-col gap-2 pl-5">
             <li>The daily key</li>
             <li>The featured book, in full</li>
-            <li>The first chapter of every volume</li>
+            <li>The introduction and chapter 1 of every book</li>
           </ul>
           <p className="mt-4">
             Prefer print? Paperbacks are sold separately in the{" "}

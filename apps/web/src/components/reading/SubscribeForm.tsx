@@ -78,7 +78,7 @@ export function SubscribeForm({ plans, open }: { plans: Plan[]; open: boolean })
         </div>
       ) : (
         <p className="rounded-lg border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">
-          Online payment opens soon. Until then, you can read the featured book and the first chapter of every volume free.
+          Online payment opens soon. Until then, you can read the featured book in full, and the introduction and chapter 1 of every other book, free.
         </p>
       )}
     </form>

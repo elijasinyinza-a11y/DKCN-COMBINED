@@ -6,6 +6,7 @@
 import { sanityFetch, type SanityImage } from "./sanity";
 import type { RichText } from "./types";
 import { freeBookQuery, toFreeBook, type FreeBook } from "./library";
+import { isPreviewPart, previewRule, volumeHref, type ChapterKind } from "./reading";
 
 export const DKSE_TIME_ZONE = "Africa/Lusaka";
 
@@ -18,8 +19,6 @@ export const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number
 
 export type VolumeRef = { _id: string; number: number; title: string; slug: string };
 
-/** Introductions and conclusions are shown by name; chapters by number. */
-export type ChapterKind = "chapter" | "introduction" | "conclusion";
 
 /** "Chapter 3", "Introduction" or "Conclusion". */
 export function chapterLabel(c: { number: number; kind?: ChapterKind | null }): string {
@@ -53,7 +52,7 @@ export type DkseVolume = VolumeRef & {
   description?: string;
   chapterCount?: number;
   bookSlug?: string;
-  /** Free to read in full: the volume's book is the featured book. Otherwise only the first chapter is free. */
+  /** Free to read in full: the volume's book is the featured book. Otherwise the introduction and chapter 1 are free. */
   freeInFull?: boolean;
 };
 
@@ -64,7 +63,8 @@ export type DkseChapter = DkseChapterSummary & {
   locked: boolean;
   body?: RichText;
   book?: { _id: string; title: string; slug: string; buyUrl?: string } | null;
-  first?: ChapterLink | null;
+  /** The free preview parts of this volume (introduction and chapter 1), in order. Empty when the whole book is free. */
+  freeParts: ChapterLink[];
   /** The book that is free to read in full (the featured book), if any. */
   freeBook?: FreeBook | null;
   volume: VolumeRef;
@@ -74,7 +74,6 @@ export type DkseChapter = DkseChapterSummary & {
 
 /** Where a key's own page lives. */
 export const keyHref = (date: string) => `/read/keys/${date}`;
-export const volumeHref = (v: { slug: string }) => `/read/volumes/${v.slug}`;
 export const chapterHref = (volumeSlug: string, chapterSlug: string) => `/read/volumes/${volumeSlug}/${chapterSlug}`;
 
 // ---------- Placeholders (until Sanity is connected) ----------
@@ -114,11 +113,12 @@ function placeholderKey(date: string): DailyKey {
 
 /**
  * Reading access: the featured book's volume is free in full; every other
- * volume is free for its first chapter only (lowest chapter number). Locked
+ * volume is free for its introduction and chapter 1 (previewRule). Locked
  * chapters' text is never sent to the browser.
  */
 const freeInFull = `coalesce(book->featured, false)`;
-const chapterOpen = `(coalesce(volume->book->featured, false) || number == *[_type == "dkseChapter" && volume._ref == ^.volume._ref] | order(number asc)[0].number)`;
+const volumeSiblings = `*[_type == "dkseChapter" && volume._ref == ^.volume._ref]`;
+const chapterOpen = `(coalesce(volume->book->featured, false) || ${previewRule(volumeSiblings)})`;
 
 const volumeRef = `_id, number, title, "slug": slug.current`;
 const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current`;
@@ -208,6 +208,7 @@ export async function getChapter(volumeSlug: string, chapterSlug: string): Promi
     ? {
         ...ph,
         locked: false,
+        freeParts: [],
         volume: placeholderVolume,
         prev: placeholderChapters.find((c) => c.number === ph.number - 1) ?? null,
         next: placeholderChapters.find((c) => c.number === ph.number + 1) ?? null,
@@ -220,7 +221,7 @@ export async function getChapter(volumeSlug: string, chapterSlug: string): Promi
       "body": select(${chapterOpen} => body),
       "volume": volume->{${volumeRef}},
       "book": volume->book->{_id, title, "slug": slug.current, buyUrl},
-      "first": *[_type == "dkseChapter" && volume._ref == ^.volume._ref] | order(number asc)[0]{${chapterLink}},
+      "freeParts": select(coalesce(volume->book->featured, false) => [], *[_type == "dkseChapter" && volume._ref == ^.volume._ref && ${previewRule(`*[_type == "dkseChapter" && volume._ref == ^.^.volume._ref]`)}] | order(number asc){${chapterLink}}),
       "freeBook": ${freeBookQuery},
       "prev": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number < ^.number] | order(number desc)[0]{${chapterLink}},
       "next": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number > ^.number] | order(number asc)[0]{${chapterLink}}
@@ -232,7 +233,8 @@ export async function getChapter(volumeSlug: string, chapterSlug: string): Promi
 }
 
 /** Whether a chapter in a volume's list can be read without a subscription. */
-export const isChapterFree = (volume: Pick<DkseVolume, "freeInFull">, index: number) => !!volume.freeInFull || index === 0;
+export const isChapterFree = (volume: Pick<DkseVolume, "freeInFull">, chapter: { number: number }, chapters: { number: number }[]) =>
+  !!volume.freeInFull || isPreviewPart(chapter, chapters[0]?.number);
 
 /**
  * A chapter's full text, whatever its access. Server-only: the web app calls

@@ -210,7 +210,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               </>
             ) : (
               <>
-                <p className="text-[15px] text-muted">Subscribe to read every ebook in the library online. The featured book and first chapters stay free.</p>
+                <p className="text-[15px] text-muted">Subscribe to read every ebook in the library online. The featured book, and the introduction and chapter 1 of every book, stay free.</p>
                 <div className="mt-4">
                   <Button href="/subscribe">See plans</Button>
                 </div>

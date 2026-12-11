@@ -16,7 +16,7 @@ export function BookCard({ book }: { book: Book }) {
       </Link>
       {readHref && (
         <Link href={readHref} className="self-start text-sm font-semibold">
-          {book.featured ? "Read free online →" : "Read the first chapter free →"}
+          {book.featured ? "Read free online →" : "Read the first chapters free →"}
         </Link>
       )}
     </div>

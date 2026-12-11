@@ -88,7 +88,7 @@ export default async function BookPage({ params }: Props) {
             )}
             {readHref && (
               <Link href={readHref} className={buttonClasses(book.buyUrl ? "outline-dark" : "primary")}>
-                {book.featured ? "Read free online" : "Read the first chapter free"}
+                {book.featured ? "Read free online" : "Read the first chapters free"}
               </Link>
             )}
           </div>

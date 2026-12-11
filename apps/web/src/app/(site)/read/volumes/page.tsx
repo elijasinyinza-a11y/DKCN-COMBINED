@@ -19,7 +19,7 @@ export default async function VolumesPage() {
       <PageHeader
         eyebrow="Read online"
         title="The library"
-        intro="Every volume of Divine Keys for Spiritual Exploits, and other books from Divine Keys Publishing as they're added. The first chapter of each is free to read; library subscribers read them all."
+        intro="Every volume of Divine Keys for Spiritual Exploits, and other books from Divine Keys Publishing as they're added. The introduction and chapter 1 of each are free to read; library subscribers read them all."
       />
       <Container className="flex flex-col gap-16 py-14">
         <section aria-labelledby="dkse-volumes" className="flex flex-col gap-8">

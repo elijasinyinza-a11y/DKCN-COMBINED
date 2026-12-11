@@ -4,13 +4,13 @@
  * /read/books/<book>/<chapter>.
  *
  * Access is the same as for DKSE volumes: the featured book is free to read in
- * full; any other book is free for its first part (lowest number, usually the
- * introduction) and library subscribers read the rest. Locked chapters' text
+ * full; any other book is free for its introduction and chapter 1 (previewRule
+ * in dkse.ts) and library subscribers read the rest. Locked chapters' text
  * is never sent to the browser.
  */
 import { sanityFetch, type SanityImage } from "./sanity";
 import type { Book, RichText } from "./types";
-import { volumeHref, type ChapterKind } from "./dkse";
+import { isPreviewPart, previewRule, volumeHref, type ChapterKind } from "./reading";
 
 export const libraryBookHref = (b: { slug: string }) => `/read/books/${b.slug}`;
 export const bookChapterHref = (bookSlug: string, chapterSlug: string) => `/read/books/${bookSlug}/${chapterSlug}`;
@@ -86,7 +86,8 @@ export type BookChapter = BookChapterSummary & {
   locked: boolean;
   body?: RichText;
   book: LibraryBookRef & { buyUrl?: string };
-  first?: ChapterLink | null;
+  /** The free preview parts of this book (introduction and chapter 1), in order. Empty when the whole book is free. */
+  freeParts: ChapterLink[];
   prev?: ChapterLink | null;
   next?: ChapterLink | null;
   freeBook?: FreeBook | null;
@@ -94,7 +95,7 @@ export type BookChapter = BookChapterSummary & {
 
 const bookRef = `_id, title, "slug": slug.current`;
 const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current`;
-const chapterOpen = `(coalesce(book->featured, false) || number == *[_type == "bookChapter" && book._ref == ^.book._ref] | order(number asc)[0].number)`;
+const chapterOpen = `(coalesce(book->featured, false) || ${previewRule(`*[_type == "bookChapter" && book._ref == ^.book._ref]`)})`;
 const notDkse = `count(*[_type == "dkseVolume" && book._ref == ^._id]) == 0`;
 const libraryBookFields = `${bookRef}, subtitle, author, edition, cover, description, buyUrl, priceZmw,
   "freeInFull": coalesce(featured, false),
@@ -128,7 +129,7 @@ export async function getBookChapter(bookSlug: string, chapterSlug: string): Pro
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
       "book": book->{${bookRef}, buyUrl},
-      "first": *[_type == "bookChapter" && book._ref == ^.book._ref] | order(number asc)[0]{${chapterLink}},
+      "freeParts": select(coalesce(book->featured, false) => [], *[_type == "bookChapter" && book._ref == ^.book._ref && ${previewRule(`*[_type == "bookChapter" && book._ref == ^.^.book._ref]`)}] | order(number asc){${chapterLink}}),
       "prev": *[_type == "bookChapter" && book._ref == ^.book._ref && number < ^.number] | order(number desc)[0]{${chapterLink}},
       "next": *[_type == "bookChapter" && book._ref == ^.book._ref && number > ^.number] | order(number asc)[0]{${chapterLink}},
       "freeBook": ${freeBookQuery}
@@ -140,7 +141,8 @@ export async function getBookChapter(bookSlug: string, chapterSlug: string): Pro
 }
 
 /** Whether a chapter in a book's list can be read without a subscription. */
-export const isBookChapterFree = (book: Pick<LibraryBook, "freeInFull">, index: number) => book.freeInFull || index === 0;
+export const isBookChapterFree = (book: Pick<LibraryBook, "freeInFull">, chapter: { number: number }, chapters: { number: number }[]) =>
+  book.freeInFull || isPreviewPart(chapter, chapters[0]?.number);
 
 /**
  * A book chapter's full text, whatever its access. Server-only: the web app

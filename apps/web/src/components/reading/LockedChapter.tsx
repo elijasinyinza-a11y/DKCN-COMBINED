@@ -19,15 +19,15 @@ export function LockedChapter({
   priceFrom,
   bookSlug,
   freeBook,
-  first,
+  freeParts = [],
 }: {
   source: ChapterSource;
   chapter: string;
   priceFrom?: string | null;
   bookSlug?: string | null;
   freeBook?: FreeBook | null;
-  /** The free first part of this book, with its address. */
-  first?: { number: number; kind?: ChapterKind; title: string; href: string } | null;
+  /** The free preview parts of this book (introduction and chapter 1), with their addresses. */
+  freeParts?: { number: number; kind?: ChapterKind; title: string; href: string }[];
 }) {
   const pathname = usePathname();
   const [load, setLoad] = useState<ChapterLoad | "loading" | "error">("loading");
@@ -55,11 +55,19 @@ export function LockedChapter({
   if (load.state === "ok") return <RichText value={load.body} />;
   if (load.state === "missing") return <EmptyState>This chapter&apos;s text hasn&apos;t been added yet.</EmptyState>;
 
-  const firstFree = first ? (
+  // "The introduction, <title>, and chapter 1, <title>, are free to read."
+  const firstFree = freeParts.length ? (
     <p>
-      {first.kind === "chapter" || !first.kind ? `Chapter ${first.number}` : `The ${chapterLabel(first).toLowerCase()}`}, <a href={first.href} className="font-semibold text-gold-pale underline underline-offset-2">
-        {first.title}
-      </a>, is free to read.
+      {freeParts.map((p, i) => (
+        <span key={p.href}>
+          {i === 0 ? "" : i === freeParts.length - 1 ? ", and " : ", "}
+          {i === 0 ? chapterLabel(p) : chapterLabel(p).toLowerCase()},{" "}
+          <a href={p.href} className="font-semibold text-gold-pale underline underline-offset-2">
+            {p.title}
+          </a>
+        </span>
+      ))}
+      , {freeParts.length === 1 ? "is" : "are"} free to read.
     </p>
   ) : null;
 

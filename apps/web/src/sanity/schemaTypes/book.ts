@@ -41,7 +41,7 @@ export const book = defineType({
 /**
  * A chapter of a book outside the DKSE series, read online at
  * /read/books/<book>/<chapter>. Same access rules as DKSE volumes: the
- * featured book is free in full, otherwise the first part is free and the
+ * featured book is free in full, otherwise the introduction and chapter 1 are free and the
  * rest is for library subscribers.
  */
 export const bookChapter = defineType({
