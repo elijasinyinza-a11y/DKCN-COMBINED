@@ -69,7 +69,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 4,
     "description": "Before God entrusts you with exploits, He builds your character. This volume walks through the narrow paths of submission, purity, loneliness, isolation, rejection and integrity that prepare you for kingdom trust.",
     "pullQuote": "The narrow path is not your obstacle to manifestation. It is your gateway to it.",
-    "cover": "/import/covers/walk-the-narrow-path.jpg"
+    "cover": "/import/covers/walk-the-narrow-path-2026-12.jpg",
+    "replacesCovers": ["walk-the-narrow-path.jpg"]
   },
   {
     "slug": "isolated-for-distinction",
@@ -79,7 +80,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 5,
     "description": "Isolation is not rejection — it is preparation. This volume reveals how God uses seasons of isolation to distinguish you and ready you for the manifestation of His purpose in your life.",
     "pullQuote": "Isolation is God's formula for distinction.",
-    "cover": "/import/covers/isolated-for-distinction.jpg"
+    "cover": "/import/covers/isolated-for-distinction-2026-12.jpg",
+    "replacesCovers": ["isolated-for-distinction.jpg"]
   },
   {
     "slug": "laws-of-money",
@@ -88,7 +90,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 6,
     "description": "Money is governed by laws, and understanding them is the difference between striving and increase. This volume unveils the tripartite nature of money and the kingdom principles that govern wealth creation.",
     "pullQuote": "Money responds to laws, not to labour alone.",
-    "cover": "/import/covers/laws-of-money.jpg"
+    "cover": "/import/covers/laws-of-money-2026-12.jpg",
+    "replacesCovers": ["laws-of-money.jpg"]
   },
   {
     "slug": "first-fruits",
@@ -98,7 +101,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 7,
     "description": "The first fruits principle is a believer's gateway to divine increase. This volume unveils the power of honouring God with the first and the benefits that follow those who walk in this kingdom principle.",
     "pullQuote": "When you honour God with the first, you sanctify the rest.",
-    "cover": "/import/covers/first-fruits.jpg"
+    "cover": "/import/covers/first-fruits-2026-12.jpg",
+    "replacesCovers": ["first-fruits.jpg"]
   },
   {
     "slug": "wisdom-of-innovation",
@@ -193,7 +197,8 @@ export const catalogue: CatalogueBook[] = [
     "series": "Divine Keys for Spiritual Exploits",
     "volume": 12,
     "description": "The spirit of wisdom is one of the most powerful gifts available to the believer. This volume teaches how to cultivate, walk in, and manifest the spirit of wisdom for kingdom impact in every sphere of life.",
-    "cover": "/import/covers/manifesting-spirit-wisdom.jpg"
+    "cover": "/import/covers/manifesting-spirit-wisdom-2026-12.jpg",
+    "replacesCovers": ["manifesting-spirit-wisdom.jpg"]
   },
   {
     "slug": "business-beyond-the-strategic-plan",
