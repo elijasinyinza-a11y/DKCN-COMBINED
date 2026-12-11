@@ -3,8 +3,11 @@
 in scripts/manuscripts/books/<slug>.json; the DKSE layout in convert_docx.py is unchanged.
 
 Rules:
-  - Everything before the Heading 1 "Introduction" (title, copyright, acknowledgements,
-    preface, contents) is skipped.
+  - Before the Heading 1 "Introduction", only the parts named in "frontMatter" (e.g.
+    Acknowledgements, Preface) are kept, as front matter numbered below 0; the title page,
+    copyright page and contents are skipped.
+  - "corrections" in the JSON fix typos (exact text, applied before headings are cased);
+    "notes" can insert a missing note and renumber note superscripts in a chapter.
   - Heading 1 "Introduction": introduction (0); the next line is its title.
     "CHAPTER N" line: chapter N; the next Heading 1 is its title.
     Heading 1 "Conclusion - <title>": the conclusion (last chapter + 1).
@@ -99,6 +102,8 @@ def spans_of(p, title_case=None):
     if spans:
         spans[0]["text"] = spans[0]["text"].lstrip()
         spans[-1]["text"] = spans[-1]["text"].rstrip()
+    for s in spans:
+        s["text"] = correct(s["text"])
     # merge neighbours with the same marks again (after whitespace tidy)
     out = []
     for s in spans:
@@ -149,7 +154,7 @@ def box_texts(p):
         if any(a.tag == "{%s}Fallback" % MC for a in tb.iterancestors()):
             continue
         lines = [re.sub(r"\s+", " ", "".join(t.text or "" for t in pp.iter(q("t")))).strip() for pp in tb.iter(q("p"))]
-        txt = " ".join(l for l in lines if l)
+        txt = correct(" ".join(l for l in lines if l))
         if txt:
             out.append(txt)
     return list(dict.fromkeys(out))
@@ -336,8 +341,19 @@ def is_caps_heading(text):
 
 URL = re.compile(r"https?://\S+")
 
+CORRECTIONS = []  # [find, replace] pairs from the book's JSON
+
+
+def correct(t):
+    for a, b in CORRECTIONS:
+        t = t.replace(a, b)
+    return t
+
 
 def convert(z, config):
+    CORRECTIONS[:] = config.get("corrections", [])
+    front = config.get("frontMatter", [])
+    notes_cfg = config.get("notes", {})
     doc = etree.fromstring(z.read("word/document.xml"))
     counter = Counter(load_numbering(z))
     body = doc.find("w:body", ns)
@@ -387,7 +403,7 @@ def convert(z, config):
                 continue
             if t.lower().startswith("conclusion"):
                 title = re.sub(r"^conclusion\s*[-–:]?\s*", "", t, flags=re.I) or "Conclusion"
-                new_part("conclusion", max(c["number"] for c in chapters) + 1, title)
+                new_part("conclusion", max(c["number"] for c in chapters) + 1, correct(title))
                 continue
             if m:
                 part = f"Pillar {m.group(1).upper()}: {title_case(m.group(2).strip().upper())}"
@@ -396,6 +412,10 @@ def convert(z, config):
                 ch["title"] = t
                 expect_title = False
                 continue
+        if text in front and props["center"] and max_size(p) >= 40 and (ch is None or ch["kind"] == "front"):
+            # front matter, shown before the introduction (numbered below 0)
+            new_part("front", front.index(text) - len(front), text)
+            continue
         m = re.fullmatch(r"CHAPTER\s+(\d+)", text)
         if m and not props["center"]:
             new_part("chapter", int(m.group(1)))
@@ -470,6 +490,10 @@ def convert(z, config):
             continue
         if in_notes:
             if re.fullmatch(r"Chapter\s+\d+", text):
+                for ins in notes_cfg.get("insert", []):
+                    if ins["beforeHeading"] == text:
+                        note_n += 1
+                        add({"type": "block", "style": "normal", "spans": [{"text": f"{note_n}. {ins['text']}", "marks": []}], "links": True})
                 add({"type": "block", "style": "h3", "spans": [{"text": text, "marks": []}]})
             else:
                 if props["num"]:
@@ -517,6 +541,13 @@ def convert(z, config):
 
         add({"type": "block", "style": "normal", "spans": spans})
 
+    for r in notes_cfg.get("renumber", []):
+        for c in chapters:
+            if c["kind"] == "chapter" and c["number"] == r["chapter"]:
+                for b in c["body"]:
+                    for sp in b.get("spans", []):
+                        if "sup" in sp["marks"] and sp["text"].isdigit() and int(sp["text"]) >= r["from"]:
+                            sp["text"] = str(int(sp["text"]) + r["by"])
     for c in chapters:
         fix_lists(c["body"])
         for b in c["body"]:
@@ -604,7 +635,7 @@ def to_portable_text(chapters, config, key):
     figures, tables = config.get("figures", {}), config.get("tables", {})
     used = set()
     for c in chapters:
-        slug = c["kind"] if c["kind"] != "chapter" else slugify(c["title"])
+        slug = slugify(c["title"]) if c["kind"] in ("chapter", "front") else c["kind"]
         blocks = []
         for i, b in enumerate(c["body"]):
             bk = key(c["number"], slug, i)

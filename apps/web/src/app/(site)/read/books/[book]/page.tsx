@@ -25,7 +25,8 @@ export default async function LibraryBookPage({ params }: Props) {
   // DKSE volumes are read under /read/volumes.
   if (book.volumeSlug) permanentRedirect(volumeHref({ slug: book.volumeSlug }));
   if (!book.chapters.length) notFound();
-  const first = book.chapters[0];
+  // Start at the introduction (or chapter 1), skipping any preface or acknowledgements, as ebooks do.
+  const first = book.chapters.find((c) => c.kind !== "front") ?? book.chapters[0];
   return (
     <Container className="py-14">
       <Link href="/read/volumes#other-books" className="text-sm">

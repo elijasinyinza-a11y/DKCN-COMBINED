@@ -1,38 +1,360 @@
 {
   "layout": "headings",
   "title": "Business Beyond the Strategic Plan",
+  "frontMatter": [
+    "Acknowledgements",
+    "Preface"
+  ],
+  "corrections": [
+    [
+      "TRASFORMATION",
+      "TRANSFORMATION"
+    ],
+    [
+      "RE-ENFORCEMENT",
+      "REINFORCEMENT"
+    ],
+    [
+      "re-enforcement stage",
+      "reinforcement stage"
+    ],
+    [
+      "Re-enforcement without",
+      "Reinforcement without"
+    ],
+    [
+      "DEFFICIENCY",
+      "DEFICIENCY"
+    ],
+    [
+      "NECCESITATING",
+      "NECESSITATING"
+    ],
+    [
+      "ESTABLSHING",
+      "ESTABLISHING"
+    ],
+    [
+      "EXTREMETIES",
+      "EXTREMITIES"
+    ],
+    [
+      "Build you knowledge",
+      "Build your knowledge"
+    ],
+    [
+      "YOU CHOSE TO CENTRALISE",
+      "YOU CHOOSE TO CENTRALISE"
+    ],
+    [
+      "format you chose to adopt",
+      "format you choose to adopt"
+    ],
+    [
+      "decision you chose to make",
+      "decision you choose to make"
+    ],
+    [
+      "serviced delivery",
+      "service delivery"
+    ],
+    [
+      "Innovation is scare",
+      "Innovation is scarce"
+    ],
+    [
+      "360° Degree feedback",
+      "360° feedback"
+    ],
+    [
+      "African corporate Leaders",
+      "African Corporate Leaders"
+    ],
+    [
+      "Steven Covey",
+      "Stephen Covey"
+    ],
+    [
+      "Simon &Schuster",
+      "Simon & Schuster"
+    ]
+  ],
+  "_correctionsNote": "Typos corrected with the owner's approval (11 Dec 2026). Applied in order, exact text, before headings are title-cased.",
+  "notes": {
+    "_note": "Owner approved 11 Dec 2026: chapter 10 quotes Covey's Seven Habits as note 32 but the notes had no chapter 10 entry for it; added, and chapter 12's notes 32-35 become 33-36.",
+    "insert": [
+      {
+        "beforeHeading": "Chapter 12",
+        "text": "Stephen R. Covey – The Seven Habits of Highly Effective People: Simon & Schuster 2004."
+      }
+    ],
+    "renumber": [
+      {
+        "chapter": 12,
+        "from": 32,
+        "by": 1
+      }
+    ]
+  },
   "figureDir": "/import/figures/business-beyond-the-strategic-plan",
   "figures": {
-    "fig-1": { "file": "fig-01.png", "alt": "Five circles joined in a ring – Leadership, Organizational Culture, Decision Making, Organizational Structure and People Management – around a central circle labelled Organizational Transformation." },
-    "fig-2": { "file": "fig-02.png", "alt": "Three overlapping circles labelled Freedom Oriented Leadership, Sustenance Oriented Leadership and Conquest Oriented Leadership." },
-    "fig-3": { "file": "fig-03.png", "alt": "Drawing of an archer drawing back his bow, aiming an arrow." },
-    "fig-4": { "file": "fig-04.png", "alt": "Three stepped arrows. Stage 1: Retraction (historical information/knowledge of the past). Stage 2: Repositioning (knowledge of the present). Stage 3: Projection (prediction of the future /vision from where we derive vision statements)." },
-    "fig-5": { "file": "fig-05.png", "alt": "A compass divided into four quadrants. N is marked Future and S is marked Past; W and E are both marked Present. The 4th and 3rd quadrants are at the top, the 1st and 2nd at the bottom, with arrows circling through them." },
-    "fig-6": { "file": "fig-06.png", "alt": "Four coloured quadrants around a centre labelled Present Knowledge (Trend/Results): 1st Quadrant – Past Successes; 2nd Quadrant – Past failures; 3rd Quadrant – Predicted future risks; 4th Quadrant – Predicted future opportunities." },
-    "table-2": { "file": "table-02.png", "alt": "A blank record sheet in three sections. Retraction: columns for Past Successes, Critical success factors, Past Failures and Critical Failure factors. Repositioning: Present Successes, Critical Success factors, Present Failures and Critical Failure factors. Projection: Predicted future Opportunities, Key Strategic Actions, Predicted future risks and Risk Management strategies." },
-    "fig-7": { "file": "fig-07.png", "alt": "Four boxes linked by arrows: Leadership Philosophy, Personal Growth Habits, Progress Assessment, Coaching and mentoring." },
-    "fig-8": { "file": "fig-08.png", "alt": "Four nested ovals. From the innermost: Transformation (Leadership Philosophy), Demonstration (Personal Growth Habits), Reinforcement (Progress Assessment) and Replication (Coaching & Mentoring)." },
-    "fig-9": { "file": "fig-09.png", "alt": "A compass with North, East, South and West in the inner circle. The outer ring is labelled Value at north, Capital at east, Customer at south and People at west." },
-    "fig-10": { "file": "fig-10.png", "alt": "Six boxes along an arrow, one for each level of decision making: Principle (value, customer, capital, people); Process (technology, infrastructure); People (organisational structure, people skills, behaviours and attitudes); Policy (investment, labour, statutory, regulatory, industrial relations, asset management); Procedures (standard operating procedures); Practices (organisational culture)." },
-    "fig-11": { "file": "fig-11.png", "alt": "Flow chart of six diamonds – Principle, Process, People, Policy, Procedures and Practices – with arrows connecting each level to the others." },
-    "fig-12": { "file": "fig-12.png", "alt": "Three circles in a row: Position, Production and Growth. Production overlaps both of the others; Position and Growth do not touch." },
-    "fig-13": { "file": "fig-13.png", "alt": "An arrow with six points along it, in order: Product/customer, Process, Functional Departments, Structure Layout, Skills/Job Descriptions, Positions/people." },
-    "fig-14": { "file": "fig-14.png", "alt": "Flow diagram. Principle links to Process. Process links to Automation and Computer Based Applications and to Optimised Organisational Structure (People), which leads to five results: Improved Efficiency, Improved product/service quality, Reduced production costs, Reduced labour costs and Improved staff retention." },
-    "fig-15": { "file": "fig-15.png", "alt": "A circle divided into four sectors – Policy Sector, Process Sector, Production Sector and Procedural Sector – with circular arrows at the centre." }
+    "fig-1": {
+      "file": "fig-01.png",
+      "alt": "Five circles joined in a ring – Leadership, Organizational Culture, Decision Making, Organizational Structure and People Management – around a central circle labelled Organizational Transformation."
+    },
+    "fig-2": {
+      "file": "fig-02.png",
+      "alt": "Three overlapping circles labelled Freedom Oriented Leadership, Sustenance Oriented Leadership and Conquest Oriented Leadership."
+    },
+    "fig-3": {
+      "file": "fig-03.png",
+      "alt": "Drawing of an archer drawing back his bow, aiming an arrow."
+    },
+    "fig-4": {
+      "file": "fig-04.png",
+      "alt": "Three stepped arrows. Stage 1: Retraction (historical information/knowledge of the past). Stage 2: Repositioning (knowledge of the present). Stage 3: Projection (prediction of the future /vision from where we derive vision statements)."
+    },
+    "fig-5": {
+      "file": "fig-05.png",
+      "alt": "A compass divided into four quadrants. N is marked Future and S is marked Past; W and E are both marked Present. The 4th and 3rd quadrants are at the top, the 1st and 2nd at the bottom, with arrows circling through them."
+    },
+    "fig-6": {
+      "file": "fig-06.png",
+      "alt": "Four coloured quadrants around a centre labelled Present Knowledge (Trend/Results): 1st Quadrant – Past Successes; 2nd Quadrant – Past failures; 3rd Quadrant – Predicted future risks; 4th Quadrant – Predicted future opportunities."
+    },
+    "table-2": {
+      "file": "table-02.png",
+      "alt": "A blank record sheet in three sections. Retraction: columns for Past Successes, Critical success factors, Past Failures and Critical Failure factors. Repositioning: Present Successes, Critical Success factors, Present Failures and Critical Failure factors. Projection: Predicted future Opportunities, Key Strategic Actions, Predicted future risks and Risk Management strategies."
+    },
+    "fig-7": {
+      "file": "fig-07.png",
+      "alt": "Four boxes linked by arrows: Leadership Philosophy, Personal Growth Habits, Progress Assessment, Coaching and mentoring."
+    },
+    "fig-8": {
+      "file": "fig-08.png",
+      "alt": "Four nested ovals. From the innermost: Transformation (Leadership Philosophy), Demonstration (Personal Growth Habits), Reinforcement (Progress Assessment) and Replication (Coaching & Mentoring)."
+    },
+    "fig-9": {
+      "file": "fig-09.png",
+      "alt": "A compass with North, East, South and West in the inner circle. The outer ring is labelled Value at north, Capital at east, Customer at south and People at west."
+    },
+    "fig-10": {
+      "file": "fig-10.png",
+      "alt": "Six boxes along an arrow, one for each level of decision making: Principle (value, customer, capital, people); Process (technology, infrastructure); People (organisational structure, people skills, behaviours and attitudes); Policy (investment, labour, statutory, regulatory, industrial relations, asset management); Procedures (standard operating procedures); Practices (organisational culture)."
+    },
+    "fig-11": {
+      "file": "fig-11.png",
+      "alt": "Flow chart of six diamonds – Principle, Process, People, Policy, Procedures and Practices – with arrows connecting each level to the others."
+    },
+    "fig-12": {
+      "file": "fig-12.png",
+      "alt": "Three circles in a row: Position, Production and Growth. Production overlaps both of the others; Position and Growth do not touch."
+    },
+    "fig-13": {
+      "file": "fig-13.png",
+      "alt": "An arrow with six points along it, in order: Product/customer, Process, Functional Departments, Structure Layout, Skills/Job Descriptions, Positions/people."
+    },
+    "fig-14": {
+      "file": "fig-14.png",
+      "alt": "Flow diagram. Principle links to Process. Process links to Automation and Computer Based Applications and to Optimised Organisational Structure (People), which leads to five results: Improved Efficiency, Improved product/service quality, Reduced production costs, Reduced labour costs and Improved staff retention."
+    },
+    "fig-15": {
+      "file": "fig-15.png",
+      "alt": "A circle divided into four sectors – Policy Sector, Process Sector, Production Sector and Procedural Sector – with circular arrows at the centre."
+    }
   },
   "tables": {
     "table-4": {
       "_note": "Transcribed from the picture of the table in the manuscript (image10.png), so it reads as a real table online.",
       "rows": [
-        [{ "text": "Decision Level", "header": true }, { "text": "Deficiency", "header": true }, { "text": "Probable cause", "header": true }, { "text": "Effects", "header": true }, { "text": "Corrective Action", "header": true }, { "text": "Timeframe", "header": true }],
-        [{ "text": "Principle", "header": true, "rowSpan": 2 }, { "text": "Lack of investment Financing" }, { "text": "Unsuccessful solicitations" }, { "text": "Dilapidated infrastructure/high failure rates/poor service delivery" }, { "text": "Alternative financing options" }, { "text": "immediate" }],
-        [{ "text": "Shrinking customer base" }, { "text": "Increased competition/ lack of innovation/inefficiencies in service delivery" }, { "text": "No business growth, Drop in revenue" }, { "text": "Improve service delivery, infrastructure Expansion" }, { "text": "3 years" }],
-        [{ "text": "Process", "header": true }, { "text": "Poor water Quality" }, { "text": "Source contamination, ineffective treating process, corroded pipes." }, { "text": "Product rejection, lawsuits, public health problems" }, { "text": "Infrastructure improvement, process audit and correction" }, { "text": "2 years" }],
-        [{ "text": "People", "header": true }, { "text": "Indiscipline" }, { "text": "Poor leadership, poor people management" }, { "text": "Loss of man-hours, low productivity" }, { "text": "Leadership & management training" }, { "text": "immediate" }],
-        [{ "text": "Policy", "header": true, "rowSpan": 2 }, { "text": "Low revenue collection" }, { "text": "Government interference (during political campaigns)" }, { "text": "Poor cash flow, increased debt" }, { "text": "Review governance policy" }, { "text": "immediate" }],
-        [{ "text": "Increased energy cost" }, { "text": "Tariff too high" }, { "text": "Increased debt position" }, { "text": "Review policy, engage stakeholders" }, { "text": "immediate" }],
-        [{ "text": "Procedures", "header": true }, { "text": "Overflowing storage tanks" }, { "text": "Manual operations" }, { "text": "Increased water loss, low supply hours" }, { "text": "Automate process, review standard operating procedure" }, { "text": "immediate" }],
-        [{ "text": "Practices", "header": true }, { "text": "Idling on duty" }, { "text": "Poor leadership and people management" }, { "text": "Lost man-hours, low productivity" }, { "text": "Disciplinary action, leadership training" }, { "text": "immediate" }]
+        [
+          {
+            "text": "Decision Level",
+            "header": true
+          },
+          {
+            "text": "Deficiency",
+            "header": true
+          },
+          {
+            "text": "Probable cause",
+            "header": true
+          },
+          {
+            "text": "Effects",
+            "header": true
+          },
+          {
+            "text": "Corrective Action",
+            "header": true
+          },
+          {
+            "text": "Timeframe",
+            "header": true
+          }
+        ],
+        [
+          {
+            "text": "Principle",
+            "header": true,
+            "rowSpan": 2
+          },
+          {
+            "text": "Lack of investment Financing"
+          },
+          {
+            "text": "Unsuccessful solicitations"
+          },
+          {
+            "text": "Dilapidated infrastructure/high failure rates/poor service delivery"
+          },
+          {
+            "text": "Alternative financing options"
+          },
+          {
+            "text": "immediate"
+          }
+        ],
+        [
+          {
+            "text": "Shrinking customer base"
+          },
+          {
+            "text": "Increased competition/ lack of innovation/inefficiencies in service delivery"
+          },
+          {
+            "text": "No business growth, Drop in revenue"
+          },
+          {
+            "text": "Improve service delivery, infrastructure Expansion"
+          },
+          {
+            "text": "3 years"
+          }
+        ],
+        [
+          {
+            "text": "Process",
+            "header": true
+          },
+          {
+            "text": "Poor water Quality"
+          },
+          {
+            "text": "Source contamination, ineffective treating process, corroded pipes."
+          },
+          {
+            "text": "Product rejection, lawsuits, public health problems"
+          },
+          {
+            "text": "Infrastructure improvement, process audit and correction"
+          },
+          {
+            "text": "2 years"
+          }
+        ],
+        [
+          {
+            "text": "People",
+            "header": true
+          },
+          {
+            "text": "Indiscipline"
+          },
+          {
+            "text": "Poor leadership, poor people management"
+          },
+          {
+            "text": "Loss of man-hours, low productivity"
+          },
+          {
+            "text": "Leadership & management training"
+          },
+          {
+            "text": "immediate"
+          }
+        ],
+        [
+          {
+            "text": "Policy",
+            "header": true,
+            "rowSpan": 2
+          },
+          {
+            "text": "Low revenue collection"
+          },
+          {
+            "text": "Government interference (during political campaigns)"
+          },
+          {
+            "text": "Poor cash flow, increased debt"
+          },
+          {
+            "text": "Review governance policy"
+          },
+          {
+            "text": "immediate"
+          }
+        ],
+        [
+          {
+            "text": "Increased energy cost"
+          },
+          {
+            "text": "Tariff too high"
+          },
+          {
+            "text": "Increased debt position"
+          },
+          {
+            "text": "Review policy, engage stakeholders"
+          },
+          {
+            "text": "immediate"
+          }
+        ],
+        [
+          {
+            "text": "Procedures",
+            "header": true
+          },
+          {
+            "text": "Overflowing storage tanks"
+          },
+          {
+            "text": "Manual operations"
+          },
+          {
+            "text": "Increased water loss, low supply hours"
+          },
+          {
+            "text": "Automate process, review standard operating procedure"
+          },
+          {
+            "text": "immediate"
+          }
+        ],
+        [
+          {
+            "text": "Practices",
+            "header": true
+          },
+          {
+            "text": "Idling on duty"
+          },
+          {
+            "text": "Poor leadership and people management"
+          },
+          {
+            "text": "Lost man-hours, low productivity"
+          },
+          {
+            "text": "Disciplinary action, leadership training"
+          },
+          {
+            "text": "immediate"
+          }
+        ]
       ]
     }
   }

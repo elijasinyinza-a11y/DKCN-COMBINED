@@ -20,8 +20,9 @@ export const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number
 export type VolumeRef = { _id: string; number: number; title: string; slug: string };
 
 
-/** "Chapter 3", "Introduction" or "Conclusion". */
-export function chapterLabel(c: { number: number; kind?: ChapterKind | null }): string {
+/** "Chapter 3", "Introduction" or "Conclusion"; front matter by its title ("Preface"). */
+export function chapterLabel(c: { number: number; kind?: ChapterKind | null; title?: string }): string {
+  if (c.kind === "front") return c.title ?? "Preface";
   if (c.kind === "introduction") return "Introduction";
   if (c.kind === "conclusion") return "Conclusion";
   return `Chapter ${c.number}`;

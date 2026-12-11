@@ -37,24 +37,30 @@ export const chapterPartFields = (container: "volume" | "book") => [
         { title: "Chapter", value: "chapter" },
         { title: "Introduction", value: "introduction" },
         { title: "Conclusion", value: "conclusion" },
+        { title: "Before the introduction (preface, acknowledgements)", value: "front" },
       ],
       layout: "radio",
       direction: "horizontal",
     },
     initialValue: "chapter",
-    description: "Introductions and conclusions are shown by name instead of a chapter number.",
+    description: "Introductions and conclusions are shown by name instead of a chapter number; a preface or acknowledgements by their own title.",
   }),
   defineField({
     name: "number",
     title: container === "volume" ? "Order in the volume" : "Order in the book",
     type: "number",
-    description: `Chapters use their chapter number. The introduction is 0; the conclusion comes after the last chapter (e.g. 9 after 8 chapters).`,
+    description: `Chapters use their chapter number. The introduction is 0; the conclusion comes after the last chapter (e.g. 9 after 8 chapters). A preface or acknowledgements come before the introduction: -1, -2…`,
     validation: (r) =>
       r
         .required()
         .integer()
-        .min(0)
-        .custom((n, ctx) => (n === 0 && (ctx.document?.kind ?? "chapter") !== "introduction" ? "Only the introduction can be 0." : true)),
+        .custom((n, ctx) => {
+          const kind = ctx.document?.kind ?? "chapter";
+          if (typeof n !== "number") return true;
+          if (kind === "front") return n < 0 ? true : "Parts before the introduction are numbered below 0 (-1, -2…).";
+          if (n < 0) return "Only parts before the introduction are numbered below 0.";
+          return n === 0 && kind !== "introduction" ? "Only the introduction can be 0." : true;
+        }),
   }),
   defineField({ name: "title", type: "string", validation: (r) => r.required() }),
   defineField({
@@ -92,7 +98,7 @@ export const chapterPartFields = (container: "volume" | "book") => [
 
 /** "Introduction: …", "Conclusion: …" or "3. …" in Studio lists. */
 export const chapterPreviewTitle = (number?: number, kind?: string, title?: string) =>
-  kind === "introduction" ? `Introduction: ${title ?? ""}` : kind === "conclusion" ? `Conclusion: ${title ?? ""}` : `${number ?? "?"}. ${title ?? ""}`;
+  kind === "front" ? title ?? "" : kind === "introduction" ? `Introduction: ${title ?? ""}` : kind === "conclusion" ? `Conclusion: ${title ?? ""}` : `${number ?? "?"}. ${title ?? ""}`;
 
 /** A chapter inside a volume. */
 export const dkseChapter = defineType({

@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function VolumePage({ params }: Props) {
   const volume = await getVolume((await params).volume);
   if (!volume) notFound();
-  const first = volume.chapters[0];
+  // Start at the introduction (or chapter 1), skipping any preface or acknowledgements, as ebooks do.
+  const first = volume.chapters.find((c) => c.kind !== "front") ?? volume.chapters[0];
   return (
     <Container className="py-14">
       <Link href="/read/volumes" className="text-sm">

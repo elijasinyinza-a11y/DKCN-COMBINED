@@ -25,7 +25,7 @@ export type ImportTable = {
 /** A chapter converted from a proofread Word manuscript (scripts/manuscripts/convert_docx.py). */
 export type ImportChapter = {
   number: number;
-  kind: "chapter" | "introduction" | "conclusion";
+  kind: "chapter" | "introduction" | "conclusion" | "front";
   title: string;
   slug: string;
   /** Named section of the book the chapter belongs to, e.g. "Pillar I: Leadership". */

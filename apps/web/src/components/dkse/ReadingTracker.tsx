@@ -28,7 +28,7 @@ export function ReadingTracker({ volume, chapter }: Props) {
       chapter_slug: chapter.slug,
       // Introductions and conclusions have no chapter number: save their name with the title.
       chapter_number: isNumbered ? chapter.number : null,
-      chapter_title: isNumbered ? chapter.title : `${chapterLabel(chapter)}: ${chapter.title}`,
+      chapter_title: isNumbered || chapter.kind === "front" ? chapter.title : `${chapterLabel(chapter)}: ${chapter.title}`,
       updated_at: now,
     });
     void supabase

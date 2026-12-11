@@ -124,7 +124,7 @@ export function ChaptersImport() {
                       {b.title}
                     </Text>
                     <Text muted size={1}>
-                      {b.chapters.length} parts ({b.chapters.map((c) => (c.kind === "chapter" ? c.number : c.kind === "introduction" ? "Intro" : "Conclusion")).join(", ")})
+                      {b.chapters.length} parts ({b.chapters.map((c) => (c.kind === "chapter" ? c.number : c.kind === "introduction" ? "Intro" : c.kind === "front" ? c.title : "Conclusion")).join(", ")})
                       {s?.note ? ` — ${s.note}` : ""}
                     </Text>
                   </Stack>

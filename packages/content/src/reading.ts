@@ -4,8 +4,12 @@
  * modules depends on the other at load time.
  */
 
-/** Introductions and conclusions are shown by name; chapters by number. */
-export type ChapterKind = "chapter" | "introduction" | "conclusion";
+/**
+ * Introductions and conclusions are shown by name; chapters by number. "front" is
+ * front matter before the introduction (preface, acknowledgements), numbered below 0
+ * and shown by its own title. Like the introduction, it is always free.
+ */
+export type ChapterKind = "chapter" | "introduction" | "conclusion" | "front";
 
 export const volumeHref = (v: { slug: string }) => `/read/volumes/${v.slug}`;
 

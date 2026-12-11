@@ -53,7 +53,7 @@ export function ChapterReader({
           <Link href={back.href} className="text-sm">
             ← {back.label}
           </Link>
-          <Eyebrow>{c.part ? `${c.part} · ${chapterLabel(c)}` : chapterLabel(c)}</Eyebrow>
+          {c.kind !== "front" && <Eyebrow>{c.part ? `${c.part} · ${chapterLabel(c)}` : chapterLabel(c)}</Eyebrow>}
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{c.title}</h1>
           {c.scripture && <p className="font-semibold text-gold-deep">{c.scripture}</p>}
         </Container>
@@ -66,7 +66,7 @@ export function ChapterReader({
             priceFrom={priceFrom}
             bookSlug={bookSlug}
             freeBook={otherFreeBook}
-            freeParts={(c.freeParts ?? []).map((p) => ({ ...p, href: chapterHref(p.slug) }))}
+            freeParts={(c.freeParts ?? []).filter((p) => p.kind !== "front").map((p) => ({ ...p, href: chapterHref(p.slug) }))}
           />
         ) : c.body?.length ? (
           <RichText value={c.body} />
@@ -74,14 +74,14 @@ export function ChapterReader({
           <EmptyState>This chapter&apos;s text hasn&apos;t been added yet.</EmptyState>
         )}
         {!c.locked && nextIsLocked && (
-          <SubscribePanel title={(c.freeParts ?? []).length > 1 ? "You've read the free chapters" : "You've read the free chapter"} priceFrom={priceFrom} bookSlug={bookSlug} freeBook={otherFreeBook}>
+          <SubscribePanel title={(c.freeParts ?? []).filter((p) => p.kind !== "front").length > 1 ? "You've read the free chapters" : "You've read the free chapter"} priceFrom={priceFrom} bookSlug={bookSlug} freeBook={otherFreeBook}>
             <p>Subscribe to read the rest of {restOf}.</p>
           </SubscribePanel>
         )}
         <nav aria-label="Chapters" className="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
           {c.prev ? (
             <Link href={chapterHref(c.prev.slug)} className="flex flex-col gap-1 rounded-xl border border-line bg-white p-5 text-text hover:border-gold-soft hover:text-text">
-              <span className="text-xs text-subtle">← {chapterLabel(c.prev)}</span>
+              <span className="text-xs text-subtle">← {c.prev.kind === "front" ? "Previous" : chapterLabel(c.prev)}</span>
               <span className="font-display text-xl font-bold">{c.prev.title}</span>
             </Link>
           ) : (
@@ -89,7 +89,7 @@ export function ChapterReader({
           )}
           {c.next ? (
             <Link href={chapterHref(c.next.slug)} className="flex flex-col items-end gap-1 rounded-xl border border-line bg-white p-5 text-right text-text hover:border-gold-soft hover:text-text">
-              <span className="text-xs text-subtle">{chapterLabel(c.next)} →</span>
+              <span className="text-xs text-subtle">{c.next.kind === "front" ? "Next" : chapterLabel(c.next)} →</span>
               <span className="font-display text-xl font-bold">{c.next.title}</span>
             </Link>
           ) : (

@@ -5,6 +5,466 @@ export const book = "business-beyond-the-strategic-plan";
 
 export const chapters: ImportChapter[] = [
  {
+  "number": -2,
+  "kind": "front",
+  "title": "Acknowledgements",
+  "slug": "acknowledgements",
+  "body": [
+   {
+    "_type": "block",
+    "_key": "747713e6545d",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "189c6567cf70",
+      "text": "It has taken me over 13 years to prepare for this book and 6 years to write it. Much of what it contains is a product of interaction with people at different levels in the workplace as well as observation of managers’ and employees’ behaviours in diverse circumstances.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "0398ecec6b94",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "99956f96c916",
+      "text": "There were moments when I thought I was not going to finish this work but I got much encouragement from people who believed in what I was doing and pushed me towards the finish line.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "0fb500024721",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "a505184347d5",
+      "text": "Among these are my dearest friends ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "07ae2ebcd34f",
+      "text": "Arthur Chisanga",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "b567692702a7",
+      "text": " and ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "33a18b2357c3",
+      "text": "Chungu Mwila,",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "3173126adcff",
+      "text": " who often surrendered their weekends to support the gradual development of this book and provide positive feedback to fuel my passion.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "3f4e8ef98c12",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "dc8e2f6a14fe",
+      "text": "I also want to appreciate my wife ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "c5a27fa73d90",
+      "text": "Patricia",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "12bd2e8fa558",
+      "text": " and my children ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "a027a6eb0005",
+      "text": "Salifyanji,",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "409f642f71aa",
+      "text": " ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "866c93f85806",
+      "text": "Taonga ",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "394e4b6f131f",
+      "text": "and ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "c42840aa1264",
+      "text": "Bezalel",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "935486ec2ee0",
+      "text": " for the unwavering support and patience in this journey so far.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "3f1d2371ebb3",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "35ad32269b3c",
+      "text": "My friend and brother ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "1631c400eae5",
+      "text": "Cornelius Musonda",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "56855bdf441c",
+      "text": ", your unique listening skills constantly reach out for unsearchable wisdom from the depth of my innermost self. You are a great inspiration to me.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "1a8655f9af21",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "7e4a761f1b9a",
+      "text": "To all my readers in Africa and beyond, may this book be a transformative tool to help you transition to your next level of performance in your work.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "ec5080b7a445",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "40c0cf37322a",
+      "text": "To every executive leader in the corporate world, there is business beyond the strategic plan and discovery of this “business” is what will place a mark of distinction on you and separate you from average performers.",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "number": -1,
+  "kind": "front",
+  "title": "Preface",
+  "slug": "preface",
+  "body": [
+   {
+    "_type": "block",
+    "_key": "f17b649d963e",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "3c68ca0fdd6d",
+      "text": "In the year 2020 into 2021, I was privileged to be part of an ad hoc committee of managers assigned to assess the performance of the 2018 to 2020 strategic plan for a certain company and develop a new plan to guide the business through the next three years.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "02a0105a0e19",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "c88aa6fdb341",
+      "text": "During one of the sittings, we decided to do a diagnostic assessment of why most of the corporate Key Performance Indicators (KPIs) could not be attained in the period under review.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "dc372addaed6",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "dd456d405358",
+      "text": "We identified and listed a number of probable factors which could have led to failure of this strategic plan and top on the list was leadership inadequacies at top and middle management levels.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "63140a82fca9",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "8d17bee2eeff",
+      "text": "It was observed that the organisation lacked the necessary leadership skills to drive performance and actualize the desired change.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "5d6259b74012",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "5b364a4f24bf",
+      "text": "As a way forward, the committee resolved to include leadership development as one of the strategic objectives for the next plan. In view of this, a general concern was raised – based on past experiences - that there could be resistance by some leaders to adopt the proposed leadership development program either at inception or later on during implementation.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "ce16e2513817",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "dd8199a64f5f",
+      "text": "“What if the leaders refuse to be part of the leadership transformation?” What if they refuse to change?” ",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "c47800e5c8a3",
+      "text": "One colleague asserted.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "203cefe44184",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "4363e4294e24",
+      "text": "Our collective reaction to this concern was ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "b83d8fde53d4",
+      "text": "“if directors and managers are not ready to take the leading role and be part of the desired change, then we are better off forgetting the strategic plan and go do something else.”",
+      "marks": [
+       "em"
+      ]
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "69d87582b585",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "4c3084144b1f",
+      "text": "Deriving wisdom from the above scenario, we need to understand that in as much as each member of the general workforce has got a role to play in ensuring the strategic business plan succeeds, the weight of this responsibility lies with the people at the top.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "384a0bdb515e",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "587f9cb26162",
+      "text": "If you are a business leader and have not embraced and made this truth a part of your core leadership values, I can guarantee that your leadership journey is headed for the rocks.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "67420e62f579",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "984193de0274",
+      "text": "As a leader in any discipline, you are responsible for whatever happens to that organisation before, during and after the development and implementation of strategy. The buck really stops with you.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "0697b3a512e7",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "e9976b19a393",
+      "text": "I personally call this ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "d7076543a57a",
+      "text": "“The burden of Leadership.” ",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "28658747cb8f",
+      "text": "It is an attribute of leadership which qualifies you for reward when the organisation succeeds and for reprimand when it fails.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "560d827118f5",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "22f9510d29d7",
+      "text": "You have no capacity to delegate and let alone ignore this aspect of leadership for as long as you accept to remain in that seat of authority. You can therefore chose to stay in your comfort zone and bear the natural consequences of failing to lead or take the growth path and steer that organisation you oversee to greater heights.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "f5c821391336",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "75cb82964118",
+      "text": "Here is the good news:",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "13b946715414",
+      "text": " the latter is what this book is all about.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "efa923549d43",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "c3ff39dcacc0",
+      "text": "Its content is designed to trigger growth and prepare you for greater and more rewarding challenges in your career path as a business leader in an organisation.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "eae3a8b6e0a4",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "c4f078877739",
+      "text": "I recommend this book for directors, managers and students of management and leadership in the workplace as well as in business colleges and universities",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ },
+ {
   "number": 0,
   "kind": "introduction",
   "title": "Moment of Awakening",
@@ -2316,7 +2776,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "832b0a32fadb",
-      "text": "(ii) Build you knowledge bank",
+      "text": "(ii) Build your knowledge bank",
       "marks": []
      }
     ]
@@ -13760,7 +14220,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e1201822da9e",
-      "text": "Exhibits of Leadership Defficiency in Leading Strategy",
+      "text": "Exhibits of Leadership Deficiency in Leading Strategy",
       "marks": []
      }
     ]
@@ -17029,7 +17489,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e5ef477e6a9c",
-      "text": "1. Trasformation",
+      "text": "1. Transformation",
       "marks": []
      }
     ]
@@ -17169,7 +17629,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "75dc30a0c595",
-      "text": "3. Re-Enforcement",
+      "text": "3. Reinforcement",
       "marks": []
      }
     ]
@@ -17183,7 +17643,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "650fb274243f",
-      "text": "The third stage of the GOLD® framework is the re-enforcement stage. At this level, leadership development is measured using appropriate leadership assessment tools, after which deficiencies are dealt with accordingly.",
+      "text": "The third stage of the GOLD® framework is the reinforcement stage. At this level, leadership development is measured using appropriate leadership assessment tools, after which deficiencies are dealt with accordingly.",
       "marks": []
      }
     ]
@@ -17874,7 +18334,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "59e4b28a2190",
-      "text": "(iii) Re-enforcement without measurement",
+      "text": "(iii) Reinforcement without measurement",
       "marks": []
      }
     ]
@@ -23908,7 +24368,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "634cf62d7657",
-      "text": "The Extremeties of Organisational Culture",
+      "text": "The Extremities of Organisational Culture",
       "marks": []
      }
     ]
@@ -25084,7 +25544,7 @@ export const chapters: ImportChapter[] = [
        {
         "_type": "tableCell",
         "_key": "3d49fc8a5300",
-        "text": "Employees are more concerned with who is supposed to do what.\nThe blame game is common. No one wants to take responsibility.\nInnovation is scare.\nWork rarely gets done except under very strict supervision.\nEmployees only do enough to keep their job.\nThe disciplinary code is the most useful management tool.",
+        "text": "Employees are more concerned with who is supposed to do what.\nThe blame game is common. No one wants to take responsibility.\nInnovation is scarce.\nWork rarely gets done except under very strict supervision.\nEmployees only do enough to keep their job.\nThe disciplinary code is the most useful management tool.",
         "bullets": true
        }
       ]
@@ -26443,7 +26903,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "28a02c847f8e",
-      "text": "Establshing Cultural Change",
+      "text": "Establishing Cultural Change",
       "marks": []
      }
     ]
@@ -28360,7 +28820,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "824e0a29b29c",
-      "text": "Factors Neccesitating Restructuring",
+      "text": "Factors Necessitating Restructuring",
       "marks": []
      }
     ]
@@ -28556,7 +29016,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "52b2303c37a5",
-      "text": "(v) Improved serviced delivery",
+      "text": "(v) Improved service delivery",
       "marks": []
      }
     ]
@@ -29416,7 +29876,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "655e1989ff2e",
-      "text": "When You Chose to Centralise",
+      "text": "When You Choose to Centralise",
       "marks": []
      }
     ]
@@ -29885,7 +30345,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "4c4a05955bfc",
-      "text": " relationship always comes first. What this means is that regardless of the format you chose to adopt; whether it is the ",
+      "text": " relationship always comes first. What this means is that regardless of the format you choose to adopt; whether it is the ",
       "marks": []
      },
      {
@@ -30536,7 +30996,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "b5d1e0b2f38e",
-      "text": "In the words of Warren Bennis and Peter Drucker, as quoted by Steven Covey in his book “The Seven Habits of Highly Effective People”, “Management is doing things right; leadership is doing the right things,” Management is climbing the ladder of success; leadership determines whether the ladder is leaning against the right wall. ",
+      "text": "In the words of Warren Bennis and Peter Drucker, as quoted by Stephen Covey in his book “The Seven Habits of Highly Effective People”, “Management is doing things right; leadership is doing the right things,” Management is climbing the ladder of success; leadership determines whether the ladder is leaning against the right wall. ",
       "marks": []
      },
      {
@@ -30964,7 +31424,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "778142bee8a3",
-      "text": "Whichever decision you chose to make at this point however, ensure the people managing the process have the required competencies. If the in-house approach is the most preferred, you might need to build capacity through training.",
+      "text": "Whichever decision you choose to make at this point however, ensure the people managing the process have the required competencies. If the in-house approach is the most preferred, you might need to build capacity through training.",
       "marks": []
      }
     ]
@@ -33567,7 +34027,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "37fc87981401",
-      "text": "32",
+      "text": "33",
       "marks": [
        "sup"
       ]
@@ -34035,7 +34495,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d515bf21897a",
-      "text": "33",
+      "text": "34",
       "marks": [
        "sup"
       ]
@@ -34762,7 +35222,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "2abda5c93990",
-      "text": "34",
+      "text": "35",
       "marks": [
        "sup"
       ]
@@ -34834,7 +35294,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "eae5c94eb951",
-      "text": "(i) The 360° Degree feedback tool",
+      "text": "(i) The 360° feedback tool",
       "marks": []
      }
     ]
@@ -34994,7 +35454,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c62084d740db",
-      "text": "35",
+      "text": "36",
       "marks": [
        "sup"
       ]
@@ -37095,7 +37555,7 @@ export const chapters: ImportChapter[] = [
  {
   "number": 13,
   "kind": "conclusion",
-  "title": "A Word to African corporate Leaders",
+  "title": "A Word to African Corporate Leaders",
   "slug": "conclusion",
   "body": [
    {
@@ -37713,7 +38173,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "6c0f2aa03352",
-      "text": "9. Stephen R. Covey – The Seven Habits of Highly Effective People: Simon &Schuster 2004.",
+      "text": "9. Stephen R. Covey – The Seven Habits of Highly Effective People: Simon & Schuster 2004.",
       "marks": []
      }
     ]
@@ -38441,13 +38901,13 @@ export const chapters: ImportChapter[] = [
    {
     "_type": "block",
     "_key": "a02d6bf20474",
-    "style": "h3",
+    "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "c348f1e5572d",
-      "text": "Chapter 12",
+      "text": "32. Stephen R. Covey – The Seven Habits of Highly Effective People: Simon & Schuster 2004.",
       "marks": []
      }
     ]
@@ -38455,13 +38915,13 @@ export const chapters: ImportChapter[] = [
    {
     "_type": "block",
     "_key": "6a99bccf472c",
-    "style": "normal",
+    "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "28859fbb9c4d",
-      "text": "32. Peter F. Drucker – The Practice of Management. Harper & Row Publishers, 1986.",
+      "text": "Chapter 12",
       "marks": []
      }
     ]
@@ -38470,32 +38930,12 @@ export const chapters: ImportChapter[] = [
     "_type": "block",
     "_key": "5fa38a2c1849",
     "style": "normal",
-    "markDefs": [
-     {
-      "_type": "link",
-      "_key": "967f283be85b",
-      "href": "https://academic.oup.com/jpart/article/13/3/239/920482?login=true"
-     }
-    ],
+    "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "ff64af513c43",
-      "text": "33. Michael P. Bobic & William Eric Davis, “A Kind Word for Theory X: Or Why So Many New-fangled Management Techniques Quickly Fail”, Journal of Public Administration, Research and Theory; ",
-      "marks": []
-     },
-     {
-      "_type": "span",
-      "_key": "b59aedf06123",
-      "text": "https://academic.oup.com/jpart/article/13/3/239/920482?login=true",
-      "marks": [
-       "967f283be85b"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "8284cd433cf7",
-      "text": " (Accessed May 30, 2022)",
+      "text": "33. Peter F. Drucker – The Practice of Management. Harper & Row Publishers, 1986.",
       "marks": []
      }
     ]
@@ -38504,12 +38944,32 @@ export const chapters: ImportChapter[] = [
     "_type": "block",
     "_key": "922beb01ed22",
     "style": "normal",
-    "markDefs": [],
+    "markDefs": [
+     {
+      "_type": "link",
+      "_key": "2296d701eb9b",
+      "href": "https://academic.oup.com/jpart/article/13/3/239/920482?login=true"
+     }
+    ],
     "children": [
      {
       "_type": "span",
       "_key": "50ad245379cd",
-      "text": "34. Michael Armstrong & Angela Baron – Performance Management – A Strategic and Integrated Approach to Achieve Success. Jaico Publishing House 2012.",
+      "text": "34. Michael P. Bobic & William Eric Davis, “A Kind Word for Theory X: Or Why So Many New-fangled Management Techniques Quickly Fail”, Journal of Public Administration, Research and Theory; ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "f03bf315971f",
+      "text": "https://academic.oup.com/jpart/article/13/3/239/920482?login=true",
+      "marks": [
+       "2296d701eb9b"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "0e1320e73072",
+      "text": " (Accessed May 30, 2022)",
       "marks": []
      }
     ]
@@ -38518,31 +38978,45 @@ export const chapters: ImportChapter[] = [
     "_type": "block",
     "_key": "52d00f3f44c8",
     "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "ed3540c52bf2",
+      "text": "35. Michael Armstrong & Angela Baron – Performance Management – A Strategic and Integrated Approach to Achieve Success. Jaico Publishing House 2012.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "a84d2dbd5220",
+    "style": "normal",
     "markDefs": [
      {
       "_type": "link",
-      "_key": "2289cc832baf",
+      "_key": "c68901533952",
       "href": "https://hbr.org/1992/01/the-balanced-scorecard-measures-that-drive-performance-2"
      }
     ],
     "children": [
      {
       "_type": "span",
-      "_key": "ed3540c52bf2",
-      "text": "35. Robert S. Kaplan and David P. Norton - The Balanced Scorecard—Measures that Drive Performance. Harvard Business Review, ",
+      "_key": "08f09ac81b46",
+      "text": "36. Robert S. Kaplan and David P. Norton - The Balanced Scorecard—Measures that Drive Performance. Harvard Business Review, ",
       "marks": []
      },
      {
       "_type": "span",
-      "_key": "aedda7c9c247",
+      "_key": "ab29fe0d295f",
       "text": "https://hbr.org/1992/01/the-balanced-scorecard-measures-that-drive-performance-2",
       "marks": [
-       "2289cc832baf"
+       "c68901533952"
       ]
      },
      {
       "_type": "span",
-      "_key": "2802e92dabf0",
+      "_key": "68fa71688d65",
       "text": " (Accessed February 2022)",
       "marks": []
      }
