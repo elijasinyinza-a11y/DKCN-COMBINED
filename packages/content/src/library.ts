@@ -77,9 +77,9 @@ export type LibraryBook = LibraryBookRef & {
   volumeSlug?: string | null;
 };
 
-export type BookChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; scripture?: string; summary?: string };
+export type BookChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null; scripture?: string; summary?: string };
 
-type ChapterLink = { number: number; kind?: ChapterKind; title: string; slug: string };
+type ChapterLink = { number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null };
 
 export type BookChapter = BookChapterSummary & {
   /** True when this chapter is beyond the free preview. Its body is never fetched. */
@@ -94,7 +94,7 @@ export type BookChapter = BookChapterSummary & {
 };
 
 const bookRef = `_id, title, "slug": slug.current`;
-const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current`;
+const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current, part`;
 const chapterOpen = `(coalesce(book->featured, false) || ${previewRule(`*[_type == "bookChapter" && book._ref == ^.book._ref]`)})`;
 const notDkse = `count(*[_type == "dkseVolume" && book._ref == ^._id]) == 0`;
 const libraryBookFields = `${bookRef}, subtitle, author, edition, cover, description, buyUrl, priceZmw,

@@ -8,7 +8,7 @@ import type { ChapterSource } from "@/lib/reading/actions";
 import { LockedChapter } from "./LockedChapter";
 import { SubscribePanel } from "./SubscribePanel";
 
-type Link_ = { number: number; kind?: ChapterKind; title: string; slug: string };
+type Link_ = { number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null };
 
 /**
  * One chapter in the online reader, for a DKSE volume or another book in the
@@ -53,7 +53,7 @@ export function ChapterReader({
           <Link href={back.href} className="text-sm">
             ← {back.label}
           </Link>
-          <Eyebrow>{chapterLabel(c)}</Eyebrow>
+          <Eyebrow>{c.part ? `${c.part} · ${chapterLabel(c)}` : chapterLabel(c)}</Eyebrow>
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{c.title}</h1>
           {c.scripture && <p className="font-semibold text-gold-deep">{c.scripture}</p>}
         </Container>

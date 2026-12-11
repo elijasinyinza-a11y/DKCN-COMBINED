@@ -27,7 +27,7 @@ export function chapterLabel(c: { number: number; kind?: ChapterKind | null }): 
   return `Chapter ${c.number}`;
 }
 
-type ChapterLink = { number: number; kind?: ChapterKind; title: string; slug: string };
+type ChapterLink = { number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null };
 
 export type DailyKey = {
   _id: string;
@@ -56,7 +56,7 @@ export type DkseVolume = VolumeRef & {
   freeInFull?: boolean;
 };
 
-export type DkseChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; scripture?: string; summary?: string };
+export type DkseChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null; scripture?: string; summary?: string };
 
 export type DkseChapter = DkseChapterSummary & {
   /** True when this chapter is beyond the free preview. Its body is never fetched. */
@@ -121,7 +121,7 @@ const volumeSiblings = `*[_type == "dkseChapter" && volume._ref == ^.volume._ref
 const chapterOpen = `(coalesce(volume->book->featured, false) || ${previewRule(volumeSiblings)})`;
 
 const volumeRef = `_id, number, title, "slug": slug.current`;
-const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current`;
+const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current, part`;
 // A key that points to a library quote uses the quote's text unless its own
 // fields are filled in, so corrections to a quote show on every day it's used.
 const keySummary = `_id, date,

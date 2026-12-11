@@ -1,8 +1,12 @@
 import type { ImportBookChapters } from "./types";
 import * as moneyAtTheGate from "./money-at-the-gate";
+import * as businessBeyondTheStrategicPlan from "./business-beyond-the-strategic-plan";
 
 /**
  * Books whose chapters are ready to import, one entry per converted manuscript.
  * DKSE volumes: { volume: <n>, … }. Other books: { book: "<bookstore slug>", … }.
  */
-export const bookChapters: ImportBookChapters[] = [{ volume: moneyAtTheGate.volume, title: "Money at the Gate", chapters: moneyAtTheGate.chapters }];
+export const bookChapters: ImportBookChapters[] = [
+  { volume: moneyAtTheGate.volume, title: "Money at the Gate", chapters: moneyAtTheGate.chapters },
+  { book: businessBeyondTheStrategicPlan.book, title: "Business Beyond the Strategic Plan", chapters: businessBeyondTheStrategicPlan.chapters },
+];

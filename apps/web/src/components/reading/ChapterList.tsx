@@ -2,11 +2,37 @@ import Link from "next/link";
 import { chapterLabel, type ChapterKind } from "@dkcn/content";
 import { EmptyState } from "@/components/cms/EmptyState";
 
-type Item = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; scripture?: string; summary?: string };
+type Item = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null; scripture?: string; summary?: string };
+type Props = { chapters: Item[]; href: (slug: string) => string; isFree: (chapter: Item) => boolean };
 
-/** The chapters of a volume or book, each marked Free or Subscribers. */
-export function ChapterList({ chapters, href, isFree }: { chapters: Item[]; href: (slug: string) => string; isFree: (chapter: Item) => boolean }) {
+/**
+ * The chapters of a volume or book, each marked Free or Subscribers. Books
+ * divided into named sections (e.g. "Pillar I: Leadership") get a heading
+ * above each section's chapters.
+ */
+export function ChapterList({ chapters, href, isFree }: Props) {
   if (!chapters.length) return <EmptyState>Chapters will appear here.</EmptyState>;
+  if (!chapters.some((c) => c.part)) return <Chapters chapters={chapters} href={href} isFree={isFree} />;
+  // Consecutive chapters with the same section form one group; chapters without one stand alone.
+  const groups: { part?: string | null; chapters: Item[] }[] = [];
+  for (const c of chapters) {
+    const last = groups[groups.length - 1];
+    if (last && (last.part ?? null) === (c.part ?? null)) last.chapters.push(c);
+    else groups.push({ part: c.part, chapters: [c] });
+  }
+  return (
+    <div className="flex flex-col gap-6">
+      {groups.map((g) => (
+        <section key={g.chapters[0]._id} className="flex flex-col gap-3">
+          {g.part && <h3 className="font-display text-2xl font-semibold text-text">{g.part}</h3>}
+          <Chapters chapters={g.chapters} href={href} isFree={isFree} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Chapters({ chapters, href, isFree }: Props) {
   return (
     <ol className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white">
       {chapters.map((c) => (

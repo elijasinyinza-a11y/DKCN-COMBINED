@@ -23,6 +23,31 @@ const chapterType = (b: ImportBookChapters) => (isVolume(b) ? "dkseChapter" : "b
 const parentField = (b: ImportBookChapters) => (isVolume(b) ? "volume" : "book");
 const chapterId = (b: ImportBookChapters, c: ImportChapter) => (isVolume(b) ? `dkseChapter-${b.volume}-${c.slug}` : `bookChapter-${b.book}-${c.slug}`);
 
+type Client = ReturnType<typeof useClient>;
+
+/** Uploads a chapter's figures (pictures under public/import/figures) and returns the body with image references. */
+async function withUploadedFigures(client: Client, body: ImportChapter["body"]) {
+  const out = [];
+  for (const block of body) {
+    if (block._type !== "image") {
+      out.push(block);
+      continue;
+    }
+    const res = await fetch(block.file);
+    if (!res.ok) throw new Error(`Figure not found: ${block.file}`);
+    // Sanity keeps one copy of identical files, so importing again doesn't duplicate figures.
+    const asset = await client.assets.upload("image", await res.blob(), { filename: block.file.split("/").pop() });
+    out.push({
+      _type: "image",
+      _key: block._key,
+      asset: { _type: "reference", _ref: asset._id },
+      alt: block.alt,
+      ...(block.caption ? { caption: block.caption } : {}),
+    });
+  }
+  return out;
+}
+
 type State = { parentThere: boolean; have: Set<string>; status?: "working" | "error"; note?: string };
 
 export function ChaptersImport() {
@@ -62,8 +87,9 @@ export function ChaptersImport() {
             kind: c.kind,
             number: c.number,
             title: c.title,
+            ...(c.part ? { part: c.part } : {}),
             slug: { _type: "slug", current: c.slug },
-            body: c.body,
+            body: await withUploadedFigures(client, c.body),
           });
         }
         await check();

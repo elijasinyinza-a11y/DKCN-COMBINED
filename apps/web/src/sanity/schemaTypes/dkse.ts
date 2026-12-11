@@ -58,6 +58,12 @@ export const chapterPartFields = (container: "volume" | "book") => [
   }),
   defineField({ name: "title", type: "string", validation: (r) => r.required() }),
   defineField({
+    name: "part",
+    title: "Section of the book (optional)",
+    type: "string",
+    description: "For books divided into named sections, e.g. \"Pillar I: Leadership\". Chapter lists group chapters under it.",
+  }),
+  defineField({
     name: "slug",
     title: "Web address",
     type: "slug",

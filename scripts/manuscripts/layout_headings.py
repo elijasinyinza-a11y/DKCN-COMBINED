@@ -1,0 +1,684 @@
+"""Converter for manuscripts laid out with "CHAPTER N" lines and Heading 1 titles
+(first used for Business Beyond the Strategic Plan). Chosen by "layout": "headings"
+in scripts/manuscripts/books/<slug>.json; the DKSE layout in convert_docx.py is unchanged.
+
+Rules:
+  - Everything before the Heading 1 "Introduction" (title, copyright, acknowledgements,
+    preface, contents) is skipped.
+  - Heading 1 "Introduction": introduction (0); the next line is its title.
+    "CHAPTER N" line: chapter N; the next Heading 1 is its title.
+    Heading 1 "Conclusion - <title>": the conclusion (last chapter + 1).
+    Heading 1 "PILLAR I-LEADERSHIP" (or similar): a named section ("Pillar I: Leadership")
+    stored on the chapters that follow it.
+  - A centred italic line straight after a title is the epigraph (quote).
+  - Centred ALL-CAPS lines are headings (h2); consecutive ones are joined. A short centred
+    line right after a heading is its subtitle ("First Action: Retraction", as h3).
+  - "Chapter N Principles" lines are headings.
+  - Figures (pictures and SmartArt) take their file and description from the book's JSON,
+    keyed by caption ("fig-3", "table-2"). Captions come from the centred "Fig. N: …" line
+    after the figure, or from a caption text box in the same paragraph. A table in the JSON
+    replaces a picture of a table with a real one.
+  - Word tables become tables (merged cells kept). Their caption follows them.
+  - Text boxes become highlighted quotes. A text box starting "ABOUT " ends the book.
+  - Numbered lists broken up by paragraphs keep their numbers: short items become
+    subheadings ("3. Determine your disciplines"), long ones paragraphs starting "3. ".
+  - Roman/letter numbered items become subheadings "(i) …" when short, otherwise
+    paragraphs starting "(i) ".
+  - Note numbers (superscript digits) are kept as superscript; superscript o/O/0 after a
+    number is a degree sign (360°). The NOTES section goes at the end of the conclusion,
+    numbered, with web addresses as links.
+"""
+import json, re
+from lxml import etree
+
+W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+A = "http://schemas.openxmlformats.org/drawingml/2006/main"
+R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+DGM = "http://schemas.openxmlformats.org/drawingml/2006/diagram"
+q = lambda t: "{%s}%s" % (W, t)
+ns = {"w": W}
+
+
+def in_box(el):
+    """Inside a text box or the old-Word fallback copy of a drawing."""
+    return any(a.tag in (q("txbxContent"), "{%s}Fallback" % MC) for a in el.iterancestors())
+
+
+def is_on(rPr, tag):
+    if rPr is None:
+        return False
+    el = rPr.find("w:" + tag, ns)
+    return el is not None and el.get(q("val")) not in ("0", "false")
+
+
+def run_text(r):
+    out = []
+    for el in r:
+        if el.tag == q("t"):
+            out.append(el.text or "")
+        elif el.tag in (q("tab"), q("br"), q("cr")):
+            out.append(" ")
+    return "".join(out)
+
+
+def runs_of(p):
+    return [r for r in p.iter(q("r")) if not in_box(r) and r.getparent().tag != q("del")]
+
+
+def spans_of(p, title_case=None):
+    spans, prev_text = [], ""
+    for r in runs_of(p):
+        t = run_text(r)
+        if not t:
+            continue
+        rPr = r.find("w:rPr", ns)
+        va = rPr.find("w:vertAlign", ns) if rPr is not None else None
+        sup = va is not None and va.get(q("val")) == "superscript"
+        marks = [m for m, tag in (("strong", "b"), ("em", "i")) if is_on(rPr, tag)]
+        if sup:
+            core = t.strip()
+            if core in ("o", "O", "0") and re.search(r"\d$", prev_text):
+                t = "°" + (" " if t.endswith(" ") else "")
+            elif re.fullmatch(r"\d+", core):
+                # note number, as superscript
+                if t.startswith(" ") and spans:
+                    spans[-1]["text"] += " "
+                spans.append({"text": core, "marks": ["sup"]})
+                prev_text += core
+                if t.endswith(" "):
+                    spans.append({"text": " ", "marks": []})
+                continue
+        if spans and spans[-1]["marks"] == marks:
+            spans[-1]["text"] += t
+        else:
+            spans.append({"text": t, "marks": marks})
+        prev_text += t
+    for s in spans:
+        s["text"] = re.sub(r"[  ]{2,}", " ", s["text"])
+    if spans:
+        spans[0]["text"] = spans[0]["text"].lstrip()
+        spans[-1]["text"] = spans[-1]["text"].rstrip()
+    # merge neighbours with the same marks again (after whitespace tidy)
+    out = []
+    for s in spans:
+        if not s["text"]:
+            continue
+        if out and out[-1]["marks"] == s["marks"]:
+            out[-1]["text"] += s["text"]
+        else:
+            out.append(s)
+    return out
+
+
+def plain(spans):
+    return "".join(s["text"] for s in spans).strip()
+
+
+def max_size(p):
+    sz = [int(s.get(q("val"))) for r in runs_of(p) for s in r.findall("w:rPr/w:sz", ns) if run_text(r).strip()]
+    return max(sz) if sz else 0
+
+
+def all_italic(p):
+    rs = [r for r in runs_of(p) if run_text(r).strip()]
+    return bool(rs) and all(is_on(r.find("w:rPr", ns), "i") for r in rs)
+
+
+def para_props(p):
+    pPr = p.find("w:pPr", ns)
+    get = lambda path: pPr.find(path, ns) if pPr is not None else None
+    jc, num, style = get("w:jc"), get("w:numPr"), get("w:pStyle")
+    numId = None
+    if num is not None and num.find("w:numId", ns) is not None:
+        ilvl = num.find("w:ilvl", ns)
+        numId = (num.find("w:numId", ns).get(q("val")), ilvl.get(q("val")) if ilvl is not None else "0")
+        if numId[0] == "0":
+            numId = None
+    return {
+        "center": jc is not None and jc.get(q("val")) == "center",
+        "num": numId,
+        "style": style.get(q("val")) if style is not None else "",
+        "drop": get("w:framePr") is not None,
+    }
+
+
+def box_texts(p):
+    out = []
+    for tb in p.iter(q("txbxContent")):
+        if any(a.tag == "{%s}Fallback" % MC for a in tb.iterancestors()):
+            continue
+        lines = [re.sub(r"\s+", " ", "".join(t.text or "" for t in pp.iter(q("t")))).strip() for pp in tb.iter(q("p"))]
+        txt = " ".join(l for l in lines if l)
+        if txt:
+            out.append(txt)
+    return list(dict.fromkeys(out))
+
+
+def has_figure(p):
+    for b in p.iter("{%s}blip" % A):
+        if not any(a.tag == "{%s}Fallback" % MC for a in b.iterancestors()):
+            return True
+    return any(el.tag == "{%s}relIds" % DGM for el in p.iter())
+
+
+CAPTION = re.compile(r"^(Fig(?:ure)?|Table)\.?\s*(\d+)\s*[:.]?\s*(.*)$", re.I)
+
+
+def caption_of(text):
+    """("fig-3", "Fig. 3: The Archer’s Concept") or None."""
+    m = CAPTION.match(text.strip())
+    if not m:
+        return None
+    kind = "table" if m.group(1).lower() == "table" else "fig"
+    n, rest = int(m.group(2)), m.group(3).strip()
+    label = f"Table {n}" if kind == "table" else f"Fig. {n}"
+    return f"{kind}-{n}", f"{label}: {rest}" if rest else label
+
+
+def load_numbering(z):
+    try:
+        x = etree.fromstring(z.read("word/numbering.xml"))
+    except KeyError:
+        return {}
+    abstract = {}
+    for a in x.findall("w:abstractNum", ns):
+        lv = {}
+        for l in a.findall("w:lvl", ns):
+            fmt, txt, st = l.find("w:numFmt", ns), l.find("w:lvlText", ns), l.find("w:start", ns)
+            lv[l.get(q("ilvl"))] = (
+                fmt.get(q("val")) if fmt is not None else "decimal",
+                txt.get(q("val")) if txt is not None else "%1.",
+                int(st.get(q("val"))) if st is not None else 1,
+            )
+        abstract[a.get(q("abstractNumId"))] = lv
+    nums = {}
+    for n in x.findall("w:num", ns):
+        nums[n.get(q("numId"))] = dict(abstract.get(n.find("w:abstractNumId", ns).get(q("val")), {}))
+        for o in n.findall("w:lvlOverride", ns):
+            so = o.find("w:startOverride", ns)
+            lvl = o.get(q("ilvl"))
+            if so is not None and lvl in nums[n.get(q("numId"))]:
+                f, t, _ = nums[n.get(q("numId"))][lvl]
+                nums[n.get(q("numId"))][lvl] = (f, t, int(so.get(q("val"))))
+    return nums
+
+
+def roman(n):
+    out = ""
+    for v, s in ((10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")):
+        while n >= v:
+            out += s
+            n -= v
+    return out
+
+
+class Counter:
+    """Word list numbering: counts per list and level; a higher level resets the deeper ones."""
+
+    def __init__(self, numbering):
+        self.numbering, self.counts = numbering, {}
+
+    def next(self, numId, ilvl):
+        fmt, text, start = self.numbering.get(numId, {}).get(ilvl, ("decimal", "%1.", 1))
+        lv = int(ilvl)
+        c = self.counts.setdefault(numId, {})
+        c[lv] = c.get(lv, start - 1) + 1
+        for deeper in [k for k in c if k > lv]:
+            del c[deeper]
+        n = c[lv]
+        if fmt in ("lowerRoman", "upperRoman"):
+            label = roman(n)
+        elif fmt in ("lowerLetter", "upperLetter"):
+            label = chr(96 + n)
+        else:
+            label = str(n)
+        if fmt.startswith("upper"):
+            label = label.upper()
+        return fmt, text.replace("%1", label).replace("%" + str(lv + 1), label), n
+
+
+def cell_lines(tc, counter):
+    lines, bullets = [], 0
+    for p in tc.findall("w:p", ns):
+        props = para_props(p)
+        t = plain(spans_of(p))
+        if not t:
+            continue
+        if props["num"]:
+            fmt, label, _ = counter.next(*props["num"])
+            if fmt == "bullet":
+                bullets += 1
+            else:
+                t = f"{label} {t}"
+        if lines and lines[-1].endswith("/"):
+            lines[-1] += t  # "Product/" + "customer relationship"
+        else:
+            lines.append(t)
+    return lines, bullets
+
+
+def convert_table(tbl, counter):
+    grid = []  # rows of cells; each cell {text, bullets, rowSpan, colSpan}
+    origin = {}  # column -> cell dict that a vertical merge continues
+    for tr in tbl.findall("w:tr", ns):
+        row, col = [], 0
+        for tc in tr.findall("w:tc", ns):
+            pr = tc.find("w:tcPr", ns)
+            span = int(pr.find("w:gridSpan", ns).get(q("val"))) if pr is not None and pr.find("w:gridSpan", ns) is not None else 1
+            vm = pr.find("w:vMerge", ns) if pr is not None else None
+            if vm is not None and vm.get(q("val")) != "restart":
+                if col in origin:
+                    origin[col]["rowSpan"] = origin[col].get("rowSpan", 1) + 1
+                col += span
+                continue
+            lines, bullets = cell_lines(tc, counter)
+            bold = all(is_on(r.find("w:rPr", ns), "b") for r in tc.iter(q("r")) if run_text(r).strip()) and bool(lines)
+            cell = {"text": "\n".join(lines), "bold": bold}
+            if bullets and bullets * 2 >= len(lines):
+                cell["bullets"] = True
+            if span > 1:
+                cell["colSpan"] = span
+            if vm is not None:
+                origin[col] = cell
+            else:
+                origin.pop(col, None)
+            row.append(cell)
+            col += span
+        grid.append(row)
+    # first row: column headings; a first column in bold: row headings
+    for c in grid[0]:
+        c["header"] = True
+    if len(grid) > 1 and all(r and r[0]["bold"] for r in grid[1:] if r):
+        for r in grid[1:]:
+            if r:
+                r[0]["header"] = True
+    for r in grid:
+        for c in r:
+            c.pop("bold", None)
+    return grid
+
+
+KEEP_CAPS = {"DNA", "GOLD", "GOLD®", "SPC", "KPI", "KPIS", "ICT", "CEO", "PDPS", "SOP", "SOPS", "HR", "BNC"}
+
+
+def title_case(s, small=frozenset("a an and as at but by for in into of on or the to vs with from".split())):
+    if s != s.upper():
+        return s
+    out = []
+    for i, w in enumerate(s.split(" ")):
+        core = w.strip("“”\"'(?:!.,")
+        if core.upper() in KEEP_CAPS or re.search(r"\d", core):
+            out.append(w if core.upper() != "KPIS" else w.replace("KPIS", "KPIs"))
+            continue
+        w = w.lower()
+        if i > 0 and core.lower() in small:
+            out.append(w)
+        else:
+            out.append(re.sub(r"(^|[-“\"(/])([a-z’'])", lambda m: m.group(1) + m.group(2).upper(), w))
+    return " ".join(out)
+
+
+def tidy_heading(t):
+    """Headings drop a trailing colon or full stop."""
+    return re.sub(r"\s*[:.]$", "", t.strip())
+
+
+def slugify(s):
+    s = s.lower().replace("’", "").replace("'", "").replace("®", "")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def is_caps_heading(text):
+    letters = re.sub(r"[^A-Za-z]", "", text)
+    return len(letters) >= 3 and text == text.upper()
+
+
+URL = re.compile(r"https?://\S+")
+
+
+def convert(z, config):
+    doc = etree.fromstring(z.read("word/document.xml"))
+    counter = Counter(load_numbering(z))
+    body = doc.find("w:body", ns)
+    chapters, ch, part = [], None, None
+    expect_title, drop, done, in_notes = False, "", False, False
+    note_n = 0
+    last_heading = None  # (block, raw text) when the previous paragraph was a heading
+    warnings = []
+
+    def add(block):
+        ch["body"].append(block)
+        return block
+
+    def new_part(kind, number, title=None):
+        nonlocal ch, expect_title, last_heading
+        ch = {"number": number, "kind": kind, "title": title, "part": part if kind == "chapter" else None, "body": []}
+        chapters.append(ch)
+        expect_title, last_heading = title is None, None
+
+    def pending_media():
+        for b in reversed(ch["body"][-3:]):
+            if b["type"] in ("figure", "table") and not b.get("key"):
+                return b
+        return None
+
+    for el in body:
+        if done:
+            break
+        if el.tag == q("tbl"):
+            if ch is not None and not in_notes:
+                add({"type": "table", "rows": convert_table(el, counter)})
+                last_heading = None
+            continue
+        if el.tag != q("p"):
+            continue
+        p = el
+        props = para_props(p)
+        spans = spans_of(p)
+        text = plain(spans)
+
+        # --- structure ---
+        if props["style"] == "Heading1":
+            t = re.sub(r"\s+", " ", text)
+            m = re.match(r"PILLAR\s+([IVX]+)\s*[-–]\s*(.+)$", t, re.I)
+            if t.lower() == "introduction":
+                new_part("introduction", 0)
+                continue
+            if t.lower().startswith("conclusion"):
+                title = re.sub(r"^conclusion\s*[-–:]?\s*", "", t, flags=re.I) or "Conclusion"
+                new_part("conclusion", max(c["number"] for c in chapters) + 1, title)
+                continue
+            if m:
+                part = f"Pillar {m.group(1).upper()}: {title_case(m.group(2).strip().upper())}"
+                continue
+            if ch is not None and expect_title:
+                ch["title"] = t
+                expect_title = False
+                continue
+        m = re.fullmatch(r"CHAPTER\s+(\d+)", text)
+        if m and not props["center"]:
+            new_part("chapter", int(m.group(1)))
+            continue
+        if ch is None:
+            continue
+
+        # --- figures and text boxes ---
+        boxes = box_texts(p)
+        if any(b.upper().startswith("ABOUT ") for b in boxes):
+            done = True
+            break
+        if has_figure(p):
+            fig = add({"type": "figure"})
+            for b in boxes:
+                cap = caption_of(b)
+                if cap:
+                    fig["key"], fig["caption"] = cap
+            last_heading = None
+            if not text:
+                continue
+        elif boxes:
+            for b in boxes:
+                add({"type": "block", "style": "blockquote", "spans": [{"text": b, "marks": []}]})
+
+        if not text:
+            continue
+
+        if expect_title:
+            ch["title"] = title_case(re.sub(r"\s+", " ", text))
+            expect_title = False
+            continue
+
+        # captions
+        cap = caption_of(text) if props["center"] else None
+        if cap:
+            target = pending_media()
+            if target:
+                target["key"], target["caption"] = cap
+                title = cap[1].split(": ", 1)[-1].lower()
+                last = ch["body"][-1]
+                if last is not target and last.get("style") == "h2" and plain(last["spans"]).lower() == title:
+                    ch["body"].pop()  # a title line above the caption, saying the same thing
+                last_heading = None
+                continue
+            warnings.append(f"Caption without a figure or table: {text!r}")
+
+        # epigraph attribution on its own line ("Peter Drucker")
+        if len(ch["body"]) == 1 and ch["body"][0].get("epigraph") and props["center"] and len(text) <= 40:
+            ch["body"][0]["spans"][0]["text"] += f" — {text}"
+            continue
+        # epigraph: centred italic line before any text of the chapter
+        if not [b for b in ch["body"] if b["type"] != "figure"] and props["center"] and all_italic(p):
+            add({"type": "block", "style": "blockquote", "epigraph": True, "spans": [{"text": re.sub(r"\s+", " ", text), "marks": []}]})
+            continue
+
+        if props["drop"]:
+            drop += text
+            continue
+        if drop:
+            # "I" + " started…" keeps its space; "O" + "ne…" joins
+            first = next((run_text(r) for r in runs_of(p) if run_text(r)), "")
+            gap = " " if first[:1].isspace() else ""
+            spans[0]["text"] = drop + gap + spans[0]["text"]
+            text = drop + gap + text
+            drop = ""
+
+        # notes at the end of the book
+        if props["center"] and text.upper() == "NOTES":
+            in_notes = True
+            add({"type": "block", "style": "h2", "spans": [{"text": "Notes", "marks": []}]})
+            continue
+        if in_notes:
+            if re.fullmatch(r"Chapter\s+\d+", text):
+                add({"type": "block", "style": "h3", "spans": [{"text": text, "marks": []}]})
+            else:
+                if props["num"]:
+                    note_n += 1
+                    text = f"{note_n}. {text}"
+                add({"type": "block", "style": "normal", "spans": [{"text": re.sub(r"\s+", " ", text), "marks": []}], "links": True})
+            continue
+
+        # headings
+        principles = re.fullmatch(r"chapter\s+\d+\s+principles", text, re.I)
+        if props["center"] and not props["num"] and (principles or is_caps_heading(text)):
+            raw = re.sub(r"\s+", " ", text)
+            if last_heading and last_heading[0]["style"] == "h2" and not principles:
+                block, prev_raw = last_heading
+                joined = prev_raw + " " + raw
+                block["spans"] = [{"text": title_case(joined), "marks": []}]
+                last_heading = (block, joined)
+                continue
+            block = add({"type": "block", "style": "h2", "spans": [{"text": title_case(raw), "marks": []}]})
+            last_heading = (block, raw)
+            continue
+        if last_heading and props["center"] and not props["num"] and len(text) <= 40 and not re.search(r"[.?!:]$", text):
+            # subtitle of the heading just before ("FIRST ACTION" / "Retraction")
+            block, prev_raw = last_heading
+            block["style"] = "h3"
+            block["spans"] = [{"text": f"{title_case(prev_raw)}: {text}", "marks": []}]
+            last_heading = None
+            continue
+        last_heading = None
+
+        # lists
+        if props["num"]:
+            fmt, label, n = counter.next(*props["num"])
+            if fmt in ("lowerRoman", "upperRoman", "lowerLetter", "upperLetter"):
+                add({"type": "block", "style": "normal", "roman": props["num"][0], "label": label, "italic": all_italic(p), "spans": spans})
+                continue
+            kind = "bullet" if fmt == "bullet" else "number"
+            add({"type": "block", "style": "normal", "listItem": kind, "ilvl": int(props["num"][1]), "numId": props["num"][0], "n": n, "spans": spans})
+            continue
+        if props["style"] == "ListParagraph" and ch["body"] and ch["body"][-1].get("listItem"):
+            prev = ch["body"][-1]
+            prev["spans"].append({"text": " ", "marks": []})
+            prev["spans"].extend(spans)
+            continue
+
+        add({"type": "block", "style": "normal", "spans": spans})
+
+    for c in chapters:
+        fix_lists(c["body"])
+        for b in c["body"]:
+            if b.get("style") in ("h2", "h3"):
+                b["spans"] = [{"text": tidy_heading(plain(b["spans"])), "marks": []}]
+    return chapters, warnings
+
+
+def is_item(b):
+    return bool(b.get("listItem") or b.get("roman"))
+
+
+def move_quotes_out_of_lists(body):
+    """A pull quote placed between two list items goes after the list, so the list stays whole."""
+    i = 0
+    while i < len(body):
+        b = body[i]
+        if b.get("style") == "blockquote" and 0 < i < len(body) - 1 and is_item(body[i - 1]) and is_item(body[i + 1]):
+            j = i + 1
+            while j < len(body) and (is_item(body[j]) or body[j].get("style") == "blockquote"):
+                j += 1
+            quotes = [x for x in body[i:j] if x.get("style") == "blockquote"]
+            items = [x for x in body[i:j] if x.get("style") != "blockquote"]
+            body[i:j] = items + quotes
+            i = j
+        i += 1
+
+
+def fix_roman(body):
+    """(i), (ii)… items: runs of items together are a list (paragraphs keeping their labels);
+    items with text between them are subheadings, unless they read as sentences."""
+    groups = {}
+    for i, b in enumerate(body):
+        if b.get("roman"):
+            groups.setdefault(b["roman"], []).append(i)
+    for numId, idx in groups.items():
+        together = all(body[k].get("roman") for k in range(idx[0], idx[-1] + 1))
+        for i in idx:
+            b = body[i]
+            text = plain(b["spans"])
+            heading = not together and not b["italic"] and len(text) <= 120 and not text.endswith(".")
+            if heading:
+                b.update(style="h3", spans=[{"text": tidy_heading(f"{b['label']} {title_case(text)}"), "marks": []}])
+            else:
+                b["spans"] = [{"text": b["label"] + " ", "marks": []}] + b["spans"]
+            del b["roman"]
+
+
+def fix_lists(body):
+    """Numbered lists broken up by paragraphs keep their numbers (Portable Text lists restart at 1)."""
+    move_quotes_out_of_lists(body)
+    fix_roman(body)
+    by_list = {}
+    for i, b in enumerate(body):
+        if b.get("listItem") == "number":
+            by_list.setdefault(b["numId"], []).append(i)
+    broken = set()
+    for numId, idx in by_list.items():
+        top = [i for i in idx if body[i]["ilvl"] == min(body[j]["ilvl"] for j in idx)]
+        first = body[top[0]]
+        # any non-list block between the first and last item, or a list continuing from an earlier chapter
+        between = any(not body[k].get("listItem") for k in range(idx[0], idx[-1] + 1))
+        if between or first["n"] != 1:
+            broken.add(numId)
+    prev_was_broken_item = False
+    for b in body:
+        if b.get("listItem") == "number" and b["numId"] in broken:
+            text = plain(b["spans"])
+            label = f"{b['n']}."
+            if len(text) <= 90 and not re.search(r"[.!?]$", text):
+                b.update(style="h3", spans=[{"text": tidy_heading(f"{label} {title_case(text)}"), "marks": []}])
+            else:
+                b["spans"] = [{"text": label + " ", "marks": ["strong"]}] + b["spans"]
+            del b["listItem"]
+            prev_was_broken_item = True
+            continue
+        if b.get("listItem"):
+            # bullets under a numbered item nest one level down, so its numbering carries on
+            b["level"] = 2 if b["listItem"] == "bullet" and b["ilvl"] > 0 else 1
+        prev_was_broken_item = False
+
+
+def to_portable_text(chapters, config, key):
+    out = []
+    figures, tables = config.get("figures", {}), config.get("tables", {})
+    used = set()
+    for c in chapters:
+        slug = c["kind"] if c["kind"] != "chapter" else slugify(c["title"])
+        blocks = []
+        for i, b in enumerate(c["body"]):
+            bk = key(c["number"], slug, i)
+            if b["type"] == "figure":
+                k = b.get("key")
+                if not k:
+                    raise SystemExit(f"Figure without a caption in {c['title']!r} (block {i})")
+                used.add(k)
+                if k in tables:
+                    blocks.append(make_table(tables[k]["rows"], b.get("caption"), bk, key))
+                    continue
+                if k not in figures:
+                    raise SystemExit(f"No file/description for {k} in the book's JSON")
+                f = figures[k]
+                blocks.append({"_type": "image", "_key": bk, "file": f"{config['figureDir']}/{f['file']}", "alt": f["alt"], "caption": b.get("caption")})
+                continue
+            if b["type"] == "table":
+                if not b.get("key"):
+                    raise SystemExit(f"Table without a caption in {c['title']!r}")
+                used.add(b["key"])
+                blocks.append(make_table(b["rows"], b.get("caption"), bk, key))
+                continue
+            children, mark_defs = [], []
+            j = 0
+            for s in b["spans"]:
+                parts = [(s["text"], None)]
+                if b.get("links"):
+                    parts, pos = [], 0
+                    for m in URL.finditer(s["text"]):
+                        url = m.group(0).rstrip(").,;")
+                        end = m.start() + len(url)
+                        if m.start() > pos:
+                            parts.append((s["text"][pos:m.start()], None))
+                        parts.append((url, url))
+                        pos = end
+                    if pos < len(s["text"]):
+                        parts.append((s["text"][pos:], None))
+                for t, href in parts:
+                    marks = list(s["marks"])
+                    if href:
+                        mk = key(bk, "link", j)
+                        mark_defs.append({"_type": "link", "_key": mk, "href": href})
+                        marks.append(mk)
+                    children.append({"_type": "span", "_key": key(bk, j), "text": t, "marks": marks})
+                    j += 1
+            block = {"_type": "block", "_key": bk, "style": b["style"], "markDefs": mark_defs, "children": children}
+            if b.get("listItem"):
+                block["listItem"], block["level"] = b["listItem"], b.get("level", 1)
+            blocks.append(block)
+        item = {"number": c["number"], "kind": c["kind"], "title": c["title"], "slug": slug}
+        if c.get("part"):
+            item["part"] = c["part"]
+        item["body"] = blocks
+        out.append(item)
+    unused = set(figures) | set(tables)
+    unused -= used
+    if unused:
+        raise SystemExit(f"In the JSON but not found in the manuscript: {sorted(unused)}")
+    return out
+
+
+def make_table(rows, caption, bk, key):
+    t = {"_type": "dataTable", "_key": bk}
+    if caption:
+        t["caption"] = caption
+    t["rows"] = []
+    for r, row in enumerate(rows):
+        rk = key(bk, "r", r)
+        cells = []
+        for c, cell in enumerate(row):
+            out = {"_type": "tableCell", "_key": key(rk, c), "text": cell["text"]}
+            for f in ("bullets", "header", "rowSpan", "colSpan"):
+                if cell.get(f):
+                    out[f] = cell[f]
+            cells.append(out)
+        t["rows"].append({"_type": "tableRow", "_key": rk, "cells": cells})
+    return t
