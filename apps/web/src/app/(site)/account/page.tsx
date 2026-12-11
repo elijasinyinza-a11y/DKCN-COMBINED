@@ -84,6 +84,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <div className="flex flex-wrap items-center gap-3">
             {isTeamEmail(user.email) && (
               <Link
+                href="/admin"
+                className="inline-flex min-h-11 items-center rounded-lg bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
+              >
+                Admin
+              </Link>
+            )}
+            {isTeamEmail(user.email) && (
+              <Link
                 href="/account/team"
                 className="inline-flex min-h-11 items-center rounded-lg bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
               >

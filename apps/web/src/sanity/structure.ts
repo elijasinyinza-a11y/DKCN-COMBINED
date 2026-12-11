@@ -9,6 +9,7 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.listItem()
         .title("DKSE")
+        .id("dkse")
         .child(
           S.list()
             .title("Divine Keys for Spiritual Exploits")
@@ -42,6 +43,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.listItem()
         .title("Watch")
+        .id("watch")
         .child(
           S.list()
             .title("Watch")
@@ -56,6 +58,7 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("book").title("Bookstore"),
       S.listItem()
         .title("Book chapters (other books)")
+        .id("bookChapters")
         .child(
           S.documentList()
             .title("Choose a book")
@@ -75,6 +78,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.listItem()
         .title("Missions")
+        .id("missions")
         .child(
           S.list()
             .title("Missions")
