@@ -194,7 +194,7 @@
     ],
     [
       "55 years is the sealing for you",
-      "55 years is the ceiling for you"
+      "60 years is the ceiling for you"
     ],
     [
       "employed on short term contracts or on part time",
@@ -703,6 +703,34 @@
     [
       "Prepraring",
       "Preparing"
+    ],
+    [
+      "at 54.5 years reminding you that you will be turning 55 in 6 months’ time",
+      "at 59.5 years reminding you that you will be turning 60 in 6 months’ time"
+    ],
+    [
+      "if someone retires at 55 years, they are expected to live up to a good 75 years",
+      "if someone retires at 60 years, they are expected to live up to a good 80 years"
+    ],
+    [
+      "test the depth of the water with one foot on the ground before",
+      "test the depth of the waters with one foot before"
+    ],
+    [
+      "for you never know what tomorrow holds",
+      "for you do not know what tomorrow holds"
+    ],
+    [
+      "when you are single, which you cannot take",
+      "when you are single which you cannot take"
+    ],
+    [
+      "largely, employers and senior executives",
+      "largely, employers and the majority of senior executives"
+    ],
+    [
+      "their stay in office than they care about those people",
+      "their stay in office than they do about those people"
     ]
   ],
   "singleItemHeadings": true,
@@ -739,7 +767,7 @@
       ]
     },
     {
-      "startsWith": "largely, employers and senior executives",
+      "startsWith": "largely, employers and the majority of senior executives",
       "replace": [
         "largely",
         "Largely"

@@ -1643,7 +1643,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c39650d25c87",
-      "text": "If the job was permanent, the human resource manager would not be prompted to write to you at 54.5 years reminding you that you will be turning 55 in 6 months’ time and only have that much time to prepare for your exit.",
+      "text": "If the job was permanent, the human resource manager would not be prompted to write to you at 59.5 years reminding you that you will be turning 60 in 6 months’ time and only have that much time to prepare for your exit.",
       "marks": []
      }
     ]
@@ -2101,7 +2101,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "1059d3aa3bcf",
-      "text": "In many countries, 55 years is the ceiling for you to remain on the job. After that you are likely to be employed on short-term contracts or part-time in the event that the company still requires your services.",
+      "text": "In many countries, 60 years is the ceiling for you to remain on the job. After that you are likely to be employed on short-term contracts or part-time in the event that the company still requires your services.",
       "marks": []
      }
     ]
@@ -2525,7 +2525,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "710aae6eed47",
-      "text": "Not every idea you have will turn out to be the way you thought it would be. You therefore should test the depth of the water with one foot on the ground before you can jump in whole.",
+      "text": "Not every idea you have will turn out to be the way you thought it would be. You therefore should test the depth of the waters with one foot before you can jump in whole.",
       "marks": []
      }
     ]
@@ -5911,7 +5911,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "070fcc901b61",
-      "text": "There are risks you can take when you are single, which you cannot take when you get married and have children.",
+      "text": "There are risks you can take when you are single which you cannot take when you get married and have children.",
       "marks": []
      }
     ]
@@ -13171,7 +13171,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "5d766d629d28",
-      "text": "Therefore, if someone retires at 55 years, they are expected to live up to a good 75 years.",
+      "text": "Therefore, if someone retires at 60 years, they are expected to live up to a good 80 years.",
       "marks": []
      }
     ]
@@ -13563,7 +13563,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "74eaf08bd717",
-      "text": "Largely, employers and senior executives care more about the life of the organisation as well as their stay in office than they care about those people who make things happen in that organisation.",
+      "text": "Largely, employers and the majority of senior executives care more about the life of the organisation as well as their stay in office than they do about those people who make things happen in that organisation.",
       "marks": []
      }
     ]
@@ -13823,7 +13823,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "bec1e34c9376",
-      "text": "Not every idea you have will turn out to be the way you thought it would be. You therefore should test the depth of the water with one foot on the ground before you can jump in whole.",
+      "text": "Not every idea you have will turn out to be the way you thought it would be. You therefore should test the depth of the waters with one foot before you can jump in whole.",
       "marks": []
      }
     ]
@@ -13935,7 +13935,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8817cef94ab8",
-      "text": "If your partner, whether male or female, is willing to better their professional life, provide the support if you are in a position to do so and let them pursue their dreams for you never know what tomorrow holds.",
+      "text": "If your partner, whether male or female, is willing to better their professional life, provide the support if you are in a position to do so and let them pursue their dreams for you do not know what tomorrow holds.",
       "marks": []
      }
     ]
@@ -14103,7 +14103,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "3dfd57b4e350",
-      "text": "There are risks you can take when you are single, which you cannot take when you get married and have children.",
+      "text": "There are risks you can take when you are single which you cannot take when you get married and have children.",
       "marks": []
      }
     ]
@@ -14383,7 +14383,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "f59b4ac45811",
-      "text": "Largely, employers and senior executives care more about the life of the organisation as well as their stay in office than they care about those people who make things happen in that organisation.",
+      "text": "Largely, employers and the majority of senior executives care more about the life of the organisation as well as their stay in office than they do about those people who make things happen in that organisation.",
       "marks": []
      }
     ]
