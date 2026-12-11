@@ -40,12 +40,20 @@ export type DkseVolume = VolumeRef & {
   description?: string;
   chapterCount?: number;
   bookSlug?: string;
+  /** Free to read in full: the volume's book is the featured book. Otherwise only the first chapter is free. */
+  freeInFull?: boolean;
 };
 
 export type DkseChapterSummary = { _id: string; number: number; title: string; slug: string; scripture?: string; summary?: string };
 
 export type DkseChapter = DkseChapterSummary & {
+  /** True when this chapter is beyond the free preview. Its body is never fetched. */
+  locked: boolean;
   body?: RichText;
+  book?: { title: string; slug: string; buyUrl?: string } | null;
+  first?: { number: number; title: string; slug: string } | null;
+  /** The volume that is free to read in full this season, if any. */
+  freeVolume?: VolumeRef | null;
   volume: VolumeRef;
   prev?: { number: number; title: string; slug: string } | null;
   next?: { number: number; title: string; slug: string } | null;
@@ -66,6 +74,7 @@ const placeholderVolume: DkseVolume = {
   period: "[Edition]",
   description: "[Volume description]",
   chapterCount: 3,
+  freeInFull: true,
 };
 
 const placeholderChapters: DkseChapterSummary[] = [1, 2, 3].map((n) => ({
@@ -89,6 +98,14 @@ function placeholderKey(date: string): DailyKey {
 }
 
 // ---------- Queries ----------
+
+/**
+ * Reading access: the featured book's volume is free in full; every other
+ * volume is free for its first chapter only (lowest chapter number). Locked
+ * chapters' text is never sent to the browser.
+ */
+const freeInFull = `coalesce(book->featured, false)`;
+const chapterOpen = `(coalesce(volume->book->featured, false) || number == *[_type == "dkseChapter" && volume._ref == ^.volume._ref] | order(number asc)[0].number)`;
 
 const volumeRef = `_id, number, title, "slug": slug.current`;
 // A key that points to a library quote uses the quote's text unless its own
@@ -150,7 +167,7 @@ export async function getPastKeys(page = 1, perPage = 30): Promise<{ keys: Daily
 export function getVolumes(): Promise<DkseVolume[]> {
   return sanityFetch(
     `*[_type == "dkseVolume"] | order(number asc){
-      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current,
+      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "freeInFull": ${freeInFull},
       "chapterCount": count(*[_type == "dkseChapter" && references(^._id)])
     }`,
     {},
@@ -161,7 +178,7 @@ export function getVolumes(): Promise<DkseVolume[]> {
 export function getVolume(slug: string): Promise<(DkseVolume & { chapters: DkseChapterSummary[] }) | null> {
   return sanityFetch(
     `*[_type == "dkseVolume" && slug.current == $slug][0]{
-      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current,
+      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "freeInFull": ${freeInFull},
       "chapters": *[_type == "dkseChapter" && references(^._id)] | order(number asc){
         _id, number, title, "slug": slug.current, scripture, summary
       }
@@ -176,6 +193,7 @@ export function getChapter(volumeSlug: string, chapterSlug: string): Promise<Dks
   const fallback: DkseChapter | null = ph
     ? {
         ...ph,
+        locked: false,
         volume: placeholderVolume,
         prev: placeholderChapters.find((c) => c.number === ph.number - 1) ?? null,
         next: placeholderChapters.find((c) => c.number === ph.number + 1) ?? null,
@@ -183,12 +201,32 @@ export function getChapter(volumeSlug: string, chapterSlug: string): Promise<Dks
     : null;
   return sanityFetch(
     `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume][0]{
-      _id, number, title, "slug": slug.current, scripture, summary, body,
+      _id, number, title, "slug": slug.current, scripture, summary,
+      "locked": !${chapterOpen},
+      "body": select(${chapterOpen} => body),
       "volume": volume->{${volumeRef}},
+      "book": volume->book->{title, "slug": slug.current, buyUrl},
+      "first": *[_type == "dkseChapter" && volume._ref == ^.volume._ref] | order(number asc)[0]{number, title, "slug": slug.current},
+      "freeVolume": *[_type == "dkseVolume" && book->featured == true] | order(number asc)[0]{${volumeRef}},
       "prev": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number < ^.number] | order(number desc)[0]{number, title, "slug": slug.current},
       "next": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number > ^.number] | order(number asc)[0]{number, title, "slug": slug.current}
     }`,
     { volume: volumeSlug, chapter: chapterSlug },
     fallback,
+  );
+}
+
+/** Whether a chapter in a volume's list can be read without a subscription. */
+export const isChapterFree = (volume: Pick<DkseVolume, "freeInFull">, index: number) => !!volume.freeInFull || index === 0;
+
+/**
+ * A chapter's full text, whatever its access. Server-only: the web app calls
+ * it only after checking the reader's subscription (lib/reading).
+ */
+export function getChapterBody(volumeSlug: string, chapterSlug: string): Promise<RichText | null> {
+  return sanityFetch(
+    `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume][0].body`,
+    { volume: volumeSlug, chapter: chapterSlug },
+    null,
   );
 }

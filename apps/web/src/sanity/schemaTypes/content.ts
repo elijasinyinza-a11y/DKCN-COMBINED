@@ -118,6 +118,20 @@ export const siteSettings = defineType({
             : "Use international format with the country code, e.g. +260 97 123 4567.";
         }),
     }),
+    defineField({
+      name: "subscriptionPrices",
+      title: "Library subscription prices (ZMW)",
+      type: "object",
+      description:
+        "One subscription opens every ebook in the library online. Each plan is paid in one go. Subscriptions stay closed (the site says \"coming soon\") until the monthly price is set. A longer plan left empty costs the monthly price × its months; set it lower to offer a saving.",
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        { name: "monthly", title: "1 month" },
+        { name: "threeMonths", title: "3 months" },
+        { name: "sixMonths", title: "6 months" },
+        { name: "twelveMonths", title: "12 months" },
+      ].map((f) => defineField({ ...f, type: "number", validation: (r) => r.min(1).precision(2) })),
+    }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
 });

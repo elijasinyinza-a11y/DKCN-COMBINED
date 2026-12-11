@@ -40,6 +40,7 @@ export const mainNav: NavGroup[] = [
       { label: "Divine Keys for Spiritual Exploits", href: "/read" },
       { label: "Volumes", href: "/read/volumes" },
       { label: "Articles", href: "/read/articles" },
+      { label: "Subscribe", href: "/subscribe" },
     ],
   },
   {

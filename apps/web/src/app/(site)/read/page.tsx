@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/cms/EmptyState";
 
 export const metadata: Metadata = {
   title: "Divine Keys for Spiritual Exploits",
-  description: "Read the series and unlock your daily key. Free to read.",
+  description: "Read the series and unlock your daily key.",
 };
 
 export default async function ReadPage() {
@@ -25,7 +25,7 @@ export default async function ReadPage() {
             <Eyebrow tone="light">The prophetic handbook</Eyebrow>
             <h1 className="font-display text-5xl font-semibold leading-[1.05] sm:text-6xl">Divine Keys for Spiritual Exploits</h1>
             <p className="max-w-xl text-lg leading-relaxed text-cream-muted">
-              Read the series and unlock a new key every day. Free to read, with a new volume twice a year.
+              Read the series and unlock a new key every day. The daily key and the first chapter of every volume are free; a library subscription opens the rest. A new volume twice a year.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button href={todayHref}>Unlock today&apos;s key</Button>

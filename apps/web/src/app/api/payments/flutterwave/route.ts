@@ -1,6 +1,6 @@
 import { after, NextResponse, type NextRequest } from "next/server";
 import { isValidWebhook } from "@/lib/payments/flutterwave";
-import { processTransaction } from "@/lib/payments/record";
+import { processPayment } from "@/lib/payments/orders";
 
 /**
  * Flutterwave webhook. Set this URL and a secret hash in the Flutterwave
@@ -15,8 +15,8 @@ export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as { event?: string; data?: { id?: number } } | null;
   const id = body?.data?.id;
   if (body?.event === "charge.completed" && id) {
-    // Reply straight away (Flutterwave expects 200 quickly), then record the payment.
-    after(() => processTransaction(id));
+    // Reply straight away (Flutterwave expects 200 quickly), then record the payment (gift or order).
+    after(() => processPayment(id));
   }
   return NextResponse.json({ ok: true });
 }

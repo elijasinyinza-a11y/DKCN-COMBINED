@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getSubscriptionEnd } from "@/lib/reading/access";
 import { redirect } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
 import { chapterHref, formatDate, keyHref } from "@dkcn/content";
@@ -37,6 +38,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   if (!user) redirect("/account/sign-in?next=/account");
 
   const supabase = await createClient();
+  const subscriptionEnd = await getSubscriptionEnd();
   const [{ data: profile }, { data: progress }, { data: saved }, { data: reads }, { data: gifts }, { data: partnerships }] = await Promise.all([
     supabase.from("profiles").select("full_name, phone, country").eq("id", user.id).maybeSingle(),
     supabase.from("reading_progress").select("*").order("updated_at", { ascending: false }).limit(6),
@@ -185,6 +187,35 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </div>
 
         <aside className="flex flex-col gap-6">
+          <section aria-labelledby="library" className="rounded-2xl border border-gold-soft bg-white p-7">
+            <h2 id="library" className="mb-3 font-display text-2xl font-bold">
+              Library subscription
+            </h2>
+            {subscriptionEnd ? (
+              <>
+                <p className="text-[15px] text-muted">
+                  Active until{" "}
+                  <strong className="text-text">
+                    {new Date(subscriptionEnd).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" })}
+                  </strong>
+                  . Every ebook in the library is open to you.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Button href="/read/volumes">Read</Button>
+                  <Button href="/subscribe" variant="outline-dark">
+                    Renew
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-[15px] text-muted">Subscribe to read every ebook in the library online. The featured book and first chapters stay free.</p>
+                <div className="mt-4">
+                  <Button href="/subscribe">See plans</Button>
+                </div>
+              </>
+            )}
+          </section>
           <section aria-labelledby="details" className="rounded-2xl border border-line bg-white p-7">
             <h2 id="details" className="mb-5 font-display text-2xl font-bold">
               Your details

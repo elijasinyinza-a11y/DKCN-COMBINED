@@ -1,0 +1,88 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { getChapterBody, getSiteSettings, type RichText } from "@dkcn/content";
+import { getAdminClient } from "@/lib/supabase/admin";
+import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { siteUrl } from "@/lib/email";
+import { createCheckoutLink, isPaymentsConfigured } from "@/lib/payments/flutterwave";
+import { ORDER_REF_PREFIX } from "@/lib/payments/orders";
+import { getSubscriptionEnd } from "./access";
+import { plansFromSettings } from "./plans";
+
+export type ChapterLoad = { state: "ok"; body: RichText } | { state: "signin" } | { state: "subscribe" } | { state: "missing" };
+
+const slugOk = (s: string) => /^[a-z0-9-]{1,200}$/.test(s);
+
+/**
+ * A subscribers-only chapter: its text is sent only to a signed-in reader
+ * with a library subscription running now.
+ */
+export async function loadLockedChapter(volume: string, chapter: string): Promise<ChapterLoad> {
+  if (!slugOk(volume) || !slugOk(chapter)) return { state: "missing" };
+  const user = await getCurrentUser();
+  if (!user) return { state: "signin" };
+  if (!(await getSubscriptionEnd())) return { state: "subscribe" };
+  const body = await getChapterBody(volume, chapter);
+  return body ? { state: "ok", body } : { state: "missing" };
+}
+
+/** For the Subscribe page: when the reader's subscription ends, if signed in and subscribed. */
+export async function getMySubscription(): Promise<{ signedIn: boolean; endsAt: string | null }> {
+  const user = await getCurrentUser();
+  return { signedIn: !!user, endsAt: user ? await getSubscriptionEnd() : null };
+}
+
+export type SubscribeState = { error?: string };
+
+/** Subscribe page: record a pending order for the chosen plan, then go to Flutterwave's checkout. */
+export async function startSubscription(_: SubscribeState, fd: FormData): Promise<SubscribeState> {
+  const months = Number(fd.get("months"));
+  const plan = plansFromSettings(await getSiteSettings()).find((p) => p.months === months);
+  const db = getAdminClient();
+  if (!plan || !db || !isPaymentsConfigured) return { error: "Subscriptions aren't open yet. Please try again soon." };
+
+  const user = await getCurrentUser();
+  if (!user) redirect(`/account/sign-in?next=${encodeURIComponent("/subscribe")}`);
+  if (!user.email) return { error: "Your account has no email address. Please contact us." };
+
+  const supabase = await createClient();
+  const { data: profile } = await supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
+
+  const { data: order, error } = await db
+    .from("orders")
+    .insert({
+      user_id: user.id,
+      email: user.email,
+      name: profile?.full_name ?? null,
+      months: plan.months,
+      label: `Library subscription, ${plan.label}`,
+      amount: plan.price,
+    })
+    .select("id")
+    .single();
+  if (error || !order) {
+    console.error("[subscribe] order insert failed", error?.message);
+    return { error: "Something went wrong. Please try again." };
+  }
+
+  let link: string;
+  try {
+    link = await createCheckoutLink({
+      txRef: `${ORDER_REF_PREFIX}${order.id}`,
+      amount: plan.price,
+      email: user.email,
+      name: profile?.full_name ?? undefined,
+      redirectUrl: `${siteUrl}/subscribe/thank-you`,
+      title: "Divine Keys Christian Network",
+      description: `Library subscription, ${plan.label}`,
+      paymentOptions: "card,mobilemoneyzambia",
+      meta: { order_id: order.id },
+    });
+  } catch (e) {
+    console.error("[subscribe] checkout failed", e);
+    await db.from("orders").update({ status: "cancelled" }).eq("id", order.id);
+    return { error: "We couldn't reach the payment service. Please try again in a moment." };
+  }
+  redirect(link);
+}

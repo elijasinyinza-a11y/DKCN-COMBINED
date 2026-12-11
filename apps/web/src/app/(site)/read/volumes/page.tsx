@@ -14,7 +14,7 @@ export default async function VolumesPage() {
   const volumes = await getVolumes();
   return (
     <>
-      <PageHeader eyebrow="Divine Keys for Spiritual Exploits" title="The library" intro="Every volume of Divine Keys for Spiritual Exploits, free to read." />
+      <PageHeader eyebrow="Divine Keys for Spiritual Exploits" title="The library" intro="Every volume of Divine Keys for Spiritual Exploits. The first chapter of each is free to read; library subscribers read them all." />
       <Container className="py-14">{volumes.length ? <VolumeGrid volumes={volumes} /> : <EmptyState>Volumes will appear here.</EmptyState>}</Container>
     </>
   );

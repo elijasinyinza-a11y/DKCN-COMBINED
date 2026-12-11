@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { chapterHref, getChapter, volumeHref } from "@dkcn/content";
+import { chapterHref, getChapter, getSiteSettings, volumeHref } from "@dkcn/content";
 import { RichText } from "@/components/cms/RichText";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { ReadingTracker } from "@/components/dkse/ReadingTracker";
+import { LockedChapter } from "@/components/reading/LockedChapter";
+import { SubscribePanel } from "@/components/reading/SubscribePanel";
+import { plansFromSettings } from "@/lib/reading/plans";
+import { formatKwacha } from "@/lib/payments/designations";
 
 type Props = { params: Promise<{ volume: string; chapter: string }> };
 
@@ -21,8 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ChapterPage({ params }: Props) {
   const { volume, chapter } = await params;
-  const c = await getChapter(volume, chapter);
+  const [c, settings] = await Promise.all([getChapter(volume, chapter), getSiteSettings()]);
   if (!c) notFound();
+  const monthly = plansFromSettings(settings)[0];
+  const priceFrom = monthly ? `${formatKwacha(monthly.price)} a month` : null;
+  const freeInFull = !!c.freeVolume && c.freeVolume._id === c.volume._id;
+  const otherFreeVolume = freeInFull ? null : c.freeVolume;
   return (
     <article>
       <ReadingTracker volume={c.volume} chapter={{ slug: c.slug, number: c.number, title: c.title }} />
@@ -37,7 +45,25 @@ export default async function ChapterPage({ params }: Props) {
         </Container>
       </header>
       <Container className="max-w-[760px] py-12">
-        {c.body?.length ? <RichText value={c.body} /> : <EmptyState>This chapter&apos;s text hasn&apos;t been added yet.</EmptyState>}
+        {c.locked ? (
+          <LockedChapter
+            volume={c.volume.slug}
+            chapter={c.slug}
+            priceFrom={priceFrom}
+            bookSlug={c.book?.slug}
+            freeVolume={otherFreeVolume}
+            first={c.first && c.first.slug !== c.slug ? c.first : null}
+          />
+        ) : c.body?.length ? (
+          <RichText value={c.body} />
+        ) : (
+          <EmptyState>This chapter&apos;s text hasn&apos;t been added yet.</EmptyState>
+        )}
+        {!c.locked && !freeInFull && c.next && (
+          <SubscribePanel title="You've read the free chapter" priceFrom={priceFrom} bookSlug={c.book?.slug} freeVolume={otherFreeVolume}>
+            <p>Subscribe to read the rest of Volume {c.volume.number}.</p>
+          </SubscribePanel>
+        )}
         <nav aria-label="Chapters" className="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
           {c.prev ? (
             <Link href={chapterHref(c.volume.slug, c.prev.slug)} className="flex flex-col gap-1 rounded-xl border border-line bg-white p-5 text-text hover:border-gold-soft hover:text-text">

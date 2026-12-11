@@ -2,7 +2,7 @@ import Link from "next/link";
 import { volumeHref, type Book } from "@dkcn/content";
 import { BookCover } from "./BookCover";
 
-/** A book in a Bookstore grid. DKSE volumes show their number and, once chapters exist, a link to read free online. */
+/** A book in a Bookstore grid. DKSE volumes show their number and, once chapters exist, a link to read online. */
 export function BookCard({ book }: { book: Book }) {
   const vol = book.volume;
   return (
@@ -15,7 +15,7 @@ export function BookCard({ book }: { book: Book }) {
       </Link>
       {vol && vol.chapterCount > 0 && (
         <Link href={volumeHref(vol)} className="self-start text-sm font-semibold">
-          Read free online →
+          {book.featured ? "Read free online →" : "Read the first chapter free →"}
         </Link>
       )}
     </div>

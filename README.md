@@ -140,6 +140,16 @@ Most keys come from the **wisdom quotes library** (from *Wisdom for Living a Vic
 
 **Moving content from the old DKSE app:** add each volume, its chapters and the scheduled keys in the Studio before deleting the old app, then redirect `dkse-app.vercel.app` to `/read` (Vercel → old project → Settings → Domains / Redirects).
 
+## Library subscription (reading access)
+
+- **Free to everyone:** the daily key, the featured book in full, and the first chapter of every other volume.
+- **Library subscription:** opens every ebook in the library online. Sold as 1, 3, 6 or 12 months, each paid once by mobile money or card (nothing renews automatically). Paying again before the end adds the new period after the current one. Readers get an email a week before it ends (`/api/cron/subscription-reminders`, daily).
+- **Paperbacks** are bought separately (Bookstore order link or WhatsApp for now).
+- **Prices:** Studio → Site settings → Library subscription prices. Subscriptions stay closed ("coming soon") until the monthly price is set *and* Flutterwave is connected. A longer plan left empty costs monthly × months.
+- **How locking works:** subscribers-only chapters are published without their text; the text loads in the browser from a server action that checks the reader is signed in with a subscription running now (`lib/reading`). Locked text never appears in cached pages.
+- **Data:** Supabase `orders` (one per checkout, `tx_ref` = `ord_<id>`) and `reading_access` (one row per paid period). The Flutterwave webhook sends `ord_` payments to `lib/payments/orders.ts` and everything else to giving.
+- The online reader currently covers the DKSE volumes; other books join the subscription once their chapters are loaded.
+
 ## Build sequence
 
 | Sprint | Scope | Status |

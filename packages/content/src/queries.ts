@@ -125,5 +125,5 @@ export function getPage(slug: string): Promise<CmsPage | null> {
 }
 
 export function getSiteSettings(): Promise<SiteSettings> {
-  return sanityFetch(`*[_id == "siteSettings"][0]{nextBroadcast, liveStreamUrl, heroImage, givingAmounts, socials, whatsappNumber}`, {}, {});
+  return sanityFetch(`*[_id == "siteSettings"][0]{nextBroadcast, liveStreamUrl, heroImage, givingAmounts, socials, whatsappNumber, subscriptionPrices}`, {}, {});
 }

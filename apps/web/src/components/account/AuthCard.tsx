@@ -20,7 +20,7 @@ export function AuthCard({ title, intro, children, footer }: { title: string; in
 export function AccountsComingSoon() {
   return (
     <AuthCard title="Accounts are coming soon" intro="You'll be able to save keys, track your reading and manage your partnership here.">
-      <p className="text-sm text-subtle">Everything on the site is free to read without an account.</p>
+      <p className="text-sm text-subtle">Daily keys and free chapters are open to everyone without an account.</p>
     </AuthCard>
   );
 }

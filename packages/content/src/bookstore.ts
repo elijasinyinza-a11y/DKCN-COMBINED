@@ -25,7 +25,7 @@ export const bookSections: BookSection[] = [
     title: "Divine Keys for Spiritual Exploits",
     slug: "divine-keys-for-spiritual-exploits",
     href: "/bookstore/series/divine-keys-for-spiritual-exploits",
-    intro: "The numbered series of volumes. Each volume can also be read free online once its chapters are added.",
+    intro: "The numbered series of volumes. Once a volume’s chapters are added, its first chapter is free to read online and library subscribers can read it all.",
   },
   {
     key: "wealth",
