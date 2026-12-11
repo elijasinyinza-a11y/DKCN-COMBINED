@@ -112,8 +112,8 @@ export const catalogue: CatalogueBook[] = [
   },
   {
     "slug": "power-of-the-wilderness",
-    "title": "Power of the Wilderness",
-    "subtitle": "Discovering divine purpose, strength and transformation in life's seasons of preparation",
+    "title": "The Power of the Wilderness",
+    "subtitle": "Trouble for Every Double",
     "series": "Divine Keys for Spiritual Exploits",
     "volume": 9,
     "description": "The wilderness is not a place of abandonment — it is a place of preparation. This volume reveals the divine purpose, strength and transformation God works in the seasons of wilderness in your life.",
