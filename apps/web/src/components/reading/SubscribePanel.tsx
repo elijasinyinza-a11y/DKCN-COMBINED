@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import type { FreeBook } from "@dkcn/content";
 import { Button } from "@/components/Button";
 
+/** A book sold as an ebook: where to buy it and its price ("K150"). */
+export type EbookOffer = { href: string; price: string };
+
 /**
  * Invitation to subscribe, shown after a free chapter and in place of a
  * subscribers-only chapter. Works in server and client components.
@@ -13,6 +16,7 @@ export function SubscribePanel({
   priceFrom,
   signInHref,
   bookSlug,
+  ebook,
   freeBook,
 }: {
   title: string;
@@ -23,6 +27,8 @@ export function SubscribePanel({
   signInHref?: string;
   /** Bookstore page of this book, for the paperback. */
   bookSlug?: string | null;
+  /** Set when this book is sold as an ebook (buying it opens the book online for good). */
+  ebook?: EbookOffer | null;
   /** The book that is free in full, if it isn't this one. */
   freeBook?: FreeBook | null;
 }) {
@@ -37,12 +43,22 @@ export function SubscribePanel({
           A library subscription opens every ebook in the library online — every volume of Divine Keys for Spiritual Exploits and the other titles as
           they&apos;re added{priceFrom ? `, from ${priceFrom}` : ""}. Pay for 1, 3, 6 or 12 months at a time.
         </p>
+        {ebook && (
+          <p>
+            Or buy this book as an ebook for {ebook.price}: you download your own copy (EPUB), and the whole book stays open here for good.
+          </p>
+        )}
       </div>
       <div className="flex flex-wrap gap-3">
         <Button href="/subscribe">{priceFrom ? "Subscribe" : "See subscription plans"}</Button>
+        {ebook && (
+          <Button href={ebook.href} variant="outline-light">
+            Buy the ebook — {ebook.price}
+          </Button>
+        )}
         {signInHref && (
           <Button href={signInHref} variant="outline-light">
-            I&apos;m a subscriber — sign in
+            {ebook ? "Already subscribed or bought it? Sign in" : <>I&apos;m a subscriber — sign in</>}
           </Button>
         )}
         {bookSlug && (

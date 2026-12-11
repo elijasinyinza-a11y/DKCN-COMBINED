@@ -65,7 +65,7 @@ export type DkseChapter = DkseChapterSummary & {
   /** True when this chapter is beyond the free preview. Its body is never fetched. */
   locked: boolean;
   body?: RichText;
-  book?: { _id: string; title: string; slug: string; buyUrl?: string } | null;
+  book?: { _id: string; title: string; slug: string; buyUrl?: string; ebookPriceZmw?: number | null } | null;
   /** The free preview parts of this volume (introduction and chapter 1), in order. Empty when the whole book is free. */
   freeParts: ChapterLink[];
   /** The book that is free to read in full (the featured book), if any. */
@@ -223,7 +223,7 @@ export async function getChapter(volumeSlug: string, chapterSlug: string): Promi
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
       "volume": volume->{${volumeRef}},
-      "book": volume->book->{_id, title, "slug": slug.current, buyUrl},
+      "book": volume->book->{_id, title, "slug": slug.current, buyUrl, ebookPriceZmw},
       "freeParts": select(coalesce(volume->book->featured, false) => [], *[_type == "dkseChapter" && volume._ref == ^.volume._ref && ${previewRule(`*[_type == "dkseChapter" && volume._ref == ^.^.volume._ref]`)}] | order(number asc){${chapterLink}}),
       "freeBook": ${freeBookQuery},
       "prev": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number < ^.number] | order(number desc)[0]{${chapterLink}},

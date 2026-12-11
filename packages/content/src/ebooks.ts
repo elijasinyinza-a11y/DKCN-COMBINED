@@ -61,3 +61,20 @@ export async function getEbookSource(slug: string): Promise<(EbookBook & { chapt
 export function getVolumeBookSlug(volumeSlug: string): Promise<string | null> {
   return sanityFetch(`*[_type == "dkseVolume" && slug.current == $slug][0].book->slug.current`, { slug: volumeSlug }, null);
 }
+
+export type OnlineBook = { title: string; slug: string; volumeNumber?: number | null };
+
+/**
+ * Every Bookstore book with chapters online (its DKSE volume's or its own), by
+ * title: the books the team can give as an ebook by hand.
+ */
+export function getOnlineBooks(): Promise<OnlineBook[]> {
+  return sanityFetch(
+    `*[_type == "book" && defined(slug.current) && (
+      count(*[_type == "bookChapter" && book._ref == ^._id]) > 0 ||
+      count(*[_type == "dkseChapter" && volume->book._ref == ^._id]) > 0
+    )] | order(title asc){ title, "slug": slug.current, "volumeNumber": *[_type == "dkseVolume" && book._ref == ^._id][0].number }`,
+    {},
+    [],
+  );
+}

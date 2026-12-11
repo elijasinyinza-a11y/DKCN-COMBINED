@@ -86,7 +86,7 @@ export type BookChapter = BookChapterSummary & {
   /** True when this chapter is beyond the free preview. Its body is never fetched. */
   locked: boolean;
   body?: RichText;
-  book: LibraryBookRef & { buyUrl?: string };
+  book: LibraryBookRef & { buyUrl?: string; ebookPriceZmw?: number | null };
   /** The free preview parts of this book (introduction and chapter 1), in order. Empty when the whole book is free. */
   freeParts: ChapterLink[];
   prev?: ChapterLink | null;
@@ -129,7 +129,7 @@ export async function getBookChapter(bookSlug: string, chapterSlug: string): Pro
       _id, ${chapterLink}, scripture, summary,
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
-      "book": book->{${bookRef}, buyUrl},
+      "book": book->{${bookRef}, buyUrl, ebookPriceZmw},
       "freeParts": select(coalesce(book->featured, false) => [], *[_type == "bookChapter" && book._ref == ^.book._ref && ${previewRule(`*[_type == "bookChapter" && book._ref == ^.^.book._ref]`)}] | order(number asc){${chapterLink}}),
       "prev": *[_type == "bookChapter" && book._ref == ^.book._ref && number < ^.number] | order(number desc)[0]{${chapterLink}},
       "next": *[_type == "bookChapter" && book._ref == ^.book._ref && number > ^.number] | order(number asc)[0]{${chapterLink}},

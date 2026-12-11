@@ -8,6 +8,7 @@ import { getAdminClient } from "@/lib/supabase/admin";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { getTeamMember } from "@/lib/team";
 import { setMessageHandled } from "./actions";
+import { ReadersPanel } from "./ReadersPanel";
 
 export const metadata: Metadata = { title: "Team inbox", robots: { index: false } };
 
@@ -35,7 +36,7 @@ type Testimony = {
   created_at: string;
 };
 
-type Tab = "messages" | "testimonies";
+type Tab = "messages" | "testimonies" | "readers";
 type Show = "open" | "handled" | "all";
 
 const when = (iso: string) =>
@@ -71,7 +72,7 @@ function Pill({ href: to, current, children }: { href: string; current: boolean;
   );
 }
 
-export default async function TeamPage({ searchParams }: { searchParams: Promise<{ tab?: string; show?: string; page?: string }> }) {
+export default async function TeamPage({ searchParams }: { searchParams: Promise<{ tab?: string; show?: string; page?: string; email?: string; done?: string; error?: string }> }) {
   if (!isSupabaseConfigured) return <AccountsComingSoon />;
   const signedIn = await getCurrentUser();
   if (!signedIn) redirect("/account/sign-in?next=/account/team");
@@ -80,7 +81,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
   if (!member) notFound();
 
   const sp = await searchParams;
-  const tab: Tab = sp.tab === "testimonies" ? "testimonies" : "messages";
+  const tab: Tab = sp.tab === "testimonies" || sp.tab === "readers" ? sp.tab : "messages";
   const show: Show = sp.show === "handled" || sp.show === "all" ? sp.show : "open";
   const page = Math.max(1, Math.min(1000, Number.parseInt(sp.page ?? "1", 10) || 1));
   const from = (page - 1) * PER_PAGE;
@@ -94,7 +95,10 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
 
   if (db) {
     const openQuery = db.from("contact_messages").select("id", { count: "exact", head: true }).eq("handled", false);
-    if (tab === "messages") {
+    if (tab === "readers") {
+      const open = await openQuery;
+      openCount = open.count ?? 0;
+    } else if (tab === "messages") {
       let q = db
         .from("contact_messages")
         .select("id, name, email, phone, subject, message, handled, created_at", { count: "exact" })
@@ -140,7 +144,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
           <div className="flex flex-col gap-3">
             <Eyebrow tone="light">Team</Eyebrow>
             <h1 className="font-display text-4xl font-semibold sm:text-5xl">Team inbox</h1>
-            <p className="text-cream-muted">Messages from the contact page and testimonies sent through the site.</p>
+            <p className="text-cream-muted">Messages and testimonies sent through the site, and readers&apos; library access and ebooks.</p>
           </div>
           <Link href="/account" className="text-sm font-semibold text-gold-pale hover:text-cream">
             ← My account
@@ -155,6 +159,9 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
           </Pill>
           <Pill href={href("testimonies", "open")} current={tab === "testimonies"}>
             Testimonies
+          </Pill>
+          <Pill href={href("readers", "open")} current={tab === "readers"}>
+            Readers
           </Pill>
         </nav>
 
@@ -182,6 +189,8 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
           <p role="status" className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
             The team inbox needs the Supabase secret key (<code>SUPABASE_SECRET_KEY</code>) to be set in Vercel.
           </p>
+        ) : tab === "readers" ? (
+          <ReadersPanel db={db} email={(sp.email ?? "").trim().slice(0, 254)} done={sp.done} error={sp.error} />
         ) : failed ? (
           <p role="alert" className="rounded-2xl border border-line bg-white p-6 text-text">
             The inbox couldn&apos;t be loaded just now. Please refresh the page in a moment.
@@ -280,7 +289,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
           </ul>
         )}
 
-        {pages > 1 && (
+        {tab !== "readers" && pages > 1 && (
           <nav aria-label="Pages" className="flex items-center justify-between gap-4 text-sm">
             {page > 1 ? <Link href={href(tab, show, page - 1)}>← Newer</Link> : <span />}
             <span className="text-subtle">

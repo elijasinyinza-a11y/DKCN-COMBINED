@@ -6,7 +6,7 @@ import { chapterLabel, type ChapterKind, type FreeBook } from "@dkcn/content";
 import { RichText } from "@/components/cms/RichText";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { loadLockedChapter, type ChapterLoad, type ChapterSource } from "@/lib/reading/actions";
-import { SubscribePanel } from "./SubscribePanel";
+import { SubscribePanel, type EbookOffer } from "./SubscribePanel";
 
 /**
  * A subscribers-only chapter. The page itself is public and cached without the
@@ -18,6 +18,7 @@ export function LockedChapter({
   chapter,
   priceFrom,
   bookSlug,
+  ebook,
   freeBook,
   freeParts = [],
 }: {
@@ -25,6 +26,7 @@ export function LockedChapter({
   chapter: string;
   priceFrom?: string | null;
   bookSlug?: string | null;
+  ebook?: EbookOffer | null;
   freeBook?: FreeBook | null;
   /** The free preview parts of this book (introduction and chapter 1), with their addresses. */
   freeParts?: { number: number; kind?: ChapterKind; title: string; href: string }[];
@@ -77,9 +79,14 @@ export function LockedChapter({
       priceFrom={priceFrom}
       signInHref={load.state === "signin" ? `/account/sign-in?next=${encodeURIComponent(pathname)}` : undefined}
       bookSlug={bookSlug}
+      ebook={ebook}
       freeBook={freeBook}
     >
-      {load.state === "subscribe" && <p>Your account doesn&apos;t have a library subscription running at the moment.</p>}
+      {load.state === "subscribe" && (
+        <p>
+          Your account doesn&apos;t have a library subscription running at the moment{ebook ? ", and hasn't bought this ebook" : ""}.
+        </p>
+      )}
       {firstFree}
     </SubscribePanel>
   );

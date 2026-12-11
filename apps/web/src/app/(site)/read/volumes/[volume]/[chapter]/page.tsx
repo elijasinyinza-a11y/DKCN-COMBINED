@@ -29,6 +29,7 @@ export default async function ChapterPage({ params }: Props) {
       chapter={c}
       chapterHref={(slug) => chapterHref(c.volume.slug, slug)}
       bookSlug={c.book?.slug}
+      ebookPrice={c.book?.ebookPriceZmw}
       freeBook={c.freeBook}
       freeInFull={!!c.freeBook && !!c.book && c.freeBook._id === c.book._id}
       priceFrom={priceFromLabel(settings)}
