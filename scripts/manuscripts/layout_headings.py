@@ -144,6 +144,11 @@ def all_italic(p):
     return bool(rs) and all(is_on(r.find("w:rPr", ns), "i") for r in rs)
 
 
+def all_bold(p):
+    rs = [r for r in runs_of(p) if run_text(r).strip()]
+    return bool(rs) and all(is_on(r.find("w:rPr", ns), "b") for r in rs)
+
+
 def mostly_italic(p):
     """Italic apart from punctuation (a full stop left upright after an italic line)."""
     rs = [r for r in runs_of(p) if re.search(r"\w", run_text(r))]
@@ -430,11 +435,13 @@ def convert(z, config):
     sections = config.get("sections", {})  # {"INTRODUCTION": {"kind": "introduction", "title": …}}
     skip_from = config.get("skipFrom", [])  # e.g. CONTENTS: skipped until the next part starts
     italic_subheads = bool(config.get("centredItalicSubheadings"))
+    bold_subheads = bool(config.get("centredBoldSubheadings"))  # centred bold lines in sentence case = h2
     dedication_drop = bool(config.get("dedicationDropCap"))
     notes_start = config.get("notesStart")
     front = config.get("frontMatter", [])
     front_size = config.get("frontMatterSize", 40)
     number_size = config.get("chapterNumberSize")
+    number_exact = bool(config.get("chapterNumberExact"))  # only that size (the title page may have a bigger number)
     heading_sizes = config.get("headingSizes") or ([config["headingSize"]] if config.get("headingSize") else [])
     skip_ornaments = bool(config.get("skipOrnaments"))
     notes_cfg = config.get("notes", {})
@@ -530,7 +537,7 @@ def convert(z, config):
                 part = f"Pillar {m.group(1).upper()}: {title_case(m.group(2).strip().upper())}"
                 continue
             if ch is not None and expect_title:
-                ch["title"] = title_case(t)
+                ch["title"] = case_fix(title_case(t))
                 expect_title = False
                 continue
         if text in front and props["center"] and max_size(p) >= front_size and (ch is None or ch["kind"] == "front"):
@@ -542,7 +549,7 @@ def convert(z, config):
         if m and not props["center"]:
             new_part("chapter", int(m.group(1)))
             continue
-        if number_size and props["center"] and re.fullmatch(r"\d{1,2}", text) and max_size(p) >= number_size:
+        if number_size and props["center"] and re.fullmatch(r"\d{1,2}", text) and (max_size(p) == number_size if number_exact else max_size(p) >= number_size):
             new_part("chapter", int(text))
             skipping = False
             if title_size:
@@ -683,6 +690,10 @@ def convert(z, config):
 
         if italic_subheads and props["center"] and not props["num"] and all_italic(p) and len(text) <= 120:
             add({"type": "block", "style": "h3", "spans": [{"text": re.sub(r"\s+", " ", text), "marks": []}]})
+            continue
+
+        if bold_subheads and props["center"] and not props["num"] and all_bold(p) and len(text) <= 120:
+            add({"type": "block", "style": "h2", "spans": [{"text": re.sub(r"\s+", " ", text).strip(), "marks": []}]})
             continue
 
         # sentence-case headings, recognised by size
