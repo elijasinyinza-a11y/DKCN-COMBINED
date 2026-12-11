@@ -23,6 +23,20 @@ Rules:
     replaces a picture of a table with a real one.
   - Word tables become tables (merged cells kept). Their caption follows them.
   - Text boxes become highlighted quotes. A text box starting "ABOUT " ends the book.
+  - Options in the JSON for other manuscripts (first used for Termites in the Guestroom):
+    "chapterNumberSize": a large centred number line of at least this size (half-points)
+    starts chapter N; the next Heading 1 or centred line is its title.
+    "frontMatterSize": smallest size of a front-matter heading (default 40).
+    "headingSizes": centred lines of these sizes are headings (h2) even when not in capitals.
+    "shapeFigures": drawings made of Word shapes (no picture inside) are figures too.
+    "skipOrnaments": a picture with no caption before the first text of a chapter is a
+    decoration and is left out.
+    "italicSubheadings": italic roman/letter items can be subheadings too.
+    "consistentLists": a lettered/roman list becomes subheadings only if every item reads
+    as one (otherwise all stay paragraphs).
+    "skipParagraphs": exact paragraph texts to leave out (a figure's title typed outside it).
+    "appendToPrevious": exact paragraph texts that continue the paragraph before them.
+    A drawing whose caption box is in the next paragraph counts as one figure.
   - Numbered lists broken up by paragraphs keep their numbers: short items become
     subheadings ("3. Determine your disciplines"), long ones paragraphs starting "3. ".
   - Roman/letter numbered items become subheadings "(i) …" when short, otherwise
@@ -160,11 +174,20 @@ def box_texts(p):
     return list(dict.fromkeys(out))
 
 
+SHAPES = [False]  # "shapeFigures" from the book's JSON
+SAME_LISTS = [False]  # "consistentLists" from the book's JSON
+ITALIC_HEADS = [False]  # "italicSubheadings" from the book's JSON
+
+
 def has_figure(p):
     for b in p.iter("{%s}blip" % A):
         if not any(a.tag == "{%s}Fallback" % MC for a in b.iterancestors()):
             return True
-    return any(el.tag == "{%s}relIds" % DGM for el in p.iter())
+    if any(el.tag == "{%s}relIds" % DGM for el in p.iter()):
+        return True
+    if SHAPES[0]:
+        return any(not in_box(d) for d in p.iter(q("drawing")))
+    return False
 
 
 CAPTION = re.compile(r"^(Fig(?:ure)?|Table)\.?\s*(\d+)\s*[:.]?\s*(.*)$", re.I)
@@ -352,7 +375,14 @@ def correct(t):
 
 def convert(z, config):
     CORRECTIONS[:] = config.get("corrections", [])
+    SHAPES[0] = bool(config.get("shapeFigures"))
+    SAME_LISTS[0] = bool(config.get("consistentLists"))
+    ITALIC_HEADS[0] = bool(config.get("italicSubheadings"))
     front = config.get("frontMatter", [])
+    front_size = config.get("frontMatterSize", 40)
+    number_size = config.get("chapterNumberSize")
+    heading_sizes = config.get("headingSizes") or ([config["headingSize"]] if config.get("headingSize") else [])
+    skip_ornaments = bool(config.get("skipOrnaments"))
     notes_cfg = config.get("notes", {})
     doc = etree.fromstring(z.read("word/document.xml"))
     counter = Counter(load_numbering(z))
@@ -409,18 +439,26 @@ def convert(z, config):
                 part = f"Pillar {m.group(1).upper()}: {title_case(m.group(2).strip().upper())}"
                 continue
             if ch is not None and expect_title:
-                ch["title"] = t
+                ch["title"] = title_case(t)
                 expect_title = False
                 continue
-        if text in front and props["center"] and max_size(p) >= 40 and (ch is None or ch["kind"] == "front"):
+        if text in front and props["center"] and max_size(p) >= front_size and (ch is None or ch["kind"] == "front"):
             # front matter, shown before the introduction (numbered below 0)
-            new_part("front", front.index(text) - len(front), text)
+            new_part("front", front.index(text) - len(front), title_case(text))
             continue
         m = re.fullmatch(r"CHAPTER\s+(\d+)", text)
         if m and not props["center"]:
             new_part("chapter", int(m.group(1)))
             continue
+        if number_size and props["center"] and re.fullmatch(r"\d{1,2}", text) and max_size(p) >= number_size:
+            new_part("chapter", int(text))
+            continue
         if ch is None:
+            continue
+        if text and text in config.get("skipParagraphs", []):
+            continue  # e.g. a figure's title printed outside its drawing
+        if text and text in config.get("appendToPrevious", []) and ch["body"] and "spans" in ch["body"][-1]:
+            ch["body"][-1]["spans"] += [{"text": " ", "marks": []}] + spans  # "(i) From the intrinsic space" + "(Inherent …)"
             continue
 
         # --- figures and text boxes ---
@@ -429,6 +467,8 @@ def convert(z, config):
             done = True
             break
         if has_figure(p):
+            if skip_ornaments and not text and not any(caption_of(b) for b in boxes) and not [b for b in ch["body"] if b["type"] != "figure"]:
+                continue  # decoration under a chapter title
             fig = add({"type": "figure"})
             for b in boxes:
                 cap = caption_of(b)
@@ -524,6 +564,11 @@ def convert(z, config):
             continue
         last_heading = None
 
+        # sentence-case headings, recognised by size
+        if heading_sizes and props["center"] and not props["num"] and max_size(p) in heading_sizes and len(text) <= 120:
+            add({"type": "block", "style": "h2", "spans": [{"text": re.sub(r"\s+", " ", text), "marks": []}]})
+            continue
+
         # lists
         if props["num"]:
             fmt, label, n = counter.next(*props["num"])
@@ -549,6 +594,13 @@ def convert(z, config):
                         if "sup" in sp["marks"] and sp["text"].isdigit() and int(sp["text"]) >= r["from"]:
                             sp["text"] = str(int(sp["text"]) + r["by"])
     for c in chapters:
+        # a drawing whose caption box sits in the next paragraph: one figure
+        body = c["body"]
+        for i in range(len(body) - 2, -1, -1):
+            if body[i]["type"] == "figure" and not body[i].get("key"):
+                nxt = [b for b in body[i + 1 : i + 3] if b["type"] == "figure" and b.get("key")]
+                if nxt:
+                    del body[i]
         fix_lists(c["body"])
         for b in c["body"]:
             if b.get("style") in ("h2", "h3"):
@@ -585,10 +637,13 @@ def fix_roman(body):
             groups.setdefault(b["roman"], []).append(i)
     for numId, idx in groups.items():
         together = all(body[k].get("roman") for k in range(idx[0], idx[-1] + 1))
+        short = lambda b: (ITALIC_HEADS[0] or not b["italic"]) and len(plain(b["spans"])) <= 120 and not plain(b["spans"]).endswith(".")
+        # one list reads one way: subheadings only if every item reads as one
+        all_short = all(short(body[i]) for i in idx) if SAME_LISTS[0] else True
         for i in idx:
             b = body[i]
             text = plain(b["spans"])
-            heading = not together and not b["italic"] and len(text) <= 120 and not text.endswith(".")
+            heading = not together and all_short and short(b)
             if heading:
                 b.update(style="h3", spans=[{"text": tidy_heading(f"{b['label']} {title_case(text)}"), "marks": []}])
             else:

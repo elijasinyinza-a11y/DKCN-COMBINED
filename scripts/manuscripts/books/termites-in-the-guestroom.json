@@ -1,0 +1,78 @@
+{
+  "layout": "headings",
+  "title": "Termites in the Guestroom",
+  "frontMatter": [
+    "DEDICATION",
+    "ACKNOWLEDGEMENTS"
+  ],
+  "frontMatterSize": 28,
+  "chapterNumberSize": 48,
+  "headingSizes": [
+    24,
+    26,
+    28
+  ],
+  "shapeFigures": true,
+  "skipOrnaments": true,
+  "italicSubheadings": true,
+  "consistentLists": true,
+  "skipParagraphs": [
+    "Upward spiral effect",
+    "Required skills for effective culture remodelling",
+    "Features characterizing the upward spiral effect of culture remodelling"
+  ],
+  "appendToPrevious": [
+    "(Inherent individual behaviours)",
+    "(Acquired social behaviours)",
+    "(Enforced corporate behaviours)"
+  ],
+  "figureDir": "/import/figures/termites-in-the-guestroom",
+  "corrections": [],
+  "figures": {
+    "fig-1": {
+      "file": "fig-01.png",
+      "alt": "Two overlapping circles: “Inherent (Intrinsic) behaviours” and “Acquired (Extrinsic) Bahaviours”, with “Work Culture” written where they overlap."
+    },
+    "fig-2": {
+      "file": "fig-02.png",
+      "alt": "Three boxes – Intrinsic space, Informal space and Formal space – with arrows pointing to a circle labelled Organisational culture."
+    },
+    "fig-3": {
+      "file": "fig-03.png",
+      "alt": "Five points in a ring joined by arrows: (A) Poor Leadership, (B) Poor Corporate Culture, (C) Poor Employees’ Working Culture, (D) Poor Corporate Performance and (E) Wrong Root Cause Diagnosis, leading back to (A)."
+    },
+    "fig-4": {
+      "file": "fig-04.png",
+      "alt": "A downward-pointing arrow labelled “Downward performance trend fuelled by poor work culture” beside a spiral winding downwards."
+    },
+    "fig-5": {
+      "file": "fig-05.png",
+      "alt": "Three overlapping circles labelled Position, Production and Growth, above an arrow pointing right labelled Cultural Growth Prospects."
+    },
+    "fig-6": {
+      "file": "fig-06.png",
+      "alt": "A circle labelled Organisational Culture ringed by eight smaller circles: Awareness of Relevance of vision, Leadership Philosophy, Awareness of corporate purpose, Awareness of demands of vision, Sense of Support towards vision, Awareness of personal benefits, Assurance of Personal Benefits, and Effective Systems and Policies."
+    },
+    "fig-7": {
+      "file": "fig-07.png",
+      "alt": "The letters A, B, C, D and E in a ring, joined by arrows running from A to B, C, D, E and back to A."
+    },
+    "fig-8": {
+      "file": "fig-08.png",
+      "alt": "In a frame titled “Upward spiral effect”: an upward-pointing arrow beside a rising spiral, with the words “Upward performance trend fuelled by consistent application of culture remodelling initiatives”."
+    },
+    "fig-9": {
+      "file": "fig-09.png",
+      "alt": "An upward arrow labelled “Upward performance trend” beside six stacked stages, from the bottom: Adoption, Adaptation, Acceptance, Alignment, performance, and Pinnacle at the top."
+    },
+    "fig-10": {
+      "file": "fig-10.png",
+      "alt": "Two columns side by side. Left, from the top: Growth-Oriented Organisational culture, Performance-Oriented Organisational Culture, and Position-oriented Organisational culture at the bottom. Right: the six stages from Adoption at the bottom to Pinnacle at the top. An upward arrow stands between the columns."
+    },
+    "fig-11": {
+      "file": "fig-11.png",
+      "alt": "The same two columns as Fig. 10, with the space between them marked “Uncertainty zone” and two curved arrows circling it."
+    }
+  },
+  "tables": {}
+}
