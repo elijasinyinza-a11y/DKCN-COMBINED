@@ -16,6 +16,12 @@ export type CatalogueBook = {
   featured?: boolean;
   /** Path under public/import/covers; leave out until the cover file is supplied. */
   cover?: string;
+  /**
+   * Earlier cover files this one replaces. A book or volume whose cover was
+   * imported from one of these files gets the new cover on the next import;
+   * covers uploaded by hand in the Studio are never touched.
+   */
+  replacesCovers?: string[];
 };
 
 export const catalogueAuthor = "Apostle Elijah Sinyinza";
@@ -29,7 +35,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 1,
     "description": "God gives seed to the sower — not to the beggar, not to the wisher, but to the one who has proven faithful. This first volume unveils the principles of sowing that open the door to a life of kingdom increase.",
     "pullQuote": "God does not give you what you ask for. He gives you what you can manage.",
-    "cover": "/import/covers/seed-to-the-sower.jpg"
+    "cover": "/import/covers/seed-to-the-sower-2026-12.jpg",
+    "replacesCovers": ["seed-to-the-sower.jpg"]
   },
   {
     "slug": "money-at-the-gate",
@@ -40,7 +47,8 @@ export const catalogue: CatalogueBook[] = [
     "description": "God is repositioning His people for the end-time wealth transfer. Your alignment, preparation and obedience are the keys that open the gate. This book unveils the prophetic blueprint for kingdom wealth in these last days.",
     "pullQuote": "There is money at the gate. Those whose ears are attentive to the prophetic voice will rush to the gate and collect the spoils for the kingdom.",
     "featured": true,
-    "cover": "/import/covers/money-at-the-gate.jpg"
+    "cover": "/import/covers/money-at-the-gate-2026-12.jpg",
+    "replacesCovers": ["money-at-the-gate.jpg"]
   },
   {
     "slug": "digital-assets",
@@ -50,7 +58,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 3,
     "description": "Just as wealth was transferred at the gate of Samaria, God is positioning His people at the modern gate — the digital marketplace — for the end-time wealth transfer. A prophetic and practical guide for now.",
     "pullQuote": "The gate has shifted. What was once physical is now digital — and the righteous must take their position.",
-    "cover": "/import/covers/digital-assets.jpg"
+    "cover": "/import/covers/digital-assets-2026-12.jpg",
+    "replacesCovers": ["digital-assets.jpg"]
   },
   {
     "slug": "walk-the-narrow-path",
@@ -98,7 +107,8 @@ export const catalogue: CatalogueBook[] = [
     "series": "Divine Keys for Spiritual Exploits",
     "volume": 8,
     "description": "God has placed creative ability in every believer. This volume unveils how to steward your God-given innovation and creativity for kingdom success in the marketplace and beyond.",
-    "cover": "/import/covers/wisdom-of-innovation.jpg"
+    "cover": "/import/covers/wisdom-of-innovation-2026-12.jpg",
+    "replacesCovers": ["wisdom-of-innovation.jpg"]
   },
   {
     "slug": "power-of-the-wilderness",

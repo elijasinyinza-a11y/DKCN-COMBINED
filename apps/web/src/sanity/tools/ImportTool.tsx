@@ -10,14 +10,19 @@ import { ChaptersImport } from "./ChaptersImport";
  * Studio page that loads the book catalogue from the old DKSE app:
  * a Bookstore listing (with cover) for every book, and a DKSE volume for
  * the numbered volumes. It never overwrites anything already in the Studio:
- * existing documents are skipped, except that a missing cover is added.
+ * existing documents are skipped, except that a missing cover is added and a
+ * cover imported from an older catalogue file (replacesCovers) is replaced.
  */
 
 const bookId = (b: CatalogueBook) => `book-${b.slug}`;
 const volumeId = (b: CatalogueBook) => `dkseVolume-${b.volume}`;
 
 type Row = { status: "new" | "partial" | "done" | "working" | "error"; note?: string };
-type Existing = { _id: string; hasCover: boolean; hasText?: boolean };
+type Existing = { _id: string; hasCover: boolean; coverFile?: string | null; hasText?: boolean };
+
+/** No cover yet, or the cover came from an older catalogue file this book replaces. */
+const coverNeeded = (b: CatalogueBook, d?: Pick<Existing, "hasCover" | "coverFile">) =>
+  !!b.cover && (!d || !d.hasCover || (!!d.coverFile && !!b.replacesCovers?.includes(d.coverFile)));
 
 export function ImportTool() {
   const client = useClient({ apiVersion: "2025-10-01" });
@@ -27,17 +32,17 @@ export function ImportTool() {
 
   const check = useCallback(async () => {
     const ids = catalogue.flatMap((b) => [bookId(b), ...(b.volume ? [volumeId(b)] : [])]);
-    const found = await client.fetch<Existing[]>(`*[_id in $ids || _id in $drafts]{_id, "hasCover": defined(cover.asset), "hasText": defined(description)}`, {
+    const found = await client.fetch<Existing[]>(`*[_id in $ids || _id in $drafts]{_id, "hasCover": defined(cover.asset), "coverFile": cover.asset->originalFilename, "hasText": defined(description)}`, {
       ids,
       drafts: ids.map((id) => `drafts.${id}`),
     });
-    const has = new Map(found.map((d) => [d._id.replace(/^drafts\./, ""), d.hasCover]));
+    const has = new Map(found.map((d) => [d._id.replace(/^drafts\./, ""), d]));
     const hasText = new Map(found.map((d) => [d._id.replace(/^drafts\./, ""), d.hasText]));
     const next: Record<string, Row> = {};
     for (const b of catalogue) {
       const bookThere = has.has(bookId(b));
       const volThere = !b.volume || has.has(volumeId(b));
-      const covers = !b.cover || (has.get(bookId(b)) !== false && (!b.volume || has.get(volumeId(b)) !== false));
+      const covers = !coverNeeded(b, has.get(bookId(b))) && (!b.volume || !coverNeeded(b, has.get(volumeId(b))));
       const text = !b.description || hasText.get(bookId(b)) !== false;
       next[b.slug] = bookThere && volThere && covers && text ? { status: "done" } : bookThere || (b.volume && has.has(volumeId(b))) ? { status: "partial" } : { status: "new" };
     }
@@ -51,11 +56,11 @@ export function ImportTool() {
 
   const importOne = useCallback(
     async (b: CatalogueBook, hasFeatured: boolean) => {
-      const existing = await client.fetch<Existing[]>(`*[_id in $ids]{_id, "hasCover": defined(cover.asset)}`, {
+      const existing = await client.fetch<Existing[]>(`*[_id in $ids]{_id, "hasCover": defined(cover.asset), "coverFile": cover.asset->originalFilename}`, {
         ids: [bookId(b), `drafts.${bookId(b)}`, ...(b.volume ? [volumeId(b), `drafts.${volumeId(b)}`] : [])],
       });
-      const byId = new Map(existing.map((d) => [d._id, d.hasCover]));
-      const needCover = (id: string) => !byId.has(id) || byId.get(id) === false;
+      const byId = new Map(existing.map((d) => [d._id, d]));
+      const needCover = (id: string) => coverNeeded(b, byId.get(id));
 
       let assetId: string | null = null;
       if (b.cover && (needCover(bookId(b)) || (b.volume && needCover(volumeId(b))))) {
@@ -91,7 +96,7 @@ export function ImportTool() {
             ...(b.pullQuote ? { pullQuote: b.pullQuote } : {}),
           };
           const q = p.setIfMissing(text);
-          return cover && byId.get(bookId(b)) === false ? q.set({ cover }) : q;
+          return cover && needCover(bookId(b)) ? q.set({ cover }) : q;
         });
       }
       if (b.volume) {
@@ -107,7 +112,7 @@ export function ImportTool() {
             description: b.description,
             book: { _type: "reference", _ref: bookId(b) },
           });
-        } else if (cover && byId.get(volumeId(b)) === false) {
+        } else if (cover && needCover(volumeId(b))) {
           tx.patch(volumeId(b), (p) => p.set({ cover }));
         }
       }
