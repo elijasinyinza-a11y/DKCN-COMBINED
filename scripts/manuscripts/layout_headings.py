@@ -733,6 +733,12 @@ def convert(z, config):
         for b in c["body"]:
             for x, y in config.get("finalFixes", []):
                 final_fix(b, x, y)
+    # "insertBlocks": a short note added by the publisher, e.g. at the end of the Preface
+    for ins in config.get("insertBlocks", []):
+        for c in chapters:
+            if c["title"] == ins["part"]:
+                block = {"type": "block", "style": ins.get("style", "normal"), "spans": [{"text": ins["text"], "marks": ["em"] if ins.get("italic") else []}]}
+                c["body"].insert(0 if ins.get("at") == "start" else len(c["body"]), block)
     return chapters, warnings
 
 

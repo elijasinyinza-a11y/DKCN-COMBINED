@@ -3,6 +3,7 @@ import * as moneyAtTheGate from "./money-at-the-gate";
 import * as businessBeyondTheStrategicPlan from "./business-beyond-the-strategic-plan";
 import * as termitesInTheGuestroom from "./termites-in-the-guestroom";
 import * as powerOfTheWilderness from "./power-of-the-wilderness";
+import * as realisingTheAfricanEconomicDream from "./realising-the-african-economic-dream";
 
 /**
  * Books whose chapters are ready to import, one entry per converted manuscript.
@@ -13,4 +14,5 @@ export const bookChapters: ImportBookChapters[] = [
   { volume: powerOfTheWilderness.volume, title: "The Power of the Wilderness", chapters: powerOfTheWilderness.chapters },
   { book: businessBeyondTheStrategicPlan.book, title: "Business Beyond the Strategic Plan", chapters: businessBeyondTheStrategicPlan.chapters },
   { book: termitesInTheGuestroom.book, title: "Termites in the Guestroom", chapters: termitesInTheGuestroom.chapters },
+  { book: realisingTheAfricanEconomicDream.book, title: "Realising the African Economic Dream", chapters: realisingTheAfricanEconomicDream.chapters },
 ];

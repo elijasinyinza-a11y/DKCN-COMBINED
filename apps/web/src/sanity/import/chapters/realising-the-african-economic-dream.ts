@@ -71,24 +71,24 @@ export const chapters: ImportChapter[] = [
  {
   "number": -3,
   "kind": "front",
-  "title": "Foreword",
-  "slug": "foreword",
+  "title": "Preface",
+  "slug": "preface",
   "body": [
    {
     "_type": "block",
-    "_key": "0df2b0e7d368",
+    "_key": "56ae5d479b74",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "30f7bf8f4be9",
+      "_key": "463854a9f90c",
       "text": "Quite an unusual way of conceiving such an informative publication, this book was born out of an experience I had during a visit to one of the Government safety and health institutions in Zambia where I witnessed a work culture that left me wondering why Africans seek for answers to their economic emancipation from everywhere else around the world, bypassing the very place where their answers lie; ",
       "marks": []
      },
      {
       "_type": "span",
-      "_key": "27d5bf4d3197",
+      "_key": "d3bb4cf43588",
       "text": "within and among themselves.",
       "marks": [
        "em"
@@ -98,13 +98,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "3b79dfe7cbcc",
+    "_key": "35e77955633d",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "998aa1111de3",
+      "_key": "55512745c4c9",
       "text": "I have very briefly narrated this experience in chapter three but I must say it launched my thoughts into the deep crevices of the hidden reasons behind the poverty condition that majority of Africans have been subjected to for many years.",
       "marks": []
      }
@@ -112,13 +112,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "1f54e89fc84e",
+    "_key": "bdb6de491eb4",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "ec490975702e",
+      "_key": "08d3770667ac",
       "text": "I believe this book will provoke your entire being and propel you into a new dimension of thoughts and actions with a focus to see a better tomorrow for our beloved continent and for the African children yet to be born.",
       "marks": []
      }
@@ -126,13 +126,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "55b569c289f8",
+    "_key": "0a3a7fd9b65d",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "4358074305d4",
+      "_key": "287ddc94f049",
       "text": "I have contextualised it as a voice providing insight, correction and encouragement to many Africans who have chosen to accept the status quo of their financial position and have lost hope in their God-given abilities to build enough wealth to transform their individual lives, families and the entire continent for the better.",
       "marks": []
      }
@@ -140,13 +140,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "593a4ed963c6",
+    "_key": "db2d3f8c41df",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "ee2bf1215b40",
+      "_key": "0cfde23227b5",
       "text": "The book is in no way intended to create racial or continental boundaries of any sort, but rather promote a spirit of excellence beginning from an individual basis all the way up to political, entrepreneurial and government leadership.",
       "marks": []
      }
@@ -154,13 +154,13 @@ export const chapters: ImportChapter[] = [
    },
    {
     "_type": "block",
-    "_key": "41438ed947a4",
+    "_key": "982015a2a398",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "0ece33ebf085",
+      "_key": "cf2aee02abc7",
       "text": "Such is critical for a continent that has lagged behind economically for several decades and often used as a benchmark for countless statistics of economic failure and poverty levels.",
       "marks": []
      }
@@ -381,15 +381,9 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c5ad29c7d7d9",
-      "text": "According to the 2016 World Bank data on economic performance of nations, African countries dominated the list of the poorest in the world, being separated at intervals by some countries in Asia and the Middle East.",
-      "marks": []
-     },
-     {
-      "_type": "span",
-      "_key": "88fb97d84238",
-      "text": "1",
+      "text": "A note on this edition: Realising the African Economic Dream was first published in 2018. The statistics and examples in it are from the time of writing and have not been updated.",
       "marks": [
-       "sup"
+       "em"
       ]
      }
     ]
@@ -403,8 +397,16 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "96ac368584f4",
-      "text": "This disposition is realistically demonstrated in individual countries by many inauspicious factors such as lack of adequate and safe drinking water, poor sanitation services, poorly maintained public infrastructure, inadequate food, environmental degradation, low literacy levels and high unemployment rates among others.",
+      "text": "According to the 2016 World Bank data on economic performance of nations, African countries dominated the list of the poorest in the world, being separated at intervals by some countries in Asia and the Middle East.",
       "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "605e88c66ab6",
+      "text": "1",
+      "marks": [
+       "sup"
+      ]
      }
     ]
    },
@@ -417,7 +419,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "41739e0a4665",
-      "text": "Despite exhibiting such great signs to support the ratings, Africa has been endowed with natural resources which for the most part have played a significant role in building up the wealth of today’s global economic giants through multinational investments and global trade.",
+      "text": "This disposition is realistically demonstrated in individual countries by many inauspicious factors such as lack of adequate and safe drinking water, poor sanitation services, poorly maintained public infrastructure, inadequate food, environmental degradation, low literacy levels and high unemployment rates among others.",
       "marks": []
      }
     ]
@@ -431,7 +433,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d859ffcb24a4",
-      "text": "This state of affairs raises a very vital question: Why is Africa poor despite having all these natural resources?",
+      "text": "Despite exhibiting such great signs to support the ratings, Africa has been endowed with natural resources which for the most part have played a significant role in building up the wealth of today’s global economic giants through multinational investments and global trade.",
       "marks": []
      }
     ]
@@ -445,7 +447,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "2cf9a99f0578",
-      "text": "Varying factors have been attributed to as the cause with some concluding that Africans are a cursed lot who will never see good coming out of them.",
+      "text": "This state of affairs raises a very vital question: Why is Africa poor despite having all these natural resources?",
       "marks": []
      }
     ]
@@ -459,7 +461,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "15da99c1aabf",
-      "text": "Directing this same question to you the reader: what do you think are the significant reasons behind Africa’s poverty?",
+      "text": "Varying factors have been attributed to as the cause with some concluding that Africans are a cursed lot who will never see good coming out of them.",
       "marks": []
      }
     ]
@@ -473,7 +475,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "9fc01f88b930",
-      "text": "Is it bad luck?",
+      "text": "Directing this same question to you the reader: what do you think are the significant reasons behind Africa’s poverty?",
       "marks": []
      }
     ]
@@ -487,7 +489,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e3b1105d2693",
-      "text": "Is it fate?",
+      "text": "Is it bad luck?",
       "marks": []
      }
     ]
@@ -501,7 +503,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "185720d408ec",
-      "text": "Is it that Africans by nature are endowed with lower intellectual capacity than other races?",
+      "text": "Is it fate?",
       "marks": []
      }
     ]
@@ -515,7 +517,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "b1b07621b1ce",
-      "text": "What really stops the people of this beautiful continent from actualising the wealth in the earth and building a prosperous continent worth the adulation of the rest of the world?",
+      "text": "Is it that Africans by nature are endowed with lower intellectual capacity than other races?",
       "marks": []
      }
     ]
@@ -529,6 +531,20 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e6f38fbf27c0",
+      "text": "What really stops the people of this beautiful continent from actualising the wealth in the earth and building a prosperous continent worth the adulation of the rest of the world?",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "37415a16374c",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "1e58307660d7",
       "text": "Let us embark on a journey of discoveries and uncover treasures of wisdom that will provide authentic answers to these daunting age-long questions.",
       "marks": []
      }
@@ -5768,16 +5784,8 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e4537aadead7",
-      "text": "He said: ",
+      "text": "He said: “We don’t read other people’s opinions. We want to get the facts, and then think for ourselves.”",
       "marks": []
-     },
-     {
-      "_type": "span",
-      "_key": "165931d32b09",
-      "text": "“We don’t read other people’s opinions…” We want to read facts and then think.”",
-      "marks": [
-       "em"
-      ]
      }
     ]
    },
@@ -6188,7 +6196,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c1804542ac26",
-      "text": "As I am hitting down the keys with such ease to convert every bit of useful thought into readable words, I am imagining how cumbersome it would have been for me to pen down my manuscript on sheets of paper before handing it to the publisher but thanks to the 18th century mathematician Charles Babbage who through intense thought saw opportunity in the challenges of his day and triggered the birthing process of the modern day computer.",
+      "text": "As I am hitting down the keys with such ease to convert every bit of useful thought into readable words, I am imagining how cumbersome it would have been for me to pen down my manuscript on sheets of paper before handing it to the publisher but thanks to the 19th-century mathematician Charles Babbage who through intense thought saw opportunity in the challenges of his day and triggered the birthing process of the modern day computer.",
       "marks": []
      }
     ]
@@ -7827,7 +7835,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "1806c3d9509d",
-      "text": "The products of such collaborations are some of the mind-blowing achievements humanity has been able to attain in the recent past, one such example being the 16 member countries’ International Space Station (ISS) headed by America’s National Aeronautics and Space Administration (NASA).",
+      "text": "The products of such collaborations are some of the mind-blowing achievements humanity has been able to attain in the recent past, one such example being the 15-nation International Space Station (ISS) led by America’s National Aeronautics and Space Administration (NASA).",
       "marks": []
      }
     ]
@@ -8978,7 +8986,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "66946ebb6214",
-      "text": "I begin this chapter by giving a brief narrative of the encounter which gave birth to this book as alluded to in the foreword.",
+      "text": "I begin this chapter by giving a brief narrative of the encounter which gave birth to this book as alluded to in the preface.",
       "marks": []
      }
     ]
@@ -9098,21 +9106,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "40ce0881201c",
-      "text": "Behold the ",
-      "marks": []
-     },
-     {
-      "_type": "span",
-      "_key": "1d3f5d8c6c6c",
-      "text": "Time Syndrome!",
-      "marks": [
-       "em"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "cceec0ed9bd7",
-      "text": " It is Africa’s number one prosperity killer disease.",
+      "text": "Behold the Time Syndrome! It is one of Africa’s most deadly prosperity killer diseases.",
       "marks": []
      }
     ]
@@ -20371,7 +20365,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "dc6e4dda1548",
-      "text": "The tone of expression in this speech drives through a desire in the heart of this affluent leader to transition a generation from the present hardships into future success without really being concerned about his share of the benefits. This is the real essence of leadership – to prepare for the success of the next generation and pass on morals and values to fuel the passion.",
+      "text": "The tone of expression in this speech drives through a desire in the heart of this influential leader to transition a generation from the present hardships into future success without really being concerned about his share of the benefits. This is the real essence of leadership – to prepare for the success of the next generation and pass on morals and values to fuel the passion.",
       "marks": []
      }
     ]
@@ -23958,20 +23952,12 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "4ca018db91a6",
-      "text": "Quoting the words of Jesus Christ in one of his doctrinal lectures to his scribes, he said; “",
+      "text": "Quoting the words of Jesus Christ in one of his doctrinal lectures to his disciples, he said; “seek ye first the kingdom…”",
       "marks": []
      },
      {
       "_type": "span",
       "_key": "c2f0ac74507f",
-      "text": "seek first the kingdom…”",
-      "marks": [
-       "em"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "b1e19e7331f2",
       "text": " The kingdom begins with the mind-set before you can talk about territory.",
       "marks": []
      }
@@ -29731,7 +29717,7 @@ export const chapters: ImportChapter[] = [
        {
         "_type": "tableCell",
         "_key": "90e5f9bdb2fa",
-        "text": "Secure savings\nCut down production to levels that will have an assured market.\nCut down on unnecessary expenditures such as training (depending on the need) to maximise on profit.\nThis may definitely not be the best time to borrow for huge investments as banks will be re-defining their lending capabilities. Interest rates are likely to fall due to government controls thereby creating unwillingness for the banks to engage long term borrowers.\nConcentrate on products that are a necessity for consumers regardless of the prevailing business environment. *\nThink and plan in the long term **",
+        "text": "Secure savings\nCut down production to levels that will have an assured market.\nCut down on unnecessary expenditures such as training (depending on the need) to maximise on profit.\nThis may definitely not be the best time to borrow for huge investments as banks will be re-defining their lending capabilities. Interest rates are likely to rise as banks tighten lending, making them unwilling to engage long term borrowers.\nConcentrate on products that are a necessity for consumers regardless of the prevailing business environment. *\nThink and plan in the long term **",
         "bullets": true
        }
       ]
@@ -30386,16 +30372,8 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "021c7955c74a",
-      "text": "Abraham Lincoln says: ",
+      "text": "The computer scientist Alan Kay put it this way: the best way to predict the future is to invent it.",
       "marks": []
-     },
-     {
-      "_type": "span",
-      "_key": "8bdeb5199585",
-      "text": "the best way to predict the future is to create it.",
-      "marks": [
-       "em"
-      ]
      }
     ]
    },
@@ -31162,7 +31140,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "366e2f2b5f45",
-      "text": "The natural tendency of the elements of life is to return to their original state. This is why metals decompose; cars cannot run without fuel and machines grind to a halt without maintenance.",
+      "text": "The natural tendency of the elements of life is to return to their original state. This is why metals corrode; cars cannot run without fuel and machines grind to a halt without maintenance.",
       "marks": []
      }
     ]
@@ -31548,7 +31526,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e4a11da395be",
-      "text": "Here lies the lesson: Each time the space shuttle failed its launch and plummeted back to the ground or blew up in mid-air, engineers went back to the drawing board and asked themselves questions as to what made their launch fail. The moment an answer was arrived at, a new feat of discovery was recorded and a new approach developed in that respect.",
+      "text": "Here lies the lesson: Each time a rocket failed its launch and plummeted back to the ground or blew up in mid-air, engineers went back to the drawing board and asked themselves questions as to what made their launch fail. The moment an answer was arrived at, a new feat of discovery was recorded and a new approach developed in that respect.",
       "marks": []
      }
     ]
@@ -32176,16 +32154,8 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "3e1c0cef907a",
-      "text": "People don’t cheer ideas, they cheer results. Work on your dream, build that idea to materiality and let the product of your work speak for you. As Abraham Lincoln, the first known man to have used this saying in its present form asserted; ",
+      "text": "People don’t cheer ideas, they cheer results. Work on your dream, build that idea to materiality and let the product of your work speak for you. As the old proverb, first recorded in these words in 1736, puts it: actions speak louder than words.",
       "marks": []
-     },
-     {
-      "_type": "span",
-      "_key": "f685dcbe8c8c",
-      "text": "Action speaks louder than words.",
-      "marks": [
-       "em"
-      ]
      }
     ]
    },

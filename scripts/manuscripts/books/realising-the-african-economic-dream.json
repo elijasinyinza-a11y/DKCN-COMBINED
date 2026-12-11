@@ -3,7 +3,7 @@
   "title": "Realising the African Economic Dream",
   "frontMatter": [
     "DEDICATION",
-    "FOREWORD",
+    "PREFACE",
     "ACKNOWLEDGEMENTS",
     "AUTHOR’S POETIC CALL TO THE READER"
   ],
@@ -338,10 +338,6 @@
     [
       "centered on",
       "centred on"
-    ],
-    [
-      "as alluded to in the preface",
-      "as alluded to in the foreword"
     ],
     [
       "waiting, It became",
@@ -970,6 +966,14 @@
     [
       "the Seven (7) prosperity killer diseases",
       "the seven (7) prosperity killer diseases"
+    ],
+    [
+      "FOREWORD",
+      "PREFACE"
+    ],
+    [
+      "Interest rates are likely to fall due to government controls thereby creating unwillingness for the banks to engage long term borrowers.",
+      "Interest rates are likely to rise as banks tighten lending, making them unwilling to engage long term borrowers."
     ]
   ],
   "consistentLists": true,
@@ -1014,6 +1018,54 @@
     [
       "are rightly called services providers",
       "are rightly called service providers"
+    ],
+    [
+      "He said: “We don’t read other people’s opinions…” We want to read facts and then think.”",
+      "He said: “We don’t read other people’s opinions. We want to get the facts, and then think for ourselves.”"
+    ],
+    [
+      "Abraham Lincoln says: the best way to predict the future is to create it.",
+      "The computer scientist Alan Kay put it this way: the best way to predict the future is to invent it."
+    ],
+    [
+      "As Abraham Lincoln, the first known man to have used this saying in its present form asserted; Action speaks louder than words.",
+      "As the old proverb, first recorded in these words in 1736, puts it: actions speak louder than words."
+    ],
+    [
+      "the 18th century mathematician Charles Babbage",
+      "the 19th-century mathematician Charles Babbage"
+    ],
+    [
+      "the 16 member countries’ International Space Station (ISS) headed by",
+      "the 15-nation International Space Station (ISS) led by"
+    ],
+    [
+      "Behold the Time Syndrome! It is Africa’s number one prosperity killer disease.",
+      "Behold the Time Syndrome! It is one of Africa’s most deadly prosperity killer diseases."
+    ],
+    [
+      "Each time the space shuttle failed its launch",
+      "Each time a rocket failed its launch"
+    ],
+    [
+      "in one of his doctrinal lectures to his scribes, he said; “seek first the kingdom…”",
+      "in one of his doctrinal lectures to his disciples, he said; “seek ye first the kingdom…”"
+    ],
+    [
+      "a desire in the heart of this affluent leader",
+      "a desire in the heart of this influential leader"
+    ],
+    [
+      "This is why metals decompose;",
+      "This is why metals corrode;"
     ]
+  ],
+  "insertBlocks": [
+    {
+      "part": "The Vital Question",
+      "at": "start",
+      "italic": true,
+      "text": "A note on this edition: Realising the African Economic Dream was first published in 2018. The statistics and examples in it are from the time of writing and have not been updated."
+    }
   ]
 }
