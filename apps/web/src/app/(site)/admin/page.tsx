@@ -26,6 +26,7 @@ type Item = { title: string; text: string; href: string };
 const content: Item[] = [
   { title: "Bookstore", text: "Books, covers, prices, order links, ebook prices and “On the site” (shown, coming soon, hidden).", href: "/studio/structure/book" },
   { title: "Import books", text: "Bring in the catalogue and covers, then a book’s chapters once it is converted.", href: "/studio/import" },
+  { title: "Upload manuscript", text: "Load a book’s chapters from its Word (.docx) file: choose the book, upload, check the parts, import.", href: "/studio/upload-manuscript" },
   { title: "Book chapters", text: "Chapters of books outside the DKSE series, book by book.", href: "/studio/structure/bookChapters" },
   { title: "DKSE", text: "Volumes and their chapters, daily keys and wisdom quotes.", href: "/studio/structure/dkse" },
   { title: "Daily keys", text: "Add wisdom quotes and schedule the daily keys.", href: "/studio/daily-keys" },
