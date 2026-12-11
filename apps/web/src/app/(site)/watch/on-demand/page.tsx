@@ -1,21 +1,30 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@dkcn/ui";
-import { getEpisodes } from "@dkcn/content";
+import { getEpisodes, mediaProgrammes } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
 import { EpisodeCard } from "@/components/cms/EpisodeCard";
 import { EmptyState } from "@/components/cms/EmptyState";
 
 export const metadata: Metadata = {
   title: "On Demand",
-  description: "Teaching and programmes to watch whenever suits you.",
+  description: "DKCN-TV teaching and programmes to watch whenever suits you.",
 };
 
 export default async function OnDemandPage() {
-  const episodes = await getEpisodes({ limit: 100 });
+  // Music and Live Worship live under Divine Keys Media (/media).
+  const episodes = await getEpisodes({ exclude: mediaProgrammes, limit: 100 });
   return (
     <>
-      <PageHeader eyebrow="Watch" title="On Demand" intro="Teaching and programmes to watch whenever suits you." />
+      <PageHeader eyebrow="Watch" title="On Demand" intro="DKCN-TV teaching, Moments of Wisdom and DKCN News, to watch whenever suits you." />
       <Container className="py-14">
+        <p className="mb-8 text-[15px] text-muted">
+          Looking for music, worship services or concerts? They&apos;re under{" "}
+          <Link href="/media" className="font-semibold underline underline-offset-2">
+            Divine Keys Media
+          </Link>
+          .
+        </p>
         {episodes.length ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {episodes.map((e) => (

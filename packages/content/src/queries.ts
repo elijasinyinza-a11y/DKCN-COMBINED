@@ -24,13 +24,14 @@ const articleFields = `_id, title, "slug": slug.current, date, excerpt, image`;
 
 // ---------- Watch ----------
 
-export function getEpisodes(opts: { programme?: Programme; limit?: number } = {}): Promise<Episode[]> {
-  const { programme, limit = 50 } = opts;
-  const filter = programme ? `&& programme == $programme` : "";
-  const fallback = placeholderEpisodes.filter((e) => !programme || e.programme === programme).slice(0, limit);
+/** `exclude` leaves out programmes, e.g. Divine Keys Media's from On Demand. */
+export function getEpisodes(opts: { programme?: Programme; exclude?: Programme[]; limit?: number } = {}): Promise<Episode[]> {
+  const { programme, exclude = [], limit = 50 } = opts;
+  const filter = `${programme ? "&& programme == $programme" : ""} ${exclude.length ? "&& !(programme in $exclude)" : ""}`;
+  const fallback = placeholderEpisodes.filter((e) => (!programme || e.programme === programme) && !exclude.includes(e.programme)).slice(0, limit);
   return sanityFetch(
     `*[_type == "episode" ${filter}] | order(date desc)[0...$limit]{${episodeFields}}`,
-    { programme: programme ?? null, limit },
+    { programme: programme ?? null, exclude, limit },
     fallback,
   );
 }
