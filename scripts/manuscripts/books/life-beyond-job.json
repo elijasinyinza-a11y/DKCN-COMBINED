@@ -1,0 +1,777 @@
+{
+  "layout": "headings",
+  "title": "Life Beyond the Job",
+  "frontMatter": [
+    "DEDICATION"
+  ],
+  "frontMatterSize": 28,
+  "skipFrom": [
+    "CONTENTS"
+  ],
+  "sections": {
+    "INTRODUCTION": {
+      "kind": "introduction",
+      "title": "Introduction"
+    },
+    "25 LESSONS SUMMARY": {
+      "kind": "conclusion",
+      "title": "25 Lessons Summary"
+    }
+  },
+  "chapterNumberSize": 48,
+  "titleSize": 28,
+  "lessonPattern": {
+    "regex": "^LESSON\\s*#\\s*(\\d+)\\s*(.*)$",
+    "label": "Lesson {n}"
+  },
+  "stopAt": [
+    "OTHER BOOKS BY THE AUTHOR"
+  ],
+  "romanLabels": true,
+  "consistentLists": true,
+  "figureDir": "/import/figures/life-beyond-job",
+  "figures": {},
+  "corrections": [
+    [
+      "realiz",
+      "realis"
+    ],
+    [
+      "organiz",
+      "organis"
+    ],
+    [
+      "maximiz",
+      "maximis"
+    ],
+    [
+      "minimiz",
+      "minimis"
+    ],
+    [
+      "monetiz",
+      "monetis"
+    ],
+    [
+      "utiliz",
+      "utilis"
+    ],
+    [
+      "stabiliz",
+      "stabilis"
+    ],
+    [
+      "specializ",
+      "specialis"
+    ],
+    [
+      "materializ",
+      "materialis"
+    ],
+    [
+      "criticiz",
+      "criticis"
+    ],
+    [
+      "demoniz",
+      "demonis"
+    ],
+    [
+      "actualiz",
+      "actualis"
+    ],
+    [
+      "revolutioniz",
+      "revolutionis"
+    ],
+    [
+      "civiliz",
+      "civilis"
+    ],
+    [
+      "program",
+      "programme"
+    ],
+    [
+      "pay check",
+      "pay cheque"
+    ],
+    [
+      "I leant ",
+      "I learnt "
+    ],
+    [
+      "that job you are seeking for.",
+      "that job you are seeking."
+    ],
+    [
+      "or simply seek for the ultimate",
+      "or simply seek the ultimate"
+    ],
+    [
+      "entitled to a personal to holder vehicle",
+      "entitled to a personal-to-holder vehicle"
+    ],
+    [
+      "my advantaged position with regards to experience and technical knowhow",
+      "my advantaged position with regard to experience and technical know-how"
+    ],
+    [
+      "work for another 3-years",
+      "work for another three years"
+    ],
+    [
+      "negotiating for at least a year to enable me put myself together",
+      "negotiating for at least a year to enable me to put myself together"
+    ],
+    [
+      "the “connections” culture we have natured",
+      "the “connections” culture we have nurtured"
+    ],
+    [
+      "Majority of local contractors",
+      "The majority of local contractors"
+    ],
+    [
+      "could not even pick my calls",
+      "could not even pick up my calls"
+    ],
+    [
+      "to engage people on fixed term contracts",
+      "to engage people on fixed-term contracts"
+    ],
+    [
+      "Another trend on the rise is the gig, where job positions are created on temporal or short-term contract basis",
+      "Another trend on the rise is the gig economy, where job positions are created on a temporary or short-term contract basis"
+    ],
+    [
+      "The gig has become even more pronounced",
+      "The gig economy has become even more pronounced"
+    ],
+    [
+      "to enable individuals trade their knowledge",
+      "to enable individuals to trade their knowledge"
+    ],
+    [
+      "to gain profits above all..",
+      "to gain profits above all."
+    ],
+    [
+      "we cannot burry our heads",
+      "we cannot bury our heads"
+    ],
+    [
+      "our country Zambia and the continent Africa",
+      "our country Zambia and the continent of Africa"
+    ],
+    [
+      "to enable me conveniently make payments",
+      "to enable me to conveniently make payments"
+    ],
+    [
+      "Where they all reassigned",
+      "Were they all reassigned"
+    ],
+    [
+      "The rise of block chain technology and crypto currencies",
+      "The rise of blockchain technology and cryptocurrencies"
+    ],
+    [
+      "This a reality you should never",
+      "This is a reality you should never"
+    ],
+    [
+      "when two Elephants are fighting",
+      "when two elephants are fighting"
+    ],
+    [
+      "individuals who hold high profile jobs",
+      "individuals who hold high-profile jobs"
+    ],
+    [
+      "worrying your life away in to depression",
+      "worrying your life away into depression"
+    ],
+    [
+      "55 years is the sealing for you",
+      "55 years is the ceiling for you"
+    ],
+    [
+      "employed on short term contracts or on part time",
+      "employed on short-term contracts or part-time"
+    ],
+    [
+      "eventually pursue a Doctorate Degree (PhD)",
+      "eventually pursue a doctorate (PhD)"
+    ],
+    [
+      "it dawned to me that I needed",
+      "it dawned on me that I needed"
+    ],
+    [
+      "bought a few furniture",
+      "bought a few pieces of furniture"
+    ],
+    [
+      "one 76 drums called “Big machines.”",
+      "one 76 Drums called “Big Machines.”"
+    ],
+    [
+      "Am not so much a fun of this type of music",
+      "I am not much of a fan of this type of music"
+    ],
+    [
+      "and called them “Big machines.”",
+      "and called them “Big Machines.”"
+    ],
+    [
+      "I did not waiver at the thought",
+      "I did not waver at the thought"
+    ],
+    [
+      "which would suite my level",
+      "which would suit my level"
+    ],
+    [
+      "where the global economy is headed to in the coming years",
+      "where the global economy is headed in the coming years"
+    ],
+    [
+      "among global super powers",
+      "among global superpowers"
+    ],
+    [
+      "she requested that she switches courses",
+      "she requested that she switch courses"
+    ],
+    [
+      "for the fear that they would leave them",
+      "for fear that they would leave them"
+    ],
+    [
+      "“Cast your bread upon many waters for you will find it after many days.”",
+      "“Cast your bread upon the waters, for you will find it after many days.”"
+    ],
+    [
+      "engage a professional councillor",
+      "engage a professional counsellor"
+    ],
+    [
+      "process is eminent",
+      "process is imminent"
+    ],
+    [
+      "personal preparedness and remuneration package does not allow",
+      "personal preparedness and remuneration package do not allow"
+    ],
+    [
+      "at the Patents and Companies’ Registration Office",
+      "at the Patents and Companies Registration Agency"
+    ],
+    [
+      "on too many things at a goal",
+      "on too many things at a go"
+    ],
+    [
+      "the product or service you plan to sale",
+      "the product or service you plan to sell"
+    ],
+    [
+      "it will demand for a little bit more time",
+      "it will demand a little bit more time"
+    ],
+    [
+      "you matter most to you than anyone else",
+      "you matter more to you than to anyone else"
+    ],
+    [
+      "there will be no another you",
+      "there will be no other you"
+    ],
+    [
+      "they are ready to contribute as much as they can for a funeral than they would to help",
+      "they are ready to contribute more for a funeral than they would to help"
+    ],
+    [
+      "something you should be weary of at this point",
+      "something you should be wary of at this point"
+    ],
+    [
+      "working in the back ground to build",
+      "working in the background to build"
+    ],
+    [
+      "three months in rental arears",
+      "three months in rental arrears"
+    ],
+    [
+      "It is ok to get a job",
+      "It is OK to get a job"
+    ],
+    [
+      "I stay up do the work",
+      "I stay up and do the work"
+    ],
+    [
+      "begin dosing off",
+      "begin dozing off"
+    ],
+    [
+      "Ganner up some courage",
+      "Gather up some courage"
+    ],
+    [
+      "to the Mufulira Mayors office",
+      "to the Mufulira Mayor’s office"
+    ],
+    [
+      "On this material day",
+      "On this particular day"
+    ],
+    [
+      "in Luapula province",
+      "in Luapula Province"
+    ],
+    [
+      "assigned to Kawambwa district",
+      "assigned to Kawambwa District"
+    ],
+    [
+      "a take it or leave situation",
+      "a take-it-or-leave-it situation"
+    ],
+    [
+      "Numerous testimonies were told us",
+      "Numerous testimonies were told to us"
+    ],
+    [
+      "to enable you experience a different life",
+      "to enable you to experience a different life"
+    ],
+    [
+      "no longer have years to sale for a pay cheque",
+      "no longer have years to sell for a pay cheque"
+    ],
+    [
+      "I sunk into deep thought",
+      "I sank into deep thought"
+    ],
+    [
+      "to beg for short term contracts",
+      "to beg for short-term contracts"
+    ],
+    [
+      "because of age limitations or health related issues",
+      "because of age limitations or health-related issues"
+    ],
+    [
+      "This is what is called Entrepreneurship.",
+      "This is what is called entrepreneurship."
+    ],
+    [
+      "to enable me shift from",
+      "to enable me to shift from"
+    ],
+    [
+      "share content in form of eLearning courses",
+      "share content in the form of e-learning courses"
+    ],
+    [
+      "I enrolled into an online course",
+      "I enrolled in an online course"
+    ],
+    [
+      "people enrolled into some courses",
+      "people enrolled in some courses"
+    ],
+    [
+      "they can leverage on in their early days",
+      "they can leverage in their early days"
+    ],
+    [
+      "You work is people focused.",
+      "Your work is people-focused."
+    ],
+    [
+      "I would engross myself into writing",
+      "I would engross myself in writing"
+    ],
+    [
+      "a marathon runner together with a sprint runner",
+      "a marathon runner together with a sprinter"
+    ],
+    [
+      "the sprint runner will start",
+      "the sprinter will start"
+    ],
+    [
+      "attached you age to those goals",
+      "attached your age to those goals"
+    ],
+    [
+      "Failure is also less stressing",
+      "Failure is also less stressful"
+    ],
+    [
+      "because I had a salary to leverage on",
+      "because I had a salary to leverage"
+    ],
+    [
+      "go and wonder in a world",
+      "go and wander in a world"
+    ],
+    [
+      "in case you chose to remain in employment",
+      "in case you choose to remain in employment"
+    ],
+    [
+      "You therefore need to weight your options and chose what",
+      "You therefore need to weigh your options and choose what"
+    ],
+    [
+      "comfort zone and opens you to many",
+      "comfort zone and open you to many"
+    ],
+    [
+      "When your secure land, you can either develop it or sale it off",
+      "When you secure land, you can either develop it or sell it off"
+    ],
+    [
+      "when we needed to sale it off",
+      "when we needed to sell it off"
+    ],
+    [
+      "There is no casting concrete in this matter.",
+      "Nothing is cast in concrete in this matter."
+    ],
+    [
+      "How much can I afford to part away with",
+      "How much can I afford to part with"
+    ],
+    [
+      "on full-time basis",
+      "on a full-time basis"
+    ],
+    [
+      "during lunch time and after knocking off to make sure everything was ok",
+      "during lunchtime and after knocking off to make sure everything was OK"
+    ],
+    [
+      "a minimum saving of 6-times your monthly salary",
+      "a minimum saving of six times your monthly salary"
+    ],
+    [
+      "signed up with prudential Life Assurance",
+      "signed up with Prudential Life Assurance"
+    ],
+    [
+      "you need to pay attention to the following four areas",
+      "you need to pay attention to the following five areas"
+    ],
+    [
+      "you generate value in form of goods or services, you package it in the manner customers see it attractive and most convenient, you market the product, sale it, collect the money, pay your bills pay shareholders",
+      "you generate value in the form of goods or services, you package it in a manner customers find attractive and convenient, you market the product, sell it, collect the money, pay your bills, pay shareholders"
+    ],
+    [
+      "in the event that you chose to set up",
+      "in the event that you choose to set up"
+    ],
+    [
+      "I have natured these skills",
+      "I have nurtured these skills"
+    ],
+    [
+      "with regards to employees’ functional roles",
+      "with regard to employees’ functional roles"
+    ],
+    [
+      "Gain Mastery",
+      "Gain mastery"
+    ],
+    [
+      "get high paying jobs",
+      "get high-paying jobs"
+    ],
+    [
+      "an impediment to you next move",
+      "an impediment to your next move"
+    ],
+    [
+      "I was among the 11 shortlisted and 4 picked",
+      "I was among the 11 shortlisted and five picked"
+    ],
+    [
+      "Assumption # 1: That you friends/family will help you.",
+      "Assumption 1: That your friends or family will help you"
+    ],
+    [
+      "Assumption # 2: That a business deal will work",
+      "Assumption 2: That a business deal will work"
+    ],
+    [
+      "Assumption # 3: That your creditors will simply forgive you and forget about their money.",
+      "Assumption 3: That your creditors will simply forgive you and forget about their money"
+    ],
+    [
+      "Assumption # 4: That a business you have never tried will suddenly boom",
+      "Assumption 4: That a business you have never tried will suddenly boom"
+    ],
+    [
+      "Assumption # 5: That life will remain the same",
+      "Assumption 5: That life will remain the same"
+    ],
+    [
+      "with a business at first attempt",
+      "with a business at the first attempt"
+    ],
+    [
+      "When I first stepped foot in Kawambwa district",
+      "When I first set foot in Kawambwa District"
+    ],
+    [
+      "seek for opportunities in that moment of change",
+      "seek opportunities in that moment of change"
+    ],
+    [
+      "you will not underate the benefits",
+      "you will not underrate the benefits"
+    ],
+    [
+      "based on its reproduction cycles",
+      "based on its production cycles"
+    ],
+    [
+      "will carter for your projected annual salary",
+      "will cater for your projected annual salary"
+    ],
+    [
+      "make it plain on tablet, that he may run who reads it.",
+      "make it plain on tablets, that he may run who reads it."
+    ],
+    [
+      "a vision you cannot read you cannot not run with",
+      "a vision you cannot read you cannot run with"
+    ],
+    [
+      "Often times, we get into ventures",
+      "Oftentimes, we get into ventures"
+    ],
+    [
+      "but believe me you when it comes",
+      "but believe you me, when it comes"
+    ],
+    [
+      "before you can leave you job",
+      "before you can leave your job"
+    ],
+    [
+      "Regardless of what you intend to sale",
+      "Regardless of what you intend to sell"
+    ],
+    [
+      "curve out your own space",
+      "carve out your own space"
+    ],
+    [
+      "Majority of Christians are not trained",
+      "The majority of Christians are not trained"
+    ],
+    [
+      "a chicken farmer will sale chickens",
+      "a chicken farmer will sell chickens"
+    ],
+    [
+      "another pressing need demanding for the same K300",
+      "another pressing need demanding the same K300"
+    ],
+    [
+      "A one-off transaction of that sought",
+      "A one-off transaction of that sort"
+    ],
+    [
+      "The day you mess-up the cashflow",
+      "The day you mess up the cashflow"
+    ],
+    [
+      "Your Job is not designed to prepare you for entrepreneurship",
+      "Your job is not designed to prepare you for entrepreneurship"
+    ],
+    [
+      "neither does it give you chance to do so",
+      "neither does it give you the chance to do so"
+    ],
+    [
+      "your job will demand for the best of your everything. It will demand for the best",
+      "your job will demand the best of your everything. It will demand the best"
+    ],
+    [
+      "more to a business venture than sees the eye",
+      "more to a business venture than meets the eye"
+    ],
+    [
+      "Majority of the people who thought",
+      "The majority of the people who thought"
+    ],
+    [
+      "the path of seeking for capital injection",
+      "the path of seeking capital injection"
+    ],
+    [
+      "Always seek for the cheaper alternative",
+      "Always seek the cheaper alternative"
+    ],
+    [
+      "The future will only be as beautiful as you will create it today. Not as you will imagine it.",
+      "The future will only be as beautiful as you will create it today. Not as you will imagine it"
+    ],
+    [
+      "Often times we are deterred",
+      "Oftentimes we are deterred"
+    ],
+    [
+      "between 25 to 40 years fall within",
+      "between 25 and 40 years fall within"
+    ],
+    [
+      "the path you chose to take going forward",
+      "the path you choose to take going forward"
+    ],
+    [
+      "and have started taking up more rewarding",
+      "and has started taking up more rewarding"
+    ],
+    [
+      "more challenging roles and providing leadership",
+      "more challenging roles and provide leadership"
+    ],
+    [
+      "between age 40 to 50 years",
+      "between the ages of 40 and 50"
+    ],
+    [
+      "With regards to your readiness for retirement",
+      "With regard to your readiness for retirement"
+    ],
+    [
+      "In contrast to the above proposition, majority of people",
+      "In contrast to the above proposition, the majority of people"
+    ],
+    [
+      "they fumble around few projects",
+      "they fumble around a few projects"
+    ],
+    [
+      "end up regretting for their failure",
+      "end up regretting their failure"
+    ],
+    [
+      "you are better of allocating",
+      "you are better off allocating"
+    ],
+    [
+      "when our bodies start demanding for medical attention",
+      "when our bodies start demanding medical attention"
+    ],
+    [
+      "K5000 net of taxes",
+      "K5,000 net of taxes"
+    ],
+    [
+      "According to the US department of labour",
+      "According to the US Department of Labor"
+    ],
+    [
+      "between 16 to 20 years",
+      "between 16 and 20 years"
+    ],
+    [
+      "One thing I have learnt with regards to the relationship",
+      "One thing I have learnt with regard to the relationship"
+    ],
+    [
+      "largely, employers and majority of senior executives",
+      "largely, employers and the majority of senior executives"
+    ],
+    [
+      "as well as their stay in office more than they care about",
+      "as well as their stay in office than they care about"
+    ],
+    [
+      "Its about the organisation, the leader and the led.",
+      "It’s about the organisation, the leader and the led."
+    ],
+    [
+      "Prepraring",
+      "Preparing"
+    ]
+  ],
+  "singleItemHeadings": true,
+  "caseFixes": [
+    [
+      "Prepraring",
+      "Preparing"
+    ]
+  ],
+  "regexCorrections": [
+    [
+      "you may have it wors$",
+      "you may have it worse."
+    ],
+    [
+      "you may have it worse$",
+      "you may have it worse."
+    ],
+    [
+      "fall on the others to sustain$",
+      "fall on the others to sustain yourself and your family."
+    ],
+    [
+      "prepare for the future in advance$",
+      "prepare for the future in advance."
+    ]
+  ],
+  "blockFixes": [
+    {
+      "startsWith": "failure to secure your investment",
+      "replace": [
+        "failure",
+        "Failure"
+      ]
+    },
+    {
+      "startsWith": "largely, employers and senior executives",
+      "replace": [
+        "largely",
+        "Largely"
+      ]
+    }
+  ],
+  "skipParagraphs": [
+    "."
+  ],
+  "appendToPrevious": [
+    "the stress and unwarranted politics which came with being district manager for a water utility company in Zambia. It was not the most pleasant job to hold on to for too long."
+  ],
+  "finalFixes": [
+    [
+      "(i) Assumption 1:",
+      "Assumption 1:"
+    ],
+    [
+      "(ii) Assumption 2:",
+      "Assumption 2:"
+    ],
+    [
+      "(iii) Assumption 3:",
+      "Assumption 3:"
+    ],
+    [
+      "(iv) Assumption 4:",
+      "Assumption 4:"
+    ],
+    [
+      "(v) Assumption 5:",
+      "Assumption 5:"
+    ]
+  ]
+}

@@ -190,6 +190,7 @@ ORNAMENT_PX = [0]  # "ornamentMaxHeight": pictures this short (px) are decoratio
 ROMAN_LABELS = [False]  # "romanLabels": every numbered point labelled (i), (ii) …
 SAME_LISTS = [False]  # "consistentLists" from the book's JSON
 ITALIC_HEADS = [False]  # "italicSubheadings" from the book's JSON
+SINGLE_HEADS = [False]  # "singleItemHeadings" from the book's JSON
 
 
 WP = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
@@ -416,18 +417,26 @@ def small_words(t):
     return " ".join(out)
 
 
+REGEX_CORRECTIONS = []
+
+
 def correct(t):
     for a, b in CORRECTIONS:
         t = t.replace(a, b)
+    for a, b in REGEX_CORRECTIONS:
+        t = re.sub(a, b, t)
     return t
 
 
 def convert(z, config):
     CORRECTIONS[:] = config.get("corrections", [])
+    # "regexCorrections": [pattern, replacement] — e.g. a word cut off at the end of a line ("wors$")
+    REGEX_CORRECTIONS[:] = config.get("regexCorrections", [])
     CASE_FIXES[:] = config.get("caseFixes", [])
     SHAPES[0] = bool(config.get("shapeFigures"))
     SAME_LISTS[0] = bool(config.get("consistentLists"))
     ITALIC_HEADS[0] = bool(config.get("italicSubheadings"))
+    SINGLE_HEADS[0] = bool(config.get("singleItemHeadings"))
     ORNAMENT_PX[0] = int(config.get("ornamentMaxHeight", 0))
     ROMAN_LABELS[0] = bool(config.get("romanLabels"))
     part_re = re.compile(config["partPattern"]) if config.get("partPattern") else None
@@ -452,7 +461,12 @@ def convert(z, config):
     # "manualNumberedSubheadings": bold "1. Wisdom" lines typed by hand = numbered subheadings
     manual_numbers = bool(config.get("manualNumberedSubheadings"))
     # "separateHeadings": caps headings never joined to the heading above ({"TEXT": "h2" | "h3"})
-    separate = config.get("separateHeadings", {})  # only that size (the title page may have a bigger number)
+    separate = config.get("separateHeadings", {})
+    # "lessonPattern": {"regex": "^LESSON\\s*#\\s*(\\d+)\\s*(.*)$", "label": "Lesson {n}"} — a text box with it
+    #   is a highlighted quote starting "Lesson n:" in bold; a line with only the label is an h3
+    lesson_cfg = config.get("lessonPattern")
+    lesson_re = re.compile(lesson_cfg["regex"]) if lesson_cfg else None
+    stop_at = config.get("stopAt", [])  # a line that ends the book (e.g. "OTHER BOOKS BY THE AUTHOR")  # only that size (the title page may have a bigger number)
     heading_sizes = config.get("headingSizes") or ([config["headingSize"]] if config.get("headingSize") else [])
     skip_ornaments = bool(config.get("skipOrnaments"))
     notes_cfg = config.get("notes", {})
@@ -590,6 +604,8 @@ def convert(z, config):
                 ch["title"], expect_title = case_fix(title_case(rest)), False
             skipping = False
             continue
+        if text and re.sub(r"\s+", " ", text).strip() in stop_at:
+            break
         if ch is None or skipping:
             continue
         if text and text in config.get("skipParagraphs", []):
@@ -616,7 +632,13 @@ def convert(z, config):
                 continue
         elif boxes:
             for b in boxes:
-                add({"type": "block", "style": "blockquote", "spans": [{"text": b, "marks": []}]})
+                lm = lesson_re.match(b) if lesson_re else None
+                if lm:
+                    label = lesson_cfg["label"].format(n=int(lm.group(1)))
+                    rest = lm.group(2).strip()
+                    add({"type": "block", "style": "blockquote", "spans": [{"text": f"{label}: ", "marks": ["strong"]}, {"text": rest[:1].upper() + rest[1:], "marks": []}]})
+                else:
+                    add({"type": "block", "style": "blockquote", "spans": [{"text": b, "marks": []}]})
 
         if not text:
             continue
@@ -697,6 +719,11 @@ def convert(z, config):
 
         # headings
         raw_sep = re.sub(r"\s+", " ", text).strip()
+        lm = lesson_re.fullmatch(raw_sep) if lesson_re else None
+        if lm and not lm.group(2).strip():
+            add({"type": "block", "style": "h3", "spans": [{"text": lesson_cfg["label"].format(n=int(lm.group(1))), "marks": []}]})
+            last_heading = None
+            continue
         if raw_sep in separate and props["center"]:
             add({"type": "block", "style": separate[raw_sep], "spans": [{"text": title_case(raw_sep), "marks": []}]})
             last_heading = None
@@ -798,9 +825,10 @@ def convert(z, config):
         # (for words that appear in more than one place, e.g. two quotes with the same heading)
         for b in c["body"]:
             for fx in config.get("blockFixes", []):
-                if b.get("spans") and fx["contains"] in plain(b["spans"]):
+                text_b = plain(b["spans"]) if b.get("spans") else ""
+                if text_b and (fx["contains"] in text_b if "contains" in fx else text_b.startswith(fx["startsWith"])):
                     for sp in b["spans"]:
-                        sp["text"] = sp["text"].replace(*fx["replace"])
+                        sp["text"] = sp["text"].replace(*fx["replace"], 1)
         # "finalFixes": exact text fixed after labels are added ("(ix) What…" -> "(i) What…")
         for b in c["body"]:
             for x, y in config.get("finalFixes", []):
@@ -864,6 +892,8 @@ def fix_roman(body):
             groups.setdefault(b["roman"], []).append(i)
     for numId, idx in groups.items():
         together = all(body[k].get("roman") for k in range(idx[0], idx[-1] + 1))
+        if SINGLE_HEADS[0] and len(idx) == 1:
+            together = False  # "singleItemHeadings": a one-item list (Word restarted the numbering) reads like its neighbours
         short = lambda b: (ITALIC_HEADS[0] or not b["italic"]) and len(plain(b["spans"])) <= 120 and not plain(b["spans"]).endswith(".")
         # one list reads one way: subheadings only if every item reads as one
         all_short = all(short(body[i]) for i in idx) if SAME_LISTS[0] else True
