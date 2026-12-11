@@ -105,7 +105,14 @@ export default async function BookPage({ params }: Props) {
               </Link>
             )}
           </div>
-          {isEbookForSale(book) && <BuyEbook book={book.slug} price={Number(book.ebookPriceZmw)} open={isPaymentsConfigured && isDownloadConfigured() && isAdminConfigured} />}
+          {(book.ebookPriceZmw ?? 0) > 0 && (
+            <BuyEbook
+              book={book.slug}
+              price={Number(book.ebookPriceZmw)}
+              available={isEbookForSale(book)}
+              open={isPaymentsConfigured && isDownloadConfigured() && isAdminConfigured}
+            />
+          )}
           {!book.buyUrl && (
             <p className="text-sm text-subtle">
               {askHref ? "Online ordering of the paperback is coming soon. To order a copy now, message us on WhatsApp." : "Online ordering of the paperback is coming soon."}

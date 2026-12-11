@@ -26,9 +26,12 @@ export const book = defineType({
     richText("body", "Full description"),
     defineField({
       name: "formats",
+      title: "Format labels on the book page",
+      description:
+        "Only adds small Print / Digital labels on the book's page. It doesn't put the book on sale: the paperback and ebook prices below do that.",
       type: "array",
       of: [{ type: "string" }],
-      options: { list: [{ title: "Print", value: "print" }, { title: "Digital", value: "digital" }] },
+      options: { list: [{ title: "Print label", value: "print" }, { title: "Digital label", value: "digital" }] },
     }),
     defineField({ name: "priceZmw", title: "Paperback price (ZMW)", type: "number", validation: (r) => r.min(0) }),
     defineField({

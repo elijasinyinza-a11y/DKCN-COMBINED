@@ -9,9 +9,11 @@ const kwacha = (n: number) => `K${n.toLocaleString("en-ZM", { minimumFractionDig
 /**
  * Bookstore book page: buy the ebook. Opens the payment page (mobile money or
  * card); readers who aren't signed in are asked to sign in first. `open` is
- * false until online payments are connected.
+ * false until online payments are connected; `available` is false until the
+ * book's chapters are online (the EPUB is built from them), and then the price
+ * shows with "coming soon".
  */
-export function BuyEbook({ book, price, open }: { book: string; price: number; open: boolean }) {
+export function BuyEbook({ book, price, open, available = true }: { book: string; price: number; open: boolean; available?: boolean }) {
   const [state, action, pending] = useActionState<BuyEbookState, FormData>(startEbookPurchase, {});
   return (
     <section id="ebook" aria-labelledby="ebook-title" className="max-w-2xl scroll-mt-28 rounded-2xl border border-gold-soft bg-white p-6">
@@ -29,7 +31,9 @@ export function BuyEbook({ book, price, open }: { book: string; price: number; o
       <div className="mt-4 empty:hidden">
         <FormMessage error={state.error} />
       </div>
-      {open ? (
+      {!available ? (
+        <p className="mt-5 text-sm text-subtle">Ebook coming soon — it can be bought here once the book is in the online library.</p>
+      ) : open ? (
         <form action={action} className="mt-5 flex flex-wrap items-center gap-4">
           <input type="hidden" name="book" value={book} />
           <SubmitButton pending={pending}>Buy the ebook</SubmitButton>
