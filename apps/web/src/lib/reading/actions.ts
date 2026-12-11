@@ -1,13 +1,14 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getBookChapterBody, getChapterBody, getSiteSettings, type RichText } from "@dkcn/content";
+import { getBookChapterBody, getChapterBody, getSiteSettings, getVolumeBookSlug, type RichText } from "@dkcn/content";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { siteUrl } from "@/lib/email";
 import { createCheckoutLink, isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { ORDER_REF_PREFIX } from "@/lib/payments/orders";
 import { getSubscriptionEnd } from "./access";
+import { ownsBook } from "@/lib/ebooks/access";
 import { plansFromSettings } from "./plans";
 
 export type ChapterLoad = { state: "ok"; body: RichText } | { state: "signin" } | { state: "subscribe" } | { state: "missing" };
@@ -19,13 +20,17 @@ export type ChapterSource = { type: "volume" | "book"; slug: string };
 
 /**
  * A subscribers-only chapter: its text is sent only to a signed-in reader
- * with a library subscription running now.
+ * with a library subscription running now, or who has bought this book.
  */
 export async function loadLockedChapter(source: ChapterSource, chapter: string): Promise<ChapterLoad> {
   if ((source?.type !== "volume" && source?.type !== "book") || !slugOk(source.slug) || !slugOk(chapter)) return { state: "missing" };
   const user = await getCurrentUser();
   if (!user) return { state: "signin" };
-  if (!(await getSubscriptionEnd())) return { state: "subscribe" };
+  if (!(await getSubscriptionEnd())) {
+    // Bought ebooks stay open online for good. Purchases are recorded per Bookstore book.
+    const bookSlug = source.type === "book" ? source.slug : await getVolumeBookSlug(source.slug);
+    if (!bookSlug || !(await ownsBook(bookSlug))) return { state: "subscribe" };
+  }
   const body = source.type === "book" ? await getBookChapterBody(source.slug, chapter) : await getChapterBody(source.slug, chapter);
   return body ? { state: "ok", body } : { state: "missing" };
 }

@@ -2,6 +2,7 @@ import "server-only";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { esc, layout, sendEmail, siteUrl, button } from "@/lib/email";
 import { grantAccess } from "@/lib/reading/access";
+import { grantEbook } from "@/lib/ebooks/access";
 import { verifyTransaction, type VerifiedTransaction } from "./flutterwave";
 import { processTransaction } from "./record";
 import { formatKwacha } from "./designations";
@@ -14,9 +15,12 @@ export type OrderRow = {
   user_id: string;
   email: string;
   name: string | null;
-  product: "library_subscription";
+  product: "library_subscription" | "ebook";
   label: string;
-  months: number;
+  /** Subscription length; null for an ebook. */
+  months: number | null;
+  /** The book bought, for an ebook order. */
+  book_slug: string | null;
   amount: number;
   status: "pending" | "successful" | "failed" | "cancelled";
   paid_at: string | null;
@@ -96,13 +100,16 @@ async function processOrder(tx: VerifiedTransaction): Promise<OrderRow | null> {
     .maybeSingle<OrderRow>();
 
   // Granting is idempotent, so a repeat call still makes sure access exists.
-  await grantAccess(updated ?? order);
+  const paid = updated ?? order;
+  if (paid.product === "ebook") await grantEbook(paid);
+  else if (paid.months) await grantAccess({ ...paid, months: paid.months });
   if (!updated) return { ...order, status: "successful" };
   await sendConfirmation(updated);
   return updated;
 }
 
 async function sendConfirmation(order: OrderRow) {
+  if (order.product === "ebook") return sendEbookConfirmation(order);
   const { data: access } = (await getAdminClient()
     ?.from("reading_access")
     .select("ends_at")
@@ -121,5 +128,22 @@ async function sendConfirmation(order: OrderRow) {
        <p style="font-size:13px;color:#6b6257">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address to read. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
     ),
     text: `We have received your payment of ${formatKwacha(Number(order.amount))}. ${order.label}${until ? ` — active until ${until}` : ""}.\n\nStart reading: ${siteUrl}/read/volumes`,
+  });
+}
+
+async function sendEbookConfirmation(order: OrderRow) {
+  const title = order.label.replace(/^Ebook:\s*/, "");
+  await sendEmail({
+    to: order.email,
+    subject: `Your ebook: ${title}`,
+    html: layout(
+      "Thank you",
+      `<p>${order.name ? `Dear ${esc(order.name.split(" ")[0])},` : "Dear reader,"}</p>
+       <p>We have received your payment of <strong>${esc(formatKwacha(Number(order.amount)))}</strong> for the ebook <strong>${esc(title)}</strong>.</p>
+       <p>Download it from your account as an EPUB, which opens on any phone, tablet or e-reader. Your copy carries your name and is for your personal use. The book is also open to you in the online reader.</p>
+       ${button(`${siteUrl}/account#ebooks`, "Download your ebook")}
+       <p style="font-size:13px;color:#6b6257">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address to download. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
+    ),
+    text: `We have received your payment of ${formatKwacha(Number(order.amount))} for the ebook ${title}.\n\nDownload it from your account: ${siteUrl}/account#ebooks`,
   });
 }

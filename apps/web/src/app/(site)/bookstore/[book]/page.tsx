@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow, buttonClasses } from "@dkcn/ui";
-import { bookReadHref, bookSection, getBook, getSiteSettings, imageUrl, whatsappChatHref } from "@dkcn/content";
+import { bookReadHref, bookSection, getBook, getSiteSettings, imageUrl, isEbookForSale, whatsappChatHref } from "@dkcn/content";
 import { ShareLinks } from "@/components/ShareLinks";
 import { WhatsAppButton } from "@/components/SocialLinks";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
 import { BookCover } from "@/components/cms/BookCover";
 import { RichText } from "@/components/cms/RichText";
+import { BuyEbook } from "@/components/reading/BuyEbook";
+import { isPaymentsConfigured } from "@/lib/payments/flutterwave";
+import { isDownloadConfigured } from "@/lib/ebooks/links";
+import { isAdminConfigured } from "@/lib/supabase/admin";
 
 type Props = { params: Promise<{ book: string }> };
 
@@ -45,9 +49,13 @@ export default async function BookPage({ params }: Props) {
           image: imageUrl(book.cover, 800) ?? undefined,
           url: `${siteUrl}/bookstore/${book.slug}`,
           publisher: { "@type": "Organization", name: "Divine Keys Publishing" },
-          ...(book.priceZmw != null
-            ? { offers: { "@type": "Offer", price: book.priceZmw, priceCurrency: "ZMW", url: book.buyUrl ?? `${siteUrl}/bookstore/${book.slug}` } }
-            : {}),
+          ...(() => {
+            const offers = [
+              ...(book.priceZmw != null ? [{ "@type": "Offer", name: "Paperback", price: book.priceZmw, priceCurrency: "ZMW", url: book.buyUrl ?? `${siteUrl}/bookstore/${book.slug}` }] : []),
+              ...(isEbookForSale(book) ? [{ "@type": "Offer", name: "Ebook (EPUB)", price: book.ebookPriceZmw, priceCurrency: "ZMW", url: `${siteUrl}/bookstore/${book.slug}#ebook` }] : []),
+            ];
+            return offers.length ? { offers: offers.length === 1 ? offers[0] : offers } : {};
+          })(),
         }}
       />
       <Link href={section.href} className="text-sm">
@@ -67,7 +75,12 @@ export default async function BookPage({ params }: Props) {
           {book.subtitle && <p className="-mt-2 font-display text-2xl leading-snug text-muted">{book.subtitle}</p>}
           {book.author && <p className="text-muted">by {book.author}</p>}
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            {book.priceZmw != null && <span className="font-display text-3xl font-bold">K{book.priceZmw.toLocaleString("en-ZM")}</span>}
+            {book.priceZmw != null && (
+              <span className="flex items-baseline gap-2">
+                <span className="text-muted">Paperback</span>
+                <span className="font-display text-3xl font-bold">K{book.priceZmw.toLocaleString("en-ZM")}</span>
+              </span>
+            )}
             {book.formats?.map((f) => (
               <span key={f} className="rounded-full border border-line bg-white px-3 py-1 text-muted">
                 {formatLabel[f]}
@@ -83,7 +96,7 @@ export default async function BookPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-3">
             {book.buyUrl && (
               <a href={book.buyUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary")}>
-                Order this book
+                Order the paperback
               </a>
             )}
             {readHref && (
@@ -92,9 +105,10 @@ export default async function BookPage({ params }: Props) {
               </Link>
             )}
           </div>
+          {isEbookForSale(book) && <BuyEbook book={book.slug} price={Number(book.ebookPriceZmw)} open={isPaymentsConfigured && isDownloadConfigured() && isAdminConfigured} />}
           {!book.buyUrl && (
             <p className="text-sm text-subtle">
-              {askHref ? "Online ordering is coming soon. To order a copy now, message us on WhatsApp." : "Online ordering is coming soon."}
+              {askHref ? "Online ordering of the paperback is coming soon. To order a copy now, message us on WhatsApp." : "Online ordering of the paperback is coming soon."}
             </p>
           )}
           {askHref && (

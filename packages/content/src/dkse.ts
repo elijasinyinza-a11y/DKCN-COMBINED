@@ -53,6 +53,8 @@ export type DkseVolume = VolumeRef & {
   description?: string;
   chapterCount?: number;
   bookSlug?: string;
+  /** The book's ebook price, when it is sold on the site. */
+  ebookPriceZmw?: number | null;
   /** Free to read in full: the volume's book is the featured book. Otherwise the introduction and chapter 1 are free. */
   freeInFull?: boolean;
 };
@@ -182,7 +184,7 @@ export async function getPastKeys(page = 1, perPage = 30): Promise<{ keys: Daily
 export function getVolumes(): Promise<DkseVolume[]> {
   return sanityFetch(
     `*[_type == "dkseVolume"] | order(number asc){
-      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "freeInFull": ${freeInFull},
+      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "ebookPriceZmw": book->ebookPriceZmw, "freeInFull": ${freeInFull},
       "chapterCount": count(*[_type == "dkseChapter" && references(^._id)])
     }`,
     {},
@@ -193,7 +195,7 @@ export function getVolumes(): Promise<DkseVolume[]> {
 export function getVolume(slug: string): Promise<(DkseVolume & { chapters: DkseChapterSummary[] }) | null> {
   return sanityFetch(
     `*[_type == "dkseVolume" && slug.current == $slug][0]{
-      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "freeInFull": ${freeInFull},
+      ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "ebookPriceZmw": book->ebookPriceZmw, "freeInFull": ${freeInFull},
       "chapters": *[_type == "dkseChapter" && references(^._id)] | order(number asc){
         _id, ${chapterLink}, scripture, summary
       }

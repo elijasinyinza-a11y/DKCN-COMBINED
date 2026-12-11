@@ -48,6 +48,11 @@ export default async function VolumePage({ params }: Props) {
                 Order the paperback
               </Button>
             )}
+            {volume.bookSlug && (volume.ebookPriceZmw ?? 0) > 0 && (
+              <Button href={`/bookstore/${volume.bookSlug}#ebook`} variant="outline-dark">
+                Buy the ebook
+              </Button>
+            )}
           </div>
 
           <h2 className="mt-6 font-display text-3xl font-semibold">Chapters</h2>

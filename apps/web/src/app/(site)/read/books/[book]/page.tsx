@@ -47,6 +47,11 @@ export default async function LibraryBookPage({ params }: Props) {
             <Button href={`/bookstore/${book.slug}`} variant="outline-dark">
               Order the paperback
             </Button>
+            {(book.ebookPriceZmw ?? 0) > 0 && (
+              <Button href={`/bookstore/${book.slug}#ebook`} variant="outline-dark">
+                Buy the ebook
+              </Button>
+            )}
           </div>
 
           <h2 className="mt-6 font-display text-3xl font-semibold">Chapters</h2>

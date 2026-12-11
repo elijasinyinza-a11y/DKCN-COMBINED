@@ -48,6 +48,8 @@ export type Book = {
   body?: RichText;
   formats?: Array<"print" | "digital">;
   priceZmw?: number;
+  /** Price of the ebook bought on the site; unset = not for sale. */
+  ebookPriceZmw?: number;
   buyUrl?: string;
   featured?: boolean;
 };

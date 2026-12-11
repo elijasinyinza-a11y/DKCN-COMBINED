@@ -31,6 +31,14 @@ export const book = defineType({
       options: { list: [{ title: "Print", value: "print" }, { title: "Digital", value: "digital" }] },
     }),
     defineField({ name: "priceZmw", title: "Paperback price (ZMW)", type: "number", validation: (r) => r.min(0) }),
+    defineField({
+      name: "ebookPriceZmw",
+      title: "Ebook price (ZMW)",
+      type: "number",
+      description:
+        "Price to buy this ebook on the site (EPUB download with the buyer's name, plus online reading for good). Leave empty to not sell it. Needs its chapters online.",
+      validation: (r) => r.min(1).precision(2),
+    }),
     defineField({ name: "buyUrl", title: "Paperback order link", type: "url", description: "Where to order the paperback until online checkout is added." }),
     defineField({ name: "featured", title: "Feature on the home page", type: "boolean", initialValue: false }),
     defineField({ name: "publishedAt", type: "date" }),

@@ -8,4 +8,5 @@ export * from "./dkse";
 export * from "./library";
 export * from "./bookstore";
 export * from "./social";
+export * from "./ebooks";
 export { imageUrl, isSanityConfigured, sanityConfig, type SanityImage } from "./sanity";

@@ -14,6 +14,17 @@ import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { cancelPartnership } from "@/lib/payments/actions";
 import { formatKwacha } from "@/lib/payments/designations";
 import { isTeamEmail } from "@/lib/team";
+import { myEbooks } from "@/lib/ebooks/access";
+import { downloadEbook } from "@/lib/ebooks/actions";
+
+const EBOOK_MESSAGES: Record<string, { error?: string; message?: string }> = {
+  owned: { message: "You already own this ebook. Download it below." },
+  expired: { error: "That download link has expired. Press Download EPUB again for a fresh one." },
+  limit: { error: "You've used all the downloads for this ebook. Please contact us and we'll add more." },
+  notyours: { error: "That download link belongs to another account. Sign in with the account that bought the ebook." },
+  unavailable: { error: "This ebook can't be downloaded right now. Please try again later or contact us." },
+  error: { error: "Something went wrong while preparing your ebook. Please try again." },
+};
 
 export const metadata: Metadata = { title: "My account", robots: { index: false } };
 
@@ -32,13 +43,13 @@ type Partnership = { id: string; amount: number; designation_label: string; meth
 
 const giftDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "Africa/Lusaka" });
 
-export default async function AccountPage({ searchParams }: { searchParams: Promise<{ updated?: string; partnership?: string }> }) {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ updated?: string; partnership?: string; ebook?: string }> }) {
   if (!isSupabaseConfigured) return <AccountsComingSoon />;
   const user = await getCurrentUser();
   if (!user) redirect("/account/sign-in?next=/account");
 
   const supabase = await createClient();
-  const subscriptionEnd = await getSubscriptionEnd();
+  const [subscriptionEnd, ebooks] = await Promise.all([getSubscriptionEnd(), myEbooks()]);
   const [{ data: profile }, { data: progress }, { data: saved }, { data: reads }, { data: gifts }, { data: partnerships }] = await Promise.all([
     supabase.from("profiles").select("full_name, phone, country").eq("id", user.id).maybeSingle(),
     supabase.from("reading_progress").select("*").order("updated_at", { ascending: false }).limit(6),
@@ -188,6 +199,51 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </div>
 
         <aside className="flex flex-col gap-6">
+          {(ebooks.length > 0 || (sp.ebook && EBOOK_MESSAGES[sp.ebook])) && (
+            <section id="ebooks" aria-labelledby="ebooks-title" className="scroll-mt-28 rounded-2xl border border-gold-soft bg-white p-7">
+              <h2 id="ebooks-title" className="mb-3 font-display text-2xl font-bold">
+                My ebooks
+              </h2>
+              {sp.ebook && EBOOK_MESSAGES[sp.ebook] && (
+                <div className="mb-4">
+                  <FormMessage {...EBOOK_MESSAGES[sp.ebook]} />
+                </div>
+              )}
+              {ebooks.length > 0 && (
+                <ul className="flex flex-col divide-y divide-line">
+                  {ebooks.map((e) => {
+                    const left = Math.max(0, e.download_limit - e.download_count);
+                    return (
+                      <li key={e.id} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+                        <Link href={`/bookstore/${e.book_slug}`} className="font-semibold text-text">
+                          {e.book_title}
+                        </Link>
+                        <p className="text-sm text-muted">
+                          {left > 0 ? `${left} download${left === 1 ? "" : "s"} left` : "No downloads left – contact us for more"} · EPUB with your name
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                          {left > 0 && (
+                            <form action={downloadEbook}>
+                              <input type="hidden" name="book" value={e.book_slug} />
+                              <button type="submit" className="min-h-11 rounded-lg bg-gold px-5 text-[15px] font-semibold text-white hover:bg-gold-deep">
+                                Download EPUB<span className="sr-only">: {e.book_title}</span>
+                              </button>
+                            </form>
+                          )}
+                          <Button href={`/read/books/${e.book_slug}`} variant="outline-dark">
+                            Read online<span className="sr-only">: {e.book_title}</span>
+                          </Button>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              <p className="mt-4 text-xs text-subtle">
+                Open EPUB files with your phone&apos;s book app (Apple Books, Google Play Books) or any e-reader. For Kindle, use Send to Kindle.
+              </p>
+            </section>
+          )}
           <section aria-labelledby="library" className="rounded-2xl border border-gold-soft bg-white p-7">
             <h2 id="library" className="mb-3 font-display text-2xl font-bold">
               Library subscription

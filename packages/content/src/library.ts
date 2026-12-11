@@ -70,6 +70,7 @@ export type LibraryBook = LibraryBookRef & {
   description?: string;
   buyUrl?: string;
   priceZmw?: number;
+  ebookPriceZmw?: number;
   chapterCount: number;
   /** The featured book: free to read in full. */
   freeInFull: boolean;
@@ -97,7 +98,7 @@ const bookRef = `_id, title, "slug": slug.current`;
 const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current, part`;
 const chapterOpen = `(coalesce(book->featured, false) || ${previewRule(`*[_type == "bookChapter" && book._ref == ^.book._ref]`)})`;
 const notDkse = `count(*[_type == "dkseVolume" && book._ref == ^._id]) == 0`;
-const libraryBookFields = `${bookRef}, subtitle, author, edition, cover, description, buyUrl, priceZmw,
+const libraryBookFields = `${bookRef}, subtitle, author, edition, cover, description, buyUrl, priceZmw, ebookPriceZmw,
   "freeInFull": coalesce(featured, false),
   "chapterCount": count(*[_type == "bookChapter" && book._ref == ^._id]),
   "volumeSlug": *[_type == "dkseVolume" && book._ref == ^._id] | order(number asc)[0].slug.current`;
