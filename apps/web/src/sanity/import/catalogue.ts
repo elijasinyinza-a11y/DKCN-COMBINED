@@ -117,7 +117,8 @@ export const catalogue: CatalogueBook[] = [
     "series": "Divine Keys for Spiritual Exploits",
     "volume": 9,
     "description": "The wilderness is not a place of abandonment — it is a place of preparation. This volume reveals the divine purpose, strength and transformation God works in the seasons of wilderness in your life.",
-    "cover": "/import/covers/power-of-the-wilderness.jpg"
+    "cover": "/import/covers/power-of-the-wilderness-2026-12.jpg",
+    "replacesCovers": ["power-of-the-wilderness.jpg"]
   },
   {
     "slug": "wealth-mindset",
