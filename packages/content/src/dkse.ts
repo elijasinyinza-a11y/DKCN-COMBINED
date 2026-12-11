@@ -17,6 +17,18 @@ export const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number
 
 export type VolumeRef = { _id: string; number: number; title: string; slug: string };
 
+/** Introductions and conclusions are shown by name; chapters by number. */
+export type ChapterKind = "chapter" | "introduction" | "conclusion";
+
+/** "Chapter 3", "Introduction" or "Conclusion". */
+export function chapterLabel(c: { number: number; kind?: ChapterKind | null }): string {
+  if (c.kind === "introduction") return "Introduction";
+  if (c.kind === "conclusion") return "Conclusion";
+  return `Chapter ${c.number}`;
+}
+
+type ChapterLink = { number: number; kind?: ChapterKind; title: string; slug: string };
+
 export type DailyKey = {
   _id: string;
   date: string;
@@ -26,7 +38,7 @@ export type DailyKey = {
   scriptureText?: string;
   body?: RichText;
   declaration?: string;
-  chapter?: { title: string; slug: string; number: number; volume: VolumeRef };
+  chapter?: ChapterLink & { volume: VolumeRef };
   /** The book a library quote comes from (Bookstore listing). */
   source?: { title: string; slug: string; author?: string } | null;
 };
@@ -44,19 +56,19 @@ export type DkseVolume = VolumeRef & {
   freeInFull?: boolean;
 };
 
-export type DkseChapterSummary = { _id: string; number: number; title: string; slug: string; scripture?: string; summary?: string };
+export type DkseChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; scripture?: string; summary?: string };
 
 export type DkseChapter = DkseChapterSummary & {
   /** True when this chapter is beyond the free preview. Its body is never fetched. */
   locked: boolean;
   body?: RichText;
   book?: { title: string; slug: string; buyUrl?: string } | null;
-  first?: { number: number; title: string; slug: string } | null;
+  first?: ChapterLink | null;
   /** The volume that is free to read in full this season, if any. */
   freeVolume?: VolumeRef | null;
   volume: VolumeRef;
-  prev?: { number: number; title: string; slug: string } | null;
-  next?: { number: number; title: string; slug: string } | null;
+  prev?: ChapterLink | null;
+  next?: ChapterLink | null;
 };
 
 /** Where a key's own page lives. */
@@ -108,6 +120,7 @@ const freeInFull = `coalesce(book->featured, false)`;
 const chapterOpen = `(coalesce(volume->book->featured, false) || number == *[_type == "dkseChapter" && volume._ref == ^.volume._ref] | order(number asc)[0].number)`;
 
 const volumeRef = `_id, number, title, "slug": slug.current`;
+const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current`;
 // A key that points to a library quote uses the quote's text unless its own
 // fields are filled in, so corrections to a quote show on every day it's used.
 const keySummary = `_id, date,
@@ -116,7 +129,7 @@ const keySummary = `_id, date,
   "scripture": coalesce(scripture, quote->scripture)`;
 const keyFull = `${keySummary}, scriptureText, "body": coalesce(body, quote->interpretation), declaration,
   "source": quote->book->{title, "slug": slug.current, author},
-  "chapter": chapter->{title, "slug": slug.current, number, "volume": volume->{${volumeRef}}}`;
+  "chapter": chapter->{${chapterLink}, "volume": volume->{${volumeRef}}}`;
 
 /** The key for today, or the most recent earlier one if none is scheduled today. */
 export async function getTodaysKey(): Promise<DailyKey | null> {
@@ -180,7 +193,7 @@ export function getVolume(slug: string): Promise<(DkseVolume & { chapters: DkseC
     `*[_type == "dkseVolume" && slug.current == $slug][0]{
       ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "freeInFull": ${freeInFull},
       "chapters": *[_type == "dkseChapter" && references(^._id)] | order(number asc){
-        _id, number, title, "slug": slug.current, scripture, summary
+        _id, ${chapterLink}, scripture, summary
       }
     }`,
     { slug },
@@ -201,15 +214,15 @@ export function getChapter(volumeSlug: string, chapterSlug: string): Promise<Dks
     : null;
   return sanityFetch(
     `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume][0]{
-      _id, number, title, "slug": slug.current, scripture, summary,
+      _id, ${chapterLink}, scripture, summary,
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
       "volume": volume->{${volumeRef}},
       "book": volume->book->{title, "slug": slug.current, buyUrl},
-      "first": *[_type == "dkseChapter" && volume._ref == ^.volume._ref] | order(number asc)[0]{number, title, "slug": slug.current},
+      "first": *[_type == "dkseChapter" && volume._ref == ^.volume._ref] | order(number asc)[0]{${chapterLink}},
       "freeVolume": *[_type == "dkseVolume" && book->featured == true] | order(number asc)[0]{${volumeRef}},
-      "prev": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number < ^.number] | order(number desc)[0]{number, title, "slug": slug.current},
-      "next": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number > ^.number] | order(number asc)[0]{number, title, "slug": slug.current}
+      "prev": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number < ^.number] | order(number desc)[0]{${chapterLink}},
+      "next": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number > ^.number] | order(number asc)[0]{${chapterLink}}
     }`,
     { volume: volumeSlug, chapter: chapterSlug },
     fallback,

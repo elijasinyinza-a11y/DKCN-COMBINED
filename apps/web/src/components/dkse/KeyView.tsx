@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, Eyebrow } from "@dkcn/ui";
 import {
+  chapterLabel,
   chapterHref,
   formatDate,
   keyHref,
@@ -70,7 +71,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
           <p className="text-[15px] text-muted">
             From{" "}
             <Link href={chapterHref(dailyKey.chapter.volume.slug, dailyKey.chapter.slug)} className="font-semibold">
-              Volume {dailyKey.chapter.volume.number}, Chapter {dailyKey.chapter.number}: {dailyKey.chapter.title}
+              Volume {dailyKey.chapter.volume.number}, {chapterLabel(dailyKey.chapter)}: {dailyKey.chapter.title}
             </Link>
           </p>
         )}

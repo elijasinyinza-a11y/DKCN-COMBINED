@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { chapterHref, getVolume, getVolumes, isChapterFree } from "@dkcn/content";
+import { chapterHref, chapterLabel, getVolume, getVolumes, isChapterFree } from "@dkcn/content";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { Button } from "@/components/Button";
 import { VolumeCover } from "@/components/dkse/VolumeCover";
@@ -71,8 +71,11 @@ export default async function VolumePage({ params }: Props) {
               {volume.chapters.map((c, i) => (
                 <li key={c._id}>
                   <Link href={chapterHref(volume.slug, c.slug)} className="flex items-baseline gap-4 p-5 text-text hover:bg-ivory hover:text-text">
-                    <span className="w-8 shrink-0 font-display text-2xl font-bold text-gold-deep">{c.number}</span>
+                    <span className="w-8 shrink-0 font-display text-2xl font-bold text-gold-deep">{c.kind && c.kind !== "chapter" ? "" : c.number}</span>
                     <span className="flex flex-1 flex-col gap-1">
+                      {c.kind && c.kind !== "chapter" && (
+                        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">{chapterLabel(c)}</span>
+                      )}
                       <span className="text-lg font-semibold">{c.title}</span>
                       {(c.scripture || c.summary) && (
                         <span className="text-sm text-muted">{[c.scripture, c.summary].filter(Boolean).join(" · ")}</span>

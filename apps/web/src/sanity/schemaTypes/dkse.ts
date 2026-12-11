@@ -30,7 +30,34 @@ export const dkseChapter = defineType({
   type: "document",
   fields: [
     defineField({ name: "volume", type: "reference", to: [{ type: "dkseVolume" }], validation: (r) => r.required() }),
-    defineField({ name: "number", title: "Chapter number", type: "number", validation: (r) => r.required().integer().min(1) }),
+    defineField({
+      name: "kind",
+      title: "Part of the book",
+      type: "string",
+      options: {
+        list: [
+          { title: "Chapter", value: "chapter" },
+          { title: "Introduction", value: "introduction" },
+          { title: "Conclusion", value: "conclusion" },
+        ],
+        layout: "radio",
+        direction: "horizontal",
+      },
+      initialValue: "chapter",
+      description: "Introductions and conclusions are shown by name instead of a chapter number.",
+    }),
+    defineField({
+      name: "number",
+      title: "Order in the volume",
+      type: "number",
+      description: "Chapters use their chapter number. The introduction is 0; the conclusion comes after the last chapter (e.g. 9 after 8 chapters).",
+      validation: (r) =>
+        r
+          .required()
+          .integer()
+          .min(0)
+          .custom((n, ctx) => (n === 0 && (ctx.document?.kind ?? "chapter") !== "introduction" ? "Only the introduction can be 0." : true)),
+    }),
     defineField({ name: "title", type: "string", validation: (r) => r.required() }),
     slugFrom(),
     defineField({ name: "scripture", title: "Key scripture (reference)", type: "string", description: "e.g. Isaiah 22:22" }),
@@ -39,8 +66,11 @@ export const dkseChapter = defineType({
   ],
   orderings: [{ title: "Chapter number", name: "number", by: [{ field: "number", direction: "asc" }] }],
   preview: {
-    select: { number: "number", title: "title", vol: "volume.number" },
-    prepare: ({ number, title, vol }) => ({ title: `${number ?? "?"}. ${title ?? ""}`, subtitle: vol ? `Volume ${vol}` : undefined }),
+    select: { number: "number", kind: "kind", title: "title", vol: "volume.number" },
+    prepare: ({ number, kind, title, vol }) => ({
+      title: kind === "introduction" ? `Introduction: ${title ?? ""}` : kind === "conclusion" ? `Conclusion: ${title ?? ""}` : `${number ?? "?"}. ${title ?? ""}`,
+      subtitle: vol ? `Volume ${vol}` : undefined,
+    }),
   },
 });
 

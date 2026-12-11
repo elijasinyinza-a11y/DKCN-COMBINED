@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useClient } from "sanity";
 import { Badge, Box, Button, Card, Flex, Heading, Stack, Text } from "@sanity/ui";
 import { catalogue, catalogueAuthor, type CatalogueBook } from "../import/catalogue";
+import { ChaptersImport } from "./ChaptersImport";
 
 /*
  * Studio page that loads the book catalogue from the old DKSE app:
@@ -141,7 +142,7 @@ export function ImportTool() {
           <Text muted size={2}>
             Adds the {catalogue.length} books in the catalogue: each gets a Bookstore listing with its cover, and the{" "}
             {catalogue.filter((b) => b.volume).length} numbered volumes also get a DKSE volume in the Read section. Anything already in the Studio is left as it
-            is. Chapters are added later, one book at a time.
+            is. Chapters are added below, one book at a time.
           </Text>
         </Stack>
         <Flex gap={3} align="center">
@@ -193,6 +194,7 @@ export function ImportTool() {
             })}
           </Stack>
         </Card>
+        <ChaptersImport />
       </Stack>
     </Box>
   );

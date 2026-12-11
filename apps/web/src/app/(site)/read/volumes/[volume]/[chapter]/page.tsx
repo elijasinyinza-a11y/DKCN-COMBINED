@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { chapterHref, getChapter, getSiteSettings, volumeHref } from "@dkcn/content";
+import { chapterHref, chapterLabel, getChapter, getSiteSettings, volumeHref } from "@dkcn/content";
 import { RichText } from "@/components/cms/RichText";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { ReadingTracker } from "@/components/dkse/ReadingTracker";
@@ -33,13 +33,13 @@ export default async function ChapterPage({ params }: Props) {
   const otherFreeVolume = freeInFull ? null : c.freeVolume;
   return (
     <article>
-      <ReadingTracker volume={c.volume} chapter={{ slug: c.slug, number: c.number, title: c.title }} />
+      <ReadingTracker volume={c.volume} chapter={{ slug: c.slug, number: c.number, kind: c.kind, title: c.title }} />
       <header className="border-b border-line bg-sand">
         <Container className="flex max-w-[760px] flex-col gap-4 py-12">
           <Link href={volumeHref(c.volume)} className="text-sm">
             ← Volume {c.volume.number}: {c.volume.title}
           </Link>
-          <Eyebrow>Chapter {c.number}</Eyebrow>
+          <Eyebrow>{chapterLabel(c)}</Eyebrow>
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{c.title}</h1>
           {c.scripture && <p className="font-semibold text-gold-deep">{c.scripture}</p>}
         </Container>
@@ -67,7 +67,7 @@ export default async function ChapterPage({ params }: Props) {
         <nav aria-label="Chapters" className="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
           {c.prev ? (
             <Link href={chapterHref(c.volume.slug, c.prev.slug)} className="flex flex-col gap-1 rounded-xl border border-line bg-white p-5 text-text hover:border-gold-soft hover:text-text">
-              <span className="text-xs text-subtle">← Chapter {c.prev.number}</span>
+              <span className="text-xs text-subtle">← {chapterLabel(c.prev)}</span>
               <span className="font-display text-xl font-bold">{c.prev.title}</span>
             </Link>
           ) : (
@@ -75,7 +75,7 @@ export default async function ChapterPage({ params }: Props) {
           )}
           {c.next ? (
             <Link href={chapterHref(c.volume.slug, c.next.slug)} className="flex flex-col items-end gap-1 rounded-xl border border-line bg-white p-5 text-right text-text hover:border-gold-soft hover:text-text">
-              <span className="text-xs text-subtle">Chapter {c.next.number} →</span>
+              <span className="text-xs text-subtle">{chapterLabel(c.next)} →</span>
               <span className="font-display text-xl font-bold">{c.next.title}</span>
             </Link>
           ) : (

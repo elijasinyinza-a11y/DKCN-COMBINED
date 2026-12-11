@@ -111,7 +111,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                       </span>
                       <span className="font-display text-xl font-bold">{p.volume_title}</span>
                       <span className="text-[15px] text-muted">
-                        Chapter {p.chapter_number}: {p.chapter_title}
+                        {p.chapter_number != null ? `Chapter ${p.chapter_number}: ${p.chapter_title}` : p.chapter_title}
                       </span>
                       <span className="mt-1 text-sm font-semibold text-gold-deep">Continue →</span>
                     </Link>

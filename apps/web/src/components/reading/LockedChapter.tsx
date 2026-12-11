@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import type { VolumeRef } from "@dkcn/content";
+import { chapterLabel, type ChapterKind, type VolumeRef } from "@dkcn/content";
 import { RichText } from "@/components/cms/RichText";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { loadLockedChapter, type ChapterLoad } from "@/lib/reading/actions";
@@ -26,7 +26,7 @@ export function LockedChapter({
   priceFrom?: string | null;
   bookSlug?: string | null;
   freeVolume?: VolumeRef | null;
-  first?: { number: number; title: string; slug: string } | null;
+  first?: { number: number; kind?: ChapterKind; title: string; slug: string } | null;
 }) {
   const pathname = usePathname();
   const [load, setLoad] = useState<ChapterLoad | "loading" | "error">("loading");
@@ -56,7 +56,7 @@ export function LockedChapter({
 
   const firstFree = first ? (
     <p>
-      Chapter {first.number}, <a href={`/read/volumes/${volume}/${first.slug}`} className="font-semibold text-gold-pale underline underline-offset-2">
+      {first.kind === "chapter" || !first.kind ? `Chapter ${first.number}` : `The ${chapterLabel(first).toLowerCase()}`}, <a href={`/read/volumes/${volume}/${first.slug}`} className="font-semibold text-gold-pale underline underline-offset-2">
         {first.title}
       </a>, is free to read.
     </p>
