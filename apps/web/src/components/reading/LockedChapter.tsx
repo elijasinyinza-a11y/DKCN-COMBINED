@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { chapterLabel, type ChapterKind, type VolumeRef } from "@dkcn/content";
+import { chapterLabel, type ChapterKind, type FreeBook } from "@dkcn/content";
 import { RichText } from "@/components/cms/RichText";
 import { EmptyState } from "@/components/cms/EmptyState";
-import { loadLockedChapter, type ChapterLoad } from "@/lib/reading/actions";
+import { loadLockedChapter, type ChapterLoad, type ChapterSource } from "@/lib/reading/actions";
 import { SubscribePanel } from "./SubscribePanel";
 
 /**
@@ -14,32 +14,33 @@ import { SubscribePanel } from "./SubscribePanel";
  * reader is signed in with a library subscription running now.
  */
 export function LockedChapter({
-  volume,
+  source,
   chapter,
   priceFrom,
   bookSlug,
-  freeVolume,
+  freeBook,
   first,
 }: {
-  volume: string;
+  source: ChapterSource;
   chapter: string;
   priceFrom?: string | null;
   bookSlug?: string | null;
-  freeVolume?: VolumeRef | null;
-  first?: { number: number; kind?: ChapterKind; title: string; slug: string } | null;
+  freeBook?: FreeBook | null;
+  /** The free first part of this book, with its address. */
+  first?: { number: number; kind?: ChapterKind; title: string; href: string } | null;
 }) {
   const pathname = usePathname();
   const [load, setLoad] = useState<ChapterLoad | "loading" | "error">("loading");
 
   useEffect(() => {
     let live = true;
-    loadLockedChapter(volume, chapter)
+    loadLockedChapter({ type: source.type, slug: source.slug }, chapter)
       .then((r) => live && setLoad(r))
       .catch(() => live && setLoad("error"));
     return () => {
       live = false;
     };
-  }, [volume, chapter]);
+  }, [source.type, source.slug, chapter]);
 
   if (load === "loading") {
     return (
@@ -56,7 +57,7 @@ export function LockedChapter({
 
   const firstFree = first ? (
     <p>
-      {first.kind === "chapter" || !first.kind ? `Chapter ${first.number}` : `The ${chapterLabel(first).toLowerCase()}`}, <a href={`/read/volumes/${volume}/${first.slug}`} className="font-semibold text-gold-pale underline underline-offset-2">
+      {first.kind === "chapter" || !first.kind ? `Chapter ${first.number}` : `The ${chapterLabel(first).toLowerCase()}`}, <a href={first.href} className="font-semibold text-gold-pale underline underline-offset-2">
         {first.title}
       </a>, is free to read.
     </p>
@@ -68,7 +69,7 @@ export function LockedChapter({
       priceFrom={priceFrom}
       signInHref={load.state === "signin" ? `/account/sign-in?next=${encodeURIComponent(pathname)}` : undefined}
       bookSlug={bookSlug}
-      freeVolume={freeVolume}
+      freeBook={freeBook}
     >
       {load.state === "subscribe" && <p>Your account doesn&apos;t have a library subscription running at the moment.</p>}
       {firstFree}

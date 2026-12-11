@@ -26,6 +26,13 @@ export default defineConfig({
         parameters: [{ name: "volumeId", type: "string" }],
         value: (params: { volumeId: string }) => ({ volume: { _type: "reference", _ref: params.volumeId } }),
       },
+      {
+        id: "bookChapter-in-book",
+        title: "Chapter in this book",
+        schemaType: "bookChapter",
+        parameters: [{ name: "bookId", type: "string" }],
+        value: (params: { bookId: string }) => ({ book: { _type: "reference", _ref: params.bookId } }),
+      },
     ],
   },
   document: {

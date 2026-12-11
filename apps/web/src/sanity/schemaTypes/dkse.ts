@@ -23,6 +23,71 @@ export const dkseVolume = defineType({
   },
 });
 
+/**
+ * The fields every chapter shares, whether it belongs to a DKSE volume or to
+ * another book in the library (bookChapter in book.ts).
+ */
+export const chapterPartFields = (container: "volume" | "book") => [
+  defineField({
+    name: "kind",
+    title: "Part of the book",
+    type: "string",
+    options: {
+      list: [
+        { title: "Chapter", value: "chapter" },
+        { title: "Introduction", value: "introduction" },
+        { title: "Conclusion", value: "conclusion" },
+      ],
+      layout: "radio",
+      direction: "horizontal",
+    },
+    initialValue: "chapter",
+    description: "Introductions and conclusions are shown by name instead of a chapter number.",
+  }),
+  defineField({
+    name: "number",
+    title: container === "volume" ? "Order in the volume" : "Order in the book",
+    type: "number",
+    description: `Chapters use their chapter number. The introduction is 0; the conclusion comes after the last chapter (e.g. 9 after 8 chapters).`,
+    validation: (r) =>
+      r
+        .required()
+        .integer()
+        .min(0)
+        .custom((n, ctx) => (n === 0 && (ctx.document?.kind ?? "chapter") !== "introduction" ? "Only the introduction can be 0." : true)),
+  }),
+  defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+  defineField({
+    name: "slug",
+    title: "Web address",
+    type: "slug",
+    // Unique within its own volume or book only, so every book can have an "introduction".
+    options: {
+      source: "title",
+      maxLength: 96,
+      isUnique: async (slug, ctx) => {
+        const doc = ctx.document as { _id: string; _type: string } & Record<string, { _ref?: string } | undefined>;
+        const id = doc._id.replace(/^drafts\./, "");
+        const ref = doc[container]?._ref;
+        if (!ref) return true;
+        const clash = await ctx.getClient({ apiVersion: "2025-10-01" }).fetch<number>(
+          `count(*[_type == $type && slug.current == $slug && ${container}._ref == $ref && !(_id in [$id, $draft])])`,
+          { type: doc._type, slug, ref, id, draft: `drafts.${id}` },
+        );
+        return clash === 0;
+      },
+    },
+    validation: (r) => r.required(),
+  }),
+  defineField({ name: "scripture", title: "Key scripture (reference)", type: "string", description: "e.g. Isaiah 22:22" }),
+  defineField({ name: "summary", type: "text", rows: 2 }),
+  richText(),
+];
+
+/** "Introduction: …", "Conclusion: …" or "3. …" in Studio lists. */
+export const chapterPreviewTitle = (number?: number, kind?: string, title?: string) =>
+  kind === "introduction" ? `Introduction: ${title ?? ""}` : kind === "conclusion" ? `Conclusion: ${title ?? ""}` : `${number ?? "?"}. ${title ?? ""}`;
+
 /** A chapter inside a volume. */
 export const dkseChapter = defineType({
   name: "dkseChapter",
@@ -30,47 +95,12 @@ export const dkseChapter = defineType({
   type: "document",
   fields: [
     defineField({ name: "volume", type: "reference", to: [{ type: "dkseVolume" }], validation: (r) => r.required() }),
-    defineField({
-      name: "kind",
-      title: "Part of the book",
-      type: "string",
-      options: {
-        list: [
-          { title: "Chapter", value: "chapter" },
-          { title: "Introduction", value: "introduction" },
-          { title: "Conclusion", value: "conclusion" },
-        ],
-        layout: "radio",
-        direction: "horizontal",
-      },
-      initialValue: "chapter",
-      description: "Introductions and conclusions are shown by name instead of a chapter number.",
-    }),
-    defineField({
-      name: "number",
-      title: "Order in the volume",
-      type: "number",
-      description: "Chapters use their chapter number. The introduction is 0; the conclusion comes after the last chapter (e.g. 9 after 8 chapters).",
-      validation: (r) =>
-        r
-          .required()
-          .integer()
-          .min(0)
-          .custom((n, ctx) => (n === 0 && (ctx.document?.kind ?? "chapter") !== "introduction" ? "Only the introduction can be 0." : true)),
-    }),
-    defineField({ name: "title", type: "string", validation: (r) => r.required() }),
-    slugFrom(),
-    defineField({ name: "scripture", title: "Key scripture (reference)", type: "string", description: "e.g. Isaiah 22:22" }),
-    defineField({ name: "summary", type: "text", rows: 2 }),
-    richText(),
+    ...chapterPartFields("volume"),
   ],
   orderings: [{ title: "Chapter number", name: "number", by: [{ field: "number", direction: "asc" }] }],
   preview: {
     select: { number: "number", kind: "kind", title: "title", vol: "volume.number" },
-    prepare: ({ number, kind, title, vol }) => ({
-      title: kind === "introduction" ? `Introduction: ${title ?? ""}` : kind === "conclusion" ? `Conclusion: ${title ?? ""}` : `${number ?? "?"}. ${title ?? ""}`,
-      subtitle: vol ? `Volume ${vol}` : undefined,
-    }),
+    prepare: ({ number, kind, title, vol }) => ({ title: chapterPreviewTitle(number, kind, title), subtitle: vol ? `Volume ${vol}` : undefined }),
   },
 });
 

@@ -55,6 +55,25 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("article").title("Articles"),
       S.documentTypeListItem("book").title("Bookstore"),
       S.listItem()
+        .title("Book chapters (other books)")
+        .child(
+          S.documentList()
+            .title("Choose a book")
+            .schemaType("book")
+            // DKSE volumes' books keep their chapters under DKSE.
+            .filter('_type == "book" && count(*[_type == "dkseVolume" && book._ref == ^._id]) == 0')
+            .defaultOrdering([{ field: "title", direction: "asc" }])
+            .child((bookId) =>
+              S.documentList()
+                .title("Chapters")
+                .schemaType("bookChapter")
+                .filter('_type == "bookChapter" && book._ref == $bookId')
+                .params({ bookId })
+                .defaultOrdering([{ field: "number", direction: "asc" }])
+                .initialValueTemplates([S.initialValueTemplateItem("bookChapter-in-book", { bookId })]),
+            ),
+        ),
+      S.listItem()
         .title("Missions")
         .child(
           S.list()

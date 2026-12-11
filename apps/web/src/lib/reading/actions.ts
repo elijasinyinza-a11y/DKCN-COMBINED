@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getChapterBody, getSiteSettings, type RichText } from "@dkcn/content";
+import { getBookChapterBody, getChapterBody, getSiteSettings, type RichText } from "@dkcn/content";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { siteUrl } from "@/lib/email";
@@ -14,16 +14,19 @@ export type ChapterLoad = { state: "ok"; body: RichText } | { state: "signin" } 
 
 const slugOk = (s: string) => /^[a-z0-9-]{1,200}$/.test(s);
 
+/** Where a chapter lives: a DKSE volume or another book in the library. */
+export type ChapterSource = { type: "volume" | "book"; slug: string };
+
 /**
  * A subscribers-only chapter: its text is sent only to a signed-in reader
  * with a library subscription running now.
  */
-export async function loadLockedChapter(volume: string, chapter: string): Promise<ChapterLoad> {
-  if (!slugOk(volume) || !slugOk(chapter)) return { state: "missing" };
+export async function loadLockedChapter(source: ChapterSource, chapter: string): Promise<ChapterLoad> {
+  if ((source?.type !== "volume" && source?.type !== "book") || !slugOk(source.slug) || !slugOk(chapter)) return { state: "missing" };
   const user = await getCurrentUser();
   if (!user) return { state: "signin" };
   if (!(await getSubscriptionEnd())) return { state: "subscribe" };
-  const body = await getChapterBody(volume, chapter);
+  const body = source.type === "book" ? await getBookChapterBody(source.slug, chapter) : await getChapterBody(source.slug, chapter);
   return body ? { state: "ok", body } : { state: "missing" };
 }
 

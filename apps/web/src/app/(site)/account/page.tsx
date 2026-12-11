@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getSubscriptionEnd } from "@/lib/reading/access";
 import { redirect } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { chapterHref, formatDate, keyHref } from "@dkcn/content";
+import { formatDate, keyHref, progressChapterHref } from "@dkcn/content";
 import { AccountsComingSoon } from "@/components/account/AuthCard";
 import { FormMessage } from "@/components/account/Field";
 import { ProfileForm } from "@/components/account/ProfileForm";
@@ -103,11 +103,12 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 {(progress as Progress[]).map((p) => (
                   <li key={p.volume_slug}>
                     <Link
-                      href={chapterHref(p.volume_slug, p.chapter_slug)}
+                      href={progressChapterHref(p.volume_slug, p.chapter_slug)}
                       className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-white p-6 text-text hover:border-gold-soft hover:text-text"
                     >
                       <span className="text-xs text-subtle">
-                        Volume {p.volume_number ?? ""} · {readCount.get(p.volume_slug) ?? 0} chapters read
+                        {p.volume_number != null ? `Volume ${p.volume_number} · ` : ""}
+                        {readCount.get(p.volume_slug) ?? 0} chapters read
                       </span>
                       <span className="font-display text-xl font-bold">{p.volume_title}</span>
                       <span className="text-[15px] text-muted">
@@ -120,7 +121,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               </ul>
             ) : (
               <div className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
-                Start a volume and your place will be kept here.{" "}
+                Start a book and your place will be kept here.{" "}
                 <Link href="/read/volumes" className="font-semibold">
                   Browse the library →
                 </Link>

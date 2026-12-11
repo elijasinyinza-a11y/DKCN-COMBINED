@@ -7,29 +7,36 @@ import { bookChapters } from "../import/chapters";
 import type { ImportBookChapters, ImportChapter } from "../import/chapters/types";
 
 /*
- * Adds the chapters converted from a proofread manuscript to its DKSE volume.
+ * Adds the chapters converted from a proofread manuscript to its DKSE volume
+ * (dkseChapter) or, for other books, to its Bookstore listing (bookChapter).
  * Never overwrites: a chapter already in the volume (same web address) is left
  * as it is, so Studio edits are safe. To replace a chapter with a corrected
  * conversion, delete it in the Studio first, then import again.
  */
 
-const volumeId = (b: ImportBookChapters) => `dkseVolume-${b.volume}`;
-const chapterId = (b: ImportBookChapters, c: ImportChapter) => `dkseChapter-${b.volume}-${c.slug}`;
+const isVolume = (b: ImportBookChapters): b is ImportBookChapters & { volume: number } => typeof b.volume === "number";
+/** One key per manuscript: "volume-2" or "book-<slug>". */
+const targetKey = (b: ImportBookChapters) => (isVolume(b) ? `volume-${b.volume}` : `book-${b.book}`);
+/** The document the chapters hang from (created by Import books). */
+const parentId = (b: ImportBookChapters) => (isVolume(b) ? `dkseVolume-${b.volume}` : `book-${b.book}`);
+const chapterType = (b: ImportBookChapters) => (isVolume(b) ? "dkseChapter" : "bookChapter");
+const parentField = (b: ImportBookChapters) => (isVolume(b) ? "volume" : "book");
+const chapterId = (b: ImportBookChapters, c: ImportChapter) => (isVolume(b) ? `dkseChapter-${b.volume}-${c.slug}` : `bookChapter-${b.book}-${c.slug}`);
 
-type State = { volumeThere: boolean; have: Set<string>; status?: "working" | "error"; note?: string };
+type State = { parentThere: boolean; have: Set<string>; status?: "working" | "error"; note?: string };
 
 export function ChaptersImport() {
   const client = useClient({ apiVersion: "2025-10-01" });
-  const [state, setState] = useState<Record<number, State>>({});
+  const [state, setState] = useState<Record<string, State>>({});
 
   const check = useCallback(async () => {
-    const next: Record<number, State> = {};
+    const next: Record<string, State> = {};
     for (const b of bookChapters) {
-      const res = await client.fetch<{ volume: number; slugs: string[] }>(
-        `{"volume": count(*[_id in [$vol, "drafts." + $vol]]), "slugs": *[_type == "dkseChapter" && volume._ref == $vol].slug.current}`,
-        { vol: volumeId(b) },
+      const res = await client.fetch<{ parent: number; slugs: string[] }>(
+        `{"parent": count(*[_id in [$parent, "drafts." + $parent]]), "slugs": *[_type == $type && references($parent)].slug.current}`,
+        { parent: parentId(b), type: chapterType(b) },
       );
-      next[b.volume] = { volumeThere: res.volume > 0, have: new Set(res.slugs) };
+      next[targetKey(b)] = { parentThere: res.parent > 0, have: new Set(res.slugs) };
     }
     setState(next);
   }, [client]);
@@ -40,17 +47,18 @@ export function ChaptersImport() {
 
   const importBook = useCallback(
     async (b: ImportBookChapters) => {
-      const s = state[b.volume];
+      const k = targetKey(b);
+      const s = state[k];
       if (!s) return;
-      setState((r) => ({ ...r, [b.volume]: { ...s, status: "working" } }));
+      setState((r) => ({ ...r, [k]: { ...s, status: "working" } }));
       try {
         // One chapter per request keeps each request small.
         for (const c of b.chapters) {
           if (s.have.has(c.slug)) continue;
           await client.createIfNotExists({
             _id: chapterId(b, c),
-            _type: "dkseChapter",
-            volume: { _type: "reference", _ref: volumeId(b) },
+            _type: chapterType(b),
+            [parentField(b)]: { _type: "reference", _ref: parentId(b) },
             kind: c.kind,
             number: c.number,
             title: c.title,
@@ -60,7 +68,7 @@ export function ChaptersImport() {
         }
         await check();
       } catch (e) {
-        setState((r) => ({ ...r, [b.volume]: { ...s, status: "error", note: e instanceof Error ? e.message : "Failed" } }));
+        setState((r) => ({ ...r, [k]: { ...s, status: "error", note: e instanceof Error ? e.message : "Failed" } }));
       }
     },
     [client, check, state],
@@ -71,21 +79,23 @@ export function ChaptersImport() {
       <Stack gap={3}>
         <Heading size={2}>Import chapters</Heading>
         <Text muted size={2}>
-          Chapters converted from each proofread manuscript. Import the book above first. Chapters already in the volume are left as they are; to replace one
-          with a corrected version, delete it in the Studio and import again.
+          Chapters converted from each proofread manuscript. Import the book above first. Chapters already there are left as they are; to replace one
+          with a corrected version, delete it in the Studio and import again. DKSE chapters appear under DKSE → Chapters by volume; other books&apos; under
+          Book chapters.
         </Text>
       </Stack>
       <Card radius={2} border>
         <Stack>
           {bookChapters.map((b, i) => {
-            const s = state[b.volume];
+            const s = state[targetKey(b)];
             const missing = s ? b.chapters.filter((c) => !s.have.has(c.slug)).length : 0;
             return (
-              <Card key={b.volume} padding={3} borderTop={i > 0}>
+              <Card key={targetKey(b)} padding={3} borderTop={i > 0}>
                 <Flex gap={3} align="center">
                   <Stack gap={2} flex={1}>
                     <Text weight="semibold">
-                      Volume {b.volume}: {b.title}
+                      {isVolume(b) ? `Volume ${b.volume}: ` : ""}
+                      {b.title}
                     </Text>
                     <Text muted size={1}>
                       {b.chapters.length} parts ({b.chapters.map((c) => (c.kind === "chapter" ? c.number : c.kind === "introduction" ? "Intro" : "Conclusion")).join(", ")})
@@ -96,7 +106,7 @@ export function ChaptersImport() {
                     <Text muted size={1}>
                       Checking…
                     </Text>
-                  ) : !s.volumeThere ? (
+                  ) : !s.parentThere ? (
                     <Badge tone="caution">Import the book first</Badge>
                   ) : missing === 0 ? (
                     <Badge tone="positive">Imported</Badge>

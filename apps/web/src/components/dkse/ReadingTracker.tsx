@@ -6,7 +6,8 @@ import { getBrowserClient } from "@/lib/supabase/client";
 import { useUser } from "@/components/account/useUser";
 
 type Props = {
-  volume: { slug: string; number: number; title: string };
+  /** A DKSE volume, or another book with `slug` = bookProgressKey(book slug) and no number. */
+  volume: { slug: string; number: number | null; title: string };
   chapter: { slug: string; number: number; kind?: ChapterKind; title: string };
 };
 

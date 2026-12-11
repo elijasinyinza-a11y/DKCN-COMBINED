@@ -5,6 +5,7 @@
  */
 import { sanityFetch, type SanityImage } from "./sanity";
 import type { RichText } from "./types";
+import { freeBookQuery, toFreeBook, type FreeBook } from "./library";
 
 export const DKSE_TIME_ZONE = "Africa/Lusaka";
 
@@ -62,10 +63,10 @@ export type DkseChapter = DkseChapterSummary & {
   /** True when this chapter is beyond the free preview. Its body is never fetched. */
   locked: boolean;
   body?: RichText;
-  book?: { title: string; slug: string; buyUrl?: string } | null;
+  book?: { _id: string; title: string; slug: string; buyUrl?: string } | null;
   first?: ChapterLink | null;
-  /** The volume that is free to read in full this season, if any. */
-  freeVolume?: VolumeRef | null;
+  /** The book that is free to read in full (the featured book), if any. */
+  freeBook?: FreeBook | null;
   volume: VolumeRef;
   prev?: ChapterLink | null;
   next?: ChapterLink | null;
@@ -201,9 +202,9 @@ export function getVolume(slug: string): Promise<(DkseVolume & { chapters: DkseC
   );
 }
 
-export function getChapter(volumeSlug: string, chapterSlug: string): Promise<DkseChapter | null> {
+export async function getChapter(volumeSlug: string, chapterSlug: string): Promise<DkseChapter | null> {
   const ph = volumeSlug === placeholderVolume.slug ? placeholderChapters.find((c) => c.slug === chapterSlug) : undefined;
-  const fallback: DkseChapter | null = ph
+  const fallback: Omit<DkseChapter, "freeBook"> | null = ph
     ? {
         ...ph,
         locked: false,
@@ -212,21 +213,22 @@ export function getChapter(volumeSlug: string, chapterSlug: string): Promise<Dks
         next: placeholderChapters.find((c) => c.number === ph.number + 1) ?? null,
       }
     : null;
-  return sanityFetch(
+  const row = await sanityFetch<(Omit<DkseChapter, "freeBook"> & { freeBook?: Parameters<typeof toFreeBook>[0] }) | null>(
     `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume][0]{
       _id, ${chapterLink}, scripture, summary,
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
       "volume": volume->{${volumeRef}},
-      "book": volume->book->{title, "slug": slug.current, buyUrl},
+      "book": volume->book->{_id, title, "slug": slug.current, buyUrl},
       "first": *[_type == "dkseChapter" && volume._ref == ^.volume._ref] | order(number asc)[0]{${chapterLink}},
-      "freeVolume": *[_type == "dkseVolume" && book->featured == true] | order(number asc)[0]{${volumeRef}},
+      "freeBook": ${freeBookQuery},
       "prev": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number < ^.number] | order(number desc)[0]{${chapterLink}},
       "next": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number > ^.number] | order(number asc)[0]{${chapterLink}}
     }`,
     { volume: volumeSlug, chapter: chapterSlug },
     fallback,
   );
+  return row ? { ...row, freeBook: toFreeBook(row.freeBook) } : null;
 }
 
 /** Whether a chapter in a volume's list can be read without a subscription. */

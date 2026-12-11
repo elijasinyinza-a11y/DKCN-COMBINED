@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 import { imageWithAlt, richText, slugFrom } from "./shared";
+import { chapterPartFields, chapterPreviewTitle } from "./dkse";
 
 export const book = defineType({
   name: "book",
@@ -35,4 +36,32 @@ export const book = defineType({
     defineField({ name: "publishedAt", type: "date" }),
   ],
   preview: { select: { title: "title", subtitle: "series", media: "cover" } },
+});
+
+/**
+ * A chapter of a book outside the DKSE series, read online at
+ * /read/books/<book>/<chapter>. Same access rules as DKSE volumes: the
+ * featured book is free in full, otherwise the first part is free and the
+ * rest is for library subscribers.
+ */
+export const bookChapter = defineType({
+  name: "bookChapter",
+  title: "Book chapter",
+  type: "document",
+  fields: [
+    defineField({
+      name: "book",
+      title: "Book",
+      type: "reference",
+      to: [{ type: "book" }],
+      description: "DKSE volumes have their own chapters (DKSE → Chapters by volume).",
+      validation: (r) => r.required(),
+    }),
+    ...chapterPartFields("book"),
+  ],
+  orderings: [{ title: "Chapter number", name: "number", by: [{ field: "number", direction: "asc" }] }],
+  preview: {
+    select: { number: "number", kind: "kind", title: "title", book: "book.title" },
+    prepare: ({ number, kind, title, book }) => ({ title: chapterPreviewTitle(number, kind, title), subtitle: book }),
+  },
 });

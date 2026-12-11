@@ -41,6 +41,8 @@ export type Book = {
   pullQuote?: string;
   /** The DKSE volume linked to this book, if any. */
   volume?: { number: number; slug: string; chapterCount: number } | null;
+  /** Chapters online for a book outside the DKSE series (read at /read/books/<slug>). */
+  libraryChapterCount?: number;
   cover?: SanityImage;
   description?: string;
   body?: RichText;

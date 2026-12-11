@@ -15,4 +15,8 @@ export type ImportChapter = {
   }[];
 };
 
-export type ImportBookChapters = { volume: number; title: string; chapters: ImportChapter[] };
+/**
+ * One converted manuscript: either a DKSE volume (by number) or another
+ * Bookstore book (by its web address, e.g. "business-beyond-the-strategic-plan").
+ */
+export type ImportBookChapters = { title: string; chapters: ImportChapter[] } & ({ volume: number; book?: never } | { book: string; volume?: never });

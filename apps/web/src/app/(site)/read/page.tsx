@@ -54,7 +54,7 @@ export default async function ReadPage() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-4xl font-semibold">The library</h2>
           <Link href="/read/volumes" className="text-[15px] font-semibold">
-            All volumes →
+            Browse the library →
           </Link>
         </div>
         {volumes.length ? <VolumeGrid volumes={volumes.slice(0, 8)} /> : <EmptyState>Volumes will appear here.</EmptyState>}

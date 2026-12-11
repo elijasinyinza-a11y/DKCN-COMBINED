@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow, buttonClasses } from "@dkcn/ui";
-import { bookSection, getBook, getSiteSettings, imageUrl, volumeHref, whatsappChatHref } from "@dkcn/content";
+import { bookReadHref, bookSection, getBook, getSiteSettings, imageUrl, whatsappChatHref } from "@dkcn/content";
 import { ShareLinks } from "@/components/ShareLinks";
 import { WhatsAppButton } from "@/components/SocialLinks";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
@@ -30,7 +30,7 @@ export default async function BookPage({ params }: Props) {
   if (!book) notFound();
   const askHref = whatsappChatHref(settings.whatsappNumber, `Hello DKCN, I'd like to ask about the book "${book.title}".`);
   const section = bookSection(book);
-  const readable = book.volume && book.volume.chapterCount > 0 ? book.volume : null;
+  const readHref = bookReadHref(book);
   return (
     <Container className="py-14">
       <JsonLd
@@ -86,8 +86,8 @@ export default async function BookPage({ params }: Props) {
                 Order this book
               </a>
             )}
-            {readable && (
-              <Link href={volumeHref(readable)} className={buttonClasses(book.buyUrl ? "outline-dark" : "primary")}>
+            {readHref && (
+              <Link href={readHref} className={buttonClasses(book.buyUrl ? "outline-dark" : "primary")}>
                 {book.featured ? "Read free online" : "Read the first chapter free"}
               </Link>
             )}

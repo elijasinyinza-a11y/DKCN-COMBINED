@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { volumeHref, type VolumeRef } from "@dkcn/content";
+import type { FreeBook } from "@dkcn/content";
 import { Button } from "@/components/Button";
 
 /**
@@ -13,7 +13,7 @@ export function SubscribePanel({
   priceFrom,
   signInHref,
   bookSlug,
-  freeVolume,
+  freeBook,
 }: {
   title: string;
   children?: ReactNode;
@@ -21,10 +21,10 @@ export function SubscribePanel({
   priceFrom?: string | null;
   /** Shown to signed-out readers who may already subscribe. */
   signInHref?: string;
-  /** Bookstore page of this volume, for the paperback. */
+  /** Bookstore page of this book, for the paperback. */
   bookSlug?: string | null;
   /** The book that is free in full, if it isn't this one. */
-  freeVolume?: VolumeRef | null;
+  freeBook?: FreeBook | null;
 }) {
   return (
     <aside aria-labelledby="subscribe-panel" className="my-10 flex flex-col gap-4 rounded-2xl bg-ink p-7 text-cream sm:p-9">
@@ -51,11 +51,12 @@ export function SubscribePanel({
           </Button>
         )}
       </div>
-      {freeVolume && (
+      {freeBook && (
         <p className="text-[15px] text-cream/75">
           Free to read in full right now:{" "}
-          <Link href={volumeHref(freeVolume)} className="font-semibold text-gold-pale underline underline-offset-2">
-            Volume {freeVolume.number}, {freeVolume.title}
+          <Link href={freeBook.href} className="font-semibold text-gold-pale underline underline-offset-2">
+            {freeBook.volumeNumber ? `Volume ${freeBook.volumeNumber}, ` : ""}
+            {freeBook.title}
           </Link>
         </p>
       )}

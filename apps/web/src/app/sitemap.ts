@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { bookSections, chapterHref, getPastKeys, getVolume, getVolumes, keyHref, getArticles, getBooks, getEpisodes, getMissionAreas, episodeHref, legalLinks, mainNav, utilityLinks } from "@dkcn/content";
+import { bookChapterHref, bookSections, chapterHref, getLibraryBook, getLibraryBooks, libraryBookHref, getPastKeys, getVolume, getVolumes, keyHref, getArticles, getBooks, getEpisodes, getMissionAreas, episodeHref, legalLinks, mainNav, utilityLinks } from "@dkcn/content";
 
 export const revalidate = 3600;
 
@@ -24,6 +24,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     paths.add(`/read/volumes/${v.slug}`);
     const full = await getVolume(v.slug);
     full?.chapters.forEach((c) => paths.add(chapterHref(v.slug, c.slug)));
+  }
+  for (const b of await getLibraryBooks()) {
+    paths.add(libraryBookHref(b));
+    const full = await getLibraryBook(b.slug);
+    full?.chapters.forEach((c) => paths.add(bookChapterHref(b.slug, c.slug)));
   }
   paths.delete("/partner/login");
   return [...paths].map((p) => ({ url: `${base}${p}` }));
