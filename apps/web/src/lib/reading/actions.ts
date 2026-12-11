@@ -26,13 +26,27 @@ export async function loadLockedChapter(source: ChapterSource, chapter: string):
   if ((source?.type !== "volume" && source?.type !== "book") || !slugOk(source.slug) || !slugOk(chapter)) return { state: "missing" };
   const user = await getCurrentUser();
   if (!user) return { state: "signin" };
-  if (!(await getSubscriptionEnd())) {
-    // Bought ebooks stay open online for good. Purchases are recorded per Bookstore book.
-    const bookSlug = source.type === "book" ? source.slug : await getVolumeBookSlug(source.slug);
-    if (!bookSlug || !(await ownsBook(bookSlug))) return { state: "subscribe" };
-  }
+  if (!(await readerCanOpen(source))) return { state: "subscribe" };
   const body = source.type === "book" ? await getBookChapterBody(source.slug, chapter) : await getChapterBody(source.slug, chapter);
   return body ? { state: "ok", body } : { state: "missing" };
+}
+
+/** A library subscription running now, or this book bought (bought ebooks stay open online for good). */
+async function readerCanOpen(source: ChapterSource): Promise<boolean> {
+  if (await getSubscriptionEnd()) return true;
+  // Purchases are recorded per Bookstore book.
+  const bookSlug = source.type === "book" ? source.slug : await getVolumeBookSlug(source.slug);
+  return !!bookSlug && (await ownsBook(bookSlug));
+}
+
+/**
+ * For chapter lists: whether the signed-in reader can open every chapter of
+ * this volume or book, so the subscribers-only marks can be hidden for them.
+ */
+export async function canReadWholeBook(source: ChapterSource): Promise<boolean> {
+  if ((source?.type !== "volume" && source?.type !== "book") || !slugOk(source.slug)) return false;
+  if (!(await getCurrentUser())) return false;
+  return readerCanOpen(source);
 }
 
 /** For the Subscribe page: when the reader's subscription ends, if signed in and subscribed. */

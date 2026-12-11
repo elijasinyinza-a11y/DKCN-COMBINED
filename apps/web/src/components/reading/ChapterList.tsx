@@ -1,18 +1,32 @@
 import Link from "next/link";
 import { chapterLabel, type ChapterKind } from "@dkcn/content";
 import { EmptyState } from "@/components/cms/EmptyState";
+import type { ChapterSource } from "@/lib/reading/actions";
+import { LockMark, ReaderAccess } from "./ReaderAccess";
 
 type Item = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null; scripture?: string; summary?: string };
 type Props = { chapters: Item[]; href: (slug: string) => string; isFree: (chapter: Item) => boolean };
 
 /**
- * The chapters of a volume or book, each marked Free or Subscribers. Books
- * divided into named sections (e.g. "Pillar I: Leadership") get a heading
- * above each section's chapters.
+ * The chapters of a volume or book. The free preview (introduction and
+ * chapter 1) is marked Free and the rest carries a small lock, which is hidden
+ * for readers who can open the whole book. Front matter has no mark, and a
+ * book that is free in full has none at all. Books divided into named sections
+ * (e.g. "Pillar I: Leadership") get a heading above each section's chapters.
  */
-export function ChapterList({ chapters, href, isFree }: Props) {
+export function ChapterList({ source, chapters, href, isFree }: Props & { source: ChapterSource }) {
   if (!chapters.length) return <EmptyState>Chapters will appear here.</EmptyState>;
-  if (!chapters.some((c) => c.part)) return <Chapters chapters={chapters} href={href} isFree={isFree} />;
+  const allFree = chapters.every(isFree);
+  const mark = (c: Item) => (allFree || c.kind === "front" ? "none" : isFree(c) ? "free" : "lock");
+  const list = <ChapterGroups chapters={chapters} href={href} mark={mark} />;
+  return allFree ? list : <ReaderAccess source={source}>{list}</ReaderAccess>;
+}
+
+type Mark = (chapter: Item) => "free" | "lock" | "none";
+type ListProps = { chapters: Item[]; href: (slug: string) => string; mark: Mark };
+
+function ChapterGroups({ chapters, href, mark }: ListProps) {
+  if (!chapters.some((c) => c.part)) return <Chapters chapters={chapters} href={href} mark={mark} />;
   // Consecutive chapters with the same section form one group; chapters without one stand alone.
   const groups: { part?: string | null; chapters: Item[] }[] = [];
   for (const c of chapters) {
@@ -25,14 +39,14 @@ export function ChapterList({ chapters, href, isFree }: Props) {
       {groups.map((g) => (
         <section key={g.chapters[0]._id} className="flex flex-col gap-3">
           {g.part && <h3 className="font-display text-2xl font-semibold text-text">{g.part}</h3>}
-          <Chapters chapters={g.chapters} href={href} isFree={isFree} />
+          <Chapters chapters={g.chapters} href={href} mark={mark} />
         </section>
       ))}
     </div>
   );
 }
 
-function Chapters({ chapters, href, isFree }: Props) {
+function Chapters({ chapters, href, mark }: ListProps) {
   return (
     <ol className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white">
       {chapters.map((c) => (
@@ -44,9 +58,8 @@ function Chapters({ chapters, href, isFree }: Props) {
               <span className="text-lg font-semibold">{c.title}</span>
               {(c.scripture || c.summary) && <span className="text-sm text-muted">{[c.scripture, c.summary].filter(Boolean).join(" · ")}</span>}
             </span>
-            <span className={`shrink-0 text-xs font-semibold uppercase tracking-[0.12em] ${isFree(c) ? "text-gold-deep" : "text-subtle"}`}>
-              {isFree(c) ? "Free" : "Subscribers"}
-            </span>
+            {mark(c) === "free" && <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">Free</span>}
+            {mark(c) === "lock" && <LockMark />}
           </Link>
         </li>
       ))}

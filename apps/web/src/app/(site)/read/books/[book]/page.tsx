@@ -55,7 +55,7 @@ export default async function LibraryBookPage({ params }: Props) {
           </div>
 
           <h2 className="mt-6 font-display text-3xl font-semibold">Chapters</h2>
-          <ChapterList chapters={book.chapters} href={(slug) => bookChapterHref(book.slug, slug)} isFree={(c) => isBookChapterFree(book, c, book.chapters)} />
+          <ChapterList source={{ type: "book", slug: book.slug }} chapters={book.chapters} href={(slug) => bookChapterHref(book.slug, slug)} isFree={(c) => isBookChapterFree(book, c, book.chapters)} />
         </div>
       </div>
     </Container>
