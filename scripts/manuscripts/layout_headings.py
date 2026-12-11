@@ -441,7 +441,18 @@ def convert(z, config):
     front = config.get("frontMatter", [])
     front_size = config.get("frontMatterSize", 40)
     number_size = config.get("chapterNumberSize")
-    number_exact = bool(config.get("chapterNumberExact"))  # only that size (the title page may have a bigger number)
+    number_exact = bool(config.get("chapterNumberExact"))
+    # "chapterPattern": {"regex": "^PRINCIPLE #(\\d+):?(.*)$", "offset": 1, "titlePrefix": "Principle {n}: "}
+    #   any paragraph matching starts chapter n + offset; group 2 (or the next line) is its title
+    chapter_cfg = config.get("chapterPattern")
+    chapter_re = re.compile(chapter_cfg["regex"]) if chapter_cfg else None
+    # "sectionChapters": Heading 1 lines that start a chapter ({"match", "chapter", "title"}) or
+    #   set the section for later chapters and open the next one ({"match", "part", "opensChapter"})
+    section_chapters = config.get("sectionChapters", [])
+    # "manualNumberedSubheadings": bold "1. Wisdom" lines typed by hand = numbered subheadings
+    manual_numbers = bool(config.get("manualNumberedSubheadings"))
+    # "separateHeadings": caps headings never joined to the heading above ({"TEXT": "h2" | "h3"})
+    separate = config.get("separateHeadings", {})  # only that size (the title page may have a bigger number)
     heading_sizes = config.get("headingSizes") or ([config["headingSize"]] if config.get("headingSize") else [])
     skip_ornaments = bool(config.get("skipOrnaments"))
     notes_cfg = config.get("notes", {})
@@ -524,10 +535,19 @@ def convert(z, config):
         if dedication_drop and ch is None and props["drop"] and "DEDICATION" in front:
             new_part("front", front.index("DEDICATION") - len(front), "Dedication")
         if props["style"] == "Heading1":
-            t = re.sub(r"\s+", " ", text)
+            t = re.sub(r"\s+", " ", text).strip()
+            sec = next((x for x in section_chapters if x["match"] == t), None)
+            if sec and "chapter" in sec:
+                new_part("chapter", sec["chapter"], sec["title"])
+                continue
+            if sec:
+                part = sec["part"]
+                new_part("chapter", sec["opensChapter"], None)
+                ch["placeholder"], expect_title = True, False
+                continue
             m = re.match(r"PILLAR\s+([IVX]+)\s*[-–]\s*(.+)$", t, re.I)
             if t.lower() == "introduction":
-                new_part("introduction", 0)
+                new_part("introduction", 0, config.get("introductionTitle"))
                 continue
             if t.lower().startswith("conclusion"):
                 title = re.sub(r"^conclusion\s*[-–:]?\s*", "", t, flags=re.I) or "Conclusion"
@@ -540,9 +560,9 @@ def convert(z, config):
                 ch["title"] = case_fix(title_case(t))
                 expect_title = False
                 continue
-        if text in front and props["center"] and max_size(p) >= front_size and (ch is None or ch["kind"] == "front"):
+        if text.strip() in front and props["center"] and max_size(p) >= front_size and (ch is None or ch["kind"] == "front"):
             # front matter, shown before the introduction (numbered below 0)
-            new_part("front", front.index(text) - len(front), title_case(text))
+            new_part("front", front.index(text.strip()) - len(front), title_case(text.strip()))
             skipping = False
             continue
         m = re.fullmatch(r"CHAPTER\s+(\d+)", text)
@@ -554,6 +574,21 @@ def convert(z, config):
             skipping = False
             if title_size:
                 title_lines = []
+            continue
+        m = chapter_re.match(re.sub(r"\s+", " ", text).strip()) if chapter_re and text else None
+        if m:
+            n = int(m.group(1))
+            number = n + chapter_cfg.get("offset", 0)
+            rest = m.group(2).strip() if m.lastindex and m.lastindex >= 2 else ""
+            if ch is not None and ch.get("placeholder") and ch["number"] == number:
+                ch.pop("placeholder")
+                ch["reopenAt"] = len(ch["body"])  # the section's opening text came first
+            else:
+                new_part("chapter", number)
+            ch["prefix"] = chapter_cfg.get("titlePrefix", "").format(n=n)
+            if rest:
+                ch["title"], expect_title = case_fix(title_case(rest)), False
+            skipping = False
             continue
         if ch is None or skipping:
             continue
@@ -661,6 +696,11 @@ def convert(z, config):
             continue
 
         # headings
+        raw_sep = re.sub(r"\s+", " ", text).strip()
+        if raw_sep in separate and props["center"]:
+            add({"type": "block", "style": separate[raw_sep], "spans": [{"text": title_case(raw_sep), "marks": []}]})
+            last_heading = None
+            continue
         principles = re.fullmatch(r"chapter\s+\d+\s+principles", text, re.I)
         if props["center"] and not props["num"] and (principles or is_caps_heading(text)):
             raw = re.sub(r"\s+", " ", text)
@@ -701,6 +741,13 @@ def convert(z, config):
             add({"type": "block", "style": "h2", "spans": [{"text": re.sub(r"\s+", " ", text), "marks": []}]})
             continue
 
+        mn = re.match(r"^(\d+)\.\s+(.+)$", text.strip()) if manual_numbers and not props["center"] and not props["num"] and all_bold(p) else None
+        if mn and len(mn.group(2)) <= 90:
+            n = int(mn.group(1))
+            label = f"({roman(n)})" if ROMAN_LABELS[0] else f"{n}."
+            add({"type": "block", "style": "h3", "spans": [{"text": f"{label} {title_case(mn.group(2).strip())}", "marks": []}]})
+            continue
+
         # lists
         if props["num"]:
             fmt, label, n = counter.next(*props["num"])
@@ -718,6 +765,13 @@ def convert(z, config):
 
         add({"type": "block", "style": "normal", "spans": spans})
 
+    for c in chapters:
+        if c.get("reopenAt") is not None and c["title"]:
+            # a section's opening text sits in its first chapter: the chapter's own text gets a heading
+            c["body"].insert(c.pop("reopenAt"), {"type": "block", "style": "h2", "spans": [{"text": c["title"], "marks": []}]})
+        if c.get("prefix") is not None and c["title"]:
+            c["title"] = c["prefix"] + c["title"]
+        c.pop("prefix", None)
     for r in notes_cfg.get("renumber", []):
         for c in chapters:
             if c["kind"] == "chapter" and c["number"] == r["chapter"]:

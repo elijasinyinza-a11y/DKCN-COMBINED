@@ -5,6 +5,7 @@ import * as termitesInTheGuestroom from "./termites-in-the-guestroom";
 import * as powerOfTheWilderness from "./power-of-the-wilderness";
 import * as realisingTheAfricanEconomicDream from "./realising-the-african-economic-dream";
 import * as tenSuccessLessons from "./ten-success-lessons";
+import * as growUpGoUp from "./grow-up-go-up";
 
 /**
  * Books whose chapters are ready to import, one entry per converted manuscript.
@@ -17,4 +18,5 @@ export const bookChapters: ImportBookChapters[] = [
   { book: termitesInTheGuestroom.book, title: "Termites in the Guestroom", chapters: termitesInTheGuestroom.chapters },
   { book: realisingTheAfricanEconomicDream.book, title: "Realising the African Economic Dream", chapters: realisingTheAfricanEconomicDream.chapters },
   { book: tenSuccessLessons.book, title: "10 Success Lessons Zambian Youths Must Learn from the Chinese", chapters: tenSuccessLessons.chapters },
+  { book: growUpGoUp.book, title: "Grow Up to Go Up", chapters: growUpGoUp.chapters },
 ];

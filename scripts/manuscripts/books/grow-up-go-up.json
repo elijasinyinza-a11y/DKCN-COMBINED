@@ -1,0 +1,544 @@
+{
+  "layout": "headings",
+  "title": "Grow Up to Go Up",
+  "frontMatter": [
+    "ACKNOWLEDGEMENTS"
+  ],
+  "frontMatterSize": 28,
+  "introductionTitle": "Introduction",
+  "sectionChapters": [
+    {
+      "match": "SECTION 1: THE LAW OF GROWTH",
+      "chapter": 1,
+      "title": "The Law of Growth"
+    },
+    {
+      "match": "SECTION II: 16 GROWTH PRINCIPLES FOR CAREER SUCCESS",
+      "part": "Section II: 16 Growth Principles for Career Success",
+      "opensChapter": 2
+    }
+  ],
+  "chapterPattern": {
+    "regex": "^PRINCIPLE\\s*#\\s*(\\d+)\\s*:?\\s*(.*)$",
+    "offset": 1,
+    "titlePrefix": "Principle {n}: "
+  },
+  "separateHeadings": {
+    "EXTRA RESOURCES": "h2",
+    "EXTRACTS OF WISDOM TO STRENGTHEN YOUR WALK": "h3",
+    "20 THOUGHT-PROVOKING QUOTES TO EXERCISE YOUR MIND": "h3"
+  },
+  "manualNumberedSubheadings": true,
+  "centredBoldSubheadings": true,
+  "romanLabels": true,
+  "consistentLists": true,
+  "ornamentMaxHeight": 300,
+  "figureDir": "/import/figures/grow-up-go-up",
+  "figures": {},
+  "corrections": [
+    [
+      "realiz",
+      "realis"
+    ],
+    [
+      "maximiz",
+      "maximis"
+    ],
+    [
+      "materializ",
+      "materialis"
+    ],
+    [
+      "prioritiz",
+      "prioritis"
+    ],
+    [
+      "organization",
+      "organisation"
+    ],
+    [
+      "civilization",
+      "civilisation"
+    ],
+    [
+      "cognizant",
+      "cognisant"
+    ],
+    [
+      "I was maintenance engineer for",
+      "I was the maintenance engineer for"
+    ],
+    [
+      "in Mufulira district",
+      "in Mufulira District"
+    ],
+    [
+      "as per structure of the organisation",
+      "as per the structure of the organisation"
+    ],
+    [
+      "to being manager for any corporation",
+      "to being a manager for any corporation"
+    ],
+    [
+      "“Grow up to go up.”",
+      "“Grow Up to Go Up.”"
+    ],
+    [
+      "cannot produce mangos when",
+      "cannot produce mangoes when"
+    ],
+    [
+      "stage of producing mangos",
+      "stage of producing mangoes"
+    ],
+    [
+      "laden with load beyond",
+      "laden with a load beyond"
+    ],
+    [
+      "Rather than seeking for promotion",
+      "Rather than seeking promotion"
+    ],
+    [
+      "as the gate way to",
+      "as the gateway to"
+    ],
+    [
+      "what each of these four areas are and",
+      "what each of these four areas is and"
+    ],
+    [
+      "According to the oxford advanced leaners dictionary",
+      "According to the Oxford Advanced Learner’s Dictionary"
+    ],
+    [
+      "the materials your expose your mind to",
+      "the materials you expose your mind to"
+    ],
+    [
+      "study text books",
+      "study textbooks"
+    ],
+    [
+      "These are vital component for",
+      "These are vital components for"
+    ],
+    [
+      "we will discuss in part II of this book",
+      "we will discuss in Section II of this book"
+    ],
+    [
+      "have locked many to jobs",
+      "have locked many into jobs"
+    ],
+    [
+      "as your finger prints are",
+      "as your fingerprints are"
+    ],
+    [
+      "never got if from outside",
+      "never got it from outside"
+    ],
+    [
+      "You have not just grown to that level",
+      "You have just not grown to that level"
+    ],
+    [
+      "where you were born from.",
+      "where you were born."
+    ],
+    [
+      "chances are you are possessing within you",
+      "chances are you possess within you"
+    ],
+    [
+      "so does your dreams",
+      "so do your dreams"
+    ],
+    [
+      "Why was bill gates born",
+      "Why was Bill Gates born"
+    ],
+    [
+      "the demands of the time you are traversing the earth",
+      "the demands of the time in which you are traversing the earth"
+    ],
+    [
+      "chose the path of growth",
+      "choose the path of growth"
+    ],
+    [
+      "employed over 30, 000 employees",
+      "employed over 30,000 employees"
+    ],
+    [
+      "pays 30, 000 employees",
+      "pays 30,000 employees"
+    ],
+    [
+      "providers of supports services",
+      "providers of support services"
+    ],
+    [
+      "imbedded in every living creature",
+      "embedded in every living creature"
+    ],
+    [
+      "to trigger and nature that growth",
+      "to trigger and nurture that growth"
+    ],
+    [
+      "will result into a balanced",
+      "will result in a balanced"
+    ],
+    [
+      "does not happen from a onetime act",
+      "does not happen from a one-time act"
+    ],
+    [
+      "does not impute the skills possessed by Jacky chan",
+      "does not impart the skills possessed by Jackie Chan"
+    ],
+    [
+      "You stomach will never",
+      "Your stomach will never"
+    ],
+    [
+      "your mind will keep demanding for a deeper",
+      "your mind will keep demanding a deeper"
+    ],
+    [
+      "the primary determent of attainment",
+      "the primary determinant of attainment"
+    ],
+    [
+      "rather chose the way of growth",
+      "rather choose the way of growth"
+    ],
+    [
+      "brain, spinal code and nerves",
+      "brain, spinal cord and nerves"
+    ],
+    [
+      "are not really casting concrete but",
+      "are not really cast in concrete but"
+    ],
+    [
+      "organogram en-route to",
+      "organogram en route to"
+    ],
+    [
+      "the indispensable nature of growth and how that we need",
+      "the indispensable nature of growth and how we need"
+    ],
+    [
+      "that accurate like I have stated",
+      "as accurate as I have stated"
+    ],
+    [
+      "has not been granted with an opportunity",
+      "has not been granted an opportunity"
+    ],
+    [
+      "don’t settle in it and burry your head",
+      "don’t settle in it and bury your head"
+    ],
+    [
+      "read the newspapers; Keep doing",
+      "read the newspapers; keep doing"
+    ],
+    [
+      "I couldn’t burry my head",
+      "I couldn’t bury my head"
+    ],
+    [
+      "to allow you get your next",
+      "to allow you to get your next"
+    ],
+    [
+      "to people in form of goods",
+      "to people in the form of goods"
+    ],
+    [
+      "There is no fail proof way",
+      "There is no fail-proof way"
+    ],
+    [
+      "willing to part away with a good sum",
+      "willing to part with a good sum"
+    ],
+    [
+      "most commonly sought after attribute",
+      "most commonly sought-after attribute"
+    ],
+    [
+      "the best out of themself",
+      "the best out of themselves"
+    ],
+    [
+      "you are not very well vested in",
+      "you are not very well versed in"
+    ],
+    [
+      "in the common market places",
+      "in the common marketplaces"
+    ],
+    [
+      "Paul Kagame, president of Rwanda, Macky Sall, president of senegal",
+      "Paul Kagame, President of Rwanda, Macky Sall, President of Senegal"
+    ],
+    [
+      "“Realising the African economic dream”",
+      "Realising the African Economic Dream"
+    ],
+    [
+      "There are two fail proof keys",
+      "There are two fail-proof keys"
+    ],
+    [
+      "a man’s gifts makes room for him and brings him before great men.",
+      "a man’s gift makes room for him and brings him before great men."
+    ],
+    [
+      "with regards to career success",
+      "with regard to career success"
+    ],
+    [
+      "Whichever direction you chose to take",
+      "Whichever direction you choose to take"
+    ],
+    [
+      "culminate into the lifetime",
+      "culminate in the lifetime"
+    ],
+    [
+      "except learning from it",
+      "except learn from it"
+    ],
+    [
+      "at your work place",
+      "at your workplace"
+    ],
+    [
+      "and possibly taken remedial action",
+      "and possibly take remedial action"
+    ],
+    [
+      "It demands for your preparedness to hold",
+      "It demands your preparedness to hold"
+    ],
+    [
+      "It demands for your preparedness to bear",
+      "It demands your preparedness to bear"
+    ],
+    [
+      "Accountability at the work place",
+      "Accountability at the workplace"
+    ],
+    [
+      "take up full responsibility of the matter",
+      "take up full responsibility for the matter"
+    ],
+    [
+      "to prevent re-occurrence",
+      "to prevent recurrence"
+    ],
+    [
+      "beyond the pay check",
+      "beyond the pay cheque"
+    ],
+    [
+      "According to dictionary definition",
+      "According to the dictionary definition"
+    ],
+    [
+      "assigned with responsibilities beyond",
+      "assigned responsibilities beyond"
+    ],
+    [
+      "under principle # 13",
+      "under Principle 13"
+    ],
+    [
+      "one of the sure ways to maintaining focus in your work it to live a life of integrity- to set",
+      "one of the sure ways to maintain focus in your work is to live a life of integrity – to set"
+    ],
+    [
+      "under whatsoever circumstances",
+      "under any circumstances"
+    ],
+    [
+      "have demanded for rewards at their work places",
+      "have demanded rewards at their workplaces"
+    ],
+    [
+      "undisputable records",
+      "indisputable records"
+    ],
+    [
+      "is better that one who serves",
+      "is better than one who serves"
+    ],
+    [
+      "We already determined in section one",
+      "We already determined in Section I"
+    ],
+    [
+      "with regards to knowledge acquisition",
+      "with regard to knowledge acquisition"
+    ],
+    [
+      "under principle number 6:",
+      "under Principle 6:"
+    ],
+    [
+      "As the wise king Solomon Asserted",
+      "As the wise King Solomon asserted"
+    ],
+    [
+      "teacher, business man, name it all",
+      "teacher, businessman, name it all"
+    ],
+    [
+      "Acquisition of knowledge and skills alone do not guarantee",
+      "Acquisition of knowledge and skills alone does not guarantee"
+    ],
+    [
+      "people who chose to idle off their time at home or at their work places",
+      "people who choose to idle away their time at home or at their workplaces"
+    ],
+    [
+      "what we said in principle number 9:",
+      "what we said in Principle 9:"
+    ],
+    [
+      "THE CORDINATION ASPECT OF TIME",
+      "THE COORDINATION ASPECT OF TIME"
+    ],
+    [
+      "Our African social-economic set-up",
+      "Our African socio-economic set-up"
+    ],
+    [
+      "with regards to effective time management",
+      "with regard to effective time management"
+    ],
+    [
+      "Any miss-timing in the combustion cycle",
+      "Any mistiming in the combustion cycle"
+    ],
+    [
+      "demanding for your attention, a well-natured personal discipline",
+      "demanding your attention, a well-nurtured personal discipline"
+    ],
+    [
+      "As Steven R. Covey stated in his book “the 7 Habits of highly effective people,”",
+      "As Stephen R. Covey stated in his book The 7 Habits of Highly Effective People,"
+    ],
+    [
+      "The Key is not to prioritise",
+      "The key is not to prioritise"
+    ],
+    [
+      "What you will chose to focus your mind on everyday",
+      "What you will choose to focus your mind on every day"
+    ],
+    [
+      "Remember the laws of growth:",
+      "Remember the law of growth:"
+    ],
+    [
+      "“Business secrets from the bible,”",
+      "Business Secrets from the Bible,"
+    ],
+    [
+      "by your in-laws to be was",
+      "by your in-laws-to-be was"
+    ],
+    [
+      "“action speaks louder than words.”",
+      "“actions speak louder than words.”"
+    ],
+    [
+      "Whether you are a C-Suit category",
+      "Whether you are in the C-suite"
+    ],
+    [
+      "One of the greatest benefits of Self-leadership",
+      "One of the greatest benefits of self-leadership"
+    ],
+    [
+      "is born Honesty, integrity",
+      "is born honesty, integrity"
+    ],
+    [
+      "Stand up to the face of challenges",
+      "Stand up in the face of challenges"
+    ],
+    [
+      "(depending on the nature of your work) understand the systems",
+      "(depending on the nature of your work), understand the systems"
+    ],
+    [
+      "Often times, people prefer",
+      "Oftentimes, people prefer"
+    ],
+    [
+      "family members, work mates, church",
+      "family members, workmates, church"
+    ],
+    [
+      "“realising the African economic dream”",
+      "Realising the African Economic Dream"
+    ],
+    [
+      "The Power of imagination:",
+      "The power of imagination:"
+    ],
+    [
+      "The fail proof attitude:",
+      "The fail-proof attitude:"
+    ],
+    [
+      "Its either I keep running",
+      "It’s either I keep running"
+    ],
+    [
+      "Quitting is not an option and am not ready to die",
+      "Quitting is not an option and I am not ready to die"
+    ],
+    [
+      "for it to act as a stepping stone to a higher place",
+      "for it to act as a stepping-stone to a higher place"
+    ],
+    [
+      "The Power of planning:",
+      "The power of planning:"
+    ],
+    [
+      "loneliness with regards to your dream",
+      "loneliness with regard to your dream"
+    ]
+  ],
+  "caseFixes": [
+    [
+      "Integrity-The Indispensable",
+      "Integrity – The Indispensable"
+    ]
+  ],
+  "finalFixes": [
+    [
+      "(v) Growth is time-based",
+      "(vi) Growth is time-based"
+    ]
+  ],
+  "skipParagraphs": [
+    "."
+  ],
+  "appendToPrevious": [
+    "on your shoulders the responsibility to hold those entrusted to your leadership accountable for what they do.",
+    "oversleeping, over-indulgence in social activities, over-entertainment and every other over-the-limit consumer of your precious daily time.",
+    "loneliness with regards to your dream, you will not fail to shine in the limelight…"
+  ]
+}
