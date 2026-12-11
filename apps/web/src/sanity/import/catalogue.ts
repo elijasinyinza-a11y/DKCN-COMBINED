@@ -174,7 +174,8 @@ export const catalogue: CatalogueBook[] = [
     "series": "Divine Keys for Spiritual Exploits",
     "volume": 10,
     "description": "The convergence of cryptocurrency and artificial intelligence is reshaping the financial and political world. This volume unveils the prophetic significance of these technologies and what they mean for the end-time church.",
-    "cover": "/import/covers/cryptocurrency-ai-beast.jpg"
+    "cover": "/import/covers/cryptocurrency-ai-beast-2026-12.jpg",
+    "replacesCovers": ["cryptocurrency-ai-beast.jpg"]
   },
   {
     "slug": "rise-of-craftsman",
