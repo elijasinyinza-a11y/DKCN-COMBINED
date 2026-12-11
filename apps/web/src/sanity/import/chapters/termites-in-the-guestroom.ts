@@ -195,7 +195,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "180fbfce492f",
-      "text": " “Business beyond the Strategic Plan” ",
+      "text": " “Business Beyond the Strategic Plan” ",
       "marks": [
        "em"
       ]
@@ -217,7 +217,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a82a528324b4",
-      "text": "When I looked at this scenario; and related it with some of the ideas I had drawn on the subject, I began to see how - like the termites in the guestroom - many organisational leaders faced with undesirable cultural dispositions in the workplace have struggled to turn tables around and nature a positive culture.",
+      "text": "When I looked at this scenario; and related it with some of the ideas I had drawn on the subject, I began to see how - like the termites in the guestroom - many organisational leaders faced with undesirable cultural dispositions in the workplace have struggled to turn tables around and nurture a positive culture.",
       "marks": []
      }
     ]
@@ -641,7 +641,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "789123ec5581",
-      "text": " cultural traits are those behaviours which people exhibit based on their personal values and beliefs accumulated over time. They are inherent because they have become a part of the mental programming of an individual and emanate from the sub-conscious mind. One does not need to think twice to exhibit these cultural traits. Their brain is programmed to behave in that particular manner to trigger actions, reactions and responses under certain specific conditions.",
+      "text": " cultural traits are those behaviours which people exhibit based on their personal values and beliefs accumulated over time. They are inherent because they have become a part of the mental programming of an individual and emanate from the subconscious mind. One does not need to think twice to exhibit these cultural traits. Their brain is programmed to behave in that particular manner to trigger actions, reactions and responses under certain specific conditions.",
       "marks": []
      }
     ]
@@ -686,7 +686,7 @@ export const chapters: ImportChapter[] = [
     "_type": "image",
     "_key": "bc21157074a1",
     "file": "/import/figures/termites-in-the-guestroom/fig-01.png",
-    "alt": "Two overlapping circles: “Inherent (Intrinsic) behaviours” and “Acquired (Extrinsic) Bahaviours”, with “Work Culture” written where they overlap.",
+    "alt": "Two overlapping circles: “Inherent (Intrinsic) behaviours” and “Acquired (Extrinsic) Behaviours”, with “Work Culture” written where they overlap.",
     "caption": "Fig. 1: The Duo-conscious nature of culture"
    },
    {
@@ -979,7 +979,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "0d206ca8ffbb",
-      "text": "(ii) The Sub-conscious mind",
+      "text": "(ii) The Subconscious mind",
       "marks": []
      }
     ]
@@ -993,7 +993,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ee7ae6cb85a5",
-      "text": "The sub-conscious mind is the passive element of the collective mind. This component is what houses the mental codes on which basis an individual’s value system, personality and character are built.",
+      "text": "The subconscious mind is the passive element of the collective mind. This component is what houses the mental codes on which basis an individual’s value system, personality and character are built.",
       "marks": []
      }
     ]
@@ -1063,7 +1063,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "7f4efecae837",
-      "text": "The relationship between the conscious and sub-conscious mind can best be understood by likening it to what happens in a computer.",
+      "text": "The relationship between the conscious and subconscious mind can best be understood by likening it to what happens in a computer.",
       "marks": []
      }
     ]
@@ -1161,7 +1161,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "00effd1e8422",
-      "text": "In like manner, the conscious mind of a person behaves like the RAM of a computer and deals with real time information to coordinate human behaviour. The sub-conscious mind on the other hand is the HDD of the human being which houses the “operating system” and dictates sub-conscious behaviours.",
+      "text": "In like manner, the conscious mind of a person behaves like the RAM of a computer and deals with real time information to coordinate human behaviour. The subconscious mind on the other hand is the HDD of the human being which houses the “operating system” and dictates subconscious behaviours.",
       "marks": []
      }
     ]
@@ -1197,7 +1197,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "237408ffc3b3",
-      "text": "The “heart” in this context does not refer to the organ which pumps blood. It refers to the sub-conscious mind (or the “HDD”) of the person. The nature, character and inherent attributes of every individual is housed in the sub-conscious mind of that person and as has already been mentioned, the sub-conscious mind can be developed by regulating what goes into it through the conscious mind.",
+      "text": "The “heart” in this context does not refer to the organ which pumps blood. It refers to the subconscious mind (or the “HDD”) of the person. The nature, character and inherent attributes of every individual is housed in the subconscious mind of that person and as has already been mentioned, the subconscious mind can be developed by regulating what goes into it through the conscious mind.",
       "marks": []
      }
     ]
@@ -1857,7 +1857,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c01c04c9be79",
-      "text": "I took cognisant of this phenomenal when I was Divisional Manager for Mulonga Water Supply and Sanitation Company in Mufulira town, Zambia.",
+      "text": "I took cognisance of this phenomenon when I was Divisional Manager for Mulonga Water Supply and Sanitation Company in Mufulira town, Zambia.",
       "marks": []
      }
     ]
@@ -2397,7 +2397,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "97676f8c1f75",
-      "text": "Cultural behaviours originate from the very nature of human existence and are projected through the widow of the conscious and sub-conscious minds. To remodel culture therefore means reprogramming the sub-conscious mind by feeding it with the correct information and disciplining the conscious mind to align to the correct thoughts. This calls for continuous learning and relearning of proven principles governing life and work.",
+      "text": "Cultural behaviours originate from the very nature of human existence and are projected through the widow of the conscious and subconscious minds. To remodel culture therefore means reprogramming the subconscious mind by feeding it with the correct information and disciplining the conscious mind to align to the correct thoughts. This calls for continuous learning and relearning of proven principles governing life and work.",
       "marks": []
      }
     ]
@@ -2467,7 +2467,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "2c3b81a369f3",
-      "text": "As this program is taught in different organisations around the world, the Japanese work culture is transferred to those who sit to learn and practice the principles of Kaizen.",
+      "text": "As this program is taught in different organisations around the world, the Japanese work culture is transferred to those who sit to learn and practice the principles of kaizen.",
       "marks": []
      }
     ]
@@ -2523,7 +2523,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c3b02ba20eee",
-      "text": "The third principle of culture is that is has the capacity to transcend generations. When you look at most cultural beliefs and practices around the world, you will realise that a lot of them have been preserved for hundreds of years and passed down from one generation to another.",
+      "text": "The third principle of culture is that it has the capacity to transcend generations. When you look at most cultural beliefs and practices around the world, you will realise that a lot of them have been preserved for hundreds of years and passed down from one generation to another.",
       "marks": []
      }
     ]
@@ -3347,7 +3347,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "94fd4c3020ac",
-      "text": "The answer to the above question is that they do have. Employees can bring in habits and practices which have the potential to influence the behaviour of others and nature a bad culture amongst their contemporaries.",
+      "text": "The answer to the above question is that they do have. Employees can bring in habits and practices which have the potential to influence the behaviour of others and nurture a bad culture amongst their contemporaries.",
       "marks": []
      }
     ]
@@ -3501,7 +3501,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "09d002b374a0",
-      "text": "As we move on to the next chapter, this is the most important take away from this discussion:",
+      "text": "As we move on to the next chapter, this is the most important takeaway from this discussion:",
       "marks": []
      }
     ]
@@ -3657,7 +3657,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d6fe3b68db73",
-      "text": "(i) Position-orientated organisational culture",
+      "text": "(i) Position-oriented organisational culture",
       "marks": []
      }
     ]
@@ -3825,7 +3825,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "125216f63683",
-      "text": "(ii) Performance-oriented organisational culture",
+      "text": "(ii) Production-oriented organisational culture",
       "marks": []
      }
     ]
@@ -3839,7 +3839,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "17b352f24f5a",
-      "text": "The second orientation of culture in the workplace is the performance-oriented culture. Under this disposition, employees are more focused on productivity and are accountable for failure. Some of the common cultural traits under this orientation are:",
+      "text": "The second orientation of culture in the workplace is the production-oriented culture. Under this disposition, employees are more focused on productivity and are accountable for failure. Some of the common cultural traits under this orientation are:",
       "marks": []
      }
     ]
@@ -3967,7 +3967,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "def854035524",
-      "text": "(iii) Growth-orientated organisational culture",
+      "text": "(iii) Growth-oriented organisational culture",
       "marks": []
      }
     ]
@@ -4332,7 +4332,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "b3359532f0d8",
-      "text": "Until you team learns to produce, they are not ready to grow. This as a matter of fact is the reason why most organisations in Africa are still struggling to implement growth-oriented policy frameworks such as the innovation policy.",
+      "text": "Until your team learns to produce, they are not ready to grow. This as a matter of fact is the reason why most organisations in Africa are still struggling to implement growth-oriented policy frameworks such as the innovation policy.",
       "marks": []
      }
     ]
@@ -4374,7 +4374,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "22fae15ee1d6",
-      "text": "The other question I would like us to answer before we move to the next chapter is this?",
+      "text": "The other question I would like us to answer before we move to the next chapter is this:",
       "marks": []
      }
     ]
@@ -4454,7 +4454,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8c1fa77185cd",
-      "text": "In order for us to deal with cultural issues in the workplace in the most amicable way, we first need to search and discover the kind of information required to correctly orient the conscious and sub-conscious minds of employees.",
+      "text": "In order for us to deal with cultural issues in the workplace in the most amicable way, we first need to search and discover the kind of information required to correctly orient the conscious and subconscious minds of employees.",
       "marks": []
      }
     ]
@@ -4468,7 +4468,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "cc6230ac6e8e",
-      "text": "If you recall what we discussed earlier, culture is a product of the conscious and sub-conscious mental programming of individuals in a working environment.",
+      "text": "If you recall what we discussed earlier, culture is a product of the conscious and subconscious mental programming of individuals in a working environment.",
       "marks": []
      }
     ]
@@ -4482,7 +4482,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8aa2891caf53",
-      "text": "If we can therefore discover the kind of information as well as experiences which employees need to be consistently exposed to in order for them to nature a positive working culture, then we are halfway done dealing with the termites in the guestroom.",
+      "text": "If we can therefore discover the kind of information as well as experiences which employees need to be consistently exposed to in order for them to nurture a positive working culture, then we are halfway done dealing with the termites in the guestroom.",
       "marks": []
      }
     ]
@@ -4566,7 +4566,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a8047b7c8276",
-      "text": "There are eight key areas organisational leaders must address in order for them to influence the sub-conscious minds of their employees and contribute to the development of a positive corporate culture.",
+      "text": "There are eight key areas organisational leaders must address in order for them to influence the subconscious minds of their employees and contribute to the development of a positive corporate culture.",
       "marks": []
      }
     ]
@@ -4650,7 +4650,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "24892c3e11c8",
-      "text": "A common legend is told of a janitor who was found working late at NASA during president John FKs reign as the 35th president of the United States of America.",
+      "text": "A common legend is told of a janitor who was found working late at NASA during president John F. Kennedy’s reign as the 35th president of the United States of America.",
       "marks": []
      }
     ]
@@ -5030,7 +5030,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "b2a5bfc68965",
-      "text": "Whichever way you chose to approach this matter, the bottom line is that correct leadership philosophies must be taught in the workplace if you are going to build a growth-oriented culture amongst your employees.",
+      "text": "Whichever way you choose to approach this matter, the bottom line is that correct leadership philosophies must be taught in the workplace if you are going to build a growth-oriented culture amongst your employees.",
       "marks": []
      }
     ]
@@ -5254,7 +5254,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ae53cad05158",
-      "text": "The next principle which helps employees reprogram their sub-conscious minds towards a positive work culture is the level of appreciation of personal benefits derived from fulfilment of the corporate vision.",
+      "text": "The next principle which helps employees reprogram their subconscious minds towards a positive work culture is the level of appreciation of personal benefits derived from fulfilment of the corporate vision.",
       "marks": []
      }
     ]
@@ -5268,7 +5268,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a8e918a8159f",
-      "text": "When employees understand that the pay check they get at the end of every month is directly linked to fulfilment of the objectives enshrined in their job description, they tend to develop a sense of responsibility and are likely to nurture a positive attitude towards their work.",
+      "text": "When employees understand that the pay cheque they get at the end of every month is directly linked to fulfilment of the objectives enshrined in their job description, they tend to develop a sense of responsibility and are likely to nurture a positive attitude towards their work.",
       "marks": []
      }
     ]
@@ -5751,7 +5751,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "af563a4e2fd6",
-      "text": "We have looked at the “DNA” of organisational culture and have outlined eight key areas to focus on if you are going to influence the sub-conscious minds of your followers and develop a positive cultural disposition in the workplace.",
+      "text": "We have looked at the “DNA” of organisational culture and have outlined eight key areas to focus on if you are going to influence the subconscious minds of your followers and develop a positive cultural disposition in the workplace.",
       "marks": []
      }
     ]
@@ -5966,7 +5966,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ae19615b8272",
-      "text": "sub-conscious mind",
+      "text": "subconscious mind",
       "marks": [
        "em"
       ]
@@ -6010,7 +6010,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "495e5dca5421",
-      "text": "To influence the sub-conscious minds and realign the mental paradigms of your followers demands that you possess strong ",
+      "text": "To influence the subconscious minds and realign the mental paradigms of your followers demands that you possess strong ",
       "marks": []
      },
      {
@@ -6122,7 +6122,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "471a5dd10dd0",
-      "text": "Ignoring the social aspect of leadership therefore makes it very difficult to forester cultural change.",
+      "text": "Ignoring the social aspect of leadership therefore makes it very difficult to foster cultural change.",
       "marks": []
      }
     ]
@@ -6632,7 +6632,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "7fb8edb8bf55",
-      "text": "Confrontation by nature breeds resistance in the sub-conscious minds of those you are confronting, except there is deep conviction for the wrongs done.",
+      "text": "Confrontation by nature breeds resistance in the subconscious minds of those you are confronting, except there is deep conviction for the wrongs done.",
       "marks": []
      }
     ]
@@ -6832,7 +6832,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d110d2e6a373",
-      "text": "The third thing you need to do to forester cultural change in the workplace is to understand the history of the organisation and ride on this knowledge to recalibrate your approach to change.",
+      "text": "The third thing you need to do to foster cultural change in the workplace is to understand the history of the organisation and ride on this knowledge to recalibrate your approach to change.",
       "marks": []
      }
     ]
@@ -7660,7 +7660,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "36881f56fe08",
-      "text": " to attain notable results. At this point, we are still discussing leadership and will get to the other two skillsets in a short while.",
+      "text": " to attain notable results. At this point, we are still discussing leadership and will get to the other two skill sets in a short while.",
       "marks": []
      }
     ]
@@ -9434,7 +9434,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "18bd56aa8299",
-      "text": "The next thing you need to do to develop your emotional and social skills is to build positive mental paradigms which will forester emotional balance and help you develop strong interpersonal skills.",
+      "text": "The next thing you need to do to develop your emotional and social skills is to build positive mental paradigms which will foster emotional balance and help you develop strong interpersonal skills.",
       "marks": []
      }
     ]
@@ -9504,7 +9504,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "f82007f4767d",
-      "text": "It was not going be profitable to set-up a shoe company in this place. The natives were not interested in wearing shoes.",
+      "text": "It was not going to be profitable to set-up a shoe company in this place. The natives were not interested in wearing shoes.",
       "marks": []
      }
     ]
@@ -9616,7 +9616,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "0d6f0396610b",
-      "text": "Our interpretation of what we see or experience in life is always determined by the mental maps we have created in our sub-conscious minds.",
+      "text": "Our interpretation of what we see or experience in life is always determined by the mental maps we have created in our subconscious minds.",
       "marks": []
      }
     ]
@@ -9686,7 +9686,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "52f143f6a4fe",
-      "text": "The first one is through intentional learning. The kind of knowledge you chose to expose your mind to will determine the mental maps you will create in your sub-conscious mind. You therefore need to be intentional with the kind of books you read, the television programs you watch, the videos you watch online etc.",
+      "text": "The first one is through intentional learning. The kind of knowledge you choose to expose your mind to will determine the mental maps you will create in your subconscious mind. You therefore need to be intentional with the kind of books you read, the television programs you watch, the videos you watch online etc.",
       "marks": []
      }
     ]
@@ -9728,7 +9728,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "89860f4322e0",
-      "text": "The second method through which mental maps are created in our sub-conscious minds is through formal and informal interactions. The more you interact with people, the more you exchange perceptions and convictions.",
+      "text": "The second method through which mental maps are created in our subconscious minds is through formal and informal interactions. The more you interact with people, the more you exchange perceptions and convictions.",
       "marks": []
      }
     ]
@@ -9798,7 +9798,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "aea460961360",
-      "text": "In chapter one we talked about the unity of consciousness as one of the virtues you need to develop as a leader if you are going to influence the organisation positively and nature a growth-oriented working culture.",
+      "text": "In chapter one we talked about the unity of consciousness as one of the virtues you need to develop as a leader if you are going to influence the organisation positively and nurture a growth-oriented working culture.",
       "marks": []
      }
     ]
@@ -9812,7 +9812,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "6578dfaf272c",
-      "text": "The relevance of this idea becomes more pronounced at this stage because emotional and social displays are more a product of the sub-conscious mind than they are of the conscious mind.",
+      "text": "The relevance of this idea becomes more pronounced at this stage because emotional and social displays are more a product of the subconscious mind than they are of the conscious mind.",
       "marks": []
      }
     ]
@@ -9826,7 +9826,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "750a50ff9f88",
-      "text": "Your emotional and social programming as an individual sits on your sub-conscious mind and is only expressed as responses to specific triggers.",
+      "text": "Your emotional and social programming as an individual sits on your subconscious mind and is only expressed as responses to specific triggers.",
       "marks": []
      }
     ]
@@ -10702,7 +10702,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "366bf63939aa",
-      "text": "Such an approach does not forester strategic growth and neither does it hold for cultural change. To remodel culture, you need to consistently work out your planned initiatives and monitor your progress.",
+      "text": "Such an approach does not foster strategic growth and neither does it hold for cultural change. To remodel culture, you need to consistently work out your planned initiatives and monitor your progress.",
       "marks": []
      }
     ]
@@ -10985,7 +10985,7 @@ export const chapters: ImportChapter[] = [
     "_key": "1f8a9ac3afe7",
     "file": "/import/figures/termites-in-the-guestroom/fig-09.png",
     "alt": "An upward arrow labelled “Upward performance trend” beside six stacked stages, from the bottom: Adoption, Adaptation, Acceptance, Alignment, performance, and Pinnacle at the top.",
-    "caption": "Fig. 9: The five stages of the upward spiral effect of culture remodelling"
+    "caption": "Fig. 9: The six stages of the upward spiral effect of culture remodelling"
    },
    {
     "_type": "dataTable",
@@ -11420,7 +11420,7 @@ export const chapters: ImportChapter[] = [
     "_type": "image",
     "_key": "f9506d5332dd",
     "file": "/import/figures/termites-in-the-guestroom/fig-10.png",
-    "alt": "Two columns side by side. Left, from the top: Growth-Oriented Organisational culture, Performance-Oriented Organisational Culture, and Position-oriented Organisational culture at the bottom. Right: the six stages from Adoption at the bottom to Pinnacle at the top. An upward arrow stands between the columns.",
+    "alt": "Two columns side by side. Left, from the top: Growth-Oriented Organisational culture, Production-Oriented Organisational Culture, and Position-oriented Organisational culture at the bottom. Right: the six stages from Adoption at the bottom to Pinnacle at the top. An upward arrow stands between the columns.",
     "caption": "Fig. 10: Comparison between the three orientations of culture and the upward spiral effect of culture remodelling."
    },
    {
@@ -11572,7 +11572,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "bffbff359e66",
-      "text": "Looking at the two diagrams in the figure above, we identify the uncertainty zone as the marked space between “position-oriented” and “performance-oriented” cultural disposition.",
+      "text": "Looking at the two diagrams in the figure above, we identify the uncertainty zone as the marked space between “position-oriented” and “production-oriented” cultural disposition.",
       "marks": []
      }
     ]
@@ -11827,7 +11827,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d50e752bba4c",
-      "text": "principal””",
+      "text": "principal”",
       "marks": [
        "em"
       ]
@@ -12269,7 +12269,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "39ec67ad633c",
-      "text": "Decisions made at the practice stage are individual-centred. These are solely dependent on sub-conscious programming.",
+      "text": "Decisions made at the practice stage are individual-centred. These are solely dependent on subconscious programming.",
       "marks": []
      }
     ]
@@ -12619,7 +12619,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "781bb607d23f",
-      "text": "The same concept applies here. You cannot make decisions which are more accurate than the accuracy of the mental maps you have created in your sub-conscious mind.",
+      "text": "The same concept applies here. You cannot make decisions which are more accurate than the accuracy of the mental maps you have created in your subconscious mind.",
       "marks": []
      }
     ]
@@ -12781,7 +12781,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d9395ddf507a",
-      "text": "All in all, build an exponential learning curve and master the critical aspects of the organisation you are leading. This is the only way you will improve the accuracy of your sub-conscious mental maps and position yourself to be a better decision maker.",
+      "text": "All in all, build an exponential learning curve and master the critical aspects of the organisation you are leading. This is the only way you will improve the accuracy of your subconscious mental maps and position yourself to be a better decision maker.",
       "marks": []
      }
     ]

@@ -27,11 +27,108 @@
     "(Enforced corporate behaviours)"
   ],
   "figureDir": "/import/figures/termites-in-the-guestroom",
-  "corrections": [],
+  "corrections": [
+    [
+      "forester",
+      "foster"
+    ],
+    [
+      "nature a ",
+      "nurture a "
+    ],
+    [
+      "you chose to",
+      "you choose to"
+    ],
+    [
+      "I took cognisant of this phenomenal",
+      "I took cognisance of this phenomenon"
+    ],
+    [
+      "culture is that is has the capacity",
+      "culture is that it has the capacity"
+    ],
+    [
+      "Until you team learns",
+      "Until your team learns"
+    ],
+    [
+      "before we move to the next chapter is this?",
+      "before we move to the next chapter is this:"
+    ],
+    [
+      "John FKs reign",
+      "John F. Kennedy’s reign"
+    ],
+    [
+      "not going be profitable",
+      "not going to be profitable"
+    ],
+    [
+      "principal””",
+      "principal”"
+    ],
+    [
+      "Business beyond the Strategic Plan",
+      "Business Beyond the Strategic Plan"
+    ],
+    [
+      "Fig 9: The five stages",
+      "Fig 9: The six stages"
+    ],
+    [
+      "the performance orientation",
+      "the production orientation"
+    ],
+    [
+      "Performance-oriented organisational culture",
+      "Production-oriented organisational culture"
+    ],
+    [
+      "the performance-oriented culture",
+      "the production-oriented culture"
+    ],
+    [
+      "“performance-oriented”",
+      "“production-oriented”"
+    ],
+    [
+      "Position-orientated",
+      "Position-oriented"
+    ],
+    [
+      "Growth-orientated",
+      "Growth-oriented"
+    ],
+    [
+      "Sub-conscious",
+      "Subconscious"
+    ],
+    [
+      "sub-conscious",
+      "subconscious"
+    ],
+    [
+      "pay check",
+      "pay cheque"
+    ],
+    [
+      "principles of Kaizen",
+      "principles of kaizen"
+    ],
+    [
+      "skillsets",
+      "skill sets"
+    ],
+    [
+      "important take away",
+      "important takeaway"
+    ]
+  ],
   "figures": {
     "fig-1": {
       "file": "fig-01.png",
-      "alt": "Two overlapping circles: “Inherent (Intrinsic) behaviours” and “Acquired (Extrinsic) Bahaviours”, with “Work Culture” written where they overlap."
+      "alt": "Two overlapping circles: “Inherent (Intrinsic) behaviours” and “Acquired (Extrinsic) Behaviours”, with “Work Culture” written where they overlap."
     },
     "fig-2": {
       "file": "fig-02.png",
@@ -67,7 +164,7 @@
     },
     "fig-10": {
       "file": "fig-10.png",
-      "alt": "Two columns side by side. Left, from the top: Growth-Oriented Organisational culture, Performance-Oriented Organisational Culture, and Position-oriented Organisational culture at the bottom. Right: the six stages from Adoption at the bottom to Pinnacle at the top. An upward arrow stands between the columns."
+      "alt": "Two columns side by side. Left, from the top: Growth-Oriented Organisational culture, Production-Oriented Organisational Culture, and Position-oriented Organisational culture at the bottom. Right: the six stages from Adoption at the bottom to Pinnacle at the top. An upward arrow stands between the columns."
     },
     "fig-11": {
       "file": "fig-11.png",
