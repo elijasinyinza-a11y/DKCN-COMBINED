@@ -794,6 +794,13 @@ def convert(z, config):
                 if config.get("smallWordsInHeadings"):
                     t = small_words(t)
                 b["spans"] = [{"text": t, "marks": []}]
+        # "blockFixes": [{"contains": "…", "replace": [x, y]}] — x -> y only in the block containing that text
+        # (for words that appear in more than one place, e.g. two quotes with the same heading)
+        for b in c["body"]:
+            for fx in config.get("blockFixes", []):
+                if b.get("spans") and fx["contains"] in plain(b["spans"]):
+                    for sp in b["spans"]:
+                        sp["text"] = sp["text"].replace(*fx["replace"])
         # "finalFixes": exact text fixed after labels are added ("(ix) What…" -> "(i) What…")
         for b in c["body"]:
             for x, y in config.get("finalFixes", []):

@@ -548,5 +548,14 @@
     "on your shoulders the responsibility to hold those entrusted to your leadership accountable for what they do.",
     "oversleeping, over-indulgence in social activities, over-entertainment and every other over-the-limit consumer of your precious daily time.",
     "loneliness with regards to your dream, you will not fail to shine in the limelight…"
+  ],
+  "blockFixes": [
+    {
+      "contains": "rises to championship",
+      "replace": [
+        "The power of self-discipline",
+        "The discipline of champions"
+      ]
+    }
   ]
 }

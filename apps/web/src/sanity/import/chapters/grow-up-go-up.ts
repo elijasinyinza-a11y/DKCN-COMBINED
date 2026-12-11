@@ -9796,7 +9796,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "607cb928b2f4",
-      "text": "The power of self-discipline:",
+      "text": "The discipline of champions:",
       "marks": [
        "em"
       ]
