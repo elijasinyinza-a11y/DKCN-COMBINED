@@ -6,7 +6,7 @@
 import { sanityFetch, type SanityImage } from "./sanity";
 import type { RichText } from "./types";
 import { freeBookQuery, toFreeBook, type FreeBook } from "./library";
-import { isPreviewPart, previewRule, volumeHref, type ChapterKind } from "./reading";
+import { isPreviewPart, previewRule, volumeHref, type ChapterKind, readableBook, listedBook } from "./reading";
 
 export const DKSE_TIME_ZONE = "Africa/Lusaka";
 
@@ -132,8 +132,8 @@ const keySummary = `_id, date,
   "key": coalesce(key, quote->quote),
   "scripture": coalesce(scripture, quote->scripture)`;
 const keyFull = `${keySummary}, scriptureText, "body": coalesce(body, quote->interpretation), declaration,
-  "source": quote->book->{title, "slug": slug.current, author},
-  "chapter": chapter->{${chapterLink}, "volume": volume->{${volumeRef}}}`;
+  "source": select(${listedBook("quote->book->")} => quote->book->{title, "slug": slug.current, author}),
+  "chapter": select(${readableBook("chapter->volume->book->")} => chapter->{${chapterLink}, "volume": volume->{${volumeRef}}})`;
 
 /** The key for today, or the most recent earlier one if none is scheduled today. */
 export async function getTodaysKey(): Promise<DailyKey | null> {
@@ -183,7 +183,7 @@ export async function getPastKeys(page = 1, perPage = 30): Promise<{ keys: Daily
 
 export function getVolumes(): Promise<DkseVolume[]> {
   return sanityFetch(
-    `*[_type == "dkseVolume"] | order(number asc){
+    `*[_type == "dkseVolume" && ${readableBook("book->")}] | order(number asc){
       ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "ebookPriceZmw": book->ebookPriceZmw, "freeInFull": ${freeInFull},
       "chapterCount": count(*[_type == "dkseChapter" && references(^._id)])
     }`,
@@ -194,7 +194,7 @@ export function getVolumes(): Promise<DkseVolume[]> {
 
 export function getVolume(slug: string): Promise<(DkseVolume & { chapters: DkseChapterSummary[] }) | null> {
   return sanityFetch(
-    `*[_type == "dkseVolume" && slug.current == $slug][0]{
+    `*[_type == "dkseVolume" && slug.current == $slug && ${readableBook("book->")}][0]{
       ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "ebookPriceZmw": book->ebookPriceZmw, "freeInFull": ${freeInFull},
       "chapters": *[_type == "dkseChapter" && references(^._id)] | order(number asc){
         _id, ${chapterLink}, scripture, summary
@@ -218,7 +218,7 @@ export async function getChapter(volumeSlug: string, chapterSlug: string): Promi
       }
     : null;
   const row = await sanityFetch<(Omit<DkseChapter, "freeBook"> & { freeBook?: Parameters<typeof toFreeBook>[0] }) | null>(
-    `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume][0]{
+    `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume && ${readableBook("volume->book->")}][0]{
       _id, ${chapterLink}, scripture, summary,
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
@@ -245,7 +245,7 @@ export const isChapterFree = (volume: Pick<DkseVolume, "freeInFull">, chapter: {
  */
 export function getChapterBody(volumeSlug: string, chapterSlug: string): Promise<RichText | null> {
   return sanityFetch(
-    `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume][0].body`,
+    `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume && ${readableBook("volume->book->")}][0].body`,
     { volume: volumeSlug, chapter: chapterSlug },
     null,
   );

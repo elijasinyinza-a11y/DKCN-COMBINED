@@ -10,7 +10,7 @@
  */
 import { sanityFetch, type SanityImage } from "./sanity";
 import type { Book, RichText } from "./types";
-import { isPreviewPart, previewRule, volumeHref, type ChapterKind } from "./reading";
+import { isPreviewPart, previewRule, volumeHref, type ChapterKind, readableBook } from "./reading";
 
 export const libraryBookHref = (b: { slug: string }) => `/read/books/${b.slug}`;
 export const bookChapterHref = (bookSlug: string, chapterSlug: string) => `/read/books/${bookSlug}/${chapterSlug}`;
@@ -45,7 +45,7 @@ export type FreeBook = { _id: string; title: string; href: string; volumeNumber?
 type FreeBookRow = { _id: string; title: string; slug: string; volume?: { number: number; slug: string } | null };
 
 /** GROQ: the featured book and, if it is a DKSE volume, that volume. */
-export const freeBookQuery = `*[_type == "book" && featured == true] | order(_updatedAt desc)[0]{
+export const freeBookQuery = `*[_type == "book" && featured == true && ${readableBook()}] | order(_updatedAt desc)[0]{
   _id, title, "slug": slug.current,
   "volume": *[_type == "dkseVolume" && book._ref == ^._id] | order(number asc)[0]{number, "slug": slug.current}
 }`;
@@ -106,7 +106,7 @@ const libraryBookFields = `${bookRef}, subtitle, author, edition, cover, descrip
 /** Books outside the DKSE series that have chapters online, by title. */
 export function getLibraryBooks(): Promise<LibraryBook[]> {
   return sanityFetch(
-    `*[_type == "book" && ${notDkse} && count(*[_type == "bookChapter" && book._ref == ^._id]) > 0] | order(title asc){${libraryBookFields}}`,
+    `*[_type == "book" && ${readableBook()} && ${notDkse} && count(*[_type == "bookChapter" && book._ref == ^._id]) > 0] | order(title asc){${libraryBookFields}}`,
     {},
     [],
   );
@@ -114,7 +114,7 @@ export function getLibraryBooks(): Promise<LibraryBook[]> {
 
 export function getLibraryBook(slug: string): Promise<(LibraryBook & { chapters: BookChapterSummary[] }) | null> {
   return sanityFetch(
-    `*[_type == "book" && slug.current == $slug][0]{
+    `*[_type == "book" && slug.current == $slug && ${readableBook()}][0]{
       ${libraryBookFields},
       "chapters": *[_type == "bookChapter" && book._ref == ^._id] | order(number asc){ _id, ${chapterLink}, scripture, summary }
     }`,
@@ -125,7 +125,7 @@ export function getLibraryBook(slug: string): Promise<(LibraryBook & { chapters:
 
 export async function getBookChapter(bookSlug: string, chapterSlug: string): Promise<BookChapter | null> {
   const row = await sanityFetch<(Omit<BookChapter, "freeBook"> & { freeBook?: FreeBookRow | null }) | null>(
-    `*[_type == "bookChapter" && slug.current == $chapter && book->slug.current == $book][0]{
+    `*[_type == "bookChapter" && slug.current == $chapter && book->slug.current == $book && ${readableBook("book->")}][0]{
       _id, ${chapterLink}, scripture, summary,
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
@@ -151,7 +151,7 @@ export const isBookChapterFree = (book: Pick<LibraryBook, "freeInFull">, chapter
  */
 export function getBookChapterBody(bookSlug: string, chapterSlug: string): Promise<RichText | null> {
   return sanityFetch(
-    `*[_type == "bookChapter" && slug.current == $chapter && book->slug.current == $book][0].body`,
+    `*[_type == "bookChapter" && slug.current == $chapter && book->slug.current == $book && ${readableBook("book->")}][0].body`,
     { book: bookSlug, chapter: chapterSlug },
     null,
   );

@@ -12,13 +12,13 @@ import type { Book, RichText } from "./types";
 export const onlineChapterCount = (book: Pick<Book, "volume" | "libraryChapterCount">) =>
   book.volume ? book.volume.chapterCount : (book.libraryChapterCount ?? 0);
 
-export const isEbookForSale = (book: Pick<Book, "ebookPriceZmw" | "volume" | "libraryChapterCount">) =>
-  (book.ebookPriceZmw ?? 0) > 0 && onlineChapterCount(book) > 0;
+export const isEbookForSale = (book: Pick<Book, "ebookPriceZmw" | "volume" | "libraryChapterCount"> & { visibility?: string }) =>
+  (book.visibility ?? "shown") === "shown" && (book.ebookPriceZmw ?? 0) > 0 && onlineChapterCount(book) > 0;
 
 /** Where to buy a book's ebook (the Bookstore page's ebook section). */
 export const ebookHref = (book: { slug: string }) => `/bookstore/${book.slug}#ebook`;
 
-const ebookBookFields = `_id, title, "slug": slug.current, subtitle, author, edition, description, cover, ebookPriceZmw,
+const ebookBookFields = `_id, title, "slug": slug.current, subtitle, author, edition, description, cover, ebookPriceZmw, "visibility": coalesce(visibility, "shown"),
   "volume": *[_type == "dkseVolume" && book._ref == ^._id] | order(number asc)[0]{_id, number, "slug": slug.current, "chapterCount": count(*[_type == "dkseChapter" && volume._ref == ^._id])},
   "libraryChapterCount": count(*[_type == "bookChapter" && book._ref == ^._id])`;
 
@@ -32,6 +32,8 @@ export type EbookBook = {
   description?: string;
   cover?: SanityImage;
   ebookPriceZmw?: number;
+  /** Buyers keep their downloads whatever this is; new sales need "shown". */
+  visibility?: string;
   volume?: { _id: string; number: number; slug: string; chapterCount: number } | null;
   libraryChapterCount?: number;
 };

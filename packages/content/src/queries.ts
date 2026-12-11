@@ -15,9 +15,10 @@ import {
   placeholderEpisodes,
   placeholderMissionAreas,
 } from "./placeholders";
+import { listedBook, readableBook } from "./reading";
 
 const episodeFields = `_id, title, "slug": slug.current, programme, date, videoUrl, summary, thumbnail, artist`;
-const bookFields = `_id, title, "slug": slug.current, subtitle, series, author, edition, pullQuote, cover, description, formats, priceZmw, ebookPriceZmw, buyUrl, featured, "volume": *[_type == "dkseVolume" && book._ref == ^._id] | order(number asc)[0]{number, "slug": slug.current, "chapterCount": count(*[_type == "dkseChapter" && volume._ref == ^._id])}, "libraryChapterCount": count(*[_type == "bookChapter" && book._ref == ^._id])`;
+const bookFields = `_id, title, "slug": slug.current, subtitle, series, author, edition, pullQuote, cover, description, formats, priceZmw, ebookPriceZmw, buyUrl, featured, "visibility": coalesce(visibility, "shown"), "volume": *[_type == "dkseVolume" && book._ref == ^._id] | order(number asc)[0]{number, "slug": slug.current, "chapterCount": count(*[_type == "dkseChapter" && volume._ref == ^._id])}, "libraryChapterCount": count(*[_type == "bookChapter" && book._ref == ^._id])`;
 const areaFields = `_id, title, "slug": slug.current, summary, image`;
 const storyFields = `_id, title, "slug": slug.current, date, excerpt, image, "area": area->{title, "slug": slug.current}`;
 const articleFields = `_id, title, "slug": slug.current, date, excerpt, image`;
@@ -46,28 +47,49 @@ export function getEpisode(slug: string): Promise<Episode | null> {
 
 // ---------- Bookstore ----------
 
-export function getBooks(): Promise<Book[]> {
-  return sanityFetch(
-    `*[_type == "book"] | order(featured desc, publishedAt desc, title asc){${bookFields}}`,
+/**
+ * A book marked "Coming soon" stays listed but can't be read or bought yet: it is
+ * returned with no chapters online and no prices or order link, so read links,
+ * the ebook offer and the paperback offer all stay off.
+ */
+export function comingSoon<T extends Book | null>(book: T): T {
+  if (!book || book.visibility !== "comingSoon") return book;
+  return {
+    ...book,
+    volume: book.volume ? { ...book.volume, chapterCount: 0 } : book.volume,
+    libraryChapterCount: 0,
+    priceZmw: undefined,
+    ebookPriceZmw: undefined,
+    buyUrl: undefined,
+  };
+}
+
+export const isComingSoon = (book: Pick<Book, "visibility">) => book.visibility === "comingSoon";
+
+export async function getBooks(): Promise<Book[]> {
+  const books = await sanityFetch<Book[]>(
+    `*[_type == "book" && ${listedBook()}] | order(featured desc, publishedAt desc, title asc){${bookFields}}`,
     {},
     placeholderBooks,
   );
+  return books.map(comingSoon);
 }
 
 export function getFeaturedBook(): Promise<Book | null> {
   return sanityFetch(
-    `*[_type == "book"] | order(featured desc, publishedAt desc)[0]{${bookFields}}`,
+    `*[_type == "book" && ${readableBook()}] | order(featured desc, publishedAt desc)[0]{${bookFields}}`,
     {},
     placeholderBooks[0] ?? null,
   );
 }
 
-export function getBook(slug: string): Promise<Book | null> {
-  return sanityFetch(
-    `*[_type == "book" && slug.current == $slug][0]{${bookFields}, body}`,
+export async function getBook(slug: string): Promise<Book | null> {
+  const book = await sanityFetch<Book | null>(
+    `*[_type == "book" && slug.current == $slug && ${listedBook()}][0]{${bookFields}, body}`,
     { slug },
     placeholderBooks.find((b) => b.slug === slug) ?? null,
   );
+  return comingSoon(book);
 }
 
 // ---------- Missions ----------

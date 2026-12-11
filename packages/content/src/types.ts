@@ -52,6 +52,8 @@ export type Book = {
   ebookPriceZmw?: number;
   buyUrl?: string;
   featured?: boolean;
+  /** "comingSoon": listed with a label, not readable or for sale (see reading.ts). */
+  visibility?: "shown" | "comingSoon" | "hidden";
 };
 
 export type MissionArea = {

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow, buttonClasses } from "@dkcn/ui";
-import { bookReadHref, bookSection, getBook, getSiteSettings, imageUrl, isEbookForSale, whatsappChatHref } from "@dkcn/content";
+import { bookReadHref, bookSection, getBook, getSiteSettings, imageUrl, isComingSoon, isEbookForSale, whatsappChatHref } from "@dkcn/content";
+import { ComingSoon } from "@/components/cms/BookCard";
 import { ShareLinks } from "@/components/ShareLinks";
 import { WhatsAppButton } from "@/components/SocialLinks";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
@@ -71,6 +72,7 @@ export default async function BookPage({ params }: Props) {
             {book.volume ? ` · Volume ${book.volume.number}` : ""}
             {book.edition ? ` · ${book.edition}` : ""}
           </Eyebrow>
+          {isComingSoon(book) && <ComingSoon />}
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{book.title}</h1>
           {book.subtitle && <p className="-mt-2 font-display text-2xl leading-snug text-muted">{book.subtitle}</p>}
           {book.author && <p className="text-muted">by {book.author}</p>}
@@ -113,7 +115,12 @@ export default async function BookPage({ params }: Props) {
               open={isPaymentsConfigured && isDownloadConfigured() && isAdminConfigured}
             />
           )}
-          {!book.buyUrl && (
+          {isComingSoon(book) && (
+            <p className="text-sm text-subtle">
+              {askHref ? "This book is coming soon. To hear when it is available, message us on WhatsApp." : "This book is coming soon."}
+            </p>
+          )}
+          {!book.buyUrl && !isComingSoon(book) && (
             <p className="text-sm text-subtle">
               {askHref ? "Online ordering of the paperback is coming soon. To order a copy now, message us on WhatsApp." : "Online ordering of the paperback is coming soon."}
             </p>

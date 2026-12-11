@@ -7,6 +7,21 @@ export const book = defineType({
   title: "Book",
   type: "document",
   fields: [
+    defineField({
+      name: "visibility",
+      title: "On the site",
+      type: "string",
+      options: {
+        list: [
+          { title: "Shown", value: "shown" },
+          { title: "Coming soon (listed in the Bookstore with a label; not readable or for sale yet)", value: "comingSoon" },
+          { title: "Hidden (not on the site at all)", value: "hidden" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "shown",
+      description: "Changes show on the site within about a minute. Readers who already bought the ebook keep their downloads.",
+    }),
     defineField({ name: "title", type: "string", validation: (r) => r.required() }),
     slugFrom(),
     defineField({ name: "subtitle", type: "string" }),
@@ -46,7 +61,14 @@ export const book = defineType({
     defineField({ name: "featured", title: "Feature on the home page", type: "boolean", initialValue: false }),
     defineField({ name: "publishedAt", type: "date" }),
   ],
-  preview: { select: { title: "title", subtitle: "series", media: "cover" } },
+  preview: {
+    select: { title: "title", series: "series", visibility: "visibility", media: "cover" },
+    prepare: ({ title, series, visibility, media }) => ({
+      title,
+      subtitle: [visibility === "hidden" ? "Hidden" : visibility === "comingSoon" ? "Coming soon" : null, series].filter(Boolean).join(" · "),
+      media,
+    }),
+  },
 });
 
 /**
