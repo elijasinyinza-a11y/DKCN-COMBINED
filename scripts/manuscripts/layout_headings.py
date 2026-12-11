@@ -144,6 +144,12 @@ def all_italic(p):
     return bool(rs) and all(is_on(r.find("w:rPr", ns), "i") for r in rs)
 
 
+def mostly_italic(p):
+    """Italic apart from punctuation (a full stop left upright after an italic line)."""
+    rs = [r for r in runs_of(p) if re.search(r"\w", run_text(r))]
+    return bool(rs) and all(is_on(r.find("w:rPr", ns), "i") for r in rs)
+
+
 def para_props(p):
     pPr = p.find("w:pPr", ns)
     get = lambda path: pPr.find(path, ns) if pPr is not None else None
@@ -175,11 +181,26 @@ def box_texts(p):
 
 
 SHAPES = [False]  # "shapeFigures" from the book's JSON
+ORNAMENT_PX = [0]  # "ornamentMaxHeight": pictures this short (px) are decoration
+ROMAN_LABELS = [False]  # "romanLabels": every numbered point labelled (i), (ii) …
 SAME_LISTS = [False]  # "consistentLists" from the book's JSON
 ITALIC_HEADS = [False]  # "italicSubheadings" from the book's JSON
 
 
+WP = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+
+
+def is_ornament(p):
+    """A thin picture (a rule or flourish between sections), when "ornamentMaxHeight" is set."""
+    if not ORNAMENT_PX[0]:
+        return False
+    sizes = [int(e.get("cy")) // 9525 for e in p.iter("{%s}extent" % WP)]
+    return bool(sizes) and all(h <= ORNAMENT_PX[0] for h in sizes)
+
+
 def has_figure(p):
+    if is_ornament(p):
+        return False
     for b in p.iter("{%s}blip" % A):
         if not any(a.tag == "{%s}Fallback" % MC for a in b.iterancestors()):
             return True
@@ -367,6 +388,29 @@ URL = re.compile(r"https?://\S+")
 CORRECTIONS = []  # [find, replace] pairs from the book's JSON
 
 
+CASE_FIXES = []  # [find, replace] applied after headings are cased ("Re-Defined" -> "Re-defined")
+
+
+def case_fix(t):
+    for a, b in CASE_FIXES:
+        t = t.replace(a, b)
+    return t
+
+
+SMALL = frozenset("a an and as at but by for in into of on or the to vs with from up".split())
+
+
+def small_words(t):
+    """"The Law Of The Eagle" -> "The Law of the Eagle" (first word and a label kept)."""
+    words = t.split(" ")
+    out = []
+    for i, w in enumerate(words):
+        first = i == 0 or (i == 1 and re.fullmatch(r"\(\w+\)|\d+\.", words[0]))
+        last = i == len(words) - 1  # "Scenario A" keeps its letter
+        out.append(w.lower() if not first and not last and w.lower() in SMALL and w[:1].isupper() else w)
+    return " ".join(out)
+
+
 def correct(t):
     for a, b in CORRECTIONS:
         t = t.replace(a, b)
@@ -375,9 +419,19 @@ def correct(t):
 
 def convert(z, config):
     CORRECTIONS[:] = config.get("corrections", [])
+    CASE_FIXES[:] = config.get("caseFixes", [])
     SHAPES[0] = bool(config.get("shapeFigures"))
     SAME_LISTS[0] = bool(config.get("consistentLists"))
     ITALIC_HEADS[0] = bool(config.get("italicSubheadings"))
+    ORNAMENT_PX[0] = int(config.get("ornamentMaxHeight", 0))
+    ROMAN_LABELS[0] = bool(config.get("romanLabels"))
+    part_re = re.compile(config["partPattern"]) if config.get("partPattern") else None
+    title_size = config.get("titleSize")  # centred lines this large after a chapter number: its title
+    sections = config.get("sections", {})  # {"INTRODUCTION": {"kind": "introduction", "title": …}}
+    skip_from = config.get("skipFrom", [])  # e.g. CONTENTS: skipped until the next part starts
+    italic_subheads = bool(config.get("centredItalicSubheadings"))
+    dedication_drop = bool(config.get("dedicationDropCap"))
+    notes_start = config.get("notesStart")
     front = config.get("frontMatter", [])
     front_size = config.get("frontMatterSize", 40)
     number_size = config.get("chapterNumberSize")
@@ -388,6 +442,7 @@ def convert(z, config):
     counter = Counter(load_numbering(z))
     body = doc.find("w:body", ns)
     chapters, ch, part = [], None, None
+    skipping, part_lines, title_lines = False, None, None
     expect_title, drop, done, in_notes = False, "", False, False
     note_n = 0
     last_heading = None  # (block, raw text) when the previous paragraph was a heading
@@ -424,7 +479,43 @@ def convert(z, config):
         spans = spans_of(p)
         text = plain(spans)
 
-        # --- structure ---
+        # --- structure (options for books laid out without Word heading styles) ---
+        size = max_size(p)
+        if part_lines is not None:
+            # lines naming a part ("PART ONE" / "ECONOMIC PROSPERITY" / "RE-DEFINED")
+            if text and props["center"] and size >= (title_size or 32) and is_caps_heading(text):
+                part_lines.append(re.sub(r"\s+", " ", text))
+                continue
+            if text:
+                part = f"{part_lines[0]}: {title_case(' '.join(part_lines[1:]))}" if len(part_lines) > 1 else part_lines[0]
+                part = case_fix(part)
+                part_lines = None
+                if props["center"] and (all_italic(p) or mostly_italic(p)) and not re.fullmatch(r"\d{1,2}", text):
+                    continue  # a part's subtitle, e.g. "(Value Addition & Business Growth)"
+        if part_re and text and props["center"] and part_re.fullmatch(re.sub(r"\s+", " ", text)):
+            part_lines = [title_case(re.sub(r"\s+", " ", text))]
+            skipping = False
+            continue
+        if title_lines is not None:
+            if text and props["center"] and size >= title_size:
+                title_lines.append(re.sub(r"\s+", " ", text))
+                continue
+            if text:
+                m = re.fullmatch(r"Disease\s*#\s*(\d+)", title_lines[0], re.I)
+                rest = title_case(" ".join(title_lines[1:] if m else title_lines))
+                ch["title"] = case_fix(f"Disease {m.group(1)}: {rest}" if m else rest)
+                title_lines, expect_title = None, False
+        if text and props["center"] and text in sections:
+            sec = sections[text]
+            number = 0 if sec["kind"] == "introduction" else max(c["number"] for c in chapters) + 1
+            new_part(sec["kind"], number, sec.get("title"))
+            skipping = False
+            continue
+        if text and props["center"] and text in skip_from:
+            skipping = True
+            continue
+        if dedication_drop and ch is None and props["drop"] and "DEDICATION" in front:
+            new_part("front", front.index("DEDICATION") - len(front), "Dedication")
         if props["style"] == "Heading1":
             t = re.sub(r"\s+", " ", text)
             m = re.match(r"PILLAR\s+([IVX]+)\s*[-–]\s*(.+)$", t, re.I)
@@ -445,6 +536,7 @@ def convert(z, config):
         if text in front and props["center"] and max_size(p) >= front_size and (ch is None or ch["kind"] == "front"):
             # front matter, shown before the introduction (numbered below 0)
             new_part("front", front.index(text) - len(front), title_case(text))
+            skipping = False
             continue
         m = re.fullmatch(r"CHAPTER\s+(\d+)", text)
         if m and not props["center"]:
@@ -452,8 +544,11 @@ def convert(z, config):
             continue
         if number_size and props["center"] and re.fullmatch(r"\d{1,2}", text) and max_size(p) >= number_size:
             new_part("chapter", int(text))
+            skipping = False
+            if title_size:
+                title_lines = []
             continue
-        if ch is None:
+        if ch is None or skipping:
             continue
         if text and text in config.get("skipParagraphs", []):
             continue  # e.g. a figure's title printed outside its drawing
@@ -484,6 +579,8 @@ def convert(z, config):
         if not text:
             continue
 
+        if title_lines is not None:
+            continue
         if expect_title:
             ch["title"] = title_case(re.sub(r"\s+", " ", text))
             expect_title = False
@@ -508,7 +605,7 @@ def convert(z, config):
             ch["body"][0]["spans"][0]["text"] += f" — {text}"
             continue
         # epigraph: centred italic line before any text of the chapter
-        if not [b for b in ch["body"] if b["type"] != "figure"] and props["center"] and all_italic(p):
+        if not [b for b in ch["body"] if b["type"] != "figure"] and props["center"] and (all_italic(p) or (italic_subheads and mostly_italic(p))):
             add({"type": "block", "style": "blockquote", "epigraph": True, "spans": [{"text": re.sub(r"\s+", " ", text), "marks": []}]})
             continue
 
@@ -524,6 +621,20 @@ def convert(z, config):
             drop = ""
 
         # notes at the end of the book
+        if notes_start and not in_notes and text.startswith(notes_start):
+            in_notes = True
+            add({"type": "block", "style": "h2", "spans": [{"text": "Notes", "marks": []}]})
+        if notes_start and in_notes:
+            t = re.sub(r"\s+", " ", text)
+            m = re.match(r"^(\d+)\s*(.*)$", t)
+            if m:
+                note_n += 1
+                if int(m.group(1)) != note_n:
+                    warnings.append(f"Note {m.group(1)} found where {note_n} was expected")
+                add({"type": "block", "style": "normal", "spans": [{"text": f"{note_n}. {m.group(2)}", "marks": []}], "links": True})
+            elif ch["body"] and ch["body"][-1].get("links"):
+                ch["body"][-1]["spans"][0]["text"] += t  # a note broken over two lines
+            continue
         if props["center"] and text.upper() == "NOTES":
             in_notes = True
             add({"type": "block", "style": "h2", "spans": [{"text": "Notes", "marks": []}]})
@@ -555,6 +666,12 @@ def convert(z, config):
             block = add({"type": "block", "style": "h2", "spans": [{"text": title_case(raw), "marks": []}]})
             last_heading = (block, raw)
             continue
+        if last_heading and italic_subheads and props["center"] and text.startswith("(") and text.rstrip().endswith(")"):
+            # "KNOWLEDGE CATALYSTS" + "(Our learning points)"
+            block, prev_raw = last_heading
+            block["spans"] = [{"text": f"{title_case(prev_raw)} {text.strip()}", "marks": []}]
+            last_heading = None
+            continue
         if last_heading and props["center"] and not props["num"] and len(text) <= 40 and not re.search(r"[.?!:]$", text):
             # subtitle of the heading just before ("FIRST ACTION" / "Retraction")
             block, prev_raw = last_heading
@@ -563,6 +680,10 @@ def convert(z, config):
             last_heading = None
             continue
         last_heading = None
+
+        if italic_subheads and props["center"] and not props["num"] and all_italic(p) and len(text) <= 120:
+            add({"type": "block", "style": "h3", "spans": [{"text": re.sub(r"\s+", " ", text), "marks": []}]})
+            continue
 
         # sentence-case headings, recognised by size
         if heading_sizes and props["center"] and not props["num"] and max_size(p) in heading_sizes and len(text) <= 120:
@@ -573,7 +694,7 @@ def convert(z, config):
         if props["num"]:
             fmt, label, n = counter.next(*props["num"])
             if fmt in ("lowerRoman", "upperRoman", "lowerLetter", "upperLetter"):
-                add({"type": "block", "style": "normal", "roman": props["num"][0], "label": label, "italic": all_italic(p), "spans": spans})
+                add({"type": "block", "style": "normal", "roman": props["num"][0], "label": label, "n": n, "italic": all_italic(p), "spans": spans})
                 continue
             kind = "bullet" if fmt == "bullet" else "number"
             add({"type": "block", "style": "normal", "listItem": kind, "ilvl": int(props["num"][1]), "numId": props["num"][0], "n": n, "spans": spans})
@@ -604,8 +725,36 @@ def convert(z, config):
         fix_lists(c["body"])
         for b in c["body"]:
             if b.get("style") in ("h2", "h3"):
-                b["spans"] = [{"text": tidy_heading(plain(b["spans"])), "marks": []}]
+                t = case_fix(tidy_heading(plain(b["spans"])))
+                if config.get("smallWordsInHeadings"):
+                    t = small_words(t)
+                b["spans"] = [{"text": t, "marks": []}]
+        # "finalFixes": exact text fixed after labels are added ("(ix) What…" -> "(i) What…")
+        for b in c["body"]:
+            for x, y in config.get("finalFixes", []):
+                final_fix(b, x, y)
     return chapters, warnings
+
+
+def final_fix(b, x, y):
+    """Replace x by y in a block, even when x runs across spans (they are merged, keeping the
+    first span's marks)."""
+    spans = b.get("spans")
+    if not spans or x not in plain(spans):
+        return
+    for sp in spans:
+        if x in sp["text"]:
+            sp["text"] = sp["text"].replace(x, y)
+            return
+    starts, pos = [], 0
+    for sp in spans:
+        starts.append(pos)
+        pos += len(sp["text"])
+    at = "".join(sp["text"] for sp in spans).find(x)
+    i = max(k for k, st in enumerate(starts) if st <= at)
+    j = max(k for k, st in enumerate(starts) if st < at + len(x))
+    merged = {"text": "".join(sp["text"] for sp in spans[i : j + 1]).replace(x, y), "marks": spans[i]["marks"]}
+    spans[i : j + 1] = [merged]
 
 
 def is_item(b):
@@ -644,6 +793,8 @@ def fix_roman(body):
             b = body[i]
             text = plain(b["spans"])
             heading = not together and all_short and short(b)
+            if ROMAN_LABELS[0]:
+                b["label"] = f"({roman(int(b['n']))})" if b.get("n") else b["label"]
             if heading:
                 b.update(style="h3", spans=[{"text": tidy_heading(f"{b['label']} {title_case(text)}"), "marks": []}])
             else:
@@ -671,7 +822,7 @@ def fix_lists(body):
     for b in body:
         if b.get("listItem") == "number" and b["numId"] in broken:
             text = plain(b["spans"])
-            label = f"{b['n']}."
+            label = f"({roman(b['n'])})" if ROMAN_LABELS[0] else f"{b['n']}."
             if len(text) <= 90 and not re.search(r"[.!?]$", text):
                 b.update(style="h3", spans=[{"text": tidy_heading(f"{label} {title_case(text)}"), "marks": []}])
             else:
@@ -708,6 +859,9 @@ def to_portable_text(chapters, config, key):
                 blocks.append({"_type": "image", "_key": bk, "file": f"{config['figureDir']}/{f['file']}", "alt": f["alt"], "caption": b.get("caption")})
                 continue
             if b["type"] == "table":
+                if not b.get("key") and config.get("uncaptionedTables"):
+                    blocks.append(make_table(b["rows"], None, bk, key))
+                    continue
                 if not b.get("key"):
                     raise SystemExit(f"Table without a caption in {c['title']!r}")
                 used.add(b["key"])

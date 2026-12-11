@@ -1,0 +1,1019 @@
+{
+  "layout": "headings",
+  "title": "Realising the African Economic Dream",
+  "frontMatter": [
+    "DEDICATION",
+    "FOREWORD",
+    "ACKNOWLEDGEMENTS",
+    "AUTHOR’S POETIC CALL TO THE READER"
+  ],
+  "frontMatterSize": 24,
+  "dedicationDropCap": true,
+  "skipFrom": [
+    "CONTENTS"
+  ],
+  "sections": {
+    "INTRODUCTION": {
+      "kind": "introduction"
+    },
+    "CONCLUSION": {
+      "kind": "conclusion",
+      "title": "Conclusion"
+    }
+  },
+  "partPattern": "PART (ONE|TWO|THREE|FOUR)",
+  "chapterNumberSize": 56,
+  "titleSize": 32,
+  "ornamentMaxHeight": 40,
+  "centredItalicSubheadings": true,
+  "romanLabels": true,
+  "uncaptionedTables": true,
+  "notesStart": "1 World Bank",
+  "caseFixes": [
+    [
+      "Re-Defined",
+      "Re-defined"
+    ],
+    [
+      "(Hdi)",
+      "(HDI)"
+    ]
+  ],
+  "figureDir": "/import/figures/realising-the-african-economic-dream",
+  "figures": {
+    "fig-1": {
+      "file": "fig-01.png",
+      "alt": "A stepped pyramid of six boxes, from the widest at the bottom to the narrowest at the top: Personal Financial Stage, Family Financial Stage, Community Financial Stage, National Financial Stage, Continental Financial Stage and Global Financial Stage. An upward arrow beside it is labelled Growing Personal Financial Capacity."
+    },
+    "fig-2": {
+      "file": "fig-02.png",
+      "alt": "Flow diagram: Idea Stage leads up to Formulation Stage, then Realisation Stage, then Wealth. An arrow from Realisation Stage goes to Recycled Thoughts, which feeds back into Formulation Stage."
+    },
+    "fig-3": {
+      "file": "fig-03.png",
+      "alt": "Diagram: Individual Lost Time (ILT) leads to three outcomes – Lost Opportunity to increase Knowledge, Lost Opportunity to Improve Skills and Lost Opportunity to apply knowledge and skills – which all lead to Lost Opportunity to Create Wealth, and then to Poverty."
+    },
+    "fig-4": {
+      "file": "fig-04.png",
+      "alt": "Bar chart, Scenario A: about 8 hours on knowledge, skills and application, and about 16 hours on sleep, social life and idle time."
+    },
+    "fig-5": {
+      "file": "fig-05.png",
+      "alt": "Bar chart, Scenario B: about 15 hours on knowledge, skills and application, and about 9 hours on sleep, social life and idle time."
+    },
+    "fig-6": {
+      "file": "fig-06.png",
+      "alt": "Tree diagram: Person One (P1), Lost Time In Service (LTIS), branches to P2, P3 and P4, each with LTIS. These branch again to P5 to P13, each with LTIS, and arrows continue outwards from each of them."
+    },
+    "fig-8": {
+      "file": "fig-08.jpg",
+      "alt": "Graph of a wave against time, crossing a rising trend line. The wave is labelled Prosperity on the way up, Boom at the top, Recession on the way down, Depression at the bottom and Recovery on the way up again."
+    }
+  },
+  "corrections": [
+    [
+      "whose inert passion",
+      "whose inherent passion"
+    ],
+    [
+      "who have been mantled with",
+      "who have been mandated with"
+    ],
+    [
+      "and would be leaders",
+      "and would-be leaders"
+    ],
+    [
+      "the decade long great depression",
+      "the decade-long Great Depression"
+    ],
+    [
+      "six year-long world war II",
+      "six-year-long World War II"
+    ],
+    [
+      "many Eastern and western countries",
+      "many Eastern and Western countries"
+    ],
+    [
+      "sky scrapers",
+      "skyscrapers"
+    ],
+    [
+      "it is natural principle",
+      "it is a natural principle"
+    ],
+    [
+      "principles that lay ahead",
+      "principles that lie ahead"
+    ],
+    [
+      "four principle factors",
+      "four principal factors"
+    ],
+    [
+      "value of goods and service:",
+      "value of goods and services:"
+    ],
+    [
+      "Development Program (UNDP)",
+      "Development Programme (UNDP)"
+    ],
+    [
+      "exports in Petrochemicals",
+      "exports in petrochemicals"
+    ],
+    [
+      "cobalt, Uranium and Bauxite",
+      "cobalt, uranium and bauxite"
+    ],
+    [
+      "483 Tons of gold",
+      "483 tonnes of gold"
+    ],
+    [
+      "International monetary fund world economic outlook",
+      "International Monetary Fund World Economic Outlook"
+    ],
+    [
+      "ones capacity to understand",
+      "one’s capacity to understand"
+    ],
+    [
+      "stocks, bonds currencies etcetera",
+      "stocks, bonds, currencies etcetera"
+    ],
+    [
+      "usually manifest out of",
+      "usually manifests out of"
+    ],
+    [
+      "beat china and India",
+      "beat China and India"
+    ],
+    [
+      "to carter for",
+      "to cater for"
+    ],
+    [
+      "break boarders",
+      "break borders"
+    ],
+    [
+      "across oceans and boarders",
+      "across oceans and borders"
+    ],
+    [
+      "goods or service that have",
+      "goods or services that have"
+    ],
+    [
+      "the United states of America",
+      "the United States of America"
+    ],
+    [
+      "Chinese business man",
+      "Chinese businessman"
+    ],
+    [
+      "36, 450 full time",
+      "36,450 full-time"
+    ],
+    [
+      "118, 000 employees",
+      "118,000 employees"
+    ],
+    [
+      "“prosperity Killer diseases”",
+      "“prosperity killer diseases”"
+    ],
+    [
+      "based in china its home ground",
+      "based in China, its home ground"
+    ],
+    [
+      "DEFFICIENCY",
+      "DEFICIENCY"
+    ],
+    [
+      "popes up",
+      "pops up"
+    ],
+    [
+      "eyes of you mind",
+      "eyes of your mind"
+    ],
+    [
+      "Wisdom is the principle thing",
+      "Wisdom is the principal thing"
+    ],
+    [
+      "valuable goods and service from",
+      "valuable goods and services from"
+    ],
+    [
+      "thanks to the wright brothers",
+      "thanks to the Wright brothers"
+    ],
+    [
+      "Warren Buffet,",
+      "Warren Buffett,"
+    ],
+    [
+      "what has only be seen",
+      "what has only been seen"
+    ],
+    [
+      "Session of the Africa Union",
+      "Session of the African Union"
+    ],
+    [
+      "in Addis Ababa Ethiopia",
+      "in Addis Ababa, Ethiopia"
+    ],
+    [
+      "New Partnership for African Development",
+      "New Partnership for Africa’s Development"
+    ],
+    [
+      "forester",
+      "foster"
+    ],
+    [
+      "temporally defeat",
+      "temporary defeat"
+    ],
+    [
+      "From time in memorial",
+      "From time immemorial"
+    ],
+    [
+      "since time in memorial",
+      "since time immemorial"
+    ],
+    [
+      "Despite being a work of fiction, things fall apart",
+      "Despite being a work of fiction, Things Fall Apart"
+    ],
+    [
+      "socio- economic",
+      "socio-economic"
+    ],
+    [
+      "writings skills",
+      "writing skills"
+    ],
+    [
+      "active members states",
+      "active member states"
+    ],
+    [
+      "saw opportunity in their present day challenges",
+      "saw opportunity in the challenges of his day"
+    ],
+    [
+      "at your door step",
+      "at your doorstep"
+    ],
+    [
+      "All what is needed",
+      "All that is needed"
+    ],
+    [
+      "Are you a leader in a private organization",
+      "If you are a leader in a private organisation"
+    ],
+    [
+      "your organizations performance",
+      "your organisation’s performance"
+    ],
+    [
+      "kids clothing",
+      "kids’ clothing"
+    ],
+    [
+      "television series programs",
+      "television series"
+    ],
+    [
+      "materializes",
+      "materialises"
+    ],
+    [
+      "organizations",
+      "organisations"
+    ],
+    [
+      "organization",
+      "organisation"
+    ],
+    [
+      "realize",
+      "realise"
+    ],
+    [
+      "institutionalized",
+      "institutionalised"
+    ],
+    [
+      "analyzing",
+      "analysing"
+    ],
+    [
+      "endeavor ",
+      "endeavour "
+    ],
+    [
+      "criticized",
+      "criticised"
+    ],
+    [
+      "recolonized",
+      "recolonised"
+    ],
+    [
+      "underutilized",
+      "underutilised"
+    ],
+    [
+      "centered on",
+      "centred on"
+    ],
+    [
+      "as alluded to in the preface",
+      "as alluded to in the foreword"
+    ],
+    [
+      "waiting, It became",
+      "waiting, it became"
+    ],
+    [
+      "one of the most quoted proverb which",
+      "one of the most quoted proverbs which"
+    ],
+    [
+      "Having established the above understanding, Let us",
+      "Having established the above understanding, let us"
+    ],
+    [
+      "such a Ghana and Nigeria",
+      "such as Ghana and Nigeria"
+    ],
+    [
+      "have natured in themselves",
+      "have nurtured in themselves"
+    ],
+    [
+      "Institute of Economic Affairs (EIA)",
+      "Institute of Economic Affairs (IEA)"
+    ],
+    [
+      "District Chamber of commerce",
+      "District Chamber of Commerce"
+    ],
+    [
+      "in a few minutes time",
+      "in a few minutes’ time"
+    ],
+    [
+      "concept professor Sonobe hinted to as",
+      "concept Professor Sonobe hinted at as"
+    ],
+    [
+      "several inputs in a controlled environment have got",
+      "several inputs in a controlled environment has"
+    ],
+    [
+      "comes in to play",
+      "comes into play"
+    ],
+    [
+      "being productive ",
+      "being productive” "
+    ],
+    [
+      "$750, 000",
+      "$750,000"
+    ],
+    [
+      "$ 50, 000",
+      "$50,000"
+    ],
+    [
+      "$ 700,000",
+      "$700,000"
+    ],
+    [
+      "$37, 000, 000, 000 / 750, 000, 000",
+      "$37,000,000,000 / 750,000,000"
+    ],
+    [
+      "120, 000, 000 hours",
+      "120,000,000 hours"
+    ],
+    [
+      "$ 5.92 Billion",
+      "$5.92 Billion"
+    ],
+    [
+      "$ 31.1 Billion",
+      "$31.1 Billion"
+    ],
+    [
+      "ECONET wireless",
+      "Econet Wireless"
+    ],
+    [
+      "He is better of taking",
+      "He is better off taking"
+    ],
+    [
+      "determine ones ascension",
+      "determine one’s ascension"
+    ],
+    [
+      "specificity of ones pursuits",
+      "specificity of one’s pursuits"
+    ],
+    [
+      "above, am sure you",
+      "above, I am sure you"
+    ],
+    [
+      "charter your own course",
+      "chart your own course"
+    ],
+    [
+      "(such as government officials or police officers.",
+      "(such as government officials or police officers)."
+    ],
+    [
+      "so doe’s corruption",
+      "so does corruption"
+    ],
+    [
+      "by the lake side",
+      "by the lakeside"
+    ],
+    [
+      "when fully natured",
+      "when fully nurtured"
+    ],
+    [
+      "supress",
+      "suppress"
+    ],
+    [
+      "brown envelop",
+      "brown envelope"
+    ],
+    [
+      "good morals in in the",
+      "good morals in the"
+    ],
+    [
+      "curve out a new belief",
+      "carve out a new belief"
+    ],
+    [
+      "four principle areas",
+      "four principal areas"
+    ],
+    [
+      "principle method of governance",
+      "principal method of governance"
+    ],
+    [
+      "21st century Reality",
+      "21st-century reality"
+    ],
+    [
+      "when it is has direct link",
+      "when it has a direct link"
+    ],
+    [
+      "Transparency international",
+      "Transparency International"
+    ],
+    [
+      "and stops many individuals",
+      "and stop many individuals"
+    ],
+    [
+      "CORUPTION",
+      "CORRUPTION"
+    ],
+    [
+      "Corruption Perception Index",
+      "Corruption Perceptions Index"
+    ],
+    [
+      "If Ralph Waldo and King Solomon’s assertions",
+      "If Ralph Waldo Emerson’s and King Solomon’s assertions"
+    ],
+    [
+      "stoney walls",
+      "stony walls"
+    ],
+    [
+      "what it takes to became",
+      "what it takes to become"
+    ],
+    [
+      "to charter a new course",
+      "to chart a new course"
+    ],
+    [
+      "the outgone leaders",
+      "the outgoing leaders"
+    ],
+    [
+      "but it’s negative effects",
+      "but its negative effects"
+    ],
+    [
+      "rather than a temporal disposition",
+      "rather than a temporary disposition"
+    ],
+    [
+      "“made in USA,”",
+      "“Made in USA,”"
+    ],
+    [
+      "“made in Zambia” or “made in Malawi.”",
+      "“Made in Zambia” or “Made in Malawi.”"
+    ],
+    [
+      "International Organisation for Standards (ISO)",
+      "International Organization for Standardization (ISO)"
+    ],
+    [
+      "International Electrochemical Commission",
+      "International Electrotechnical Commission"
+    ],
+    [
+      "will be out rightly rejected",
+      "will be rejected outright"
+    ],
+    [
+      "countries like china",
+      "countries like China"
+    ],
+    [
+      "goods and service both locally",
+      "goods and services both locally"
+    ],
+    [
+      "This social economic disorder",
+      "This socio-economic disorder"
+    ],
+    [
+      "Ellen Johnson-sirleaf",
+      "Ellen Johnson Sirleaf"
+    ],
+    [
+      "Nobel peace prize",
+      "Nobel Peace Prize"
+    ],
+    [
+      "independence where at that time",
+      "independence were at that time"
+    ],
+    [
+      "The greatest leadership challenges Africa has struggled with for decades is",
+      "The greatest leadership challenge Africa has struggled with for decades is"
+    ],
+    [
+      "Faye wattleton",
+      "Faye Wattleton"
+    ],
+    [
+      "Jonathan swift",
+      "Jonathan Swift"
+    ],
+    [
+      "When leaders invests",
+      "When leaders invest"
+    ],
+    [
+      "character is ones moral",
+      "character is one’s moral"
+    ],
+    [
+      "serious obstacle along",
+      "serious obstacles along"
+    ],
+    [
+      "to govern themself",
+      "to govern themselves"
+    ],
+    [
+      "Martin Luther king Junior took",
+      "Martin Luther King Jr. took"
+    ],
+    [
+      "“I’ve been to the mountain top,”",
+      "“I’ve Been to the Mountaintop,”"
+    ],
+    [
+      "like martin Luther king Junior",
+      "like Martin Luther King Jr."
+    ],
+    [
+      "to charter the course",
+      "to chart the course"
+    ],
+    [
+      "we need to quite mediocrity",
+      "we need to quit mediocrity"
+    ],
+    [
+      "make less mistakes",
+      "make fewer mistakes"
+    ],
+    [
+      "will you chose to be on",
+      "will you choose to be on"
+    ],
+    [
+      "is that you chose the winning side",
+      "is that you choose the winning side"
+    ],
+    [
+      "has a way of crippling in",
+      "has a way of creeping in"
+    ],
+    [
+      "sitting in the mad",
+      "sitting in the mud"
+    ],
+    [
+      "prevent future loses",
+      "prevent future losses"
+    ],
+    [
+      "and provide opportunity for deeper",
+      "and provides opportunity for deeper"
+    ],
+    [
+      "stories jack Ma",
+      "stories Jack Ma"
+    ],
+    [
+      "first man in china",
+      "first man in China"
+    ],
+    [
+      "change you elevation",
+      "change your elevation"
+    ],
+    [
+      "faith in ones pursuits",
+      "faith in one’s pursuits"
+    ],
+    [
+      "African social-economic landscape",
+      "African socio-economic landscape"
+    ],
+    [
+      "the principle force at the centre",
+      "the principal force at the centre"
+    ],
+    [
+      "Mahatma Ghandi",
+      "Mahatma Gandhi"
+    ],
+    [
+      "Quite the exit mentality",
+      "Quit the exit mentality"
+    ],
+    [
+      "we need to quite the exit mentality",
+      "we need to quit the exit mentality"
+    ],
+    [
+      "“burry”",
+      "“bury”"
+    ],
+    [
+      "to quite politicking",
+      "to quit politicking"
+    ],
+    [
+      "has natured leaders",
+      "has nurtured leaders"
+    ],
+    [
+      "has costed the continent",
+      "has cost the continent"
+    ],
+    [
+      "both in good times and bad time;",
+      "both in good times and bad times;"
+    ],
+    [
+      "spells out temporal loss",
+      "spells out temporary loss"
+    ],
+    [
+      "it get better by change",
+      "it gets better by change"
+    ],
+    [
+      "the principle beneficiaries",
+      "the principal beneficiaries"
+    ],
+    [
+      "Common Market for Eastern and Southern African Countries (COMESA)",
+      "Common Market for Eastern and Southern Africa (COMESA)"
+    ],
+    [
+      "Economic Community for West African States",
+      "Economic Community of West African States"
+    ],
+    [
+      "10th extra ordinary summit",
+      "10th extraordinary summit"
+    ],
+    [
+      "Principle benefits",
+      "Principal benefits"
+    ],
+    [
+      "the principle benefits of continental",
+      "the principal benefits of continental"
+    ],
+    [
+      "increasing the continents capacity",
+      "increasing the continent’s capacity"
+    ],
+    [
+      "market and sale their products",
+      "market and sell their products"
+    ],
+    [
+      "Often time’s artists",
+      "Oftentimes artists"
+    ],
+    [
+      "advertise and sale their products",
+      "advertise and sell their products"
+    ],
+    [
+      "through improve access",
+      "through improved access"
+    ],
+    [
+      "One of the principle drivers of FDI",
+      "One of the principal drivers of FDI"
+    ],
+    [
+      "the worlds uncultivated",
+      "the world’s uncultivated"
+    ],
+    [
+      "and suite the quality",
+      "and suit the quality"
+    ],
+    [
+      "build you country",
+      "build your country"
+    ],
+    [
+      "seek wise council",
+      "seek wise counsel"
+    ],
+    [
+      "$ 41 Billion",
+      "$41 Billion"
+    ],
+    [
+      "followed by china with",
+      "followed by China with"
+    ],
+    [
+      "who sales merchandise by the road side",
+      "who sells merchandise by the roadside"
+    ],
+    [
+      "sales it to the miller",
+      "sells it to the miller"
+    ],
+    [
+      "with inert desire",
+      "with inherent desire"
+    ],
+    [
+      "Rabi Daniel Lapin",
+      "Rabbi Daniel Lapin"
+    ],
+    [
+      "I cannot agree less",
+      "I could not agree more"
+    ],
+    [
+      "the commodity they sale to",
+      "the commodity they sell to"
+    ],
+    [
+      "which they sale to manufacturers",
+      "which they sell to manufacturers"
+    ],
+    [
+      "have to sale huge",
+      "have to sell huge"
+    ],
+    [
+      "Sounds radicle",
+      "Sounds radical"
+    ],
+    [
+      "It surely is a radicle",
+      "It surely is a radical"
+    ],
+    [
+      "owners are able reduce",
+      "owners are able to reduce"
+    ],
+    [
+      "Zambeef products PLC, Zambia’s largest Agricultural",
+      "Zambeef Products PLC, Zambia’s largest agricultural"
+    ],
+    [
+      "their potency have direct",
+      "their potency has direct"
+    ],
+    [
+      "the more raw materials we sale out",
+      "the more raw materials we sell out"
+    ],
+    [
+      "Key indicators of this growth in my country Zambia was",
+      "Key indicators of this growth in my country Zambia were"
+    ],
+    [
+      "mining companies where rapidly",
+      "mining companies were rapidly"
+    ],
+    [
+      "assets to sale put them",
+      "assets to sell put them"
+    ],
+    [
+      "organisation started cutting",
+      "organisations started cutting"
+    ],
+    [
+      "RIDING THE WAVES-WHAT",
+      "RIDING THE WAVES: WHAT"
+    ],
+    [
+      "not really casting concrete",
+      "not really cast in concrete"
+    ],
+    [
+      "There a numerous platforms",
+      "There are numerous platforms"
+    ],
+    [
+      "What should I to do",
+      "What should I do"
+    ],
+    [
+      "Seeking Council",
+      "Seeking Counsel"
+    ],
+    [
+      "from Glenore,",
+      "from Glencore,"
+    ],
+    [
+      "Mopani Copper mines Plc",
+      "Mopani Copper Mines Plc"
+    ],
+    [
+      "companies in chingola, Chililabombwe and mufulira",
+      "companies in Chingola, Chililabombwe and Mufulira"
+    ],
+    [
+      "“The 21 Irrefutable laws of Leadership,”",
+      "“The 21 Irrefutable Laws of Leadership,”"
+    ],
+    [
+      "a man’s gifts makes room for him",
+      "a man’s gift makes room for him"
+    ],
+    [
+      "such as strive Masiyiwa",
+      "such as Strive Masiyiwa"
+    ],
+    [
+      "If on the other hand you chose to ride",
+      "If on the other hand you choose to ride"
+    ],
+    [
+      "the position you chose to take in the change",
+      "the position you choose to take in the change"
+    ],
+    [
+      "the position we chose to take in each",
+      "the position we choose to take in each"
+    ],
+    [
+      "imbedded",
+      "embedded"
+    ],
+    [
+      "in their countries and oversees",
+      "in their countries and overseas"
+    ],
+    [
+      "Verbal Conversation alone",
+      "Verbal conversation alone"
+    ],
+    [
+      "an Eagle is known to sore high",
+      "an eagle is known to soar high"
+    ],
+    [
+      "built that idea to materiality",
+      "build that idea to materiality"
+    ],
+    [
+      "have less difficulties",
+      "have fewer difficulties"
+    ],
+    [
+      "to nature self-discipline",
+      "to nurture self-discipline"
+    ],
+    [
+      "if off course",
+      "if of course"
+    ],
+    [
+      "This off course does",
+      "This of course does"
+    ],
+    [
+      "– off course not",
+      "– of course not"
+    ],
+    [
+      "We cannot off course deny",
+      "We cannot of course deny"
+    ],
+    [
+      "There is off course nothing",
+      "There is of course nothing"
+    ],
+    [
+      "the Seven (7) prosperity killer diseases",
+      "the seven (7) prosperity killer diseases"
+    ]
+  ],
+  "consistentLists": true,
+  "smallWordsInHeadings": true,
+  "finalFixes": [
+    [
+      "(ix) What personal disposition",
+      "(i) What personal disposition"
+    ],
+    [
+      "(i) For the Aspiring leader:",
+      "(a) For the aspiring leader:"
+    ],
+    [
+      "(ii) For the underperforming leader:",
+      "(b) For the underperforming leader:"
+    ],
+    [
+      "(ix) Become a reader.",
+      "(i) Become a reader."
+    ],
+    [
+      "means “catch” or “Seize”",
+      "means “catch” or “seize”"
+    ],
+    [
+      "novel- Things fall apart-",
+      "novel – Things Fall Apart –"
+    ],
+    [
+      "my book “Kingdom principles of wealth creation”",
+      "my book “Kingdom Principles of Wealth Creation”"
+    ],
+    [
+      "followed by the acts and them the",
+      "followed by the acts and then the"
+    ],
+    [
+      "(ii) Council:",
+      "(ii) Counsel:"
+    ],
+    [
+      "are rightly called services providers",
+      "are rightly called service providers"
+    ]
+  ]
+}
