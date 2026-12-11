@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       { source: "/read/keys", destination: "/read", permanent: true },
       { source: "/prayer", destination: "/contact", permanent: true },
       { source: "/missions/:area(evangelism|scholarships|kingdom-financing)", destination: "/missions", permanent: true },
+      { source: "/watch/music-videos/:path*", destination: "/media/music/:path*", permanent: true },
+      { source: "/watch/worship/:path*", destination: "/media/live-worship/:path*", permanent: true },
     ];
   },
   // The service worker must never be served stale.

@@ -11,10 +11,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = await getEpisode((await params).episode);
-  return e ? { title: `${e.title} · Worship Services`, description: e.summary } : {};
+  return e ? { title: `${e.title} · Live Worship`, description: e.summary } : {};
 }
 
 export default async function Page({ params }: Props) {
   const { episode } = await params;
-  return <EpisodeDetail slug={episode} backHref="/watch/worship" backLabel="All worship services" />;
+  return <EpisodeDetail slug={episode} backHref="/media/live-worship" backLabel="All of Live Worship" />;
 }

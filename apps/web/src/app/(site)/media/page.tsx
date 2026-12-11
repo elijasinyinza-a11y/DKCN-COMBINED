@@ -10,19 +10,19 @@ import { isAdminConfigured } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = {
   title: "Divine Keys Media",
-  description: "The media house of Divine Keys Christian Network: music videos and live worship services from our worship centres.",
+  description: "The media house of Divine Keys Christian Network: music, and worship services and concerts recorded live.",
 };
 
 const work = [
   {
-    title: "Music Videos",
+    title: "Music",
     text: "Music videos for artists, worship groups and singers.",
-    href: "/watch/music-videos",
+    href: "/media/music",
   },
   {
-    title: "Worship Services",
-    text: "Live worship services from our worship centres, streamed and recorded. Free to watch.",
-    href: "/watch/worship",
+    title: "Live Worship",
+    text: "Worship services from our worship centres and concerts, recorded live. Free to watch.",
+    href: "/media/live-worship",
   },
 ];
 
@@ -40,7 +40,7 @@ export default async function MediaPage() {
       <PageHeader
         eyebrow="Divine Keys Christian Network"
         title="Divine Keys Media"
-        intro="The media house of Divine Keys Christian Network, producing music videos and live worship services from our worship centres."
+        intro="The media house of Divine Keys Christian Network, producing music, and worship services and concerts recorded live."
       />
 
       <Container className="grid gap-5 py-14 sm:grid-cols-2">

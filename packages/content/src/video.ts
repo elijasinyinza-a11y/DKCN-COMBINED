@@ -8,8 +8,8 @@ export function youtubeId(url?: string): string | null {
 /** Where an episode's page lives on the site. */
 export function episodeHref(e: { programme: string; slug: string }): string {
   if (e.programme === "moments-of-wisdom") return `/watch/moments-of-wisdom/${e.slug}`;
-  if (e.programme === "music-videos") return `/watch/music-videos/${e.slug}`;
-  if (e.programme === "worship") return `/watch/worship/${e.slug}`;
+  if (e.programme === "music-videos") return `/media/music/${e.slug}`;
+  if (e.programme === "worship") return `/media/live-worship/${e.slug}`;
   return `/watch/on-demand/${e.slug}`;
 }
 

@@ -9,8 +9,8 @@ export const programmeLabels: Record<Programme, string> = {
   "moments-of-wisdom": "Moments of Wisdom",
   teaching: "Teaching",
   news: "DKCN News",
-  "music-videos": "Music Videos",
-  worship: "Worship Services",
+  "music-videos": "Music",
+  worship: "Live Worship",
 };
 
 /** Programmes produced by Divine Keys Media (credited on each video). */
@@ -26,7 +26,7 @@ export type Episode = {
   summary?: string;
   thumbnail?: SanityImage;
   body?: RichText;
-  /** Music videos and worship services: the artist, worship group or worship centre. */
+  /** Music and Live Worship: the artist, worship group, worship centre or venue. */
   artist?: string;
 };
 
