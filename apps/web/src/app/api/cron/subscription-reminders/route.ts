@@ -3,10 +3,15 @@ import { getAdminClient } from "@/lib/supabase/admin";
 import { button, esc, layout, sendEmail, siteUrl } from "@/lib/email";
 
 /**
- * Daily (vercel.json): email readers whose library subscription ends within a
- * week, once per period, unless they've already paid for the next period.
- * Vercel calls it with "Bearer CRON_SECRET".
+ * Daily (vercel.json). Library subscriptions: email readers whose access ends
+ * within a week, once per period, unless they've already paid for the next
+ * period. 7-day passes (shorter than two weeks) get no "ends soon" email —
+ * they'd get it the day they buy — but one "your pass has ended" email after
+ * they end, unless a later period follows. Vercel calls it with "Bearer CRON_SECRET".
  */
+const DAY = 24 * 60 * 60 * 1000;
+const SHORT = 14 * DAY;
+
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
@@ -16,18 +21,24 @@ export async function GET(request: NextRequest) {
   if (!db) return NextResponse.json({ ok: true, sent: 0, note: "database not configured" });
 
   const now = new Date();
-  const inAWeek = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-  const { data: ending, error } = await db
+  const inAWeek = new Date(now.getTime() + 7 * DAY);
+  const threeDaysAgo = new Date(now.getTime() - 3 * DAY);
+  const { data: candidates, error } = await db
     .from("reading_access")
-    .select("id, user_id, ends_at")
+    .select("id, user_id, starts_at, ends_at")
     .is("reminded_at", null)
-    .gt("ends_at", now.toISOString())
+    .gt("ends_at", threeDaysAgo.toISOString())
     .lte("ends_at", inAWeek.toISOString())
     .limit(200);
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
 
   let sent = 0;
-  for (const period of ending ?? []) {
+  for (const period of candidates ?? []) {
+    const ends = new Date(period.ends_at);
+    const isPass = ends.getTime() - new Date(period.starts_at).getTime() < SHORT;
+    // Subscriptions: remind before the end. Passes: tell them after it ends.
+    if (isPass ? ends > now : ends <= now) continue;
+
     // Renewed already? A later period starts when this one ends.
     const { count } = await db
       .from("reading_access")
@@ -38,20 +49,35 @@ export async function GET(request: NextRequest) {
       const { data: user } = await db.auth.admin.getUserById(period.user_id);
       const email = user?.user?.email;
       const { data: profile } = await db.from("profiles").select("full_name").eq("id", period.user_id).maybeSingle();
-      const until = new Date(period.ends_at).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" });
+      const greeting = profile?.full_name ? `Dear ${esc(profile.full_name.split(" ")[0])},` : "Dear reader,";
+      const until = ends.toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" });
+      const free = `<p style="font-size:13px;color:#6b6257">The daily key, the featured book, and the introduction and chapter 1 of every book stay free.</p>`;
       if (email) {
-        const ok = await sendEmail({
-          to: email,
-          subject: "Your DKCN library subscription ends soon",
-          html: layout(
-            "Your subscription ends soon",
-            `<p>${profile?.full_name ? `Dear ${esc(profile.full_name.split(" ")[0])},` : "Dear reader,"}</p>
-             <p>Your library subscription ends on <strong>${esc(until)}</strong>. Renew now to keep reading every ebook in the library without a break. Any time left is kept: the new period starts when this one ends.</p>
-             ${button(`${siteUrl}/subscribe`, "Renew my subscription")}
-             <p style="font-size:13px;color:#6b6257">The daily key, the featured book, and the introduction and chapter 1 of every book stay free.</p>`,
-          ),
-          text: `Your DKCN library subscription ends on ${until}. Renew: ${siteUrl}/subscribe`,
-        });
+        const ok = isPass
+          ? await sendEmail({
+              to: email,
+              subject: "Your DKCN library pass has ended",
+              html: layout(
+                "Your pass has ended",
+                `<p>${greeting}</p>
+                 <p>Your 7-day library pass ended on <strong>${esc(until)}</strong>. We hope you enjoyed your reading. To carry on where you left off, get another pass or a subscription.</p>
+                 ${button(`${siteUrl}/subscribe`, "See the plans")}
+                 ${free}`,
+              ),
+              text: `Your DKCN 7-day library pass ended on ${until}. See the plans: ${siteUrl}/subscribe`,
+            })
+          : await sendEmail({
+              to: email,
+              subject: "Your DKCN library subscription ends soon",
+              html: layout(
+                "Your subscription ends soon",
+                `<p>${greeting}</p>
+                 <p>Your library subscription ends on <strong>${esc(until)}</strong>. Renew now to keep reading every ebook in the library without a break. Any time left is kept: the new period starts when this one ends.</p>
+                 ${button(`${siteUrl}/subscribe`, "Renew my subscription")}
+                 ${free}`,
+              ),
+              text: `Your DKCN library subscription ends on ${until}. Renew: ${siteUrl}/subscribe`,
+            });
         if (ok) sent++;
       }
     }

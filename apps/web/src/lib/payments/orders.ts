@@ -19,6 +19,8 @@ export type OrderRow = {
   label: string;
   /** Subscription length; null for an ebook. */
   months: number | null;
+  /** Pass length in days (the 7-day pass); null otherwise. */
+  days: number | null;
   /** The book bought, for an ebook order. */
   book_slug: string | null;
   amount: number;
@@ -102,7 +104,7 @@ async function processOrder(tx: VerifiedTransaction): Promise<OrderRow | null> {
   // Granting is idempotent, so a repeat call still makes sure access exists.
   const paid = updated ?? order;
   if (paid.product === "ebook") await grantEbook(paid);
-  else if (paid.months) await grantAccess({ ...paid, months: paid.months });
+  else if (paid.months || paid.days) await grantAccess(paid);
   if (!updated) return { ...order, status: "successful" };
   await sendConfirmation(updated);
   return updated;
@@ -116,10 +118,10 @@ async function sendConfirmation(order: OrderRow) {
     .eq("order_id", order.id)
     .maybeSingle()) ?? { data: null };
   const until = access?.ends_at ? new Date(access.ends_at).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" }) : null;
-  const what = `Your library subscription (${esc(order.label)}) is active${until ? ` until <strong>${esc(until)}</strong>` : ""}. Every ebook in the library is now open to you online.`;
+  const what = `Your library ${order.days ? "pass" : "subscription"} (${esc(order.label)}) is active${until ? ` until <strong>${esc(until)}</strong>` : ""}. Every ebook in the library is now open to you online.`;
   await sendEmail({
     to: order.email,
-    subject: "Your DKCN library subscription is active",
+    subject: order.days ? "Your DKCN library pass is active" : "Your DKCN library subscription is active",
     html: layout(
       "Thank you",
       `<p>${order.name ? `Dear ${esc(order.name.split(" ")[0])},` : "Dear reader,"}</p>

@@ -24,6 +24,7 @@ export async function setMessageHandled(fd: FormData): Promise<void> {
 // ---------- Readers: library access, ebooks and downloads by hand ----------
 
 const MONTHS = new Set([1, 3, 6, 12]);
+const PASS_DAYS = 7;
 const SLUG = /^[a-z0-9-]{1,200}$/;
 const MAX_EXTRA_DOWNLOADS = 20;
 
@@ -54,9 +55,11 @@ export async function grantLibraryAccess(fd: FormData): Promise<void> {
   if (!member) return;
   const email = String(fd.get("email") ?? "").trim();
   const reader = await readerFromForm(fd);
-  const months = Number(fd.get("months"));
-  if (!reader || !MONTHS.has(months)) redirect(readersHref(email, { error: "access" }));
-  const ends = await grantManualAccess({ userId: reader.id, months, grantedBy: member.email, note: cleanNote(fd.get("note")) });
+  const length = String(fd.get("months") ?? "");
+  const days = length === "7d" ? PASS_DAYS : undefined;
+  const months = days ? undefined : Number(length);
+  if (!reader || (!days && !MONTHS.has(months!))) redirect(readersHref(email, { error: "access" }));
+  const ends = await grantManualAccess({ userId: reader.id, months, days, grantedBy: member.email, note: cleanNote(fd.get("note")) });
   revalidatePath("/account/team");
   redirect(readersHref(reader.email, ends ? { done: "access" } : { error: "access" }));
 }

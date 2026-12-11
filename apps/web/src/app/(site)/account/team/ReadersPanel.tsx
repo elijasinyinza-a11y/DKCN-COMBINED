@@ -164,6 +164,7 @@ export async function ReadersPanel({ db, email, done, error }: { db: SupabaseCli
                   Length
                 </label>
                 <select id="access-months" name="months" defaultValue="1" className={fieldClass}>
+                  <option value="7d">7 days</option>
                   <option value="1">1 month</option>
                   <option value="3">3 months</option>
                   <option value="6">6 months</option>

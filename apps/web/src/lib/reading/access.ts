@@ -24,6 +24,15 @@ export async function getSubscriptionEnd(): Promise<string | null> {
   return later?.[0]?.ends_at && later[0].ends_at > data[0].ends_at ? later[0].ends_at : data[0].ends_at;
 }
 
+/** Add days to a date. */
+export function addDays(from: Date, days: number): Date {
+  return new Date(from.getTime() + days * 24 * 60 * 60 * 1000);
+}
+
+/** The end of a period of months or days from a start. */
+const periodEnd = (start: Date, length: { months?: number | null; days?: number | null }) =>
+  length.days ? addDays(start, length.days) : addMonths(start, length.months ?? 1);
+
 /** Add calendar months to a date. */
 export function addMonths(from: Date, months: number): Date {
   const d = new Date(from);
@@ -44,14 +53,14 @@ async function nextPeriodStart(db: NonNullable<ReturnType<typeof getAdminClient>
  * period ends if they renew early, so no paid time is lost. Safe to call twice
  * for the same order (the order id is unique).
  */
-export async function grantAccess(order: { id: string; user_id: string; months: number }): Promise<void> {
+export async function grantAccess(order: { id: string; user_id: string; months: number | null; days?: number | null }): Promise<void> {
   const db = getAdminClient();
   if (!db) return;
   const start = await nextPeriodStart(db, order.user_id);
   const { error } = await db.from("reading_access").insert({
     user_id: order.user_id,
     starts_at: start.toISOString(),
-    ends_at: addMonths(start, order.months).toISOString(),
+    ends_at: periodEnd(start, order).toISOString(),
     order_id: order.id,
   });
   // 23505: this order was already granted.
@@ -62,11 +71,11 @@ export async function grantAccess(order: { id: string; user_id: string; months: 
  * Library access given by the team (paid another way, or a gift). Follows on
  * from any period already running, like a renewal. Returns the new end date.
  */
-export async function grantManualAccess(input: { userId: string; months: number; grantedBy: string; note: string | null }): Promise<string | null> {
+export async function grantManualAccess(input: { userId: string; months?: number; days?: number; grantedBy: string; note: string | null }): Promise<string | null> {
   const db = getAdminClient();
   if (!db) return null;
   const start = await nextPeriodStart(db, input.userId);
-  const ends = addMonths(start, input.months).toISOString();
+  const ends = periodEnd(start, input).toISOString();
   const { error } = await db.from("reading_access").insert({
     user_id: input.userId,
     starts_at: start.toISOString(),

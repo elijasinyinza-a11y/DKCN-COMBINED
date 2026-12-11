@@ -113,5 +113,5 @@ export type SiteSettings = {
    * Library subscription prices in ZMW, each paid in one go. Subscriptions stay
    * closed until the monthly price is set; an empty longer plan = monthly × months.
    */
-  subscriptionPrices?: { monthly?: number; threeMonths?: number; sixMonths?: number; twelveMonths?: number };
+  subscriptionPrices?: { weekPass?: number; monthly?: number; threeMonths?: number; sixMonths?: number; twelveMonths?: number };
 };

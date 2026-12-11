@@ -123,9 +123,10 @@ export const siteSettings = defineType({
       title: "Library subscription prices (ZMW)",
       type: "object",
       description:
-        "One subscription opens every ebook in the library online. Each plan is paid in one go. Subscriptions stay closed (the site says \"coming soon\") until the monthly price is set. A longer plan left empty costs the monthly price × its months; set it lower to offer a saving.",
+        "One subscription opens every ebook in the library online. Each plan is paid in one go. Subscriptions stay closed (the site says \"coming soon\") until the monthly price is set. A longer plan left empty costs the monthly price × its months; set it lower to offer a saving. The 7-day pass is offered only when its price is set (suggested: about 35–40% of the monthly price).",
       options: { collapsible: true, collapsed: false },
       fields: [
+        { name: "weekPass", title: "7-day pass" },
         { name: "monthly", title: "1 month" },
         { name: "threeMonths", title: "3 months" },
         { name: "sixMonths", title: "6 months" },

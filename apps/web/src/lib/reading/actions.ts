@@ -59,8 +59,8 @@ export type SubscribeState = { error?: string };
 
 /** Subscribe page: record a pending order for the chosen plan, then go to Flutterwave's checkout. */
 export async function startSubscription(_: SubscribeState, fd: FormData): Promise<SubscribeState> {
-  const months = Number(fd.get("months"));
-  const plan = plansFromSettings(await getSiteSettings()).find((p) => p.months === months);
+  const key = String(fd.get("plan") ?? "");
+  const plan = plansFromSettings(await getSiteSettings()).find((p) => p.key === key);
   const db = getAdminClient();
   if (!plan || !db || !isPaymentsConfigured) return { error: "Subscriptions aren't open yet. Please try again soon." };
 
@@ -78,7 +78,8 @@ export async function startSubscription(_: SubscribeState, fd: FormData): Promis
       email: user.email,
       name: profile?.full_name ?? null,
       months: plan.months,
-      label: `Library subscription, ${plan.label}`,
+      days: plan.days,
+      label: plan.days ? `Library pass, ${plan.label}` : `Library subscription, ${plan.label}`,
       amount: plan.price,
     })
     .select("id")
@@ -97,7 +98,7 @@ export async function startSubscription(_: SubscribeState, fd: FormData): Promis
       name: profile?.full_name ?? undefined,
       redirectUrl: `${siteUrl}/subscribe/thank-you`,
       title: "Divine Keys Christian Network",
-      description: `Library subscription, ${plan.label}`,
+      description: plan.days ? `Library pass, ${plan.label}` : `Library subscription, ${plan.label}`,
       paymentOptions: "card,mobilemoneyzambia",
       meta: { order_id: order.id },
     });

@@ -4,7 +4,7 @@ import { Container } from "@dkcn/ui";
 import { getSiteSettings } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
 import { SubscribeForm } from "@/components/reading/SubscribeForm";
-import { plansFromSettings } from "@/lib/reading/plans";
+import { planLengthsText, plansFromSettings } from "@/lib/reading/plans";
 import { isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { isAdminConfigured } from "@/lib/supabase/admin";
 
@@ -21,7 +21,7 @@ export default async function SubscribePage() {
       <PageHeader
         eyebrow="Library subscription"
         title="Read the whole library"
-        intro="One subscription opens every ebook in the library online, on any device. Pay for 1, 3, 6 or 12 months at a time."
+        intro={`One subscription opens every ebook in the library online, on any device. Pay for ${planLengthsText(plans)} at a time.`}
       />
       <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="max-w-2xl rounded-2xl border border-line bg-white p-6 sm:p-9">
