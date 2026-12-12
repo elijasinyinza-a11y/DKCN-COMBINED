@@ -1,0 +1,2334 @@
+{
+  "layout": "headings",
+  "title": "Kingdom Principles of Wealth Creation",
+  "frontMatter": [
+    "Dedication",
+    "Preface"
+  ],
+  "frontMatterSize": 24,
+  "frontMatterAnyAlign": true,
+  "skipFrom": [
+    "CONTENTS"
+  ],
+  "sections": {
+    "INTRODUCTION": {
+      "kind": "introduction",
+      "title": "Introduction"
+    },
+    "Wealth Creation Principles": {
+      "kind": "conclusion",
+      "title": "Wealth Creation Principles Summarised"
+    }
+  },
+  "chapterPattern": {
+    "regex": "^Chapter\\s+(\\w+)$",
+    "titleLines": true
+  },
+  "titleSize": 44,
+  "headingSizes": [
+    32,
+    44
+  ],
+  "boldSubheadings": true,
+  "skipParagraphs": [
+    "Summarised",
+    "Quotes",
+    "From the Author"
+  ],
+  "caseFixes": [
+    [
+      "The principle of demand",
+      "The Principle of Demand"
+    ],
+    [
+      "Wealth creation Platform",
+      "Wealth Creation Platform"
+    ],
+    [
+      "The most valuable Resource",
+      "The Most Valuable Resource"
+    ],
+    [
+      "True Leadership is Key",
+      "True Leadership Is Key"
+    ],
+    [
+      "Seven Thought Provoking",
+      "Seven Thought-Provoking Quotes from the Author"
+    ]
+  ],
+  "corrections": [
+    [
+      "contributed to realisation of this work",
+      "contributed to the realisation of this work"
+    ],
+    [
+      "provide purpose driven leadership",
+      "provide purpose-driven leadership"
+    ],
+    [
+      "the people they are responsible over in these institutions",
+      "the people they are responsible for in these institutions"
+    ],
+    [
+      "Solomon, by the wisdom God had given him understood",
+      "Solomon, by the wisdom God had given him, understood"
+    ],
+    [
+      "personal life, career, ministry, corporate, national leadership etc.",
+      "personal life, career, ministry, or corporate or national leadership."
+    ],
+    [
+      "waiting for your manifestation!!",
+      "waiting for your manifestation!"
+    ],
+    [
+      "-Elijah Sinyinza",
+      "– Elijah Sinyinza"
+    ],
+    [
+      "constantly pondering on; and which I believe",
+      "constantly pondering, and which I believe"
+    ],
+    [
+      "inclination towards establishment and running",
+      "inclination towards the establishment and running"
+    ],
+    [
+      "This of course does not exclude",
+      "This, of course, does not exclude"
+    ],
+    [
+      "a Bachelor’s Degree, Masters or Doctorate Degree",
+      "a bachelor’s, master’s or doctorate degree"
+    ],
+    [
+      "placed it as first priority",
+      "placed it as the first priority"
+    ],
+    [
+      "cannot by any means receive a blind eye",
+      "cannot by any means be turned a blind eye to"
+    ],
+    [
+      "go round on not will",
+      "go round or not will"
+    ],
+    [
+      "to request for valuable items",
+      "to request valuable items"
+    ],
+    [
+      "Thus, they plundered the Egyptians",
+      "Thus they plundered the Egyptians"
+    ],
+    [
+      "(Exodus 12:35-37)",
+      "(Exodus 12:35-36)"
+    ],
+    [
+      "one of the disciples of Jesus Christ had this to say about success and prosperity;",
+      "one of the disciples of Jesus Christ, had this to say about success and prosperity:"
+    ],
+    [
+      "meant the very statement itself.",
+      "means exactly what it says."
+    ],
+    [
+      "wealth and abundance is for everyone else",
+      "wealth and abundance are for everyone else"
+    ],
+    [
+      "does not qualify them to abundance",
+      "does not qualify them for abundance"
+    ],
+    [
+      "Not only is it in God’s heart that we prosper. We are prophetically",
+      "Not only is it in God’s heart that we prosper; we are also prophetically"
+    ],
+    [
+      "His end time church",
+      "His end-time church"
+    ],
+    [
+      "I have witness for so many years",
+      "I have witnessed for so many years"
+    ],
+    [
+      "from the onset",
+      "from the outset"
+    ],
+    [
+      "half way down the road",
+      "halfway down the road"
+    ],
+    [
+      "God’s loves all of us.",
+      "God loves all of us."
+    ],
+    [
+      "Where there is not kingdom purpose",
+      "Where there is no kingdom purpose"
+    ],
+    [
+      "this fact that that it is more important",
+      "this fact: it is more important"
+    ],
+    [
+      "when purpose is discovered, money will be uncovered",
+      "When purpose is discovered, money will be uncovered"
+    ],
+    [
+      "what am about to share",
+      "what I am about to share"
+    ],
+    [
+      "naïve and faint hearted",
+      "naïve and faint-hearted"
+    ],
+    [
+      "Jesus, throughout his life on earth shows us",
+      "Jesus, throughout his life on earth, shows us"
+    ],
+    [
+      "constantly thronging on him",
+      "constantly thronging him"
+    ],
+    [
+      "what he had-the anointing, no.",
+      "what he had – the anointing. No."
+    ],
+    [
+      "demanded for his hard work",
+      "demanded his hard work"
+    ],
+    [
+      "is going to demand for hard work",
+      "is going to demand hard work"
+    ],
+    [
+      "temporally defeat",
+      "temporary defeat"
+    ],
+    [
+      "I will give you is this that when",
+      "I will give you is this: when"
+    ],
+    [
+      "passion is natured in the light",
+      "passion is nurtured in the light"
+    ],
+    [
+      "demanding for my time",
+      "demanding my time"
+    ],
+    [
+      "that you might want to ask is this;",
+      "that you might want to ask is this:"
+    ],
+    [
+      "thought-out and executed",
+      "thought out and executed"
+    ],
+    [
+      "other peoples work",
+      "other people’s work"
+    ],
+    [
+      "not even be the money but the fact that value is added to the information",
+      "not even be the money but, because value is added to the information"
+    ],
+    [
+      "This is the more reason",
+      "This is all the more reason"
+    ],
+    [
+      "Scripture says; …….",
+      "Scripture says: “…"
+    ],
+    [
+      "a worker is worthy of his wages",
+      "the labourer is worthy of his wages”"
+    ],
+    [
+      "ministers of the gospel, etc and",
+      "ministers of the gospel, etc., and"
+    ],
+    [
+      "Unfortunately many people are still struggling",
+      "Unfortunately, many people are still struggling"
+    ],
+    [
+      "the late Dr, Myles Munroe, termed as the wealthiest",
+      "the late Dr Myles Munroe, termed the wealthiest"
+    ],
+    [
+      "for success to come your way rather your success is what will demand for your hard work",
+      "for success to come your way; rather, your success is what will demand your hard work"
+    ],
+    [
+      "and these are; the material world",
+      "and these are the material world"
+    ],
+    [
+      "influences the third state-the ",
+      "influences the third state – the "
+    ],
+    [
+      "day to day",
+      "day-to-day"
+    ],
+    [
+      "man’s inert desire",
+      "man’s innate desire"
+    ],
+    [
+      "Ii is actually",
+      "It is actually"
+    ],
+    [
+      "he needs to understand two things; the environment",
+      "he needs to understand two things: the environment"
+    ],
+    [
+      "the two most important things we need to understand are; the environment",
+      "the two most important things we need to understand are the environment"
+    ],
+    [
+      "the two worlds were man lives",
+      "the two worlds where man lives"
+    ],
+    [
+      "had this to say;",
+      "had this to say:"
+    ],
+    [
+      "You word I have hidden in my ",
+      "Your word I have hidden in my "
+    ],
+    [
+      ", that I might not sin against you",
+      ", that I might not sin against You"
+    ],
+    [
+      "is “Keb” in Hebrew",
+      "is “Leb” in Hebrew"
+    ],
+    [
+      "which both mean; “Thoughts”,",
+      "which both mean “thoughts”,"
+    ],
+    [
+      "the world of worlds.",
+      "the world of words."
+    ],
+    [
+      "we are about to discover-the world",
+      "we are about to discover – the world"
+    ],
+    [
+      "the heart (Soul) is",
+      "the heart (soul) is"
+    ],
+    [
+      "if wealth and purpose have to manifest",
+      "if wealth and purpose are to manifest"
+    ],
+    [
+      "during the six days that he created",
+      "during the six days in which he created"
+    ],
+    [
+      "members of the God-head",
+      "members of the Godhead"
+    ],
+    [
+      "examining the scripture below;",
+      "examining the scripture below:"
+    ],
+    [
+      "Firstly we see",
+      "Firstly, we see"
+    ],
+    [
+      "Secondly we see",
+      "Secondly, we see"
+    ],
+    [
+      "The father had to speak",
+      "The Father had to speak"
+    ],
+    [
+      "The father’s action of speaking",
+      "The Father’s action of speaking"
+    ],
+    [
+      "the third member of the Godhead; ",
+      "the third member of the Godhead: "
+    ],
+    [
+      "The father had to release the word-Jesus Christ",
+      "The Father had to release the Word – Jesus Christ"
+    ],
+    [
+      "further details, It is important",
+      "further details, it is important"
+    ],
+    [
+      "everything that exist there are words",
+      "everything that exists there are words"
+    ],
+    [
+      "These are; ",
+      "These are "
+    ],
+    [
+      "knowledge revealing question; in what format",
+      "knowledge-revealing question: in what format"
+    ],
+    [
+      "“as a man thinks in his heart, so is he” (Proverbs 23:7)",
+      "“as he thinks in his heart, so is he” (Proverbs 23:7)."
+    ],
+    [
+      "acceptable society norms",
+      "acceptable societal norms"
+    ],
+    [
+      "different schools of thoughts",
+      "different schools of thought"
+    ],
+    [
+      "political, social, religious, culture, art etc.",
+      "political, social, religious, cultural, artistic, etc."
+    ],
+    [
+      "when God had commissioned Joshua",
+      "when God commissioned Joshua"
+    ],
+    [
+      "get the full context of the scripture;",
+      "get the full context of the scripture:"
+    ],
+    [
+      "giving to them-the children of Israel",
+      "giving to them—the children of Israel"
+    ],
+    [
+      "Napoleon Hill’s “Think and grow rich” which also recognises the fact that all riches, whatever the nature begins as a state of mind.",
+      "Napoleon Hill’s Think and Grow Rich, which also recognises the fact that all riches, whatever their nature, begin as a state of mind."
+    ],
+    [
+      "this truth is gotten hold of",
+      "this truth is grasped"
+    ],
+    [
+      "feed you mind with",
+      "feed your mind with"
+    ],
+    [
+      "what you mind has processed",
+      "what your mind has processed"
+    ],
+    [
+      "from the book of Genesis 1.",
+      "from Genesis 1."
+    ],
+    [
+      "Barak Obama, against all odds,",
+      "Barack Obama, against all odds,"
+    ],
+    [
+      "as hinted to in the preceding section",
+      "as hinted at in the preceding section"
+    ],
+    [
+      "mean “World” is",
+      "mean “world” is"
+    ],
+    [
+      "according to the strong Greek dictionary",
+      "according to Strong’s Greek dictionary"
+    ],
+    [
+      "When Satan took Jesus up the mountain what he showed him was the cosmos; the orderly world that has been beatified",
+      "When Satan took Jesus up the mountain, what he showed him was the cosmos: the orderly world that has been beautified"
+    ],
+    [
+      "systems of governance trade, infrastructure etc.",
+      "systems of governance, trade, infrastructure, etc."
+    ],
+    [
+      "after the Exodus of the children of Israel from the Land of Egypt",
+      "after the exodus of the children of Israel from the land of Egypt"
+    ],
+    [
+      "after crossing the red sea",
+      "after crossing the Red Sea"
+    ],
+    [
+      "God raised for Moses ",
+      "God raised up for Moses "
+    ],
+    [
+      "create in the material what Moses",
+      "create in the material world what Moses"
+    ],
+    [
+      "From the above scenario we realise",
+      "From the above scenario, we realise"
+    ],
+    [
+      "Prayer is for the spirit man, skill is for",
+      "Prayer is for the spirit man; skill is for"
+    ],
+    [
+      "skill improves you physical environment",
+      "skill improves your physical environment"
+    ],
+    [
+      "truth revealing question;",
+      "truth-revealing question:"
+    ],
+    [
+      "imbedded",
+      "embedded"
+    ],
+    [
+      "to keep it running; chances",
+      "to keep it running, chances"
+    ],
+    [
+      "the monthly paycheque",
+      "the monthly pay cheque"
+    ],
+    [
+      "Society norms and behaviours",
+      "Societal norms and behaviours"
+    ],
+    [
+      "Actually if we are to play back the hand of time",
+      "Actually, if we were to turn back the hands of time"
+    ],
+    [
+      "According to historical facts, the world’s oldest paper currency is the British pound which was introduced and used as paper money around 1694.",
+      "According to historical facts, the British pound is the world’s oldest currency still in use, and the Bank of England began issuing it as paper money around 1694."
+    ],
+    [
+      "come to realisation",
+      "come to the realisation"
+    ],
+    [
+      "internet banking etc, without",
+      "internet banking, etc., without"
+    ],
+    [
+      "to dictionary definition, value is; ",
+      "to the dictionary definition, value is "
+    ],
+    [
+      "to dictionary definition",
+      "to the dictionary definition"
+    ],
+    [
+      "as we progress is that if you want",
+      "as we progress, is that if you want"
+    ],
+    [
+      "does not as a matter of fact only end on material possessions",
+      "does not as a matter of fact only end with material possessions"
+    ],
+    [
+      "I define currency is; ",
+      "I define currency is this: "
+    ],
+    [
+      "dependant",
+      "dependent"
+    ],
+    [
+      "high value goods and services",
+      "high-value goods and services"
+    ],
+    [
+      "(We will deal with the topic of product life cycle in chapter 13 in detail)",
+      "(we will deal with the topic of product life cycle in detail in chapter 13)"
+    ],
+    [
+      "for high valued finished products",
+      "for high-value finished products"
+    ],
+    [
+      "is likely have a stronger currency",
+      "is likely to have a stronger currency"
+    ],
+    [
+      "social-economic",
+      "socio-economic"
+    ],
+    [
+      "If currency was the actual money, all currencies would have had the same worth",
+      "If currency were the actual money, all currencies would have the same worth"
+    ],
+    [
+      "principles i have already",
+      "principles I have already"
+    ],
+    [
+      "in their life time",
+      "in their lifetime"
+    ],
+    [
+      "transcend beyond boarders and continents",
+      "transcend borders and continents"
+    ],
+    [
+      "This currency note will represent specific value",
+      "This currency note represents specific value"
+    ],
+    [
+      "it will equal in strength to",
+      "it will be equal in strength to"
+    ],
+    [
+      "it has taken up the name and mostly referred to as",
+      "it has taken up the name and is mostly referred to as"
+    ],
+    [
+      "more insight on the distinctive comparisons between value and currency;",
+      "more insight into the distinctive comparisons between value and currency:"
+    ],
+    [
+      "on their data base",
+      "on their database"
+    ],
+    [
+      "demands for his $5,000",
+      "demands his $5,000"
+    ],
+    [
+      "they will have to source for it",
+      "they will have to source it"
+    ],
+    [
+      "risk being convicted of crime if he decides to demand for value",
+      "risk being convicted of a crime if he decides to demand value"
+    ],
+    [
+      "United States Dollars",
+      "United States dollars"
+    ],
+    [
+      "modern day",
+      "modern-day"
+    ],
+    [
+      "Modern day",
+      "Modern-day"
+    ],
+    [
+      "if financial prosperity and wealth creation have to be achieved",
+      "if financial prosperity and wealth creation are to be achieved"
+    ],
+    [
+      "no exception of this subjection",
+      "no exception to this subjection"
+    ],
+    [
+      "a man who wins $10,000,000 lottery",
+      "a man who wins a $10,000,000 lottery"
+    ],
+    [
+      "except he is well vested in",
+      "unless he is well versed in"
+    ],
+    [
+      "except he goes back and acquires",
+      "unless he goes back and acquires"
+    ],
+    [
+      "“Operator’s manual-the principles”",
+      "“operator’s manual – the principles”"
+    ],
+    [
+      "The question is; what did",
+      "The question is: what did"
+    ],
+    [
+      "transfer to us that have taken over",
+      "transfer to us who have taken over"
+    ],
+    [
+      "and of what benefits will such values be",
+      "and of what benefit will such values be"
+    ],
+    [
+      "whose prosperity will transcend beyond generations to come",
+      "whose prosperity will extend to generations to come"
+    ],
+    [
+      "leaving a lot of assets to them rather as a subtle principle,",
+      "leaving a lot of assets to them; rather, as a subtle principle,"
+    ],
+    [
+      "but wisdom is the principle thing.",
+      "but wisdom is the principal thing (Proverbs 4:7)."
+    ],
+    [
+      "corporate institutions, governments etc,",
+      "corporate institutions, governments, etc.,"
+    ],
+    [
+      "The super powers",
+      "The superpowers"
+    ],
+    [
+      "1Kings 10:28&29",
+      "1 Kings 10:28-29"
+    ],
+    [
+      "cannot afford to site the many examples",
+      "cannot afford to cite the many examples"
+    ],
+    [
+      "took a journey to development of solutions",
+      "took a journey to develop solutions"
+    ],
+    [
+      "satellite Television channels",
+      "satellite television channels"
+    ],
+    [
+      "material wealth creation-",
+      "material wealth creation – "
+    ],
+    [
+      "misapplied word- ",
+      "misapplied word: "
+    ],
+    [
+      "“Wisdom”",
+      "“wisdom”"
+    ],
+    [
+      "without wisdom wealth creation attempts",
+      "without wisdom, wealth creation attempts"
+    ],
+    [
+      "wisdom is; ",
+      "wisdom is "
+    ],
+    [
+      "books, tapes, videos, etc because the pre-requisite",
+      "books, tapes, videos, etc., because the prerequisite"
+    ],
+    [
+      "pre-requisite",
+      "prerequisite"
+    ],
+    [
+      "Intellect",
+      "intellectual"
+    ],
+    [
+      "Spiritual",
+      "spiritual"
+    ],
+    [
+      "superior to the sensual and the intellect.",
+      "superior to the sensual and the intellectual."
+    ],
+    [
+      "from the spiritual platform Others",
+      "from the spiritual platform. Others"
+    ],
+    [
+      "a very skilled Manager",
+      "a very skilled manager"
+    ],
+    [
+      "enabled him manage yield",
+      "enabled him to manage yield"
+    ],
+    [
+      "the days of old, Solomon and Job had",
+      "the days of old, Solomon and Job, had"
+    ],
+    [
+      "Solomon said;",
+      "Solomon said:"
+    ],
+    [
+      "And Job said; ",
+      "And Job said: “"
+    ],
+    [
+      "and to man He said, ",
+      "And to man He said, "
+    ],
+    [
+      "an anxiety triggering situation",
+      "an anxiety-triggering situation"
+    ],
+    [
+      "concerning these benefits that are in God;",
+      "concerning these benefits that are in God (Psalm 103:1-2):"
+    ],
+    [
+      ". (Proverbs 9:10).",
+      "” (Proverbs 9:10)."
+    ],
+    [
+      "knowledge of the deep things of God etc, the list is endless.",
+      "knowledge of the deep things of God, etc. The list is endless."
+    ],
+    [
+      "all the three stages of wisdom",
+      "all the three platforms of wisdom"
+    ],
+    [
+      "sensual based wisdom",
+      "sensual-based wisdom"
+    ],
+    [
+      "the Principles of success",
+      "the principles of success"
+    ],
+    [
+      "ultra-high speed trains",
+      "ultra-high-speed trains"
+    ],
+    [
+      "passenger jet aircrafts",
+      "passenger jet aircraft"
+    ],
+    [
+      "advertisements, etc, are",
+      "advertisements, etc., are"
+    ],
+    [
+      "a very un-progressive walk",
+      "a very unprogressive walk"
+    ],
+    [
+      "you can name it all",
+      "you name it"
+    ],
+    [
+      "endeavor",
+      "endeavour"
+    ],
+    [
+      "birth place",
+      "birthplace"
+    ],
+    [
+      "only in your thoughts were you can “experiment” with those out of this world, mind boggling ideas",
+      "only in your thoughts where you can “experiment” with those out-of-this-world, mind-boggling ideas"
+    ],
+    [
+      "a real life attempt",
+      "a real-life attempt"
+    ],
+    [
+      "what they saw in their imagination and bringing it to reality",
+      "what they saw in their imagination and bring it to reality"
+    ],
+    [
+      "New Yolk",
+      "New York"
+    ],
+    [
+      "thoughts and imaginations of men is the civilization",
+      "thoughts and imaginations of men are the civilisation"
+    ],
+    [
+      "has witnessed, (Bishop David Oyedepo) puts",
+      "has witnessed, Bishop David Oyedepo, puts"
+    ],
+    [
+      "God given",
+      "God-given"
+    ],
+    [
+      "has been implemented and yielding positive results, yet not being used",
+      "has been implemented and is yielding positive results, yet is not being used"
+    ],
+    [
+      "as stagnant waters becomes stale over time, stagnated knowledge and wisdom produces",
+      "as stagnant water becomes stale over time, stagnant knowledge and wisdom produce"
+    ],
+    [
+      "had this to say about wisdom;",
+      "had this to say about wisdom:"
+    ],
+    [
+      "in to real achievements",
+      "into real achievements"
+    ],
+    [
+      "The Idea stage.",
+      "The idea stage"
+    ],
+    [
+      "(Genesis 30:25-31)",
+      "(Genesis 30:25-43)."
+    ],
+    [
+      "Another example is that of Joseph who after interpreting pharaohs dream, knew what to do to avert the impending famine that was to come in Egypt after Seven years of plenty (Genesis 41)",
+      "Another example is that of Joseph who, after interpreting Pharaoh’s dream, knew what to do to avert the impending famine that was to come in Egypt after seven years of plenty (Genesis 41)."
+    ],
+    [
+      "as having been inspiration from the Holy Spirit",
+      "as having been inspired by the Holy Spirit"
+    ],
+    [
+      "Observation of natural phenomenon:",
+      "Observation of natural phenomena:"
+    ],
+    [
+      "aeroplanes, the submarines, etc are as a result of",
+      "aeroplanes, the submarines, etc., are a result of"
+    ],
+    [
+      "man made wonders",
+      "man-made wonders"
+    ],
+    [
+      "audio recordings etc.",
+      "audio recordings, etc."
+    ],
+    [
+      "the reason why peter wrote in his first epistle to say;",
+      "the reason why Peter wrote in his first epistle:"
+    ],
+    [
+      "The use of the word “Loin”",
+      "The use of the word “loins”"
+    ],
+    [
+      "Therefore the source and nature",
+      "Therefore, the source and nature"
+    ],
+    [
+      "considering factors such as; who has done",
+      "considering factors such as who has done"
+    ],
+    [
+      "which areas it can be implemented, inputs required for success to be attained etc.",
+      "in which areas it can be implemented, inputs required for success to be attained, etc."
+    ],
+    [
+      "gives much assurance to great success",
+      "gives much assurance of great success"
+    ],
+    [
+      "a well thought out idea",
+      "a well-thought-out idea"
+    ],
+    [
+      "Many people have lost life’s savings",
+      "Many people have lost their life’s savings"
+    ],
+    [
+      "market research etc which",
+      "market research, etc., which"
+    ],
+    [
+      "In an event that the idea fails in mid-flight a review",
+      "In the event that the idea fails in mid-flight, a review"
+    ],
+    [
+      "This does not however mean",
+      "This does not, however, mean"
+    ],
+    [
+      "35th President of the United States of America made",
+      "35th President of the United States of America, made"
+    ],
+    [
+      "before congress",
+      "before Congress"
+    ],
+    [
+      "scientist got their tools and went down to work",
+      "scientists got their tools and got down to work"
+    ],
+    [
+      "two faces to it; the idea side",
+      "two faces to it: the idea side"
+    ],
+    [
+      "I prefer to call this wealth as the",
+      "I prefer to call this wealth the"
+    ],
+    [
+      " used to realise the idea is a product",
+      " used to realise the idea are a product"
+    ],
+    [
+      "no matter how advanced scientific discoveries will ever be the natural place for man to dwell on in a natural state, not being aided by gadgets and man-made life support systems is the earth.",
+      "no matter how advanced scientific discoveries will ever be, the natural place for man to dwell in a natural state, not aided by gadgets and man-made life support systems, is the earth."
+    ],
+    [
+      "prepared by the creator",
+      "prepared by the Creator"
+    ],
+    [
+      "The micro-chip",
+      "The microchip"
+    ],
+    [
+      "comes from the earth; Silicon.",
+      "comes from the earth: silicon."
+    ],
+    [
+      "such a metals, crude oil, silicon, natural gases etc",
+      "such as metals, crude oil, silicon, natural gas, etc."
+    ],
+    [
+      "This may sound old fashioned",
+      "This may sound old-fashioned"
+    ],
+    [
+      "which comprises of basic raw materials",
+      "which comprises basic raw materials"
+    ],
+    [
+      "The cattle feeds either",
+      "The cattle feed either"
+    ],
+    [
+      "Acquire Knowledge and skills",
+      "Acquire knowledge and skills"
+    ],
+    [
+      "into valuable useful substance",
+      "into valuable, useful substance"
+    ],
+    [
+      "Similarly raw materials such as gold, platinum, oil, diamond, cobalt, timer, cotton, wheat, etc only become useful when knowledge and skill is employed",
+      "Similarly, raw materials such as gold, platinum, oil, diamonds, cobalt, timber, cotton, wheat, etc., only become useful when knowledge and skill are employed"
+    ],
+    [
+      "referred to in chapter two;",
+      "referred to in chapter two:"
+    ],
+    [
+      "(The tabernacle)",
+      "(the tabernacle)"
+    ],
+    [
+      "was filled with the spirit of God in wisdom and understanding in knowledge and all manner of workmanship",
+      "He has filled him with the Spirit of God, in wisdom and understanding, in knowledge and all manner of workmanship"
+    ],
+    [
+      "to work in all manner of artistic workmanship ",
+      "to work in all manner of artistic workmanship”"
+    ],
+    [
+      "(Exodus 36: 31-33)",
+      " (Exodus 35:31-33)"
+    ],
+    [
+      "what verse 34 of the same chapter says;",
+      "what verse 34 of the same chapter says:"
+    ],
+    [
+      "And he has put in his heart",
+      "And He has put in his heart"
+    ],
+    [
+      "enrol into an academic course",
+      "enrol in an academic course"
+    ],
+    [
+      "It is good practice to get in school",
+      "It is good practice to go to school"
+    ],
+    [
+      "reading and researching on important topics",
+      "reading and researching important topics"
+    ],
+    [
+      "by buying books, Tapes. Videos etc,",
+      "by buying books, tapes, videos, etc.,"
+    ],
+    [
+      "If it were practical, i would rather",
+      "If it were practical, I would rather"
+    ],
+    [
+      "has a big row to play",
+      "has a big role to play"
+    ],
+    [
+      "are as a result of abrogation of this principle",
+      "are a result of the abrogation of this principle"
+    ],
+    [
+      "on which modern-day business and trade revolves",
+      "around which modern-day business and trade revolve"
+    ],
+    [
+      "The principle of demand is that; ",
+      "The principle of demand is this: "
+    ],
+    [
+      "whenever value is given it goes",
+      "whenever value is given, it goes"
+    ],
+    [
+      "it will demand for currency",
+      "it will demand currency"
+    ],
+    [
+      "At every stage improvement is made to such,",
+      "At every stage at which improvement is made to them,"
+    ],
+    [
+      "When these possessions whose value has been increased is given out in trade, it demands for currency in equal proportion to the value given and the more value addition has been done on it, the more currency it will demand",
+      "When these possessions whose value has been increased are given out in trade, they demand currency in equal proportion to the value given, and the more value addition has been done on them, the more currency they will demand"
+    ],
+    [
+      "unwise for a country to sale much",
+      "unwise for a country to sell much"
+    ],
+    [
+      "whose main survival is sale of raw materials",
+      "whose main survival is the sale of raw materials"
+    ],
+    [
+      "when a nation sales raw materials",
+      "when a nation sells raw materials"
+    ],
+    [
+      "because what they sale has potential",
+      "because what they sell has potential"
+    ],
+    [
+      "when they sale raw materials",
+      "when they sell raw materials"
+    ],
+    [
+      "these highly resourceful nations sale their",
+      "these highly resourceful nations sell their"
+    ],
+    [
+      "the currency acquired from sale of raw materials",
+      "the currency acquired from the sale of raw materials"
+    ],
+    [
+      "a consulting company etc; something",
+      "a consulting company, etc. – something"
+    ],
+    [
+      "the size of your vision; the types",
+      "the size of your vision, the types"
+    ],
+    [
+      "because of this; most people",
+      "because of this, most people"
+    ],
+    [
+      "minor adjustments to suite their goals",
+      "minor adjustments to suit their goals"
+    ],
+    [
+      "Acquisition of already existing platform",
+      "Acquisition of an already existing platform"
+    ],
+    [
+      "save you on time and resources",
+      "save you time and resources"
+    ],
+    [
+      "understanding on how such entities operate",
+      "understanding of how such entities operate"
+    ],
+    [
+      "then you better make it your passion or forget about prosperity and wealth creation all together",
+      "then you had better make it your passion or forget about prosperity and wealth creation altogether"
+    ],
+    [
+      "in relation to acquiring of a wealth creation platform",
+      "in relation to acquiring a wealth creation platform"
+    ],
+    [
+      "buy and sale business organisations",
+      "buy and sell business organisations"
+    ],
+    [
+      "the much needed experience",
+      "the much-needed experience"
+    ],
+    [
+      "How you select, nature and manage",
+      "How you select, nurture and manage"
+    ],
+    [
+      "information technology based corporations",
+      "information technology-based corporations"
+    ],
+    [
+      "a very special extra ingredient-skill.",
+      "a very special extra ingredient – skill."
+    ],
+    [
+      "telecommunications specialists, Human Resource specialists just to mention a few",
+      "telecommunications specialists and human resource specialists, just to mention a few"
+    ],
+    [
+      "materialise into reality putting",
+      "materialise into reality, putting"
+    ],
+    [
+      "we see the man Moses, having clearly laid out designs of the tabernacle as God had showed it to him, he sought for skilled men",
+      "we see that the man Moses, having clearly laid out designs of the tabernacle as God had shown it to him, sought skilled men"
+    ],
+    [
+      "that God had showed him",
+      "that God had shown him"
+    ],
+    [
+      "on the race tracks",
+      "on the race track"
+    ],
+    [
+      "and still expect that driver to win",
+      "and still expecting that driver to win"
+    ],
+    [
+      "An Information Technology business",
+      "An information technology business"
+    ],
+    [
+      "to national and regional and global",
+      "to national, regional and global"
+    ],
+    [
+      "qualified computer scientist or statisticians",
+      "qualified computer scientists or statisticians"
+    ],
+    [
+      "Culture you Organisation",
+      "Culture your organisation"
+    ],
+    [
+      "and not for any other reasons that we have discussed above",
+      "and not for any of the reasons that we have discussed above"
+    ],
+    [
+      "taught in school rather it is demonstrated",
+      "taught in school; rather, it is demonstrated"
+    ],
+    [
+      "reward for success is what works better",
+      "reward for success are what work better"
+    ],
+    [
+      "one of the least of the scriptures in the bible where",
+      "one of the last scriptures in the Bible where"
+    ],
+    [
+      "but also works in financial matters",
+      "but also in financial matters"
+    ],
+    [
+      "about names that need to be gotten hold of",
+      "about names that needs to be grasped"
+    ],
+    [
+      "Identity, Character and Destiny",
+      "identity, character and destiny"
+    ],
+    [
+      "a Mango tree",
+      "a mango tree"
+    ],
+    [
+      "mangos",
+      "mangoes"
+    ],
+    [
+      "which partly says; ",
+      "which partly says: "
+    ],
+    [
+      "successful businesses sale their names",
+      "successful businesses sell their names"
+    ],
+    [
+      "result into growth",
+      "result in growth"
+    ],
+    [
+      "if I was to venture",
+      "if I were to venture"
+    ],
+    [
+      "I will sale more than I can sale an ordinary piece of cloth",
+      "I will sell more than I can sell of an ordinary piece of clothing"
+    ],
+    [
+      "the ordinary cloth may have",
+      "the ordinary clothing may have"
+    ],
+    [
+      "A good name is better than silver and gold.",
+      "A good name is to be chosen rather than great riches, loving favour rather than silver and gold."
+    ],
+    [
+      "is this; how do you earn",
+      "is this: how do you earn"
+    ],
+    [
+      "that you have ventured in?",
+      "that you have ventured into?"
+    ],
+    [
+      "single six letter word;",
+      "single six-letter word:"
+    ],
+    [
+      "an example from scriptures;",
+      "an example from the scriptures:"
+    ],
+    [
+      "the heights of the clouds; I will be",
+      "the heights of the clouds, I will be"
+    ],
+    [
+      "I will be like the Most High.",
+      "I will be like the Most High.”"
+    ],
+    [
+      "“Light bearer”",
+      "“light-bearer”."
+    ],
+    [
+      "became “Satan” meaning “the deceiver”",
+      "became “Satan”, meaning “the adversary”,"
+    ],
+    [
+      "modern-day real-business example just to sooth",
+      "modern-day real business example just to soothe"
+    ],
+    [
+      "a Canadian based company Bre-X minerals collapsed",
+      "a Canadian-based company, Bre-X Minerals, collapsed"
+    ],
+    [
+      "quote proverbs 22:1",
+      "quote Proverbs 22:1"
+    ],
+    [
+      "achieved giving out",
+      "achieved, giving out"
+    ],
+    [
+      "Value for money (Goods & Services)",
+      "Value for money (goods and services)"
+    ],
+    [
+      "Value for money (Employees)",
+      "Value for money (employees)"
+    ],
+    [
+      "Money for Value (Employees)",
+      "Money for value (employees)"
+    ],
+    [
+      "Statutory Obligations",
+      "Statutory obligations"
+    ],
+    [
+      "paid on how that money is spent",
+      "paid to how that money is spent"
+    ],
+    [
+      "without a care what it will do",
+      "without a care for what it will do"
+    ],
+    [
+      "within your institution( mainly by employees)",
+      "within your institution (mainly by employees)"
+    ],
+    [
+      "at the work place",
+      "at the workplace"
+    ],
+    [
+      "time has been found as the easiest",
+      "time has been found to be the easiest"
+    ],
+    [
+      "became too good at what they did",
+      "became so good at what they did"
+    ],
+    [
+      "a multi-million Dollar business",
+      "a multimillion-dollar business"
+    ],
+    [
+      "for greater achievements the better",
+      "for greater achievements, the better"
+    ],
+    [
+      "why i keep emphasising on the need",
+      "why I keep emphasising the need"
+    ],
+    [
+      "meeting their obligatory functions the first and most important being payment",
+      "meeting their obligations, the first and most important being the payment"
+    ],
+    [
+      "one of easiest ways",
+      "one of the easiest ways"
+    ],
+    [
+      "well performing",
+      "well-performing"
+    ],
+    [
+      "it does not keep customers, it is the quality of your goods and service",
+      "it does not keep customers; it is the quality of your goods and services"
+    ],
+    [
+      "Therefore for you to maintain",
+      "Therefore, for you to maintain"
+    ],
+    [
+      "the quality of what they sale",
+      "the quality of what they sell"
+    ],
+    [
+      "(Bureau of standards or other regulatory bodies)",
+      "(bureaux of standards or other regulatory bodies)"
+    ],
+    [
+      "will reduce possibility of errors",
+      "will reduce the possibility of errors"
+    ],
+    [
+      "requested for a temple tax from him",
+      "requested the temple tax from him"
+    ],
+    [
+      "Jesus instructed peter to go to the river",
+      "Jesus instructed Peter to go to the sea"
+    ],
+    [
+      "“lest we offend them”.",
+      "“lest we offend them” (Matthew 17:24-27)."
+    ],
+    [
+      "an already established wealth creation, it is",
+      "an already established wealth creation platform, it is"
+    ],
+    [
+      "make-up your mind",
+      "make up your mind"
+    ],
+    [
+      "True Leadership has a cause",
+      "True leadership has a cause"
+    ],
+    [
+      "seeking for such positions",
+      "seeking such positions"
+    ],
+    [
+      "the moment one choses to be a leader, they chose to be",
+      "the moment one chooses to be a leader, they choose to be"
+    ],
+    [
+      "It is the cause that demands for leadership and not leadership demanding for a cause.",
+      "It is the cause that demands leadership, and not leadership demanding a cause."
+    ],
+    [
+      "an in-depth revelation to this principle",
+      "an in-depth revelation of this principle"
+    ],
+    [
+      "a disciple of Jesus Christ regarding his master",
+      "a disciple of Jesus Christ, regarding his master"
+    ],
+    [
+      "Of Jesus John wrote to say; “…",
+      "Of Jesus, John wrote: “…"
+    ],
+    [
+      "for this reason ",
+      "for this purpose "
+    ],
+    [
+      " the son of God was made manifest, ",
+      " the Son of God was manifested, "
+    ],
+    [
+      "that he might destroy the works of the devil",
+      "that He might destroy the works of the devil”"
+    ],
+    [
+      "fulfilment of the cause rather, the name",
+      "fulfilment of the cause; rather, the name"
+    ],
+    [
+      "Leadership Values in wealth creation",
+      "Leadership values in wealth creation"
+    ],
+    [
+      "I have only picked on three",
+      "I have only picked three"
+    ],
+    [
+      "Leaders Lead",
+      "Leaders lead"
+    ],
+    [
+      "“lead” or “Leadership” means",
+      "“lead” or “leadership” means"
+    ],
+    [
+      "From dictionary definition",
+      "From the dictionary definition"
+    ],
+    [
+      "“Leadership”",
+      "“leadership”"
+    ],
+    [
+      " means;",
+      " means:"
+    ],
+    [
+      "“Lead”",
+      "“lead”"
+    ],
+    [
+      "a common element which is; that a leader",
+      "a common element, which is this: a leader"
+    ],
+    [
+      "pointing people to the right direction-",
+      "pointing people in the right direction – "
+    ],
+    [
+      "(develop your management skills)",
+      "(develop your management skills)."
+    ],
+    [
+      "Selflessness and Integrity",
+      "Selflessness and integrity"
+    ],
+    [
+      "it is saddens me",
+      "it saddens me"
+    ],
+    [
+      "such high profile leadership positions go there with ill-intentions",
+      "such high-profile leadership positions go there with ill intentions"
+    ],
+    [
+      "(Whether they own a stake in it or are simply employed to manage it)",
+      "(whether they own a stake in it or are simply employed to manage it)."
+    ],
+    [
+      "As a leader in that organisation you are serving,",
+      "As a leader in the organisation you are serving,"
+    ],
+    [
+      "raise Twelve leaders",
+      "raise twelve leaders"
+    ],
+    [
+      "benefitted",
+      "benefited"
+    ],
+    [
+      "places he was about to go.",
+      "places he was about to go to."
+    ],
+    [
+      "most misused and misunderstood resource in",
+      "most misused and misunderstood resources in"
+    ],
+    [
+      "Time is defined as; ",
+      "Time is defined as "
+    ],
+    [
+      "acquire time with money thereby",
+      "acquire time with money, thereby"
+    ],
+    [
+      "two worlds; the world of words",
+      "two worlds: the world of words"
+    ],
+    [
+      "adequately natured your thoughts",
+      "adequately nurtured your thoughts"
+    ],
+    [
+      "consideration on the need for skills",
+      "consideration of the need for skills"
+    ],
+    [
+      "translated into business situations;",
+      "translated into business situations:"
+    ],
+    [
+      "When the Israelites where in Egypt",
+      "When the Israelites were in Egypt"
+    ],
+    [
+      "provided solution to them",
+      "provided a solution for them"
+    ],
+    [
+      "There is therefore need for you",
+      "There is therefore a need for you"
+    ],
+    [
+      "you will rarely pursue connections rather; connections will pursue you because your work output will be of desirable standard",
+      "you will rarely pursue connections; rather, connections will pursue you because your work output will be of a desirable standard"
+    ],
+    [
+      "beginning at individual level all the way up to organisational level",
+      "beginning at the individual level all the way up to the organisational level"
+    ],
+    [
+      "begins practicing",
+      "begins practising"
+    ],
+    [
+      "The higher the frequency of practice the better",
+      "The higher the frequency of practice, the better"
+    ],
+    [
+      "cannot bring about wealth creation except they are",
+      "cannot bring about wealth creation unless they are"
+    ],
+    [
+      "twenty-four hour cycle",
+      "twenty-four-hour cycle"
+    ],
+    [
+      "employ CEOs, Directors, Managers and other",
+      "employ CEOs, directors, managers and other"
+    ],
+    [
+      "In this Chapter,",
+      "In this chapter,"
+    ],
+    [
+      "global business and trade has become",
+      "global business and trade have become"
+    ],
+    [
+      "in the short-term, medium and long term",
+      "in the short, medium and long term"
+    ],
+    [
+      "From the academics circles,",
+      "In academic circles,"
+    ],
+    [
+      "ease of understanding, We will",
+      "ease of understanding, we will"
+    ],
+    [
+      "at national, or indeed regional level,",
+      "at the national, or indeed regional, level,"
+    ],
+    [
+      "Managing Products’ Value Chains",
+      "Managing products’ value chains"
+    ],
+    [
+      "One of the ever growing economic challenges in many countries and on the global scale is unemployment especially",
+      "One of the ever-growing economic challenges in many countries and on the global scale is unemployment, especially"
+    ],
+    [
+      "resulting into",
+      "resulting in"
+    ],
+    [
+      "resulted into",
+      "resulted in"
+    ],
+    [
+      "the less jobs it will have",
+      "the fewer jobs it will have"
+    ],
+    [
+      "when a country sales its raw materials",
+      "when a country sells its raw materials"
+    ],
+    [
+      "If African and other third world countries have to see",
+      "If African and other third world countries are to see"
+    ],
+    [
+      "A typical example of such countries is Japan and china.",
+      "Typical examples of such countries are Japan and China."
+    ],
+    [
+      "China is a present day model",
+      "China is a present-day model"
+    ],
+    [
+      "boarders",
+      "borders"
+    ],
+    [
+      "the real benefits of such investments is enjoyed",
+      "the real benefits of such investments are enjoyed"
+    ],
+    [
+      "and in turn created wealth",
+      "and in turn create wealth"
+    ],
+    [
+      "The Solution lies in people",
+      "The solution lies in people"
+    ],
+    [
+      "In chapter eight, we dealt",
+      "In chapter nine, we dealt"
+    ],
+    [
+      "product life cycle thereby overpopulating",
+      "product life cycle, thereby overpopulating"
+    ],
+    [
+      "“How”",
+      "“how”"
+    ],
+    [
+      "The world cannot in a lot of sense do without trade",
+      "The world cannot in many senses do without trade"
+    ],
+    [
+      "physio-chemical",
+      "physico-chemical"
+    ],
+    [
+      "Innovation- The key to the top",
+      "Innovation – the key to the top"
+    ],
+    [
+      "incurable diseases etc,",
+      "incurable diseases, etc.,"
+    ],
+    [
+      "will demand for currency from those",
+      "will demand currency from those"
+    ],
+    [
+      "the financial value for them that have discovered",
+      "the financial value for those who have discovered"
+    ],
+    [
+      "(In many instances)",
+      "(in many instances)"
+    ],
+    [
+      "The role of Entrepreneurs",
+      "The role of entrepreneurs"
+    ],
+    [
+      "an entrepreneur is;",
+      "an entrepreneur is:"
+    ],
+    [
+      "financial risks in order to do so",
+      "financial risks in order to do so."
+    ],
+    [
+      "the more the number of successful entrepreneurs",
+      "the greater the number of successful entrepreneurs"
+    ],
+    [
+      "Governments do not grow economies, it is",
+      "Governments do not grow economies; it is"
+    ],
+    [
+      "entrepreneurial activities in their respect.",
+      "entrepreneurial activities in their own right."
+    ],
+    [
+      "they need not only develop and increase",
+      "they need to develop and increase"
+    ],
+    [
+      "if prosperity has to be realised",
+      "if prosperity is to be realised"
+    ],
+    [
+      "governments do not build entrepreneurs, they only",
+      "governments do not build entrepreneurs; they only"
+    ],
+    [
+      "For example Dangote group of companies",
+      "For example, the Dangote Group of companies"
+    ],
+    [
+      "the history of the individual behind these corporations",
+      "the history of the individuals behind these corporations"
+    ],
+    [
+      "state of the art",
+      "state-of-the-art"
+    ],
+    [
+      "the man behind Amazon.com started",
+      "the man behind Amazon.com, started"
+    ],
+    [
+      "Similarly if the full benefits",
+      "Similarly, if the full benefits"
+    ],
+    [
+      "Third word foreign Currency Syndrome",
+      "Third world foreign currency syndrome"
+    ],
+    [
+      "quick fix methods",
+      "quick-fix methods"
+    ],
+    [
+      "I call this unsustainable method of resolving national economic challenges as the",
+      "I call this unsustainable method of resolving national economic challenges the"
+    ],
+    [
+      "in third world countries; have",
+      "in third world countries have"
+    ],
+    [
+      "in form debt",
+      "in the form of debt"
+    ],
+    [
+      "in form of",
+      "in the form of"
+    ],
+    [
+      "these much sought after high value foreign currencies",
+      "these much-sought-after high-value foreign currencies"
+    ],
+    [
+      "potential that is in the these raw materials",
+      "potential that is in these raw materials"
+    ],
+    [
+      "numerical figures that represents",
+      "numerical figures that represent"
+    ],
+    [
+      "they still boarder on",
+      "they still border on"
+    ],
+    [
+      "a free will offering",
+      "a freewill offering"
+    ],
+    [
+      "The Blessing makes rich",
+      "The blessing makes rich"
+    ],
+    [
+      "it is the blessing that makes rich (Proverbs 10:22)",
+      "it is the blessing that makes rich (Proverbs 10:22)."
+    ],
+    [
+      "the real wisdom behind it; we need",
+      "the real wisdom behind it, we need"
+    ],
+    [
+      "According to the strong Hebrew dictionary, the word used for “Blessing” in the scripture quoted above is “B@rakah” which means “Benediction.”",
+      "According to Strong’s Hebrew dictionary, the word used for “blessing” in the scripture quoted above is “berakah”, which means “benediction”."
+    ],
+    [
+      "the English word” benediction”",
+      "the English word “benediction”"
+    ],
+    [
+      "the book of numbers",
+      "the book of Numbers"
+    ],
+    [
+      "(With the exception of Moses)",
+      "(with the exception of Moses)"
+    ],
+    [
+      "in a specific manner as follows;",
+      "in a specific manner as follows:"
+    ],
+    [
+      "the next verse below;",
+      "the next verse below:"
+    ],
+    [
+      "whilst other are called to be fathered",
+      "whilst others are called to be fathered"
+    ],
+    [
+      "the basic indicator to this discovery",
+      "the basic indicator of this discovery"
+    ],
+    [
+      "the green-light of passion",
+      "the green light of passion"
+    ],
+    [
+      "between the natural and supernatural",
+      "between the natural and the supernatural"
+    ],
+    [
+      "during the reign of king Ahab.",
+      "during the reign of King Jehoram, the son of Ahab."
+    ],
+    [
+      "an action that led to shortage of food",
+      "an action that led to a shortage of food"
+    ],
+    [
+      "(2 Kings 6:25-30)",
+      "(2 Kings 6:24-30)."
+    ],
+    [
+      "sold for a shekel and two seahs",
+      "sold for a shekel, and two seahs"
+    ],
+    [
+      "the noise of horses-the noise of a great army",
+      "the noise of horses—the noise of a great army"
+    ],
+    [
+      "left the camp intact-their tents, their horses, and their donkeys-and they fled",
+      "left the camp intact—their tents, their horses, and their donkeys—and they fled"
+    ],
+    [
+      "(2 Kings 7:1-20)",
+      "(2 Kings 7:1, 5-7)"
+    ],
+    [
+      "created by men that lived several hundreds of years ago",
+      "created by men who lived decades or even centuries ago"
+    ],
+    [
+      "todays generations",
+      "today’s generations"
+    ],
+    [
+      "Sam Walton, an American entrepreneur who has a rich background of faith principles in his dealings founded Wal-Mart stores, a business that has outlived his lifespan and still benefiting",
+      "Sam Walton, an American entrepreneur who had a rich background of faith principles in his dealings, founded Walmart, a business that has outlived his lifespan and is still benefiting"
+    ],
+    [
+      "The Principle of Sowing and Reaping",
+      "The principle of sowing and reaping"
+    ],
+    [
+      "the principle being explored is one and the same;",
+      "the principle being explored is one and the same:"
+    ],
+    [
+      "a bag full of grain in his store house",
+      "a bag full of grain in his storehouse"
+    ],
+    [
+      "provide the needed food;",
+      "provide the needed food:"
+    ],
+    [
+      "He can sale the grain",
+      "He can sell the grain"
+    ],
+    [
+      "will stand as for long as the earth remains",
+      "will stand for as long as the earth remains"
+    ],
+    [
+      "whose nature and characteristics is similar",
+      "whose nature and characteristics are similar"
+    ],
+    [
+      "look at each of these three elements;",
+      "look at each of these three elements:"
+    ],
+    [
+      "Therefore when we talk about a seed",
+      "Therefore, when we talk about a seed"
+    ],
+    [
+      "When you plant corn, you will harvest corn, when you plant peanuts you will harvest peanuts, when",
+      "When you plant corn, you will harvest corn; when you plant peanuts, you will harvest peanuts; when"
+    ],
+    [
+      "but it is truth.",
+      "but it is the truth."
+    ],
+    [
+      "(We will discuss the nature and characteristics of spiritual ground that guarantees a harvest in the next section of this chapter)",
+      "(we will discuss the nature and characteristics of spiritual ground that guarantees a harvest in the next section of this chapter)."
+    ],
+    [
+      "Unfortunately many people have not been able",
+      "Unfortunately, many people have not been able"
+    ],
+    [
+      "“eaten the seed” but still expecting",
+      "“eaten the seed” but are still expecting"
+    ],
+    [
+      "multi-millionaires",
+      "multimillionaires"
+    ],
+    [
+      "the conditions of the ground that produces",
+      "the conditions of the ground that produce"
+    ],
+    [
+      "(Rhema)",
+      "(rhema)"
+    ],
+    [
+      "by asking this question;",
+      "by asking this question:"
+    ],
+    [
+      "is in him-the breath of God",
+      "is in him – the breath of God"
+    ],
+    [
+      "a man upon who rains",
+      "a man upon whom rains"
+    ],
+    [
+      "one of the scripture from the book of proverbs",
+      "one of the scriptures from the book of Proverbs"
+    ],
+    [
+      "first fruits of all your increase",
+      "firstfruits of all your increase"
+    ],
+    [
+      "with the first fruit of your increase",
+      "with the firstfruits of your increase"
+    ],
+    [
+      "because God is a spirit",
+      "because God is Spirit"
+    ],
+    [
+      "Jesus said to his disciples; ",
+      "Jesus said to his disciples: "
+    ],
+    [
+      "the least of the brethren; you help Jesus (Mathew 25:31-46)",
+      "the least of the brethren, you help Jesus (Matthew 25:31-46)."
+    ],
+    [
+      "his wealth was as a result of application",
+      "his wealth was a result of the application"
+    ],
+    [
+      "“cast your bread upon the waters…”",
+      "“Cast your bread upon the waters…”"
+    ],
+    [
+      "waters can mean Peoples",
+      "waters can mean peoples"
+    ],
+    [
+      "“Give a serving to seven and also to eight...”",
+      "“Give a serving to seven, and also to eight…”"
+    ],
+    [
+      "Solomon was saying; give",
+      "Solomon was saying: give"
+    ],
+    [
+      "The Place of prayer in Sowing & Reaping",
+      "The place of prayer in sowing and reaping"
+    ],
+    [
+      "(This is what is called directed sowing and has been explained in detail in the next section)",
+      "(This is what is called directed sowing and is explained in detail in the next section.)"
+    ],
+    [
+      "Directed Sowing",
+      "Directed sowing"
+    ],
+    [
+      "For example a person could",
+      "For example, a person could"
+    ],
+    [
+      "in such instances; he has provided",
+      "in such instances, he has provided"
+    ],
+    [
+      "You can either chose to be “The sower”",
+      "You can either choose to be “the sower”"
+    ],
+    [
+      "The word “Tithe”",
+      "The word “tithe”"
+    ],
+    [
+      "bring the Tithes into the store house",
+      "bring the tithes into the storehouse"
+    ],
+    [
+      "Malachi 3:10 which says that; … ",
+      "Malachi 3:10, which says: “…"
+    ],
+    [
+      "Says the LORD of hosts;",
+      "Says the LORD of hosts.”"
+    ],
+    [
+      "get a harvest from your seed, your step",
+      "get a harvest from your seed; your step"
+    ],
+    [
+      "Man’s authority over Money",
+      "Man’s authority over money"
+    ],
+    [
+      "There is also a kind of people",
+      "There is also another kind of people"
+    ],
+    [
+      "such a disposition is twofold;",
+      "such a disposition is twofold:"
+    ],
+    [
+      "an unrighteous spirit except Jesus",
+      "an unrighteous spirit unless Jesus"
+    ],
+    [
+      "(Luke 16:11)",
+      " (Luke 16:11)"
+    ],
+    [
+      "Jesus called money as",
+      "Jesus called money"
+    ],
+    [
+      "not triggered by money rather, I make",
+      "not triggered by money; rather, I make"
+    ],
+    [
+      "demands for an answer to be produced by money",
+      "demand an answer to be produced by money"
+    ],
+    [
+      "just to increase in wealth rather let money",
+      "just to increase in wealth; rather, let money"
+    ],
+    [
+      "wallets etc using",
+      "wallets, etc., using"
+    ],
+    [
+      "stores etc just",
+      "stores, etc., just"
+    ],
+    [
+      "He said;",
+      "He said:"
+    ],
+    [
+      "Let us look at the scripture below;",
+      "Let us look at the scripture below:"
+    ],
+    [
+      "Of him the bible says “…",
+      "Of him the Bible says: “…"
+    ],
+    [
+      "desired to become like God for he ",
+      "desired to become like God, for he "
+    ],
+    [
+      "said “I will ascend into heaven",
+      "said, “I will ascend into heaven"
+    ],
+    [
+      "he adds another phrase to it and says",
+      "he adds another phrase to it and says,"
+    ],
+    [
+      "understand your purpose",
+      "understand your purpose."
+    ],
+    [
+      "has a huge bearing on your life and success",
+      "has a huge bearing on your life and success."
+    ],
+    [
+      "The manifestation of your ideas depend on your skill levels",
+      "The manifestation of your ideas depends on your skill levels."
+    ],
+    [
+      "Master the Principle of demand",
+      "Master the principle of demand"
+    ],
+    [
+      "The back-bone of every business",
+      "The backbone of every business"
+    ],
+    [
+      "always demand value for currency and currency for value",
+      "always demand value for currency and currency for value."
+    ],
+    [
+      "to fulfil the discovered purpose",
+      "to fulfil the discovered purpose."
+    ],
+    [
+      "Value Human resource",
+      "Value human resource"
+    ],
+    [
+      "lead them to achieving a common cause",
+      "lead them to achieve a common cause"
+    ],
+    [
+      "through reading, mentorship and always maintain good character",
+      "through reading and mentorship, and always maintain good character."
+    ],
+    [
+      "Before God created man he created time.",
+      "Before God created man, he created time."
+    ],
+    [
+      "something else; Purpose.",
+      "something else: purpose."
+    ],
+    [
+      "Wealth in Season",
+      "Wealth in season"
+    ],
+    [
+      "Discovered Purpose uncovers wealth",
+      "Discovered purpose uncovers wealth"
+    ],
+    [
+      "Currency and Wealth creation",
+      "Currency and wealth creation"
+    ],
+    [
+      "The need for Principles",
+      "The need for principles"
+    ]
+  ],
+  "regexCorrections": [
+    [
+      "\\bMathew\\b",
+      "Matthew"
+    ],
+    [
+      "\\b[Tt]he bible\\b",
+      "the Bible"
+    ],
+    [
+      "^The Bible",
+      "The Bible"
+    ],
+    [
+      "\\bbible\\b",
+      "Bible"
+    ],
+    [
+      "\\bchina\\b",
+      "China"
+    ],
+    [
+      "\\b(real|organ|civil|material|maxim|util|special|minim|prior|recogn|emphas|capital|summar|optim|categor|character|mobil|modern|symbol|visual)iz(e|ed|es|ing|ation|ations|ational)\\b",
+      "\\1is\\2"
+    ],
+    [
+      "\\b([123])([A-Z][a-z]+ \\d)",
+      "\\1 \\2"
+    ],
+    [
+      "([A-Za-z])(\\d+:\\d)",
+      "\\1 \\2"
+    ],
+    [
+      "(\\d+):\\s+(\\d)",
+      "\\1:\\2"
+    ],
+    [
+      "(\\d+):(\\d+)\\s*&\\s*(\\d+)",
+      "\\1:\\2-\\3"
+    ],
+    [
+      "\\)\\)",
+      ")"
+    ],
+    [
+      "(^|[\\s(—–])\"",
+      "\\1“"
+    ],
+    [
+      "\"",
+      "”"
+    ],
+    [
+      "(^|[\\s(“—])'",
+      "\\1‘"
+    ],
+    [
+      "'",
+      "’"
+    ],
+    [
+      "\\.{3,}",
+      "…"
+    ],
+    [
+      "…+\\.*",
+      "…"
+    ]
+  ],
+  "finalFixes": [
+    [
+      "the Word-Jesus Christ",
+      "the Word – Jesus Christ"
+    ],
+    [
+      "wealth-Principles.",
+      "wealth – principles."
+    ],
+    [
+      "forget not all His benefits:",
+      "forget not all His benefits."
+    ],
+    [
+      "revenue of the wicked is trouble”",
+      "revenue of the wicked is trouble"
+    ],
+    [
+      "increases the chance for wealth.",
+      "increases the chance for wealth.”"
+    ],
+    [
+      "As long as the earth endures, seed time and harvest shall remain.",
+      "While the earth remains, seedtime and harvest, cold and heat, winter and summer, and day and night shall not cease.",
+      [
+        "em"
+      ]
+    ],
+    [
+      "making a good name for an organisation)",
+      "making a good name for an organisation.)"
+    ]
+  ],
+  "singleItemHeadings": true
+}

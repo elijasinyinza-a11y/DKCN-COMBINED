@@ -379,6 +379,11 @@ def tidy_heading(t):
     return re.sub(r"\s*[:.]$", "", t.strip())
 
 
+WORD_NUMBERS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty".split())}
+
+
 def slugify(s):
     s = s.lower().replace("’", "").replace("'", "").replace("®", "")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
@@ -591,7 +596,7 @@ def convert(z, config):
             continue
         m = chapter_re.match(re.sub(r"\s+", " ", text).strip()) if chapter_re and text else None
         if m:
-            n = int(m.group(1))
+            n = int(m.group(1)) if m.group(1).isdigit() else WORD_NUMBERS[m.group(1).lower()]  # "Chapter one"
             number = n + chapter_cfg.get("offset", 0)
             rest = m.group(2).strip() if m.lastindex and m.lastindex >= 2 else ""
             if ch is not None and ch.get("placeholder") and ch["number"] == number:
@@ -765,6 +770,14 @@ def convert(z, config):
             add({"type": "block", "style": "h2", "spans": [{"text": re.sub(r"\s+", " ", text).strip(), "marks": []}]})
             continue
 
+        # "boldSubheadings": short left-aligned lines in bold (not italic, no closing full stop) = h2
+        if config.get("boldSubheadings") and not props["center"] and not props["num"] and all_bold(p) and not mostly_italic(p) \
+                and len(text) <= 80 and not re.search(r"[.?!:;,]$", text):
+            # a hand-typed "(iv) Product quality" among numbered points is a numbered subheading (h3)
+            labelled = re.match(r"\([ivxlc]+\)\s", text)
+            add({"type": "block", "style": "h3" if labelled else "h2", "spans": [{"text": re.sub(r"\s+", " ", text).strip(), "marks": []}]})
+            continue
+
         # sentence-case headings, recognised by size
         if heading_sizes and props["center"] and not props["num"] and max_size(p) in heading_sizes and len(text) <= 120:
             add({"type": "block", "style": "h2", "spans": [{"text": re.sub(r"\s+", " ", text), "marks": []}]})
@@ -857,8 +870,8 @@ def convert(z, config):
                         sp["text"] = sp["text"].replace(*fx["replace"], 1)
         # "finalFixes": exact text fixed after labels are added ("(ix) What…" -> "(i) What…")
         for b in c["body"]:
-            for x, y in config.get("finalFixes", []):
-                final_fix(b, x, y)
+            for x, y, *marks in config.get("finalFixes", []):
+                final_fix(b, x, y, marks[0] if marks else None)
     # "insertBlocks": a short note added by the publisher, e.g. at the end of the Preface
     for ins in config.get("insertBlocks", []):
         for c in chapters:
@@ -868,9 +881,9 @@ def convert(z, config):
     return chapters, warnings
 
 
-def final_fix(b, x, y):
+def final_fix(b, x, y, marks=None):
     """Replace x by y in a block, even when x runs across spans (they are merged, keeping the
-    first span's marks)."""
+    first span's marks, or the marks given as a third item, e.g. ["em"])."""
     spans = b.get("spans")
     if not spans or x not in plain(spans):
         return
@@ -885,7 +898,7 @@ def final_fix(b, x, y):
     at = "".join(sp["text"] for sp in spans).find(x)
     i = max(k for k, st in enumerate(starts) if st <= at)
     j = max(k for k, st in enumerate(starts) if st < at + len(x))
-    merged = {"text": "".join(sp["text"] for sp in spans[i : j + 1]).replace(x, y), "marks": spans[i]["marks"]}
+    merged = {"text": "".join(sp["text"] for sp in spans[i : j + 1]).replace(x, y), "marks": spans[i]["marks"] if marks is None else marks}
     spans[i : j + 1] = [merged]
 
 
