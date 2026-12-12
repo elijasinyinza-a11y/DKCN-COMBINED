@@ -163,7 +163,8 @@ export const catalogue: CatalogueBook[] = [
     "subtitle": "The mystery of the antichrist and the rising prophetic church",
     "series": "Kingdom Living",
     "description": "A prophetic exploration of the mystery of the antichrist and the rise of the prophetic church in the end times. This book unveils truth the church must understand for this hour.",
-    "cover": "/import/covers/truth-untold.jpg"
+    "cover": "/import/covers/truth-untold-2026-12.jpg",
+    "replacesCovers": ["truth-untold.jpg"]
   },
   {
     "slug": "secret-place",
