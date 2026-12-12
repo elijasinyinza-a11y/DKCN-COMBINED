@@ -101,8 +101,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 7,
     "description": "The first fruits principle is a believer's gateway to divine increase. This volume unveils the power of honouring God with the first and the benefits that follow those who walk in this kingdom principle.",
     "pullQuote": "When you honour God with the first, you sanctify the rest.",
-    "cover": "/import/covers/first-fruits-2026-12.jpg",
-    "replacesCovers": ["first-fruits.jpg"]
+    "cover": "/import/covers/first-fruits-2026-12b.jpg",
+    "replacesCovers": ["first-fruits.jpg", "first-fruits-2026-12.jpg"]
   },
   {
     "slug": "wisdom-of-innovation",
