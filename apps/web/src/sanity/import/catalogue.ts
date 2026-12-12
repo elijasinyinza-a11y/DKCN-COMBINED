@@ -153,7 +153,8 @@ export const catalogue: CatalogueBook[] = [
     "title": "Kingdom Principles of Wealth Creation",
     "series": "Wealth and Business",
     "description": "What makes some people achieve great success in a short time while others struggle all their lives? This book explores the kingdom principles that govern wealth creation — discovering your purpose, the two worlds of man, value and currency, the principle of demand, people, leadership, time and faith — for individuals, organisations and nations.",
-    "pullQuote": "He who discovers his purpose discovers his wealth."
+    "pullQuote": "He who discovers his purpose discovers his wealth.",
+    "cover": "/import/covers/kingdom-principles-wealth-creation.jpg"
   },
   {
     "slug": "truth-untold",
