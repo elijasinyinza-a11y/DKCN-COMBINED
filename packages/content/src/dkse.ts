@@ -6,7 +6,7 @@
 import { sanityFetch, type SanityImage } from "./sanity";
 import type { RichText } from "./types";
 import { freeBookQuery, toFreeBook, type FreeBook } from "./library";
-import { isPreviewPart, previewRule, volumeHref, type ChapterKind, readableBook, listedBook } from "./reading";
+import { previewAccess, previewAllowance, withPreviewCap, previewRule, volumeHref, type ChapterKind, readableBook, listedBook } from "./reading";
 
 export const DKSE_TIME_ZONE = "Africa/Lusaka";
 
@@ -59,11 +59,13 @@ export type DkseVolume = VolumeRef & {
   freeInFull?: boolean;
 };
 
-export type DkseChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null; scripture?: string; summary?: string };
+export type DkseChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null; scripture?: string; summary?: string; /** Length of its text, for the 15% preview cap. */ chars?: number | null };
 
 export type DkseChapter = DkseChapterSummary & {
   /** True when this chapter is beyond the free preview. Its body is never fetched. */
   locked: boolean;
+  /** Locked, but its free opening is in `body` (the 15% preview cap cuts it). */
+  partial?: boolean;
   body?: RichText;
   book?: { _id: string; title: string; slug: string; buyUrl?: string; ebookPriceZmw?: number | null } | null;
   /** The free preview parts of this volume (introduction and chapter 1), in order. Empty when the whole book is free. */
@@ -197,7 +199,7 @@ export function getVolume(slug: string): Promise<(DkseVolume & { chapters: DkseC
     `*[_type == "dkseVolume" && slug.current == $slug && ${readableBook("book->")}][0]{
       ${volumeRef}, subtitle, period, cover, description, "bookSlug": book->slug.current, "ebookPriceZmw": book->ebookPriceZmw, "freeInFull": ${freeInFull},
       "chapters": *[_type == "dkseChapter" && references(^._id)] | order(number asc){
-        _id, ${chapterLink}, scripture, summary
+        _id, ${chapterLink}, scripture, summary, "chars": length(pt::text(body))
       }
     }`,
     { slug },
@@ -217,14 +219,15 @@ export async function getChapter(volumeSlug: string, chapterSlug: string): Promi
         next: placeholderChapters.find((c) => c.number === ph.number + 1) ?? null,
       }
     : null;
-  const row = await sanityFetch<(Omit<DkseChapter, "freeBook"> & { freeBook?: Parameters<typeof toFreeBook>[0] }) | null>(
+  const row = await sanityFetch<(Omit<DkseChapter, "freeBook"> & { sizes?: (ChapterLink & { chars?: number | null })[]; freeInFull?: boolean; freeBook?: Parameters<typeof toFreeBook>[0] }) | null>(
     `*[_type == "dkseChapter" && slug.current == $chapter && volume->slug.current == $volume && ${readableBook("volume->book->")}][0]{
       _id, ${chapterLink}, scripture, summary,
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
       "volume": volume->{${volumeRef}},
       "book": volume->book->{_id, title, "slug": slug.current, buyUrl, ebookPriceZmw},
-      "freeParts": select(coalesce(volume->book->featured, false) => [], *[_type == "dkseChapter" && volume._ref == ^.volume._ref && ${previewRule(`*[_type == "dkseChapter" && volume._ref == ^.^.volume._ref]`)}] | order(number asc){${chapterLink}}),
+      "freeInFull": coalesce(volume->book->featured, false),
+      "sizes": *[_type == "dkseChapter" && volume._ref == ^.volume._ref]{${chapterLink}, "chars": length(pt::text(body))},
       "freeBook": ${freeBookQuery},
       "prev": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number < ^.number] | order(number desc)[0]{${chapterLink}},
       "next": *[_type == "dkseChapter" && volume._ref == ^.volume._ref && number > ^.number] | order(number asc)[0]{${chapterLink}}
@@ -232,12 +235,16 @@ export async function getChapter(volumeSlug: string, chapterSlug: string): Promi
     { volume: volumeSlug, chapter: chapterSlug },
     fallback,
   );
-  return row ? { ...row, freeBook: toFreeBook(row.freeBook) } : null;
+  return row ? { ...withPreviewCap(row), freeBook: toFreeBook(row.freeBook) } : null;
 }
 
 /** Whether a chapter in a volume's list can be read without a subscription. */
-export const isChapterFree = (volume: Pick<DkseVolume, "freeInFull">, chapter: { number: number }, chapters: { number: number }[]) =>
-  !!volume.freeInFull || isPreviewPart(chapter, chapters[0]?.number);
+export const isChapterFree = (volume: Pick<DkseVolume, "freeInFull">, chapter: { number: number }, chapters: { number: number; kind?: ChapterKind | null; chars?: number | null }[]) =>
+  !!volume.freeInFull || previewAccess(previewAllowance(chapters), chapter.number) !== "none";
+
+/** For chapter lists: "full", "part" (the 15% cap stops inside it) or "none". */
+export const isChapterAccess = (volume: Pick<DkseVolume, "freeInFull">, chapter: { number: number }, chapters: { number: number; kind?: ChapterKind | null; chars?: number | null }[]) =>
+  volume.freeInFull ? ("full" as const) : previewAccess(previewAllowance(chapters), chapter.number);
 
 /**
  * A chapter's full text, whatever its access. Server-only: the web app calls

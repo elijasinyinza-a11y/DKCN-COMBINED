@@ -10,7 +10,7 @@
  */
 import { sanityFetch, type SanityImage } from "./sanity";
 import type { Book, RichText } from "./types";
-import { isPreviewPart, previewRule, volumeHref, type ChapterKind, readableBook } from "./reading";
+import { previewAccess, previewAllowance, withPreviewCap, previewRule, volumeHref, type ChapterKind, readableBook } from "./reading";
 
 export const libraryBookHref = (b: { slug: string }) => `/read/books/${b.slug}`;
 export const bookChapterHref = (bookSlug: string, chapterSlug: string) => `/read/books/${bookSlug}/${chapterSlug}`;
@@ -78,13 +78,15 @@ export type LibraryBook = LibraryBookRef & {
   volumeSlug?: string | null;
 };
 
-export type BookChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null; scripture?: string; summary?: string };
+export type BookChapterSummary = { _id: string; number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null; scripture?: string; summary?: string; /** Length of its text, for the 15% preview cap. */ chars?: number | null };
 
 type ChapterLink = { number: number; kind?: ChapterKind; title: string; slug: string; part?: string | null };
 
 export type BookChapter = BookChapterSummary & {
   /** True when this chapter is beyond the free preview. Its body is never fetched. */
   locked: boolean;
+  /** Locked, but its free opening is in `body` (the 15% preview cap cuts it). */
+  partial?: boolean;
   body?: RichText;
   book: LibraryBookRef & { buyUrl?: string; ebookPriceZmw?: number | null };
   /** The free preview parts of this book (introduction and chapter 1), in order. Empty when the whole book is free. */
@@ -116,7 +118,7 @@ export function getLibraryBook(slug: string): Promise<(LibraryBook & { chapters:
   return sanityFetch(
     `*[_type == "book" && slug.current == $slug && ${readableBook()}][0]{
       ${libraryBookFields},
-      "chapters": *[_type == "bookChapter" && book._ref == ^._id] | order(number asc){ _id, ${chapterLink}, scripture, summary }
+      "chapters": *[_type == "bookChapter" && book._ref == ^._id] | order(number asc){ _id, ${chapterLink}, scripture, summary, "chars": length(pt::text(body)) }
     }`,
     { slug },
     null,
@@ -124,13 +126,14 @@ export function getLibraryBook(slug: string): Promise<(LibraryBook & { chapters:
 }
 
 export async function getBookChapter(bookSlug: string, chapterSlug: string): Promise<BookChapter | null> {
-  const row = await sanityFetch<(Omit<BookChapter, "freeBook"> & { freeBook?: FreeBookRow | null }) | null>(
+  const row = await sanityFetch<(Omit<BookChapter, "freeBook"> & { sizes?: (ChapterLink & { chars?: number | null })[]; freeInFull?: boolean; freeBook?: FreeBookRow | null }) | null>(
     `*[_type == "bookChapter" && slug.current == $chapter && book->slug.current == $book && ${readableBook("book->")}][0]{
       _id, ${chapterLink}, scripture, summary,
       "locked": !${chapterOpen},
       "body": select(${chapterOpen} => body),
       "book": book->{${bookRef}, buyUrl, ebookPriceZmw},
-      "freeParts": select(coalesce(book->featured, false) => [], *[_type == "bookChapter" && book._ref == ^.book._ref && ${previewRule(`*[_type == "bookChapter" && book._ref == ^.^.book._ref]`)}] | order(number asc){${chapterLink}}),
+      "freeInFull": coalesce(book->featured, false),
+      "sizes": *[_type == "bookChapter" && book._ref == ^.book._ref]{${chapterLink}, "chars": length(pt::text(body))},
       "prev": *[_type == "bookChapter" && book._ref == ^.book._ref && number < ^.number] | order(number desc)[0]{${chapterLink}},
       "next": *[_type == "bookChapter" && book._ref == ^.book._ref && number > ^.number] | order(number asc)[0]{${chapterLink}},
       "freeBook": ${freeBookQuery}
@@ -138,12 +141,16 @@ export async function getBookChapter(bookSlug: string, chapterSlug: string): Pro
     { book: bookSlug, chapter: chapterSlug },
     null,
   );
-  return row ? { ...row, freeBook: toFreeBook(row.freeBook) } : null;
+  return row ? { ...withPreviewCap(row), freeBook: toFreeBook(row.freeBook) } : null;
 }
 
 /** Whether a chapter in a book's list can be read without a subscription. */
-export const isBookChapterFree = (book: Pick<LibraryBook, "freeInFull">, chapter: { number: number }, chapters: { number: number }[]) =>
-  book.freeInFull || isPreviewPart(chapter, chapters[0]?.number);
+export const isBookChapterFree = (book: Pick<LibraryBook, "freeInFull">, chapter: { number: number }, chapters: { number: number; kind?: ChapterKind | null; chars?: number | null }[]) =>
+  !!book.freeInFull || previewAccess(previewAllowance(chapters), chapter.number) !== "none";
+
+/** For chapter lists: "full", "part" (the 15% cap stops inside it) or "none". */
+export const isBookChapterAccess = (book: Pick<LibraryBook, "freeInFull">, chapter: { number: number }, chapters: { number: number; kind?: ChapterKind | null; chars?: number | null }[]) =>
+  book.freeInFull ? ("full" as const) : previewAccess(previewAllowance(chapters), chapter.number);
 
 /**
  * A book chapter's full text, whatever its access. Server-only: the web app

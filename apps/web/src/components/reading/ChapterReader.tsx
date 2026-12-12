@@ -35,7 +35,7 @@ export function ChapterReader({
   back: { href: string; label: string };
   /** "Volume 2" or the book's title, for "Subscribe to read the rest of …". */
   restOf: string;
-  chapter: Link_ & { scripture?: string; locked: boolean; body?: RichTextValue; freeParts: Link_[]; prev?: Link_ | null; next?: Link_ | null };
+  chapter: Link_ & { scripture?: string; locked: boolean; partial?: boolean; body?: RichTextValue; freeParts: Link_[]; prev?: Link_ | null; next?: Link_ | null };
   chapterHref: (slug: string) => string;
   /** Bookstore listing, for the paperback. */
   bookSlug?: string | null;
@@ -66,7 +66,10 @@ export function ChapterReader({
       </header>
       <Container className="max-w-[760px] py-12">
         {c.locked ? (
+          <>
+          {c.partial && !!c.body?.length && <RichText value={c.body} />}
           <LockedChapter
+            continueFrom={c.partial ? c.body?.length ?? 0 : 0}
             source={source}
             chapter={c.slug}
             priceFrom={priceFrom}
@@ -75,6 +78,7 @@ export function ChapterReader({
             freeBook={otherFreeBook}
             freeParts={(c.freeParts ?? []).filter((p) => p.kind !== "front").map((p) => ({ ...p, href: chapterHref(p.slug) }))}
           />
+          </>
         ) : c.body?.length ? (
           <RichText value={c.body} />
         ) : (

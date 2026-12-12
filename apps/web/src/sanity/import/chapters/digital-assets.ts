@@ -49,7 +49,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "06a2def6fe1a",
-      "text": "“Money at the Gate – Repositioning Your Life for the End-time Wealth Transfer,” I talked about how we as the body of Christ have stepped into a season where God is raising financial pillars in different parts of the world to sponsor the coming great revival.",
+      "text": "“Money at the Gate – Positioning Your Life for the End-time Wealth Transfer,” I talked about how we as the body of Christ have stepped into a season where God is raising financial pillars in different parts of the world to sponsor the coming great revival.",
       "marks": [
        "em"
       ]
@@ -4934,7 +4934,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "2efe552073f2",
-      "text": "(which was about K63,000 at that time)",
+      "text": "(which was about K43,000 at that time)",
       "marks": [
        "em"
       ]
@@ -4942,7 +4942,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "dc8c2db8737d",
-      "text": " to buy this digital asset and had held on to my investment up to today, I would be sitting on a good $103,177, which translates to K2,579,423 in my local currency at the current exchange rate.",
+      "text": " to buy this digital asset and had held on to my investment up to today, I would be sitting on a good $103,177, which translates to about K2.4 million in my local currency at the current exchange rate.",
       "marks": []
      }
     ]
@@ -12199,7 +12199,7 @@ export const chapters: ImportChapter[] = [
        {
         "_type": "tableCell",
         "_key": "05d29e4ac799",
-        "text": "Real world assets"
+        "text": "Fast payments and smart contracts"
        }
       ]
      },

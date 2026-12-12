@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { bookChapterHref, getLibraryBook, getLibraryBooks, isBookChapterFree, volumeHref } from "@dkcn/content";
+import { bookChapterHref, getLibraryBook, getLibraryBooks, isBookChapterFree, isBookChapterAccess, volumeHref } from "@dkcn/content";
 import { Button } from "@/components/Button";
 import { BookCover } from "@/components/cms/BookCover";
 import { AccessNote, ChapterList } from "@/components/reading/ChapterList";
@@ -41,7 +41,7 @@ export default async function LibraryBookPage({ params }: Props) {
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{book.title}</h1>
           {book.subtitle && <p className="font-display text-2xl text-muted">{book.subtitle}</p>}
           {book.description && <p className="max-w-2xl text-lg leading-relaxed text-muted">{book.description}</p>}
-          <AccessNote freeInFull={book.freeInFull} />
+          <AccessNote freeInFull={book.freeInFull} capped={book.chapters.some((c) => isBookChapterAccess(book, c, book.chapters) === "part")} />
           <div className="flex flex-wrap gap-3">
             <Button href={bookChapterHref(book.slug, first.slug)}>Start reading</Button>
             <Button href={`/bookstore/${book.slug}`} variant="outline-dark">
@@ -55,7 +55,7 @@ export default async function LibraryBookPage({ params }: Props) {
           </div>
 
           <h2 className="mt-6 font-display text-3xl font-semibold">Chapters</h2>
-          <ChapterList source={{ type: "book", slug: book.slug }} chapters={book.chapters} href={(slug) => bookChapterHref(book.slug, slug)} isFree={(c) => isBookChapterFree(book, c, book.chapters)} />
+          <ChapterList source={{ type: "book", slug: book.slug }} chapters={book.chapters} href={(slug) => bookChapterHref(book.slug, slug)} isFree={(c) => isBookChapterFree(book, c, book.chapters)} isPart={(c) => isBookChapterAccess(book, c, book.chapters) === "part"} />
         </div>
       </div>
     </Container>

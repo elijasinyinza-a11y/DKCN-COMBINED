@@ -21,6 +21,7 @@ export function LockedChapter({
   ebook,
   freeBook,
   freeParts = [],
+  continueFrom = 0,
 }: {
   source: ChapterSource;
   chapter: string;
@@ -30,6 +31,8 @@ export function LockedChapter({
   freeBook?: FreeBook | null;
   /** The free preview parts of this book (introduction and chapter 1), with their addresses. */
   freeParts?: { number: number; kind?: ChapterKind; title: string; href: string }[];
+  /** The page already shows this many opening blocks (the free preview stops inside this chapter). */
+  continueFrom?: number;
 }) {
   const pathname = usePathname();
   const [load, setLoad] = useState<ChapterLoad | "loading" | "error">("loading");
@@ -54,7 +57,7 @@ export function LockedChapter({
   if (load === "error") {
     return <EmptyState>We couldn&apos;t open this chapter just now. Check your connection and refresh the page.</EmptyState>;
   }
-  if (load.state === "ok") return <RichText value={load.body} />;
+  if (load.state === "ok") return <RichText value={continueFrom ? load.body.slice(continueFrom) : load.body} />;
   if (load.state === "missing") return <EmptyState>This chapter&apos;s text hasn&apos;t been added yet.</EmptyState>;
 
   // "The introduction, <title>, and chapter 1, <title>, are free to read."
@@ -75,7 +78,7 @@ export function LockedChapter({
 
   return (
     <SubscribePanel
-      title={load.state === "signin" ? "This chapter is for library subscribers" : "Subscribe to keep reading"}
+      title={continueFrom ? "The free preview ends here" : load.state === "signin" ? "This chapter is for library subscribers" : "Subscribe to keep reading"}
       priceFrom={priceFrom}
       signInHref={load.state === "signin" ? `/account/sign-in?next=${encodeURIComponent(pathname)}` : undefined}
       bookSlug={bookSlug}

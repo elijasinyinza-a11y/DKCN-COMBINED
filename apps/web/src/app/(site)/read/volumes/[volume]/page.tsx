@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { chapterHref, getVolume, getVolumes, isChapterFree } from "@dkcn/content";
+import { chapterHref, getVolume, getVolumes, isChapterFree, isChapterAccess } from "@dkcn/content";
 import { AccessNote, ChapterList } from "@/components/reading/ChapterList";
 import { Button } from "@/components/Button";
 import { VolumeCover } from "@/components/dkse/VolumeCover";
@@ -40,7 +40,7 @@ export default async function VolumePage({ params }: Props) {
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{volume.title}</h1>
           {volume.subtitle && <p className="font-display text-2xl text-muted">{volume.subtitle}</p>}
           {volume.description && <p className="max-w-2xl text-lg leading-relaxed text-muted">{volume.description}</p>}
-          {volume.chapters.length > 0 && <AccessNote freeInFull={!!volume.freeInFull} />}
+          {volume.chapters.length > 0 && <AccessNote freeInFull={!!volume.freeInFull} capped={volume.chapters.some((c) => isChapterAccess(volume, c, volume.chapters) === "part")} />}
           <div className="flex flex-wrap gap-3">
             {first && <Button href={chapterHref(volume.slug, first.slug)}>Start reading</Button>}
             {volume.bookSlug && (
@@ -56,7 +56,7 @@ export default async function VolumePage({ params }: Props) {
           </div>
 
           <h2 className="mt-6 font-display text-3xl font-semibold">Chapters</h2>
-          <ChapterList source={{ type: "volume", slug: volume.slug }} chapters={volume.chapters} href={(slug) => chapterHref(volume.slug, slug)} isFree={(c) => isChapterFree(volume, c, volume.chapters)} />
+          <ChapterList source={{ type: "volume", slug: volume.slug }} chapters={volume.chapters} href={(slug) => chapterHref(volume.slug, slug)} isFree={(c) => isChapterFree(volume, c, volume.chapters)} isPart={(c) => isChapterAccess(volume, c, volume.chapters) === "part"} />
         </div>
       </div>
     </Container>
