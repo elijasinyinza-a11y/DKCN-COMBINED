@@ -454,12 +454,12 @@ def cherub(c, x, base_y, facing, size, tip_u, back=False):
             t = k / 14
             i = int(t * 40)
             u, v = pts[i]; nu, nv = normal(i)
-            L = feather * (0.55 + 0.75 * t)          # longer towards the tip
+            L = feather * (0.25 + 1.05 * t)          # short near the shoulder, long towards the tip
             # feathers point back and down from the spine
             du, dv = pts[max(0, i - 6)][0] - u, pts[max(0, i - 6)][1] - v
             n = math.hypot(du, dv) or 1
             du, dv = du / n, dv / n
-            bu, bv = du * 0.55 - nu * 0.85, dv * 0.55 - nv * 0.85
+            bu, bv = du * 0.80 - nu * 0.60, dv * 0.80 - nv * 0.60
             wdt = feather * 0.16
             base1 = (u + du * wdt, v + dv * wdt); base2 = (u - du * wdt, v - dv * wdt)
             end = (u + bu * L, v + bv * L)
@@ -487,9 +487,9 @@ def cherub(c, x, base_y, facing, size, tip_u, back=False):
                 c.new_path(); c.arc(cx, cy, r, ang + math.pi * 0.15, ang + math.pi * 0.85)
                 c.set_source_rgba(*GOLD_D, 0.45); c.set_line_width(1.2); c.stroke()
 
-    tip = (tip_u, 1.55)
+    tip = (tip_u, 1.34)
     if back:
-        wing((-0.02, 0.66), (-0.30, 1.30), (0.10, 1.80), (tip[0] - 0.05, tip[1] + 0.05), 0.11, 0.26, 0.82)
+        wing((-0.10, 0.74), (-0.20, 1.10), (0.10, 1.38), (tip[0] - 0.12, tip[1] + 0.14), 0.12, 0.30, 0.82)
         return
     # kneeling body in a long robe, sitting back on its heels, knee forward
     poly([(-0.22, 0.0), (-0.30, 0.10, -0.28, 0.26, -0.20, 0.34), (-0.13, 0.48, -0.11, 0.58, -0.07, 0.63),
@@ -502,11 +502,12 @@ def cherub(c, x, base_y, facing, size, tip_u, back=False):
                                    (0.05, 0.03, 0.06, 0.28, 0.02), (0.20, 0.02, 0.22, 0.20, 0.02), (0.34, 0.02, 0.36, 0.14, 0.02)):
         c.move_to(*P(u0, v0)); c.curve_to(*P(u0 + bend, v0 + (v1 - v0) * 0.4), *P(u1 + bend, v0 + (v1 - v0) * 0.7), *P(u1, v1)); c.stroke()
     c.move_to(*P(0.14, 0.30)); c.curve_to(*P(0.28, 0.26), *P(0.40, 0.20), *P(0.49, 0.13)); c.stroke()
-    # arms stretched forward towards the mercy seat, hands together
-    poly([(-0.02, 0.60), (0.10, 0.58, 0.24, 0.52, 0.36, 0.44), (0.42, 0.44, 0.44, 0.38, 0.40, 0.35),
-          (0.30, 0.38, 0.16, 0.46, 0.02, 0.50)], _gold(c, *P(0.0, 0.62), *P(0.4, 0.36), 1.06))
-    c.set_source_rgba(*GOLD_D, 0.75); c.set_line_width(1.3)
-    c.move_to(*P(0.06, 0.55)); c.curve_to(*P(0.14, 0.52), *P(0.22, 0.48), *P(0.30, 0.43)); c.stroke()
+    # forearm raised, hands together in prayer before the chest (as on the book's cover)
+    poly([(-0.02, 0.58), (0.04, 0.46, 0.10, 0.40, 0.18, 0.40), (0.22, 0.44, 0.24, 0.52, 0.24, 0.60),
+          (0.21, 0.63), (0.18, 0.55, 0.16, 0.48, 0.12, 0.48), (0.08, 0.50, 0.04, 0.55, 0.02, 0.61)],
+         _gold(c, *P(-0.02, 0.62), *P(0.24, 0.40), 1.06))
+    c.set_source_rgba(*GOLD_D, 0.8); c.set_line_width(1.3)
+    c.move_to(*P(0.215, 0.62)); c.line_to(*P(0.23, 0.47)); c.stroke()
     # head bowed towards the mercy seat: face in profile, hair to the neck
     hx, hy = P(0.10, 0.76)
     c.save(); c.translate(hx, hy); c.rotate(f * 0.45); c.scale(size * 0.092, size * 0.115)
@@ -518,7 +519,7 @@ def cherub(c, x, base_y, facing, size, tip_u, back=False):
     c.set_source_rgba(*GOLD_D, 0.8); c.set_line_width(1.4)
     c.move_to(*P(0.155, 0.775)); c.line_to(*P(0.175, 0.735)); c.line_to(*P(0.155, 0.725)); c.stroke()
     # near wing
-    wing((-0.08, 0.62), (-0.36, 1.25), (0.05, 1.70), tip, 0.13, 0.30, 1.0)
+    wing((-0.14, 0.68), (-0.24, 1.02), (0.08, 1.26), tip, 0.15, 0.34, 1.0)
 
 
 def fig6():
@@ -532,9 +533,13 @@ def fig6():
     c.set_source_rgb(*WOOD); c.set_line_width(16)
     c.move_to(x - 190 + d * 0.75, ry - d * 0.55); c.line_to(x + w + 190 + d * 0.75, ry - d * 0.55); c.stroke()
     dx, dy = box(c, x, y, w, h, d)
-    # decorative panels on the front
-    for px in (x + 30, x + w / 2 + 10):
-        rect(c, px, y + 50, w / 2 - 40, h - 120, stroke=GOLD_D, lw=1.5)
+    # corner posts, feet and a decorated panel on the front
+    for px in (x, x + w - 34):
+        rect(c, px, y + 26, 34, h - 26, fill=GOLD_L, stroke=GOLD_D, lw=1.5)
+        rect(c, px - 4, y + h, 42, 22, fill=GOLD_D, stroke=GOLD_D, lw=1)
+    rect(c, x + 60, y + 60, w - 120, h - 130, stroke=GOLD_D, lw=1.5)
+    rect(c, x + 72, y + 72, w - 144, h - 154, fill=(0.83, 0.65, 0.27), stroke=GOLD_D, lw=1)
+    rect(c, x + 34, y + 38, w - 68, 10, fill=GOLD_L, stroke=GOLD_D, lw=1)
     c.set_source_rgb(*WOOD); c.set_line_width(16)
     c.move_to(x - 190, ry); c.line_to(x + w + 190, ry); c.stroke()
     for rx in (x + 40, x + w - 40):
@@ -545,15 +550,15 @@ def fig6():
     c.set_source_rgb(*GOLD_L); c.fill_preserve(); c.set_source_rgb(*GOLD_D); c.set_line_width(2); c.stroke()
     # two cherubim at the two ends, facing one another, wingtips meeting above the centre
     cy = y + dy * 0.5
-    S = 300
-    lx, rx2 = x + 70 + dx * 0.5, x + w - 70 + dx * 0.5
-    tip = (rx2 - lx) / 2 / S
+    S = 250
+    lx, rx2 = x + 75 + dx * 0.5, x + w - 75 + dx * 0.5
+    tip = ((rx2 - lx) / 2 - 28) / S          # a small gap between the wingtips
     for xx, f in ((lx, 1), (rx2, -1)):
         cherub(c, xx, cy, f, S, tip, back=True)
     for xx, f in ((lx, 1), (rx2, -1)):
         cherub(c, xx, cy, f, S, tip)
     # labels
-    leader(c, lx - 70, cy - S * 1.1, 390, 330)
+    leader(c, lx - 40, cy - S * 1.05, 390, 330)
     text(c, 380, 300, "Two cherubim of beaten gold,\nfacing each other, their wings\nspread over the mercy seat", size=25, align="right")
     leader(c, x + w + dx * 0.7, y + dy * 0.7, 1330, 640)
     text(c, 1340, 648, "Mercy seat:\nthe lid of pure gold", size=25)

@@ -15,7 +15,7 @@ the Strategic Plan ("Fig. N below shows…"). They were replaced by original lab
 - Fig. 4: The golden lampstand (centre stem, six branches, seven lamps)
 - Fig. 5: The altar of incense (Exodus 30:1-10) — added 12 Dec at the owner's request
 - Fig. 6: The ark of the covenant with the mercy seat and two kneeling cherubim, wings meeting above
-  (Exodus 25:10-22) — added 12 Dec; owner asked for more realistic cherubim (feathered wings, robes)
+  (Exodus 25:10-22) — added 12 Dec; cherubim styled after the book cover (kneeling, hands together in prayer, heads bowed, wings rising behind and reaching forward, a gap between the tips); corner posts and feet on the ark as on the cover
 
 Figs 5–6 are drawn but not yet placed in the chapters: they wait for the owner's approval of the
 introducing sentences and for the Word file to re-run the converter.
