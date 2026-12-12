@@ -167,6 +167,14 @@ export const catalogue: CatalogueBook[] = [
     "replacesCovers": ["truth-untold.jpg", "truth-untold-2026-12.jpg"]
   },
   {
+    "slug": "voice-in-silence",
+    "title": "The Voice in Silence",
+    "subtitle": "Embracing the Holy Spirit for end-time manifestation of divine purpose",
+    "series": "Kingdom Living",
+    "description": "God still speaks — and often His voice is heard in the silence. This book invites every believer to embrace the Holy Spirit, learn to recognise and respond to His voice, and walk in the end-time manifestation of the purpose God has for their life.",
+    "cover": "/import/covers/voice-in-silence.jpg"
+  },
+  {
     "slug": "secret-place",
     "title": "The Secret Place of God",
     "subtitle": "Discover the place of intimacy, revelation and power that transforms your life",
