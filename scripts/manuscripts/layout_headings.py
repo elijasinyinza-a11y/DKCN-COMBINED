@@ -845,6 +845,16 @@ def convert(z, config):
             if at is None:
                 raise SystemExit(f"moveFigures: text not found for {mv['key']}: {mv['after']!r}")
             c["body"].insert(at + 1, figs[0])
+    # "insertFigures": [{"key": "fig-5", "caption": "Fig. 5: …", "after": "…text of the paragraph…"}] — a
+    # figure the manuscript has no picture for, placed after the paragraph that introduces it
+    for ins in config.get("insertFigures", []):
+        for c in chapters:
+            at = next((i for i, b in enumerate(c["body"]) if b.get("spans") and ins["after"] in plain(b["spans"])), None)
+            if at is not None:
+                c["body"].insert(at + 1, {"type": "figure", "key": ins["key"], "caption": ins["caption"]})
+                break
+        else:
+            raise SystemExit(f"insertFigures: text not found for {ins['key']}: {ins['after']!r}")
     for c in chapters:
         # a drawing whose caption box sits in the next paragraph: one figure
         body = c["body"]

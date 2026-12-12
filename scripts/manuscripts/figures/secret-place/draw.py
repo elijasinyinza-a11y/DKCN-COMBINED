@@ -2,7 +2,8 @@
 
 The manuscript's pictures were small web images (one with a watermark); these replace them with
 labelled drawings that follow the Bible's description (Exodus 25-27, 30, Leviticus 24).
-Figs 5-6 (altar of incense, ark of the covenant) were added on 12 Dec 2026 at the owner's request.
+Fig 5 (altar of incense) was added on 12 Dec 2026 at the owner's request; fig6() (the ark) is kept
+in the script but not used — the owner left the ark out.
 Run: python3 draw.py <output folder>   (needs: pip install cairocffi)
 """
 import math, sys
@@ -571,4 +572,5 @@ def fig6():
     s.write_to_png(f"{OUT}/fig-06.png")
 
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6()
+    fig1(); fig2(); fig3(); fig4(); fig5()
+    # fig6() (ark of the covenant) was drawn on 12 Dec but the owner chose to leave it out

@@ -2532,30 +2532,23 @@ export const chapters: ImportChapter[] = [
    {
     "_type": "block",
     "_key": "725b2d2a3578",
-    "style": "h3",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "018880e091ce",
-      "text": "(iii) The Holy of Holies",
-      "marks": []
-     }
-    ]
-   },
-   {
-    "_type": "block",
-    "_key": "9a64bfa5b522",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "56cf3bc39135",
-      "text": "The third place that we shall talk about is what was called the Holy of Holies. The only person who was allowed to enter this place in the “shadow” secret place was the high priest and he was only allowed to enter once a year to offer sacrifice for atonement of sin for the entire congregation of Israel.",
+      "_key": "018880e091ce",
+      "text": "The third article that we see in the Holy Place is the altar of incense, which stood before the veil, as shown in Fig. 5 below. It was the duty of the priests to ensure that incense was burnt on this altar continually, every morning and every evening (Exodus 30:7-8).",
       "marks": []
      }
     ]
+   },
+   {
+    "_type": "image",
+    "_key": "9a64bfa5b522",
+    "file": "/import/figures/secret-place/fig-05.png",
+    "alt": "The altar of incense: a tall square gold altar with a gold moulding round the top, a horn at each of its four corners, burning coals on top with incense smoke rising, and a gold ring with a carrying pole under the moulding. Labelled 1 cubit square and 2 cubits high (about 45 × 45 × 90 cm); it stood in the Holy Place before the veil.",
+    "caption": "Fig. 5: The altar of incense"
    },
    {
     "_type": "block",
@@ -2566,7 +2559,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "cf8c8814a533",
-      "text": "Of the real secret place, scripture says Jesus has become our great high priest because he ascended into heaven and made atonement for the sins of the whole world, as many as would receive him, once and for all (Hebrews 4:14-16).",
+      "text": "When we talk about burning incense, we are talking about offering prayer before the LORD. This is evidenced in the following scripture:",
       "marks": []
      }
     ]
@@ -2580,8 +2573,10 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "309291e9992e",
-      "text": "Now one very interesting thing to note, from which we get deeper revelation, is that during the days of the priests and the prophets, the Holy of Holies was also a restricted place. A thick curtain was placed between the Holy Place and the Most Holy Place or Holy of Holies so that no one standing outside the curtain could view the inside.",
-      "marks": []
+      "text": "LORD, I cry out to You;",
+      "marks": [
+       "em"
+      ]
      }
     ]
    },
@@ -2594,8 +2589,10 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e5d82615690c",
-      "text": "This thick curtain talks about the desires of the flesh and their ability to restrict us from experiencing the deep presence of God. Only one whose curtain of the flesh is broken and is dead to the flesh will have access to enter the Holy of Holies.",
-      "marks": []
+      "text": "Make haste to me!",
+      "marks": [
+       "em"
+      ]
      }
     ]
    },
@@ -2608,8 +2605,10 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "2b9d3b202e02",
-      "text": "Jesus led the way to the Holy of Holies because the curtain of his flesh was broken by the beatings and torture he received up to his death on the cross.",
-      "marks": []
+      "text": "Give ear to my voice when I cry out to You.",
+      "marks": [
+       "em"
+      ]
      }
     ]
    },
@@ -2622,8 +2621,10 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "572cfabceae1",
-      "text": "Those who die to the flesh are a kind of people who put the desires of God for their lives before their personal desires and are ready to obey the instructions of God at all costs.",
-      "marks": []
+      "text": "2 Let my prayer be set before You as incense,",
+      "marks": [
+       "em"
+      ]
      }
     ]
    },
@@ -2636,7 +2637,15 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "842c9fbdc568",
-      "text": "When Jesus died on the cross, the temple curtain to the Holy of Holies was torn from top to bottom. It was no longer a hidden place kept from those that entered the Holy Place (Matthew 27:51).",
+      "text": "The lifting up of my hands as the evening sacrifice.",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "140a98073eba",
+      "text": " (Psalm 141:1-2)",
       "marks": []
      }
     ]
@@ -2650,7 +2659,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d648b3dba11f",
-      "text": "In like manner, this level of relationship has become accessible to us all through the work of Jesus Christ on the cross.",
+      "text": "Notice that in this psalm, the writer did not say, “Let my prayer be set before You like incense”, but rather, “…as incense”.",
       "marks": []
      }
     ]
@@ -2664,7 +2673,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "9d979f3cc9d7",
-      "text": "God has made it possible for us to enter the Holy of Holies and experience his reality in the most intimate way. This level of relationship with God (represented by the Holy of Holies in the earthly secret place) is a place where you encounter the glory of God in the real sense. Miracles, signs and wonders begin following your life when you have such an encounter and it is not supposed to be a one-time or once a year experience as it was in the earthly secret place but should be a desired daily experience.",
+      "text": "When you are drawn into the Holy Place, prayer becomes a requirement of your daily living, just as burning incense on the altar was a daily requirement. Notice also that in the days of Moses, burning incense was Aaron’s responsibility as the high priest (Exodus 30:7). In our days, we are also required to “burn” incense before the LORD because we have been made kings and priests unto God (Revelation 1:6; 5:10).",
       "marks": []
      }
     ]
@@ -2672,13 +2681,13 @@ export const chapters: ImportChapter[] = [
    {
     "_type": "block",
     "_key": "f9c6418267e3",
-    "style": "normal",
+    "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "9b96a46f21a4",
-      "text": "When you get to this place you simply worship him in the beauty of his holiness. The presence of God completely overshadows your life.",
+      "text": "(iii) The Holy of Holies",
       "marks": []
      }
     ]
@@ -2692,7 +2701,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ea93e8933abd",
-      "text": "Oh, how I desire to be in this place!",
+      "text": "The third place that we shall talk about is what was called the Holy of Holies. The only person who was allowed to enter this place in the “shadow” secret place was the high priest and he was only allowed to enter once a year to offer sacrifice for atonement of sin for the entire congregation of Israel.",
       "marks": []
      }
     ]
@@ -2706,21 +2715,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "57c2f335403c",
-      "text": "I pray that it shall also be your heart’s desire to experience God in the most intimate way. There is more to God than you are currently experiencing. Dig deeper, ",
-      "marks": []
-     },
-     {
-      "_type": "span",
-      "_key": "ce57908e5cb0",
-      "text": "knock",
-      "marks": [
-       "em"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "4bdc96882c7f",
-      "text": " at his door in prayer until he opens for you and causes his reality to become your reality.",
+      "text": "Of the real secret place, scripture says Jesus has become our great high priest because he ascended into heaven and made atonement for the sins of the whole world, as many as would receive him, once and for all (Hebrews 4:14-16).",
       "marks": []
      }
     ]
@@ -2728,13 +2723,13 @@ export const chapters: ImportChapter[] = [
    {
     "_type": "block",
     "_key": "c7e6598016fd",
-    "style": "h2",
+    "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "5a0a9ece9aef",
-      "text": "The secret life of the secret place",
+      "text": "Now one very interesting thing to note, from which we get deeper revelation, is that during the days of the priests and the prophets, the Holy of Holies was also a restricted place. A thick curtain was placed between the Holy Place and the Most Holy Place or Holy of Holies so that no one standing outside the curtain could view the inside.",
       "marks": []
      }
     ]
@@ -2748,7 +2743,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "f5774f4e1c93",
-      "text": "Having discovered what the secret place of God is, it is crucial for us to know how to relate with this invisible God and most importantly how to maintain our stay in this glorious place and the easiest way for us is to learn from the teachings of our Lord Jesus Christ concerning these things.",
+      "text": "This thick curtain talks about the desires of the flesh and their ability to restrict us from experiencing the deep presence of God. Only one whose curtain of the flesh is broken and is dead to the flesh will have access to enter the Holy of Holies.",
       "marks": []
      }
     ]
@@ -2762,7 +2757,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "67bdf1a51798",
-      "text": "We begin from a particular day when the Lord was teaching his disciples about prayer; how one ought to pray in private, separated from the happenings around them and not in public. Below is a scriptural extract from this teaching:",
+      "text": "Jesus led the way to the Holy of Holies because the curtain of his flesh was broken by the beatings and torture he received up to his death on the cross.",
       "marks": []
      }
     ]
@@ -2776,10 +2771,8 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "9e7b4733aa68",
-      "text": "\"And when you pray, you shall not be like the hypocrites. For they love to pray standing in the synagogues and on the corners of the streets, that they may be seen by men. Assuredly, I say to you, they have their reward.",
-      "marks": [
-       "em"
-      ]
+      "text": "Those who die to the flesh are a kind of people who put the desires of God for their lives before their personal desires and are ready to obey the instructions of God at all costs.",
+      "marks": []
      }
     ]
    },
@@ -2792,15 +2785,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "c3f2c4e7b9c8",
-      "text": "\"But you, when you pray, go into your room, and when you have shut your door, pray to your Father who is in the secret place; and your Father who sees in secret will reward you openly.",
-      "marks": [
-       "em"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "7c7079afdacd",
-      "text": "(Matthew 6:5-6).",
+      "text": "When Jesus died on the cross, the temple curtain to the Holy of Holies was torn from top to bottom. It was no longer a hidden place kept from those that entered the Holy Place (Matthew 27:51).",
       "marks": []
      }
     ]
@@ -2814,7 +2799,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "0f80a7804ded",
-      "text": "Jesus’ principle of prayer, as taught to the disciples, was that it be a secret act. He taught his disciples that those who prayed in the open to be seen by men had already received their reward because of their wrong approach to prayer.",
+      "text": "In like manner, this level of relationship has become accessible to us all through the work of Jesus Christ on the cross.",
       "marks": []
      }
     ]
@@ -2828,7 +2813,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "b81b908cd4c2",
-      "text": "The Lord’s emphasis was on the need to do the right thing in prayer for correct results to come because it is only when you do the correct thing that you will get correct results.",
+      "text": "God has made it possible for us to enter the Holy of Holies and experience his reality in the most intimate way. This level of relationship with God (represented by the Holy of Holies in the earthly secret place) is a place where you encounter the glory of God in the real sense. Miracles, signs and wonders begin following your life when you have such an encounter and it is not supposed to be a one-time or once a year experience as it was in the earthly secret place but should be a desired daily experience.",
       "marks": []
      }
     ]
@@ -2842,33 +2827,8 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "12053d713a77",
-      "text": "Jesus said ",
+      "text": "When you get to this place you simply worship him in the beauty of his holiness. The presence of God completely overshadows your life.",
       "marks": []
-     },
-     {
-      "_type": "span",
-      "_key": "4fb5e39f817e",
-      "text": "“…and when you ",
-      "marks": [
-       "em"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "96f27b127a28",
-      "text": "shut your door",
-      "marks": [
-       "strong",
-       "em"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "e31c947f1498",
-      "text": ", pray to your father who is in the secret place.",
-      "marks": [
-       "em"
-      ]
      }
     ]
    },
@@ -2881,7 +2841,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "d845a584e87e",
-      "text": "I want us to critically look at the highlighted part of Jesus’ statement.",
+      "text": "Oh, how I desire to be in this place!",
       "marks": []
      }
     ]
@@ -2895,13 +2855,13 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "efb8d9ada1e0",
-      "text": "The Lord emphasised the need to “",
+      "text": "I pray that it shall also be your heart’s desire to experience God in the most intimate way. There is more to God than you are currently experiencing. Dig deeper, ",
       "marks": []
      },
      {
       "_type": "span",
       "_key": "3bc4d2849115",
-      "text": "shut the door”",
+      "text": "knock",
       "marks": [
        "em"
       ]
@@ -2909,7 +2869,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "cdf97583f0e8",
-      "text": " and this by application means our personal prayer life should not be a public life but a private or secret life.",
+      "text": " at his door in prayer until he opens for you and causes his reality to become your reality.",
       "marks": []
      }
     ]
@@ -2917,13 +2877,13 @@ export const chapters: ImportChapter[] = [
    {
     "_type": "block",
     "_key": "e3f3f51de8eb",
-    "style": "normal",
+    "style": "h2",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "8488dc4a6c58",
-      "text": "I have come to realise that the world has been accustomed to living by what they see with the natural eyes and people want to live a life for others to see.",
+      "text": "The secret life of the secret place",
       "marks": []
      }
     ]
@@ -2937,7 +2897,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "e2e9b4a84b18",
-      "text": "It is not what others see about you that takes you deep in the presence of God but what God sees about you. Your secret prayer life is the gateway to an intimate lasting relationship with the Lord Jesus Christ. The kind of life you live in your prayer closet will determine the reward that God will give you openly.",
+      "text": "Having discovered what the secret place of God is, it is crucial for us to know how to relate with this invisible God and most importantly how to maintain our stay in this glorious place and the easiest way for us is to learn from the teachings of our Lord Jesus Christ concerning these things.",
       "marks": []
      }
     ]
@@ -2951,7 +2911,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ab41e3d44d04",
-      "text": "I have personally made this decision that I would rather stay in the place of prayer and wait for God’s instructions than be out in the world outside God’s instructions because you can only manifest the reality of the secret place of God when you begin operating under his instructions.",
+      "text": "We begin from a particular day when the Lord was teaching his disciples about prayer; how one ought to pray in private, separated from the happenings around them and not in public. Below is a scriptural extract from this teaching:",
       "marks": []
      }
     ]
@@ -2965,8 +2925,10 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a7737f44fc2d",
-      "text": "Concerning Daniel and his prayer life, the Bible says:",
-      "marks": []
+      "text": "\"And when you pray, you shall not be like the hypocrites. For they love to pray standing in the synagogues and on the corners of the streets, that they may be seen by men. Assuredly, I say to you, they have their reward.",
+      "marks": [
+       "em"
+      ]
      }
     ]
    },
@@ -2979,7 +2941,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "8e6d4e77ac51",
-      "text": "Now when Daniel knew that the writing was signed, he went home. And in his upper room, with his windows open toward Jerusalem, ",
+      "text": "\"But you, when you pray, go into your room, and when you have shut your door, pray to your Father who is in the secret place; and your Father who sees in secret will reward you openly.",
       "marks": [
        "em"
       ]
@@ -2987,16 +2949,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "afdee3c8478e",
-      "text": "he knelt down on his knees three times that day, and prayed and gave thanks before his God, as was his custom since early days.",
-      "marks": [
-       "strong",
-       "em"
-      ]
-     },
-     {
-      "_type": "span",
-      "_key": "02290e163e1b",
-      "text": " (Daniel 6:10)",
+      "text": "(Matthew 6:5-6).",
       "marks": []
      }
     ]
@@ -3010,7 +2963,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "672bac787060",
-      "text": "Daniel was a man of prayer. No wonder he received the secrets that were revealed to him by God through the angel.",
+      "text": "Jesus’ principle of prayer, as taught to the disciples, was that it be a secret act. He taught his disciples that those who prayed in the open to be seen by men had already received their reward because of their wrong approach to prayer.",
       "marks": []
      }
     ]
@@ -3024,7 +2977,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "a5010c398a00",
-      "text": "Only those men and women who have given themselves to a life of dedicated diligent prayer with much meditation on the word of God have access to the secret things of God. Your life in the secret prayer closet determines the manifestation of the realities of the invisible God out of your life in the natural world.",
+      "text": "The Lord’s emphasis was on the need to do the right thing in prayer for correct results to come because it is only when you do the correct thing that you will get correct results.",
       "marks": []
      }
     ]
@@ -3038,6 +2991,202 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "ba6694e5842c",
+      "text": "Jesus said ",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "be28aaa55217",
+      "text": "“…and when you ",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "028ba1ff1367",
+      "text": "shut your door",
+      "marks": [
+       "strong",
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "1517abbbd0ae",
+      "text": ", pray to your father who is in the secret place.",
+      "marks": [
+       "em"
+      ]
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "93da749cafc0",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "25db4a7db0be",
+      "text": "I want us to critically look at the highlighted part of Jesus’ statement.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "b130fd14a204",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "948f8cc8f529",
+      "text": "The Lord emphasised the need to “",
+      "marks": []
+     },
+     {
+      "_type": "span",
+      "_key": "075227093cf8",
+      "text": "shut the door”",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "53e7d7f08d21",
+      "text": " and this by application means our personal prayer life should not be a public life but a private or secret life.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "4f40e57b10ea",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "3d65b5bc1ece",
+      "text": "I have come to realise that the world has been accustomed to living by what they see with the natural eyes and people want to live a life for others to see.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "1599eee04cdb",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "b1a9677121f4",
+      "text": "It is not what others see about you that takes you deep in the presence of God but what God sees about you. Your secret prayer life is the gateway to an intimate lasting relationship with the Lord Jesus Christ. The kind of life you live in your prayer closet will determine the reward that God will give you openly.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "f271ae3c6052",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "b31564d7a26e",
+      "text": "I have personally made this decision that I would rather stay in the place of prayer and wait for God’s instructions than be out in the world outside God’s instructions because you can only manifest the reality of the secret place of God when you begin operating under his instructions.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "728fddc1cacd",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "0b75a9643270",
+      "text": "Concerning Daniel and his prayer life, the Bible says:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "d61078fa3379",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "df4f31a4981b",
+      "text": "Now when Daniel knew that the writing was signed, he went home. And in his upper room, with his windows open toward Jerusalem, ",
+      "marks": [
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "1aefc6e45d26",
+      "text": "he knelt down on his knees three times that day, and prayed and gave thanks before his God, as was his custom since early days.",
+      "marks": [
+       "strong",
+       "em"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "fc664719b247",
+      "text": " (Daniel 6:10)",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "c676458b46a4",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "f911d477add1",
+      "text": "Daniel was a man of prayer. No wonder he received the secrets that were revealed to him by God through the angel.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "1ef1f0aaee0a",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "05ff447073ef",
+      "text": "Only those men and women who have given themselves to a life of dedicated diligent prayer with much meditation on the word of God have access to the secret things of God. Your life in the secret prayer closet determines the manifestation of the realities of the invisible God out of your life in the natural world.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "aa1fa1be1b71",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "264902b43aae",
       "text": "In the following chapters, we will look at some of the secrets that we have access to in the secret place of God. These are some of the secrets that will help us to get to our place of destiny and become effective in our God-ordained life and calling.",
       "marks": []
      }
