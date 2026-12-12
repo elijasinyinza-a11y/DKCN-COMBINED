@@ -23491,7 +23491,7 @@ export const chapters: ImportChapter[] = [
      {
       "_type": "span",
       "_key": "71311d62731e",
-      "text": "During the early days of this pandemic, claims spread widely that Bill Gates, founder of Microsoft Corporation, planned to put nano chip implants in the bodies of those who would receive the vaccine and then use 5G technology to monitor compliance. Fact-checkers found these claims to be false; they grew out of research his foundation had funded into an invisible dye, given with a vaccine, that could store a person’s vaccination record under the skin.",
+      "text": "During the early days of this pandemic, claims spread widely that Bill Gates, founder of Microsoft Corporation, planned to put nano chip implants in the bodies of those who would receive the vaccine and then use 5G technology to monitor compliance.",
       "marks": []
      }
     ]
