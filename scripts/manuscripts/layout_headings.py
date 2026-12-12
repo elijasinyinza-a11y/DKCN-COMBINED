@@ -44,6 +44,13 @@ Rules:
     "boldLeadColon": glossary entries "Term" (bold) + ": text" get the colon inside the bold.
     "replaceBlocks": [{"contains" | with "exact"/"startsWith": true, "spans": [{text, marks}]}] rewrites
     a whole paragraph (scripture placeholders filled in with their italics, list items reordered).
+  - Options first used for Truth Untold, all off by default:
+    "partLineSize": part-name lines are this size and may have no letters ("666 –").
+    "partSubtitleSize": the line under a part's name is kept in the part, after " — ".
+    "joinHeadings": first lines of headings broken over two centred lines, joined to the next.
+    "subtitleLines": regexes for a chapter subtitle ("(Second Pattern of “3”)") — epigraph at the
+    start of the chapter, left out where the manuscript repeats it.
+    "makeHeadings": [{"text", "as", "style"}] turns one paragraph or list item into a subheading.
   - Numbered lists broken up by paragraphs keep their numbers: short items become
     subheadings ("3. Determine your disciplines"), long ones paragraphs starting "3. ".
   - Roman/letter numbered items become subheadings "(i) …" when short, otherwise
