@@ -130,7 +130,8 @@ export const catalogue: CatalogueBook[] = [
     "subtitle": "From where you are to where you were created to be",
     "series": "Wealth and Business",
     "description": "Wealth begins in the mind. This book takes you from where you are to where you were created to be, renewing your thinking and aligning your mindset with God's design for increase.",
-    "cover": "/import/covers/wealth-mindset.jpg"
+    "cover": "/import/covers/wealth-mindset-2026-12.jpg",
+    "replacesCovers": ["wealth-mindset.jpg"]
   },
   {
     "slug": "grow-up-go-up",
