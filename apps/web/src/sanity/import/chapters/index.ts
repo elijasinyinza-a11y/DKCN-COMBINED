@@ -10,6 +10,7 @@ import * as growUpGoUp from "./grow-up-go-up";
 import * as lifeBeyondJob from "./life-beyond-job";
 import * as secretPlace from "./secret-place";
 import * as kingdomPrinciplesWealthCreation from "./kingdom-principles-wealth-creation";
+import * as truthUntold from "./truth-untold";
 
 /**
  * Books whose chapters are ready to import, one entry per converted manuscript.
@@ -27,4 +28,5 @@ export const bookChapters: ImportBookChapters[] = [
   { book: lifeBeyondJob.book, title: "Life Beyond the Job", chapters: lifeBeyondJob.chapters },
   { book: secretPlace.book, title: "The Secret Place of God", chapters: secretPlace.chapters },
   { book: kingdomPrinciplesWealthCreation.book, title: "Kingdom Principles of Wealth Creation", chapters: kingdomPrinciplesWealthCreation.chapters },
+  { book: truthUntold.book, title: "Truth Untold", chapters: truthUntold.chapters },
 ];

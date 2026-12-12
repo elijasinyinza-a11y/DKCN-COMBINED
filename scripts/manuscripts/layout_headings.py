@@ -527,7 +527,11 @@ def convert(z, config):
         size = max_size(p)
         if part_lines is not None:
             # lines naming a part ("PART ONE" / "ECONOMIC PROSPERITY" / "RE-DEFINED")
-            if text and props["center"] and size >= (title_size or 32) and is_caps_heading(text):
+            # "partLineSize" (first used for Truth Untold): part lines are this size, and a line with
+            # no lower-case letters counts too ("666 –" + "THE CODE OF THE ANTICHRIST")
+            part_size = config.get("partLineSize")
+            caps_line = is_caps_heading(text) or (part_size and text and not re.search(r"[a-z]", text))
+            if text and props["center"] and size >= (part_size or title_size or 32) and caps_line:
                 part_lines.append(re.sub(r"\s+", " ", text))
                 continue
             if text:
@@ -536,6 +540,10 @@ def convert(z, config):
                 part_lines = None
                 if props["center"] and (all_italic(p) or mostly_italic(p)) and not re.fullmatch(r"\d{1,2}", text):
                     continue  # a part's subtitle, e.g. "(Value Addition & Business Growth)"
+                if config.get("partSubtitleSize") and props["center"] and size == config["partSubtitleSize"]:
+                    # "partSubtitleSize": the line under a part's name is its subtitle, kept after a dash
+                    part = case_fix(f"{part} — {re.sub(chr(92) + 's+', ' ', text).strip()}")
+                    continue
         if part_re and text and props["center"] and part_re.fullmatch(re.sub(r"\s+", " ", text)):
             part_lines = [title_case(re.sub(r"\s+", " ", text))]
             skipping = False
@@ -686,6 +694,13 @@ def convert(z, config):
         # epigraph attribution on its own line ("Peter Drucker")
         if len(ch["body"]) == 1 and ch["body"][0].get("epigraph") and props["center"] and len(text) <= 40:
             ch["body"][0]["spans"][0]["text"] += f" — {text}"
+            continue
+        # "subtitleLines" (first used for Truth Untold): regexes for a chapter's subtitle, e.g.
+        # "(Second Pattern of “3”)" — kept as the epigraph at the start of the chapter, left out when
+        # the manuscript repeats it further on
+        if any(re.fullmatch(rx, text.strip()) for rx in config.get("subtitleLines", [])):
+            if not [b for b in ch["body"] if b["type"] != "figure"]:
+                add({"type": "block", "style": "blockquote", "epigraph": True, "spans": [{"text": re.sub(r"\s+", " ", text).strip(), "marks": []}]})
             continue
         # epigraph: centred italic line before any text of the chapter
         if not [b for b in ch["body"] if b["type"] != "figure"] and props["center"] and (all_italic(p) or (italic_subheads and mostly_italic(p))):
@@ -867,6 +882,7 @@ def convert(z, config):
                 break
         else:
             raise SystemExit(f"insertFigures: text not found for {ins['key']}: {ins['after']!r}")
+    joined_heads, made_heads = set(), set()
     for c in chapters:
         # a drawing whose caption box sits in the next paragraph: one figure
         body = c["body"]
@@ -875,6 +891,26 @@ def convert(z, config):
                 nxt = [b for b in body[i + 1 : i + 3] if b["type"] == "figure" and b.get("key")]
                 if nxt:
                     del body[i]
+        # "joinHeadings" (first used for Truth Untold): a heading broken over two centred lines,
+        # named by its first line, is joined with the heading after it
+        for first in config.get("joinHeadings", []):
+            for i in range(len(body) - 1):
+                a, b2 = body[i], body[i + 1]
+                if a.get("style") == "h2" and b2.get("style") == "h2" and plain(a["spans"]) == first:
+                    a["spans"] = [{"text": f"{first} {plain(b2['spans'])}", "marks": []}]
+                    del body[i + 1]
+                    joined_heads.add(first)
+                    break
+        # "makeHeadings" (first used for Truth Untold): a paragraph or list item, named by its exact
+        # text, becomes a subheading — e.g. a first point typed as "1." among "(ii)…(vii)" subheadings
+        for mh in config.get("makeHeadings", []):
+            for b in body:
+                if b.get("spans") and plain(b["spans"]) == mh["text"]:
+                    for k in ("listItem", "ilvl", "numId", "n", "roman", "label", "italic"):
+                        b.pop(k, None)
+                    b["style"] = mh.get("style", "h3")
+                    b["spans"] = [{"text": mh["as"], "marks": []}]
+                    made_heads.add(mh["text"])
         fix_lists(c["body"])
         for b in c["body"]:
             if b.get("style") in ("h2", "h3"):
@@ -895,6 +931,11 @@ def convert(z, config):
             for x, y, *marks in config.get("finalFixes", []):
                 final_fix(b, x, y, marks[0] if marks else None)
     # "tableCaptions": captions for tables the manuscript leaves uncaptioned, in order of appearance
+    for first in set(config.get("joinHeadings", [])) - joined_heads:
+        warnings.append(f"joinHeadings: not found: {first!r}")
+    for mh in config.get("makeHeadings", []):
+        if mh["text"] not in made_heads:
+            warnings.append(f"makeHeadings: not found: {mh['text']!r}")
     extra_tabs = list(config.get("tableCaptions", []))
     for c in chapters:
         for b in c["body"]:
