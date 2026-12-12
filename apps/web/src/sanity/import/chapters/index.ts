@@ -7,6 +7,7 @@ import * as realisingTheAfricanEconomicDream from "./realising-the-african-econo
 import * as tenSuccessLessons from "./ten-success-lessons";
 import * as growUpGoUp from "./grow-up-go-up";
 import * as lifeBeyondJob from "./life-beyond-job";
+import * as secretPlace from "./secret-place";
 
 /**
  * Books whose chapters are ready to import, one entry per converted manuscript.
@@ -21,4 +22,5 @@ export const bookChapters: ImportBookChapters[] = [
   { book: tenSuccessLessons.book, title: "10 Success Lessons Zambian Youths Must Learn from the Chinese", chapters: tenSuccessLessons.chapters },
   { book: growUpGoUp.book, title: "Grow Up to Go Up", chapters: growUpGoUp.chapters },
   { book: lifeBeyondJob.book, title: "Life Beyond the Job", chapters: lifeBeyondJob.chapters },
+  { book: secretPlace.book, title: "The Secret Place of God", chapters: secretPlace.chapters },
 ];

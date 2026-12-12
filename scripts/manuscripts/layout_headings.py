@@ -574,9 +574,9 @@ def convert(z, config):
                 ch["title"] = case_fix(title_case(t))
                 expect_title = False
                 continue
-        if text.strip() in front and props["center"] and max_size(p) >= front_size and (ch is None or ch["kind"] == "front"):
+        if text.strip() in front and (props["center"] or config.get("frontMatterAnyAlign")) and max_size(p) >= front_size and (ch is None or ch["kind"] == "front"):
             # front matter, shown before the introduction (numbered below 0)
-            new_part("front", front.index(text.strip()) - len(front), title_case(text.strip()))
+            new_part("front", front.index(text.strip()) - len(front), case_fix(title_case(text.strip())))
             skipping = False
             continue
         m = re.fullmatch(r"CHAPTER\s+(\d+)", text)
@@ -602,6 +602,8 @@ def convert(z, config):
             ch["prefix"] = chapter_cfg.get("titlePrefix", "").format(n=n)
             if rest:
                 ch["title"], expect_title = case_fix(title_case(rest)), False
+            elif title_size and chapter_cfg.get("titleLines"):
+                title_lines = []  # "THE" + "SECRET PLACE OF GOD" on separate centred lines
             skipping = False
             continue
         if text and re.sub(r"\s+", " ", text).strip() in stop_at:
@@ -784,7 +786,9 @@ def convert(z, config):
             kind = "bullet" if fmt == "bullet" else "number"
             add({"type": "block", "style": "normal", "listItem": kind, "ilvl": int(props["num"][1]), "numId": props["num"][0], "n": n, "spans": spans})
             continue
-        if props["style"] == "ListParagraph" and ch["body"] and ch["body"][-1].get("listItem"):
+        # "listParagraphText": an indented ListParagraph without a number is its own paragraph
+        # (the text under a numbered point), not the rest of the item above
+        if props["style"] == "ListParagraph" and ch["body"] and ch["body"][-1].get("listItem") and not config.get("listParagraphText"):
             prev = ch["body"][-1]
             prev["spans"].append({"text": " ", "marks": []})
             prev["spans"].extend(spans)
@@ -806,6 +810,28 @@ def convert(z, config):
                     for sp in b.get("spans", []):
                         if "sup" in sp["marks"] and sp["text"].isdigit() and int(sp["text"]) >= r["from"]:
                             sp["text"] = str(int(sp["text"]) + r["by"])
+    # "figureCaptions": captions for figures the manuscript leaves uncaptioned, in order of appearance
+    # ([{"key": "fig-1", "caption": "Fig. 1: …"}]); the book's text introduces each one
+    extra_caps = list(config.get("figureCaptions", []))
+    for c in chapters:
+        for b in c["body"]:
+            if b["type"] == "figure" and not b.get("key") and extra_caps:
+                cap = extra_caps.pop(0)
+                b["key"], b["caption"] = cap["key"], cap["caption"]
+    if extra_caps:
+        warnings.append(f"figureCaptions left over: {[x['key'] for x in extra_caps]}")
+    # "moveFigures": [{"key": "fig-2", "after": "…text of the paragraph it should follow…"}] — a figure
+    # placed before the heading of the section it belongs to moves to where the text introduces it
+    for mv in config.get("moveFigures", []):
+        for c in chapters:
+            figs = [b for b in c["body"] if b["type"] == "figure" and b.get("key") == mv["key"]]
+            if not figs:
+                continue
+            c["body"].remove(figs[0])
+            at = next((i for i, b in enumerate(c["body"]) if b.get("spans") and mv["after"] in plain(b["spans"])), None)
+            if at is None:
+                raise SystemExit(f"moveFigures: text not found for {mv['key']}: {mv['after']!r}")
+            c["body"].insert(at + 1, figs[0])
     for c in chapters:
         # a drawing whose caption box sits in the next paragraph: one figure
         body = c["body"]
