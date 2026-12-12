@@ -175,6 +175,14 @@ export const catalogue: CatalogueBook[] = [
     "cover": "/import/covers/voice-in-silence.jpg"
   },
   {
+    "slug": "speaking-in-tongues",
+    "title": "Understanding the Purpose and Power of Speaking in Tongues",
+    "subtitle": "Using heavenly language for earthly influence",
+    "series": "Kingdom Living",
+    "description": "Speaking in tongues is a heavenly language given to believers by the Holy Spirit. This book explains its purpose and its power, and shows how to use this gift to build up your spirit and bring heaven’s influence to bear on earth.",
+    "cover": "/import/covers/speaking-in-tongues.jpg"
+  },
+  {
     "slug": "secret-place",
     "title": "The Secret Place of God",
     "subtitle": "Discover the place of intimacy, revelation and power that transforms your life",
