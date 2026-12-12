@@ -1,5 +1,6 @@
 import type { ImportBookChapters } from "./types";
 import * as moneyAtTheGate from "./money-at-the-gate";
+import * as digitalAssets from "./digital-assets";
 import * as businessBeyondTheStrategicPlan from "./business-beyond-the-strategic-plan";
 import * as termitesInTheGuestroom from "./termites-in-the-guestroom";
 import * as powerOfTheWilderness from "./power-of-the-wilderness";
@@ -16,6 +17,7 @@ import * as kingdomPrinciplesWealthCreation from "./kingdom-principles-wealth-cr
  */
 export const bookChapters: ImportBookChapters[] = [
   { volume: moneyAtTheGate.volume, title: "Money at the Gate", chapters: moneyAtTheGate.chapters },
+  { volume: digitalAssets.volume, title: "Digital Assets and the Kingdom Wealth Transfer", chapters: digitalAssets.chapters },
   { volume: powerOfTheWilderness.volume, title: "The Power of the Wilderness", chapters: powerOfTheWilderness.chapters },
   { book: businessBeyondTheStrategicPlan.book, title: "Business Beyond the Strategic Plan", chapters: businessBeyondTheStrategicPlan.chapters },
   { book: termitesInTheGuestroom.book, title: "Termites in the Guestroom", chapters: termitesInTheGuestroom.chapters },

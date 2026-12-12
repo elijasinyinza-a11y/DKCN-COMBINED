@@ -37,6 +37,13 @@ Rules:
     "skipParagraphs": exact paragraph texts to leave out (a figure's title typed outside it).
     "appendToPrevious": exact paragraph texts that continue the paragraph before them.
     A drawing whose caption box is in the next paragraph counts as one figure.
+  - Options first used for Digital Assets and the Kingdom Wealth Transfer (DKSE Vol 3), all off by default:
+    "boxTableCaptions": a "Table N: …" caption in a text box under a table captions it.
+    "tableCaptions": captions for uncaptioned tables, in order ([{"key": "table-2", "caption": …}]).
+    "renumberTables": table keys whose first column (S/N) is renumbered 1, 2, 3….
+    "boldLeadColon": glossary entries "Term" (bold) + ": text" get the colon inside the bold.
+    "replaceBlocks": [{"contains" | with "exact"/"startsWith": true, "spans": [{text, marks}]}] rewrites
+    a whole paragraph (scripture placeholders filled in with their italics, list items reordered).
   - Numbered lists broken up by paragraphs keep their numbers: short items become
     subheadings ("3. Determine your disciplines"), long ones paragraphs starting "3. ".
   - Roman/letter numbered items become subheadings "(i) …" when short, otherwise
@@ -639,6 +646,11 @@ def convert(z, config):
                 continue
         elif boxes:
             for b in boxes:
+                cap_b = caption_of(correct(b)) if config.get("boxTableCaptions") else None
+                target_b = pending_media() if cap_b else None
+                if target_b is not None and target_b["type"] == "table":
+                    target_b["key"], target_b["caption"] = cap_b  # "Table 1: …" in a text box under the table
+                    continue
                 lm = lesson_re.match(b) if lesson_re else None
                 if lm:
                     label = lesson_cfg["label"].format(n=int(lm.group(1)))
@@ -882,6 +894,43 @@ def convert(z, config):
         for b in c["body"]:
             for x, y, *marks in config.get("finalFixes", []):
                 final_fix(b, x, y, marks[0] if marks else None)
+    # "tableCaptions": captions for tables the manuscript leaves uncaptioned, in order of appearance
+    extra_tabs = list(config.get("tableCaptions", []))
+    for c in chapters:
+        for b in c["body"]:
+            if b["type"] == "table" and not b.get("key") and extra_tabs:
+                cap = extra_tabs.pop(0)
+                b["key"], b["caption"] = cap["key"], cap["caption"]
+    # "renumberTables": table keys whose first column (S/N) is renumbered 1, 2, 3… (a list with gaps)
+    for c in chapters:
+        for b in c["body"]:
+            if b["type"] == "table" and b.get("key") in config.get("renumberTables", []):
+                for i, row in enumerate(b["rows"][1:], 1):
+                    row[0]["text"] = str(i)
+    if extra_tabs:
+        warnings.append(f"tableCaptions left over: {[x['key'] for x in extra_tabs]}")
+    for c in chapters:
+        for b in c["body"]:
+            sp = b.get("spans")
+            if not sp:
+                continue
+            # "boldLeadColon": "Term" (bold) + ": text" -> "Term:" (bold) + " text" (glossary entries)
+            if config.get("boldLeadColon") and len(sp) > 1 and "strong" in sp[0]["marks"] and sp[1]["text"].startswith(":"):
+                sp[0]["text"] = sp[0]["text"].rstrip() + ":"
+                sp[1]["text"] = " " + sp[1]["text"][1:].lstrip()
+            # "replaceBlocks": [{"contains": "…", "spans": [{"text", "marks"}]}] — a whole paragraph rewritten
+            # (scripture placeholders filled in, verses with their own italics, list items reordered)
+            for rb in config.get("replaceBlocks", []):
+                if rb.get("used"):
+                    continue
+                t_rb = plain(sp)
+                if (t_rb == rb["contains"]) if rb.get("exact") else (t_rb.startswith(rb["contains"]) if rb.get("startsWith") else rb["contains"] in t_rb):
+                    b["spans"] = [{"text": x["text"], "marks": list(x.get("marks", []))} for x in rb["spans"]]
+                    rb["used"] = True
+                    break
+    left = [rb["contains"] for rb in config.get("replaceBlocks", []) if not rb.pop("used", False)]
+    if left:
+        warnings.append(f"replaceBlocks not found: {left}")
     # "insertBlocks": a short note added by the publisher, e.g. at the end of the Preface
     for ins in config.get("insertBlocks", []):
         for c in chapters:

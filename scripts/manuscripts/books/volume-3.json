@@ -1,0 +1,1831 @@
+{
+  "layout": "headings",
+  "title": "Digital Assets and the Kingdom Wealth Transfer",
+  "frontMatter": [
+    "DEDICATION"
+  ],
+  "frontMatterSize": 36,
+  "skipFrom": [
+    "CONTENTS"
+  ],
+  "sections": {
+    "INTRODUCTION": {
+      "kind": "introduction",
+      "title": "Introduction"
+    },
+    "CONCLUSION": {
+      "kind": "conclusion",
+      "title": "Conclusion"
+    }
+  },
+  "chapterNumberSize": 120,
+  "titleSize": 26,
+  "centredBoldSubheadings": true,
+  "uncaptionedTables": true,
+  "figureDir": "/import/figures/digital-assets",
+  "corrections": [
+    [
+      " ",
+      " "
+    ],
+    [
+      "Fig xxx: Digital wallets classification",
+      "Fig. 1: Types of digital wallets"
+    ],
+    [
+      "Fig xxx: Blockchain layers",
+      "Fig. 2: The layers of blockchain technology"
+    ],
+    [
+      "Fig xx: Digital Assets Progression",
+      "Fig. 3: The five entry points of a window of wealth"
+    ],
+    [
+      "Fig 2: Our Current Position",
+      "Fig. 4: Where we are now with digital assets"
+    ],
+    [
+      "Table 1: Sample List of Digital Assets",
+      "Table 1: Sample list of digital assets"
+    ],
+    [
+      "BLOCKHAIN",
+      "BLOCKCHAIN"
+    ],
+    [
+      "Then Elisha said, Hear ye the word of the Lord; Thus saith the Lord, tomorrow about this time shall a measure of fine flour be sold for a shekel, and two measures of barley for a shekel, ",
+      "Then Elisha said, “Hear the word of the Lord. Thus says the Lord: ‘Tomorrow about this time a seah of fine flour shall be sold for a shekel, and two seahs of barley for a shekel, "
+    ],
+    [
+      "“The gate of wealth you say!!”",
+      "“The gate of wealth, you say?”"
+    ],
+    [
+      "Yes, there is and no significant",
+      "Yes, there is, and no significant"
+    ],
+    [
+      "on this day, when the Holy Spirit",
+      "one day when the Holy Spirit"
+    ],
+    [
+      "I was in a state of prayer and meditation",
+      "I was in prayer and meditation"
+    ],
+    [
+      "“There is Money at the Gate.”",
+      "“There is money at the gate.”"
+    ],
+    [
+      "I started researching on the subject",
+      "I started researching the subject"
+    ],
+    [
+      "for the unreachable future; but a season",
+      "for the unreachable future, but a season"
+    ],
+    [
+      "very difficult for me; and for those who would get hold of this information in time; to miss",
+      "very difficult for me, and for those who would get hold of this information in time, to miss"
+    ],
+    [
+      "at this point however that",
+      "at this point, however, that"
+    ],
+    [
+      "next generation infrastructure",
+      "next-generation infrastructure"
+    ],
+    [
+      "As Jake Claver, CEO of Digital Ascension Group asserts; ",
+      "As Jake Claver, CEO of Digital Ascension Group, asserts: "
+    ],
+    [
+      "once-in-a millennium",
+      "once-in-a-millennium"
+    ],
+    [
+      "during the days of Prophet Elisha",
+      "during the days of the prophet Elisha"
+    ],
+    [
+      "was primarily in form of tangible commodities such as wheat, Barley, Silver, Gold and apparel",
+      "was primarily in the form of tangible commodities such as fine flour, barley, silver, gold and apparel"
+    ],
+    [
+      "so that you who loves our Lord",
+      "so that you who love our Lord"
+    ],
+    [
+      "It will be a great misconception",
+      "It would be a great misconception"
+    ],
+    [
+      "for the nation of Egypt, He went throughout",
+      "for the nation of Egypt, he went throughout"
+    ],
+    [
+      "And Joseph was thirty years old",
+      "Joseph was thirty years old"
+    ],
+    [
+      "may not have any slightest idea on computer technologies",
+      "may not have the slightest idea about computer technologies"
+    ],
+    [
+      "The web 3 idea",
+      "The Web 3 idea"
+    ],
+    [
+      "The web 3 concept",
+      "The Web 3 concept"
+    ],
+    [
+      "counter proposition",
+      "counter-proposition"
+    ],
+    [
+      "which keep record of transactions; verify if",
+      "which keep a record of transactions, verify that"
+    ],
+    [
+      "using computer programmes",
+      "using computer programs"
+    ],
+    [
+      "Abbreviated as IoV, internet of value",
+      "Abbreviated as IoV, the internet of value"
+    ],
+    [
+      "when randomly considered; but much easier",
+      "when randomly considered, but much easier"
+    ],
+    [
+      "known as an Initial Coin Offerings (ICO)",
+      "known as an Initial Coin Offering (ICO)"
+    ],
+    [
+      "Stablecoins are a type of cryptocurrency which are designed",
+      "Stablecoins are a type of cryptocurrency designed"
+    ],
+    [
+      "For example, USD Tether (USDT)",
+      "For example, Tether (USDT)"
+    ],
+    [
+      "there is a dollar sitting somewhere in the treasuries either as cash, government securities like treasuries bills or bonds",
+      "there is a dollar held somewhere in reserve, either as cash, government securities like treasury bills or bonds"
+    ],
+    [
+      "Whenever a dollar is added to the treasury",
+      "Whenever a dollar is added to the reserves"
+    ],
+    [
+      "These are called non-fungible tokens because they cannot be broken down into smaller units. You can own a fraction of an NFT but each individual NFT remains.",
+      "They are called non-fungible tokens because each one is unique and cannot be exchanged like for like with another token. Some platforms allow you to own a fraction of an NFT, but the NFT itself remains one whole item."
+    ],
+    [
+      "are a type of digital assets representing a national fiat currency and is backed and issued by its central bank",
+      "are a type of digital asset representing a national fiat currency, backed and issued by its central bank"
+    ],
+    [
+      "As at the time of writing",
+      "At the time of writing"
+    ],
+    [
+      "countries like Jamaica, Bahamas and Nigeria had issued their own CBDCs whilst others like China and the UK were still piloting theirs",
+      "countries like Jamaica, the Bahamas and Nigeria had issued their own CBDCs, China was still piloting its e-CNY and others like the UK were still studying theirs"
+    ],
+    [
+      "cross boarder payments",
+      "cross-border payments"
+    ],
+    [
+      "depending on regulation in that country where they are issued whilst CBDCs",
+      "depending on regulation in the country where they are issued, whilst CBDCs"
+    ],
+    [
+      "revolutions we expect",
+      "revolutions we can expect"
+    ],
+    [
+      "without a mark on the forehead or on their arm",
+      "without a mark on the forehead or on the right hand"
+    ],
+    [
+      "the beast system in chapter six.",
+      "the beast system in chapter five."
+    ],
+    [
+      "are what enables you",
+      "are what enable you"
+    ],
+    [
+      "Just like the analogy of an email address and password is such that you can give out your email address freely to someone for them to be able to send emails to you, but can’t give out your password,",
+      "Just as you can freely give someone your email address so that they can send you emails, but must never give out your password,"
+    ],
+    [
+      " These are wallets where you the owner is in control",
+      " These are wallets where you, the owner, are in control"
+    ],
+    [
+      "What makes a wallet to be classified as a hot wallet is its continuous connection to the internet.",
+      "What makes a wallet a hot wallet is its continuous connection to the internet."
+    ],
+    [
+      "who stores your private keys in a cold wallet.",
+      "who stores your private keys in a cold wallet. Fig. 1 below shows the common types of hot and cold wallets."
+    ],
+    [
+      "Cadano",
+      "Cardano"
+    ],
+    [
+      "BNB chain.",
+      "BNB Chain."
+    ],
+    [
+      "are usually structure to perform certain bundled functions off chain",
+      "are usually structured to perform certain bundled functions off-chain"
+    ],
+    [
+      "ZkSync",
+      "zkSync"
+    ],
+    [
+      "A side chain is",
+      "A sidechain is"
+    ],
+    [
+      "We will learn more about these as we progress.",
+      "We will learn more about these as we progress. Fig. 2 below summarises the four layers."
+    ],
+    [
+      "16 years down the line however, the price for one Bitcoin had risen to over $119,000 per Bitcoin (as of 2 October 2025).",
+      "Sixteen years down the line, however, the price of one Bitcoin had risen to over $119,000 (as of 2 October 2025)."
+    ],
+    [
+      "over $3.5 Trillion as at the time",
+      "over $3.5 trillion at the time"
+    ],
+    [
+      "trillions of Dollars",
+      "trillions of dollars"
+    ],
+    [
+      "What possible use cases do we expect to see in these ecosystems:",
+      "What possible use cases do we expect to see in these ecosystems?"
+    ],
+    [
+      "to avert their poorly performing local currencies",
+      "as an alternative to their poorly performing local currencies"
+    ],
+    [
+      "imbedded",
+      "embedded"
+    ],
+    [
+      "Compound lending",
+      "Compound"
+    ],
+    [
+      "real word assets",
+      "real-world assets"
+    ],
+    [
+      "to enable people transact",
+      "to enable people to transact"
+    ],
+    [
+      "the depth of the uncompromised word of God",
+      "the depths of the uncompromised word of God"
+    ],
+    [
+      "unstructured Supplementary Service Data",
+      "Unstructured Supplementary Service Data"
+    ],
+    [
+      "Who thought that",
+      "Who would have thought that"
+    ],
+    [
+      "In my few years of existence",
+      "In my few years of life"
+    ],
+    [
+      "relate with some of the gadgets",
+      "relate to some of the gadgets"
+    ],
+    [
+      "When I was growing up for example,",
+      "When I was growing up, for example,"
+    ],
+    [
+      "if you are to ask my kids",
+      "if you were to ask my kids"
+    ],
+    [
+      "Technology has changed and trends have shifted; and the same is what is happening",
+      "Technology has changed and trends have shifted, and the same is happening"
+    ],
+    [
+      "is invading centralized banking systems, Decentralised Applications (dApps)",
+      "is invading centralised banking systems and decentralised applications (dApps)"
+    ],
+    [
+      "One of the first places you are likely to interact with digital assets are crypto exchanges.",
+      "One of the first places where you are likely to interact with digital assets is a crypto exchange."
+    ],
+    [
+      "to enable you trade in crypto currencies",
+      "to enable you to trade in cryptocurrencies"
+    ],
+    [
+      "two types of Crypto exchanges namely",
+      "two types of crypto exchanges, namely"
+    ],
+    [
+      "and chose what best suits",
+      "and choose what best suits"
+    ],
+    [
+      "in the crypto space; but you need",
+      "in the crypto space, but you need"
+    ],
+    [
+      "The first thing you need to look at it ease of use.",
+      "The first thing you need to look at is ease of use."
+    ],
+    [
+      "user friendly tools",
+      "user-friendly tools"
+    ],
+    [
+      "probably because of regulation restrictions",
+      "probably because of regulatory restrictions"
+    ],
+    [
+      "to successfully trade in Digital Assets",
+      "to successfully trade in digital assets"
+    ],
+    [
+      "exchange your traditional currency with cryptocurrencies",
+      "exchange your traditional currency for cryptocurrencies"
+    ],
+    [
+      "do not come for free on an exchange and may tend to eat",
+      "do not come free on an exchange and may eat"
+    ],
+    [
+      "Having spent considerable time to discuss",
+      "Having spent considerable time discussing"
+    ],
+    [
+      "shift you attention",
+      "shift your attention"
+    ],
+    [
+      "because I always thought it as coincidence",
+      "because I always thought of them as coincidences"
+    ],
+    [
+      "After a thoughtful consideration, Holy Spirit",
+      "After careful consideration, the Holy Spirit"
+    ],
+    [
+      "The way it appears to me; when",
+      "The way it appears to me, when"
+    ],
+    [
+      "the first book of the Bible starts with the word",
+      "the Bible starts with the words"
+    ],
+    [
+      "the first book of the bible starts with the word",
+      "the Bible starts with the words"
+    ],
+    [
+      "In the beginning God created the heaven and the earth",
+      "In the beginning God created the heavens and the earth."
+    ],
+    [
+      "The words “in the beginning” here introduces",
+      "The words “in the beginning” here introduce"
+    ],
+    [
+      "but before he could do so, he introduced a window called time through which he could",
+      "but before He could do so, He introduced a window called time through which He could"
+    ],
+    [
+      "This is why talking about the manifestation of Jesus Christ to Israel, the",
+      "This is why, talking about the manifestation of Jesus Christ to Israel, the"
+    ],
+    [
+      "For the days shall come upon thee, that thine enemies shall cast a trench about thee, and compass thee round, and keep thee in on every side,",
+      "For days will come upon you when your enemies will build an embankment around you, surround you and close you in on every side,"
+    ],
+    [
+      "And shall lay thee even with the ground, and thy children within thee; and they shall not leave in thee one stone upon another; ",
+      "and level you, and your children within you, to the ground; and they will not leave in you one stone upon another, "
+    ],
+    [
+      "because thou knewest not the time of thy visitation.",
+      "because you did not know the time of your visitation."
+    ],
+    [
+      "killing the one and only true son of God; Jesus Christ, who",
+      "killing the one and only true Son of God, Jesus Christ, who"
+    ],
+    [
+      "It may be for a year, 2 years 5 years, 10 years or even 20. One thing I am certain of however is",
+      "It may be for a year, two years, five years, ten years or even twenty. One thing I am certain of, however, is"
+    ],
+    [
+      "the first century Israelites",
+      "the first-century Israelites"
+    ],
+    [
+      "lay siege against the City of Samaria. This state of events",
+      "lay siege against the city of Samaria. This state of affairs"
+    ],
+    [
+      "to buy or sale because",
+      "to buy or sell because"
+    ],
+    [
+      "has leant to position himself",
+      "has learnt to position himself"
+    ],
+    [
+      "Wherever God choses to release his word from",
+      "Wherever God chooses to release His word from"
+    ],
+    [
+      "falling of the feasting table",
+      "falling off the feasting table"
+    ],
+    [
+      "mostly in form of aid",
+      "mostly in the form of aid"
+    ],
+    [
+      "mineral rich countries",
+      "mineral-rich countries"
+    ],
+    [
+      "I am sure you relate with what",
+      "I am sure you can relate to what"
+    ],
+    [
+      "over dependency on aid",
+      "over-dependency on aid"
+    ],
+    [
+      "foreign currency denominated debt",
+      "foreign-currency-denominated debt"
+    ],
+    [
+      "discriminately tagged",
+      "unfairly tagged"
+    ],
+    [
+      "politics, media etc.",
+      "politics, media, etc."
+    ],
+    [
+      "The unfortunate part with the gate",
+      "The unfortunate part of the gate"
+    ],
+    [
+      "modern day gatekeepers",
+      "modern-day gatekeepers"
+    ],
+    [
+      "resulted into a stampede with one record of death",
+      "resulted in a stampede with one recorded death"
+    ],
+    [
+      "Apparently, the Bible does not provide us with this record.",
+      "The Bible does not give us this record."
+    ],
+    [
+      "Apparently, the bible does not provide us with this record.",
+      "The Bible does not give us this record."
+    ],
+    [
+      "cut ourselves off national",
+      "cut ourselves off from national"
+    ],
+    [
+      "would be reaping their benefits",
+      "would already be reaping their benefits"
+    ],
+    [
+      "to be sold at the gate during the wealth transfer",
+      "to be sold at the gate during the wealth transfer:"
+    ],
+    [
+      "could not be measured on scale",
+      "could not be measured at scale"
+    ],
+    [
+      "has not yet been revealed to many persons except the ones who discover it",
+      "has not yet been revealed to anyone except those who discover it"
+    ],
+    [
+      "they have gone out of the camp to hide themselves in the field, saying, ‘When they come out of the city, we shall catch them alive, and get into the city.’",
+      "they have gone out of the camp to hide themselves in the field, saying, ‘When they come out of the city, we shall catch them alive, and get into the city.’ ”"
+    ],
+    [
+      "They know that we are hungry; therefore,",
+      "They know that we are hungry; therefore"
+    ],
+    [
+      "will step into the season as this level",
+      "will step into the season at this level"
+    ],
+    [
+      "price increase might lead into scarcity",
+      "price increases might lead to scarcity"
+    ],
+    [
+      "what we are talking about here are not ordinary market cycles",
+      "what we are talking about here is not ordinary market cycles"
+    ],
+    [
+      "The moment market cycles fully take charge; the window",
+      "The moment market cycles fully take charge, the window"
+    ],
+    [
+      "empowered with resources, to manage",
+      "empowered with resources to manage"
+    ],
+    [
+      "he interferes with natural order",
+      "He interferes with the natural order"
+    ],
+    [
+      "This does to mean",
+      "This does not mean"
+    ],
+    [
+      "The illustration below provides a pictorial presentation of these five entry levels.",
+      "Fig. 3 below gives a picture of these five entry levels."
+    ],
+    [
+      "Am writing this section",
+      "I am writing this section"
+    ],
+    [
+      "I determine we are somewhere in between the",
+      "I believe we are somewhere between the"
+    ],
+    [
+      "have yielded their benefits and built their wealth; some in millions and others in billions; depending",
+      "have reaped their benefits and built their wealth, some in millions and others in billions, depending"
+    ],
+    [
+      "Fast forward into 2025;",
+      "Fast forward to 2025:"
+    ],
+    [
+      "to govern use. ",
+      "to govern their use. "
+    ],
+    [
+      " has gone out attracting",
+      " has gone out, attracting"
+    ],
+    [
+      "within the investigative, news and utility stages as shown below.",
+      "within the investigative, news and utility stages, as shown in Fig. 4 below."
+    ],
+    [
+      "(which was about ZMK63,000 during that time)",
+      "(which was about K63,000 at that time)"
+    ],
+    [
+      "I would be sitting on a good $ 103,177 which translates to ZMK2,579,423 in my local currency",
+      "I would be sitting on a good $103,177, which translates to K2,579,423 in my local currency"
+    ],
+    [
+      "to introduce us to and help us navigate",
+      "to introduce us to it and help us navigate"
+    ],
+    [
+      "align to the moment and correctly position for",
+      "align to the moment and correctly position ourselves for"
+    ],
+    [
+      "places they never thought they could step in and paths",
+      "places they never thought they could step into and paths"
+    ],
+    [
+      "was not prepared for it; but it came anyway",
+      "was not prepared for it, but it came anyway"
+    ],
+    [
+      "These are the Davids of this generation; Men and women",
+      "These are the Davids of this generation: men and women"
+    ],
+    [
+      "is because He wants you to understand the season you are in. Of the sons of Issachar, the bible says they understood the times and knew what Israel was supposed to do (scripture)",
+      "is that He wants you to understand the season you are in. Of the sons of Issachar, the Bible says they “had understanding of the times, to know what Israel ought to do” (1 Chronicles 12:32)."
+    ],
+    [
+      "is because He wants you to understand the season you are in. Of the sons of Issachar, the Bible says they understood the times and knew what Israel was supposed to do (scripture)",
+      "is that He wants you to understand the season you are in. Of the sons of Issachar, the Bible says they “had understanding of the times, to know what Israel ought to do” (1 Chronicles 12:32)."
+    ],
+    [
+      "Understanding of times unlocks",
+      "Understanding of the times unlocks"
+    ],
+    [
+      "David’s talk and writing was all about",
+      "David’s talk and writing were all about"
+    ],
+    [
+      "towards establishment of what you know",
+      "towards the establishment of what you know"
+    ],
+    [
+      "The Apostle Paul spoke about it in this way:",
+      "The Apostle John spoke about it in this way:"
+    ],
+    [
+      "Beloved how I wish above all things that you may prosper and be in good health even as your soul prospers",
+      "Beloved, I pray that you may prosper in all things and be in health, just as your soul prospers"
+    ],
+    [
+      "As a man thinks in his heart, so is he",
+      "For as he thinks in his heart, so is he"
+    ],
+    [
+      "most people who win the lottery end up in poverty",
+      "many people who win the lottery end up in poverty"
+    ],
+    [
+      "It takes prosperity of the Soul",
+      "It takes prosperity of the soul"
+    ],
+    [
+      "The Soul comprises",
+      "The soul comprises"
+    ],
+    [
+      "how you deal with fear and greed; and ultimately",
+      "how you deal with fear and greed, and ultimately"
+    ],
+    [
+      "Jesus said you cannot serve two masters.",
+      "Jesus said that no one can serve two masters:"
+    ],
+    [
+      "The lord said to Ezekiel, ",
+      "The Lord said to Ezekiel:"
+    ],
+    [
+      "join communities and listen to podcast.",
+      "join communities and listen to podcasts."
+    ],
+    [
+      "is attendance to your prophecies",
+      "is attending to your prophecies"
+    ],
+    [
+      "and visited Elizabeth her cousin who had received a similar word (Scripture).",
+      "and visited her relative Elizabeth, who had received a similar word (Luke 1:36-45)."
+    ],
+    [
+      "even when he was in prison (Scripture).",
+      "even when he was in prison (Psalm 105:17-19)."
+    ],
+    [
+      "to enable them understand the times",
+      "to enable them to understand the times"
+    ],
+    [
+      "when men begun to multiply",
+      "when men began to multiply"
+    ],
+    [
+      "one speech. 2 And it came",
+      "one speech. And it came"
+    ],
+    [
+      "dwelt there. 3 Then",
+      "dwelt there. Then"
+    ],
+    [
+      "3 Then they said",
+      "Then they said"
+    ],
+    [
+      " 4 And they said",
+      " And they said"
+    ],
+    [
+      "had built. 6 And the Lord",
+      "had built. And the Lord"
+    ],
+    [
+      "withheld from them. 7 Come",
+      "withheld from them. Come"
+    ],
+    [
+      "8 So the Lord scattered",
+      "So the Lord scattered"
+    ],
+    [
+      "How much technological capabilities have we",
+      "How much technological capability have we"
+    ],
+    [
+      "to put up the buildings yes; but more so",
+      "to put up the buildings, yes, but more so"
+    ],
+    [
+      "They were to come up with rules for land ownership for example,",
+      "They were to come up with rules for land ownership, for example,"
+    ],
+    [
+      "security systems etc.",
+      "security systems, etc."
+    ],
+    [
+      "possible attacks by their enemies (2 Kings 9:17)",
+      "possible attacks by their enemies (2 Kings 9:17)."
+    ],
+    [
+      "Thirdly, they were used as a place of refuge and strategic positioning during times of war. (Judges 9:51)",
+      "Thirdly, they were used as a place of refuge and strategic positioning during times of war (Judges 9:51)."
+    ],
+    [
+      "Fast forward into our days,",
+      "Fast forward to our days,"
+    ],
+    [
+      "playing all the three functions",
+      "playing all three functions"
+    ],
+    [
+      "to call your family and friends for example,",
+      "to call your family and friends, for example,"
+    ],
+    [
+      "applications such as google map",
+      "applications such as Google Maps"
+    ],
+    [
+      "access to the worldwide web",
+      "access to the World Wide Web"
+    ],
+    [
+      "This program was about enforcing",
+      "This programme was about enforcing"
+    ],
+    [
+      "To control worship….. and the list goes on.",
+      "To control worship … and the list goes on."
+    ],
+    [
+      "In our days we advanced communication networks",
+      "In our days we have advanced communication networks"
+    ],
+    [
+      "The only difference between those days and our days are the materials",
+      "The only difference between those days and our days is the materials"
+    ],
+    [
+      "notes in you purses",
+      "notes in your purses"
+    ],
+    [
+      "access and control remains with",
+      "access and control remain with"
+    ],
+    [
+      "will have features to enable them to confiscate it,",
+      "will have features enabling them to be confiscated,"
+    ],
+    [
+      "taken out of the way. 8 And then",
+      "taken out of the way. And then"
+    ],
+    [
+      "(2 Thessalonians 2:7&8)",
+      "(2 Thessalonians 2:7-8)"
+    ],
+    [
+      "in the one world agenda",
+      "in the one-world agenda"
+    ],
+    [
+      "of the one world order",
+      "of the one-world order"
+    ],
+    [
+      "real world assets (RWAs)",
+      "real-world assets (RWAs)"
+    ],
+    [
+      "Which is safer; keeping your titles in hard copy in your safe or holding tokens representing that value on a blockchain?",
+      "Which is safer: keeping your titles in hard copy in your safe, or holding tokens representing that value on a blockchain?"
+    ],
+    [
+      "such as cloud storage which is offered",
+      "such as cloud storage, which is offered"
+    ],
+    [
+      "exposure to peoples’ assets",
+      "exposure to people’s assets"
+    ],
+    [
+      "this once in a lifetime opportunity",
+      "this once-in-a-lifetime opportunity"
+    ],
+    [
+      "the four leppers",
+      "the four lepers"
+    ],
+    [
+      "unless he reveals it to His servants the prophets",
+      "unless He reveals it to His servants the prophets:"
+    ],
+    [
+      "It depends on how God choses to bring it to us. If He gives us details like He did through prophet Elisha",
+      "It depends on how God chooses to bring it to us. If He gives us details like He did through the prophet Elisha"
+    ],
+    [
+      "following the instructions by the word",
+      "following the instructions of the word"
+    ],
+    [
+      "we must be conscious of this reality that",
+      "we must be conscious of the reality that"
+    ],
+    [
+      "Past proximity friendships, you will do well",
+      "Beyond the friends around you, you will do well"
+    ],
+    [
+      "Use online tools like coinmarketcap and coingecko to create a watch list",
+      "Use online tools like CoinMarketCap and CoinGecko to create a watchlist"
+    ],
+    [
+      "Seek for the prosperity of your soul",
+      "Seek the prosperity of your soul"
+    ],
+    [
+      "In the second, man moves the money.",
+      "In the second, the man moves the money."
+    ],
+    [
+      "When man moves the money",
+      "When the man moves the money"
+    ],
+    [
+      "You need to dedicate time to read the",
+      "You need to dedicate time to reading the"
+    ],
+    [
+      "Building wealth demands for power.",
+      "Building wealth demands power."
+    ],
+    [
+      "Instructions from higher spiritual authorities unlocks your life",
+      "Instructions from higher spiritual authorities unlock your life"
+    ],
+    [
+      "When God gives instructions through His servants therefore,",
+      "When God gives instructions through His servants, therefore,"
+    ],
+    [
+      "will help you maximise use of your time and your resources",
+      "will help you make the most of your time and your resources"
+    ],
+    [
+      "the more subtle your investment plan is likely to be",
+      "the more refined your investment plan is likely to be"
+    ],
+    [
+      "until such a time when they would have gained in value",
+      "until such a time as they have gained in value"
+    ],
+    [
+      "Others will actively be involved",
+      "Others will be actively involved"
+    ],
+    [
+      "Another category of believers is those",
+      "Another category of believers are those"
+    ],
+    [
+      "For you to protect your wealth in the long term therefore,",
+      "For you to protect your wealth in the long term, therefore,"
+    ],
+    [
+      "his two daughters Rachael and Leah",
+      "his two daughters, Rachel and Leah"
+    ],
+    [
+      "because the man Laban kept changing his wages (Genesis 31:41)",
+      "because the man Laban kept changing his wages (Genesis 31:41)."
+    ],
+    [
+      "One day, the angel of the Lord appeared to him in a dream",
+      "One day, the Angel of God spoke to him in a dream"
+    ],
+    [
+      "gray-spotted. 11 Then the Angel",
+      "gray-spotted. Then the Angel"
+    ],
+    [
+      "‘Here I am.’ 12 And He said",
+      "‘Here I am.’ And He said"
+    ],
+    [
+      "for I have seen all that Laban is doing to you.",
+      "for I have seen all that Laban is doing to you.’ ”"
+    ],
+    [
+      "“Then Jacob separated the lambs",
+      "Then Jacob separated the lambs"
+    ],
+    [
+      "How does this scripture relate with our subject",
+      "How does this scripture relate to our subject"
+    ],
+    [
+      "What we must do therefore is to establish",
+      "What we must do, therefore, is to establish"
+    ],
+    [
+      "from Labans “flock.”",
+      "from Laban’s “flock.”"
+    ],
+    [
+      "into off-chain real world investments",
+      "into off-chain real-world investments"
+    ],
+    [
+      "the end time church has not been given this wealth transfer widow",
+      "the end-time church has not been given this wealth transfer window"
+    ],
+    [
+      "demanding for our dedicated involvement",
+      "demanding our dedicated involvement"
+    ],
+    [
+      "in the end time prophetic agenda",
+      "in the end-time prophetic agenda"
+    ],
+    [
+      "for forty years. 22 And when",
+      "for forty years. And when"
+    ],
+    [
+      "God is looking for a man after His own heart. One who is ready",
+      "God is looking for a man after His own heart, one who is ready"
+    ],
+    [
+      "But money answers everything",
+      "But money answers everything."
+    ],
+    [
+      "These are: The ",
+      "These are the "
+    ],
+    [
+      "Majority of people interacting",
+      "The majority of people interacting"
+    ],
+    [
+      "The curiosity level individuals",
+      "Curiosity-level individuals"
+    ],
+    [
+      "To them comfort is",
+      "To them, comfort is"
+    ],
+    [
+      "“How”",
+      "“how”"
+    ],
+    [
+      "the desire of God is that majority of believers",
+      "the desire of God is that the majority of believers"
+    ],
+    [
+      "This as a matter of fact is the reason",
+      "This, as a matter of fact, is the reason"
+    ],
+    [
+      "This is the desire of God; that the gospel",
+      "This is the desire of God: that the gospel"
+    ],
+    [
+      "(Mathew 24: 14)",
+      "(Matthew 24:14)"
+    ],
+    [
+      "our God-ordained end time prophetic mandate",
+      "our God-ordained end-time prophetic mandate"
+    ],
+    [
+      "as we head towards our conclusion of this book",
+      "as we head towards the conclusion of this book"
+    ],
+    [
+      "The question which remains is how exactly are we to do this?",
+      "The question which remains is: how exactly are we to do this?"
+    ],
+    [
+      "called to relate with money",
+      "called to relate to money"
+    ],
+    [
+      "I started a radio program where",
+      "I started a radio programme where"
+    ],
+    [
+      "started airing a program called \"Educating the Gift.”",
+      "started airing a programme called “Educating the Gift.”"
+    ],
+    [
+      "redesigned my program",
+      "redesigned my programme"
+    ],
+    [
+      "As I engaged more into these",
+      "As I engaged more in these"
+    ],
+    [
+      "all the work I had distinctively attempted",
+      "all the work I had separately attempted"
+    ],
+    [
+      "whose influence spans across different sectors",
+      "whose influence spans different sectors"
+    ],
+    [
+      "This is the more reason why",
+      "This is all the more reason why"
+    ],
+    [
+      "He whispered something that has not left my spirit since: \"There is money at the gate.\"",
+      "He whispered something that has not left my spirit since: “There is money at the gate.”"
+    ],
+    [
+      "has culminated into the pages",
+      "has culminated in the pages"
+    ],
+    [
+      "Appendix 3: Exchanges And Wallets",
+      "Appendix 3: Exchanges and Wallets"
+    ],
+    [
+      "All-Time-High (ATH):",
+      "All-Time High (ATH):"
+    ],
+    [
+      "Exchange Traded Fund (ETF):",
+      "Exchange-Traded Fund (ETF):"
+    ],
+    [
+      "Cadano",
+      "Cardano"
+    ],
+    [
+      "Avanlanche",
+      "Avalanche"
+    ],
+    [
+      "Binance Chain",
+      "BNB Chain"
+    ],
+    [
+      "USDC stable coin",
+      "USD Coin"
+    ],
+    [
+      "Yellowcard",
+      "Yellow Card"
+    ],
+    [
+      "Cross border payments",
+      "Cross-border payments"
+    ]
+  ],
+  "figures": {
+    "fig-1": {
+      "file": "fig-01.png",
+      "alt": "Two columns. Hot wallets, connected to the internet: desktop wallets (software on your computer), mobile wallets (apps on your phone) and web wallets (used in a web browser). Cold wallets, kept offline: hardware wallets (a small offline device) and paper wallets (keys printed or written down). Note: custodial and non-custodial wallets can each be hot or cold."
+    },
+    "fig-2": {
+      "file": "fig-02.png",
+      "alt": "Four stacked layers, each built on the one below. Layer 3, functionality: protocols, frameworks and tools for applications such as DeFi. Layer 2, efficiency and scalability: faster, cheaper processing for layer 1 networks, e.g. Polygon, Arbitrum, Optimism, zkSync. Layer 1, foundation: validates transactions by consensus and stores the record, e.g. Bitcoin, Ethereum, XRP, Solana, Cardano, BNB Chain. Layer 0, infrastructure: the base on which layer 1 networks are built, letting them work together, e.g. Polkadot, Cosmos, Avalanche, LayerZero."
+    },
+    "fig-3": {
+      "file": "fig-03.png",
+      "alt": "Five rising steps with an arrow climbing over them: 1 Discovery, 2 Investigative, 3 News, 4 Utility/maturity, 5 Scarcity. Note: the later you enter, the more you must invest to gain more."
+    },
+    "fig-4": {
+      "file": "fig-04.png",
+      "alt": "The same five steps, with Investigative, News and Utility/maturity highlighted and marked 'We are here (December 2025)'. Discovery and Scarcity are not highlighted."
+    }
+  },
+  "romanLabels": true,
+  "consistentLists": true,
+  "boxTableCaptions": true,
+  "boldLeadColon": true,
+  "tableCaptions": [
+    {
+      "key": "table-2",
+      "caption": "Table 2: Exchanges"
+    },
+    {
+      "key": "table-3",
+      "caption": "Table 3: Wallets"
+    }
+  ],
+  "regexCorrections": [
+    [
+      "^in the gate of Samaria$",
+      "at the gate of Samaria.’ ”"
+    ],
+    [
+      "at the gate of Samaria\\.’$",
+      "at the gate of Samaria.’ ”"
+    ],
+    [
+      "\\bMathew\\b",
+      "Matthew"
+    ],
+    [
+      "\\bThe bible\\b",
+      "The Bible"
+    ],
+    [
+      "\\bthe bible\\b",
+      "the Bible"
+    ],
+    [
+      "\\bbible\\b",
+      "Bible"
+    ],
+    [
+      "\\b[Tt]ower of babel\\b",
+      "tower of Babel"
+    ],
+    [
+      "\\bbitcoin\\b",
+      "Bitcoin"
+    ],
+    [
+      "\\b[Cc]rypto currenc(y|ies)\\b",
+      "cryptocurrenc\\1"
+    ],
+    [
+      "\\bone world (order|agenda)\\b",
+      "one-world \\1"
+    ],
+    [
+      "\\bend time\\b",
+      "end-time"
+    ],
+    [
+      "\\b(de)?(centrali|tokeni|organi|legali|reali|authori|finali|recogni|speciali|utili|minimi|maximi|summari|prioriti|categori|characteri|mobili|moderni|symboli|visuali|capitali|emphasi|optimi|synchroni|stabili|globali|standardi|analy|civili)z(e|ed|es|ing|ation|ations|er|ers)\\b",
+      "\\1\\2s\\3"
+    ],
+    [
+      "\\b(De|Ce)(ntrali|centrali)z(e|ed|ation)\\b",
+      "\\1\\2s\\3"
+    ],
+    [
+      "\\b(Organi|Reali|Tokeni)z",
+      "\\1s"
+    ],
+    [
+      "(\\d+):(\\d+)\\s*&\\s*(\\d+)",
+      "\\1:\\2-\\3"
+    ],
+    [
+      "(^|[\\s(—–])\"",
+      "\\1“"
+    ],
+    [
+      "\"",
+      "”"
+    ],
+    [
+      "(^|[\\s(“—])'",
+      "\\1‘"
+    ],
+    [
+      "'",
+      "’"
+    ],
+    [
+      "\\.{3,}",
+      "…"
+    ],
+    [
+      "…+\\.*",
+      "…"
+    ],
+    [
+      "!{2,}",
+      "!"
+    ],
+    [
+      "\\(2 King 6:24 & 25\\)",
+      "(2 Kings 6:24-25)"
+    ]
+  ],
+  "caseFixes": [
+    [
+      "Web 3, Blockchain and Internet of Value at a Glance",
+      "Web 3, Blockchain and the Internet of Value at a Glance"
+    ],
+    [
+      "(i) Traditional Cryptocurrencies",
+      "(i) Traditional cryptocurrencies"
+    ],
+    [
+      "Non-fungible Tokens",
+      "Non-fungible tokens"
+    ],
+    [
+      "Central Bank Digital Currencies",
+      "Central bank digital currencies"
+    ],
+    [
+      "Security Tokens",
+      "Security tokens"
+    ],
+    [
+      "Decentralised Finance (DeFi)",
+      "Decentralised finance (DeFi)"
+    ],
+    [
+      "Trading on Exchanges",
+      "Trading on exchanges"
+    ],
+    [
+      "Decentralised Applications (dApps)",
+      "Decentralised applications (dApps)"
+    ],
+    [
+      "Investigative Stage",
+      "Investigative stage"
+    ],
+    [
+      "News Stage",
+      "News stage"
+    ],
+    [
+      "Attend to Instructions",
+      "Attend to instructions"
+    ],
+    [
+      "Making Bricks and",
+      "Making bricks and"
+    ],
+    [
+      "The Curiosity Stage of Money",
+      "The curiosity stage of money"
+    ],
+    [
+      "The Growth Stage of Money",
+      "The growth stage of money"
+    ],
+    [
+      "The Mastery Stage of Money",
+      "The mastery stage of money"
+    ]
+  ],
+  "replaceBlocks": [
+    {
+      "contains": "(Scripture)",
+      "spans": [
+        {
+          "text": "No one can serve two masters; for either he will hate the one and love the other, or else he will be loyal to the one and despise the other. You cannot serve God and mammon.",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Matthew 6:24)",
+          "marks": []
+        }
+      ],
+      "exact": true
+    },
+    {
+      "contains": "Benhadad king of Syria",
+      "spans": [
+        {
+          "text": "And it happened after this that Ben-Hadad king of Syria gathered all his army, and went up and besieged Samaria.",
+          "marks": [
+            "em"
+          ]
+        }
+      ]
+    },
+    {
+      "contains": "fourscore pieces of silver",
+      "spans": [
+        {
+          "text": "And there was a great famine in Samaria; and indeed they besieged it until a donkey’s head was sold for eighty shekels of silver, and one-fourth of a kab of dove droppings for five shekels of silver.",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (2 Kings 6:24-25)",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "Let no man deceive you",
+      "spans": [
+        {
+          "text": "Let no one deceive you by any means; for that Day will not come unless the falling away comes first, and the man of sin is revealed, the son of perdition,",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (2 Thessalonians 2:3)",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "Then they said to one another, “Come, let us make bricks",
+      "spans": [
+        {
+          "text": "Then they said to one another, “Come, let us ",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": "make bricks",
+          "marks": [
+            "strong",
+            "em"
+          ]
+        },
+        {
+          "text": " and ",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": "bake them thoroughly.”",
+          "marks": [
+            "strong",
+            "em"
+          ]
+        },
+        {
+          "text": " They had ",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": "brick for stone",
+          "marks": [
+            "strong",
+            "em"
+          ]
+        },
+        {
+          "text": ", and they had ",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": "asphalt for mortar.",
+          "marks": [
+            "strong",
+            "em"
+          ]
+        },
+        {
+          "text": " And they said, “Come, let us ",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": "build ourselves a city, and a tower whose top is in the heavens; let us make a name for ourselves, lest we be scattered abroad over the face of the whole earth.”",
+          "marks": [
+            "strong",
+            "em"
+          ]
+        },
+        {
+          "text": " (Genesis 11:3-4)",
+          "marks": []
+        }
+      ],
+      "startsWith": true
+    },
+    {
+      "contains": "foreheads, 17",
+      "spans": [
+        {
+          "text": "He causes all, both small and great, rich and poor, free and slave, to receive a mark on their right hand or on their foreheads, ",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": "and that no one may buy or sell",
+          "marks": [
+            "strong",
+            "em"
+          ]
+        },
+        {
+          "text": " except one who has the mark or the name of the beast, or the number of his name.",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Revelation 13:16-17)",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "(Copy and paste scripture)",
+      "spans": [
+        {
+          "text": "Then the Angel of God spoke to me in a dream, saying, ‘Jacob.’ And I said, ‘Here I am.’ And He said, ‘Lift your eyes now and see, all the rams which leap on the flocks are streaked, speckled, and gray-spotted; for I have seen all that Laban is doing to you.’",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Genesis 31:11-12)",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "He said I beheld the lord always before me",
+      "spans": [
+        {
+          "text": "He said, ",
+          "marks": []
+        },
+        {
+          "text": "“I foresaw the Lord always before my face, for He is at my right hand, that I may not be shaken”",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Acts 2:25; Psalm 16:8).",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "He also said the lord said to my lord",
+      "spans": [
+        {
+          "text": "He also said, ",
+          "marks": []
+        },
+        {
+          "text": "“The Lord said to my Lord, ‘Sit at My right hand, till I make Your enemies Your footstool’ ”",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Psalm 110:1).",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "God said “I have found a man who is after my own heart.” (scripture)",
+      "spans": [
+        {
+          "text": "David’s talk and writing were all about the revealing of Jesus Christ to the world. He knew why he had to sit on the throne as king. For this reason, God said, ",
+          "marks": []
+        },
+        {
+          "text": "“I have found David the son of Jesse, a man after My own heart”",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Acts 13:22).",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "so is he (Scripture)",
+      "spans": [
+        {
+          "text": "For as he thinks in his heart, so is he",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Proverbs 23:7).",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "just as your soul prospers (Scripture)",
+      "spans": [
+        {
+          "text": "Beloved, I pray that you may prosper in all things and be in health, just as your soul prospers.",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (3 John 2)",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "If you cannot be trusted with little",
+      "spans": [
+        {
+          "text": "He who is faithful in what is least is faithful also in much; and he who is unjust in what is least is unjust also in much.",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Luke 16:10)",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "unfaithful with unrighteous mammon",
+      "spans": [
+        {
+          "text": "Therefore if you have not been faithful in the unrighteous mammon, who will commit to your trust the true riches?",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Luke 16:11)",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "I sought for a man to stand in the gap",
+      "spans": [
+        {
+          "text": "Prayer is your link between heavenly realities and earthly possibilities. The Lord said to Ezekiel:",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "(Copy and paste scripture from Ezekiel 22:30)",
+      "spans": [
+        {
+          "text": "So I sought for a man among them who would make a wall, and stand in the gap before Me on behalf of the land, that I should not destroy it; but I found no one.",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Ezekiel 22:30)",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "Your will be done on earth as it is in heaven",
+      "spans": [
+        {
+          "text": "The above is the reason why Jesus taught the disciples to pray as follows: ",
+          "marks": []
+        },
+        {
+          "text": "“Your kingdom come. Your will be done on earth as it is in heaven”",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Matthew 6:10).",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "David taught his little boy Solomon",
+      "spans": [
+        {
+          "text": "Of this principle, Solomon, whom David taught as a young boy (Proverbs 4:3-4), says: ",
+          "marks": []
+        },
+        {
+          "text": "“Hear, my children, the instruction of a father, and give attention to know understanding”",
+          "marks": [
+            "em"
+          ]
+        },
+        {
+          "text": " (Proverbs 4:1).",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "The process by which a private company offers shares",
+      "spans": [
+        {
+          "text": "IPO (Initial Public Offering):",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " The process by which a private company offers shares to the public for the first time, raising capital from public investors.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "A performance metric that measures the profitability",
+      "spans": [
+        {
+          "text": "ROI (Return on Investment):",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " A performance metric that measures the profitability of an investment, expressed as the ratio of net profit to the original cost.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "The pseudonymous creator of Bitcoin",
+      "spans": [
+        {
+          "text": "Satoshi Nakamoto:",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " The pseudonymous creator of Bitcoin, who published the original whitepaper in 2008. Their true identity remains unknown to this day.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "A self-executing program stored on a blockchain",
+      "spans": [
+        {
+          "text": "Security Token Offering (STO):",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " A regulated fundraising method in which tokenised digital securities are offered to investors. Unlike ICOs, STOs comply with securities laws and offer legal protections.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "designed to maintain a stable value by being pegged",
+      "spans": [
+        {
+          "text": "Smart Contract:",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " A self-executing program stored on a blockchain that automatically enforces the terms of an agreement when predefined conditions are met. It eliminates the need for intermediaries.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "The process of locking up cryptocurrency tokens",
+      "spans": [
+        {
+          "text": "Stablecoin:",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " A type of cryptocurrency designed to maintain a stable value by being pegged to a reserve asset such as the US dollar, euro, or gold.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "contains": "A regulated fundraising method in which tokeni",
+      "spans": [
+        {
+          "text": "Staking:",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "text": " The process of locking up cryptocurrency tokens to support the operations of a Proof-of-Stake blockchain network. In return, stakers earn rewards, similar to earning interest.",
+          "marks": []
+        }
+      ]
+    }
+  ],
+  "finalFixes": [
+    [
+      "Wealth Transfer,” I have talked",
+      "Wealth Transfer,” I talked"
+    ],
+    [
+      "(i) Prophecy",
+      "(a) Prophecy"
+    ],
+    [
+      "(ii) Study",
+      "(b) Study"
+    ],
+    [
+      "(iv) Association",
+      "(d) Association"
+    ],
+    [
+      "(i) The word of God",
+      "(a) The word of God"
+    ],
+    [
+      "(ii) Prayer",
+      "(b) Prayer"
+    ],
+    [
+      "(iii) Instructions",
+      "(c) Instructions"
+    ],
+    [
+      "(iv) Knowledge",
+      "(d) Knowledge"
+    ],
+    [
+      "(v) Mentorship",
+      "(e) Mentorship"
+    ],
+    [
+      "(vi) Life experiences",
+      "(f) Life experiences"
+    ],
+    [
+      "(i) Exchanges",
+      "(a) Exchanges"
+    ],
+    [
+      "(ii) Wallets",
+      "(b) Wallets"
+    ]
+  ],
+  "renumberTables": [
+    "table-3"
+  ],
+  "blockFixes": [
+    {
+      "contains": "The third way to know what is happening at the gate of wealth is through the media",
+      "replace": [
+        "(iii)",
+        "(c)"
+      ]
+    }
+  ]
+}
