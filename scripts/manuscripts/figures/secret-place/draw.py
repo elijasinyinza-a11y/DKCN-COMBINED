@@ -1,7 +1,8 @@
-"""Draws the four figures of The Secret Place of God (original drawings, Dec 2026).
+"""Draws the figures of The Secret Place of God (original drawings, Dec 2026).
 
 The manuscript's pictures were small web images (one with a watermark); these replace them with
-labelled drawings that follow the Bible's description (Exodus 25-27, Leviticus 24).
+labelled drawings that follow the Bible's description (Exodus 25-27, 30, Leviticus 24).
+Figs 5-6 (altar of incense, ark of the covenant) were added on 12 Dec 2026 at the owner's request.
 Run: python3 draw.py <output folder>   (needs: pip install cairocffi)
 """
 import math, sys
@@ -334,5 +335,235 @@ def fig4():
     s.write_to_png(f"{OUT}/fig-04.png")
 
 
+# ---------------------------------------------------------------- shared: a box in oblique view
+def box(c, x, y, w, h, d, front=GOLD, top=GOLD_L, side=GOLD_D, lw=2.5):
+    """Front face at (x, y, w, h); depth d goes up and to the right. Returns the top face corners."""
+    dx, dy = d * 0.75, -d * 0.55
+    # side
+    c.move_to(x + w, y); c.line_to(x + w + dx, y + dy); c.line_to(x + w + dx, y + h + dy); c.line_to(x + w, y + h); c.close_path()
+    c.set_source_rgb(*side); c.fill_preserve(); c.set_source_rgb(*GOLD_D); c.set_line_width(lw); c.stroke()
+    # top
+    c.move_to(x, y); c.line_to(x + dx, y + dy); c.line_to(x + w + dx, y + dy); c.line_to(x + w, y); c.close_path()
+    c.set_source_rgb(*top); c.fill_preserve(); c.set_source_rgb(*GOLD_D); c.stroke()
+    rect(c, x, y, w, h, fill=front, stroke=GOLD_D, lw=lw)
+    return dx, dy
+
+
+def smoke(c, x, y, height, spread=26):
+    for dx in (-spread * 0.7, 0, spread * 0.7):
+        c.set_source_rgba(0.55, 0.5, 0.45, 0.5); c.set_line_width(6)
+        c.move_to(x + dx, y)
+        c.curve_to(x + dx + spread, y - height * 0.35, x + dx - spread, y - height * 0.65, x + dx + spread * 0.4, y - height)
+        c.stroke()
+
+
+# ---------------------------------------------------------------- Fig 5: altar of incense
+def fig5():
+    W, H = 1400, 1100
+    s, c = canvas(W, H)
+    text(c, W / 2, 70, "The altar of incense", size=36, bold=True, align="center")
+    text(c, W / 2, 112, "Acacia wood overlaid with pure gold · Exodus 30:1-10; 37:25-28", size=24, color=MUTED, align="center")
+    x, w, h, d = 560, 230, 460, 150
+    y = 920 - h
+    dx, dy = box(c, x, y, w, h, d)
+    # gold crown (moulding) round the top
+    rect(c, x - 10, y, w + 20, 30, fill=GOLD_L, stroke=GOLD_D, lw=2)
+    c.move_to(x + w + 10, y); c.line_to(x + w + 10 + dx, y + dy); c.line_to(x + w + 10 + dx, y + dy + 30); c.line_to(x + w + 10, y + 30); c.close_path()
+    c.set_source_rgb(*GOLD); c.fill_preserve(); c.set_source_rgb(*GOLD_D); c.set_line_width(2); c.stroke()
+    # four horns at the corners of the top
+    for hx, hy in ((x, y), (x + w, y), (x + dx, y + dy), (x + w + dx, y + dy)):
+        c.move_to(hx - 14, hy); c.curve_to(hx - 14, hy - 30, hx - 4, hy - 44, hx + 6, hy - 52)
+        c.curve_to(hx + 4, hy - 38, hx + 14, hy - 22, hx + 14, hy); c.close_path()
+        c.set_source_rgb(*GOLD); c.fill_preserve(); c.set_source_rgb(*GOLD_D); c.set_line_width(2); c.stroke()
+    # burning coals and incense smoke
+    c.set_source_rgb(0.85, 0.35, 0.12)
+    for k in range(5):
+        c.arc(x + 50 + k * 35 + dx * 0.5, y + dy * 0.5, 9, 0, 2 * math.pi); c.fill()
+    smoke(c, x + w / 2 + dx / 2, y + dy / 2 - 20, 230)
+    # rings under the crown and a pole
+    ry = y + 70
+    c.arc(x + w * 0.5, ry, 13, 0, 2 * math.pi); c.set_source_rgb(*GOLD_D); c.set_line_width(4); c.stroke()
+    c.set_source_rgb(*WOOD); c.set_line_width(14)
+    c.move_to(x - 200, ry + 2); c.line_to(x + w * 0.5 - 14, ry + 2); c.stroke()
+    rect(c, x - 200, ry - 6, 6, 16, fill=GOLD_D, stroke=GOLD_D, lw=1)
+    # labels
+    leader(c, x + 6, y - 50, 400, 300)
+    text(c, 390, 290, "Four horns,\none at each corner", size=25, align="right")
+    leader(c, x + w + 10, y + 15, 1050, 420)
+    text(c, 1060, 428, "Gold crown (moulding)\nround the top", size=25)
+    leader(c, x - 120, ry + 2, 330, 560)
+    text(c, 320, 568, "Gold rings under the crown\nand poles for carrying", size=25, align="right")
+    leader(c, x + w / 2 + dx / 2 + 40, y + dy / 2 - 160, 1010, 230)
+    text(c, 1020, 238, "Sweet incense burned on it\nevery morning and evening", size=25)
+    leader(c, x + w + dx * 0.6, y + h * 0.6, 1050, 760)
+    text(c, 1060, 768, "1 cubit square, 2 cubits high\n(about 45 × 45 × 90 cm)", size=25)
+    text(c, W / 2, H - 50, "It stood in the Holy Place, before the veil that hid the ark (Exodus 30:6)", size=24, color=MUTED, align="center", italic=True)
+    s.write_to_png(f"{OUT}/fig-05.png")
+
+
+# ---------------------------------------------------------------- Fig 6: ark of the covenant
+def _bez(p0, p1, p2, p3, t):
+    m = 1 - t
+    return (m**3 * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t**3 * p3[0],
+            m**3 * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t**3 * p3[1])
+
+
+def _gold(c, x0, y0, x1, y1, light=1.0):
+    g = cairo.LinearGradient(x0, y0, x1, y1)
+    g.add_color_stop_rgb(0, *[min(1, v * light) for v in (0.99, 0.90, 0.62)])
+    g.add_color_stop_rgb(0.45, *[min(1, v * light) for v in GOLD])
+    g.add_color_stop_rgb(1, *[v * light for v in GOLD_D])
+    return g
+
+
+def _fill(c, src, stroke=GOLD_D, lw=1.6):
+    c.set_source(src) if isinstance(src, cairo.Pattern) else c.set_source_rgb(*src)
+    c.fill_preserve()
+    c.set_source_rgb(*stroke); c.set_line_width(lw); c.stroke()
+
+
+def cherub(c, x, base_y, facing, size, tip_u, back=False):
+    """A cherub of beaten gold kneeling at one end of the mercy seat, head bowed towards it, its
+    tall wings sweeping up and forward so that the two cherubim's wingtips meet above the centre
+    (Exodus 25:18-20; 37:7-9). Original drawing. `back` draws only the far wing (behind the body)."""
+    f = facing
+    P = lambda u, v: (x + f * u * size, base_y - v * size)
+
+    def poly(pts, src, lw=1.6):
+        c.move_to(*P(*pts[0]))
+        for q in pts[1:]:
+            if len(q) == 6:
+                c.curve_to(*P(q[0], q[1]), *P(q[2], q[3]), *P(q[4], q[5]))
+            else:
+                c.line_to(*P(*q))
+        c.close_path()
+        _fill(c, src, lw=lw)
+
+    def wing(root, ctrl1, ctrl2, tip, width, feather, light):
+        """Spine from the shoulder to the tip; upper (leading) edge smooth, lower edge in feathers."""
+        pts = [_bez(root, ctrl1, ctrl2, tip, i / 40) for i in range(41)]
+        def normal(i):
+            a, b2 = pts[max(0, i - 1)], pts[min(40, i + 1)]
+            du, dv = b2[0] - a[0], b2[1] - a[1]
+            n = math.hypot(du, dv) or 1
+            return -dv / n, du / n          # points to the upper/outer side
+        x0, y0 = P(*root); x1, y1 = P(*tip)
+        grad = _gold(c, x0, y1 - size * 0.2, x0, y0 + size * 0.3, light)
+        # long flight feathers along the lower edge, drawn first (under the coverts)
+        for k in range(14, 0, -1):
+            t = k / 14
+            i = int(t * 40)
+            u, v = pts[i]; nu, nv = normal(i)
+            L = feather * (0.55 + 0.75 * t)          # longer towards the tip
+            # feathers point back and down from the spine
+            du, dv = pts[max(0, i - 6)][0] - u, pts[max(0, i - 6)][1] - v
+            n = math.hypot(du, dv) or 1
+            du, dv = du / n, dv / n
+            bu, bv = du * 0.55 - nu * 0.85, dv * 0.55 - nv * 0.85
+            wdt = feather * 0.16
+            base1 = (u + du * wdt, v + dv * wdt); base2 = (u - du * wdt, v - dv * wdt)
+            end = (u + bu * L, v + bv * L)
+            poly([base1, (base1[0] + bu * L * 0.6, base1[1] + bv * L * 0.6, end[0] + du * wdt * 0.5, end[1] + dv * wdt * 0.5, end[0], end[1]),
+                  (end[0] - du * wdt * 0.2, end[1] - dv * wdt * 0.2, base2[0] + bu * L * 0.5, base2[1] + bv * L * 0.5, base2[0], base2[1])],
+                 grad, lw=1.2)
+            c.set_source_rgba(*GOLD_D, 0.7); c.set_line_width(1)
+            c.move_to(*P(u, v)); c.line_to(*P(u + bu * L * 0.92, v + bv * L * 0.92)); c.stroke()
+        # wing body (coverts): band between leading edge and spine
+        upper = []
+        for i in range(41):
+            u, v = pts[i]; nu, nv = normal(i)
+            wd = width * (1 - (i / 40) ** 2 * 0.75)
+            upper.append((u + nu * wd, v + nv * wd))
+        lower = [pts[i] for i in range(40, -1, -1)]
+        poly(upper + lower, grad)
+        # rows of small scalloped covert feathers
+        for row in (0.25, 0.55, 0.85):
+            for i in range(2, 38, 3):
+                u, v = pts[i]; nu, nv = normal(i)
+                wd = width * (1 - (i / 40) ** 2 * 0.75) * row
+                cx, cy = P(u + nu * wd, v + nv * wd)
+                r = size * 0.022 * (1.2 - row * 0.4)
+                ang = math.atan2(-(nv) , f * nu)  # opening away from the leading edge
+                c.new_path(); c.arc(cx, cy, r, ang + math.pi * 0.15, ang + math.pi * 0.85)
+                c.set_source_rgba(*GOLD_D, 0.45); c.set_line_width(1.2); c.stroke()
+
+    tip = (tip_u, 1.55)
+    if back:
+        wing((-0.02, 0.66), (-0.30, 1.30), (0.10, 1.80), (tip[0] - 0.05, tip[1] + 0.05), 0.11, 0.26, 0.82)
+        return
+    # kneeling body in a long robe, sitting back on its heels, knee forward
+    poly([(-0.22, 0.0), (-0.30, 0.10, -0.28, 0.26, -0.20, 0.34), (-0.13, 0.48, -0.11, 0.58, -0.07, 0.63),
+          (0.00, 0.67, 0.08, 0.67, 0.12, 0.62), (0.16, 0.55, 0.14, 0.42, 0.16, 0.34),
+          (0.26, 0.28, 0.42, 0.22, 0.50, 0.14), (0.53, 0.08, 0.52, 0.02, 0.50, 0.0)],
+         _gold(c, *P(-0.25, 0.65), *P(0.45, 0.0)))
+    # robe folds and the line of the thigh
+    c.set_source_rgba(*GOLD_D, 0.75); c.set_line_width(1.5)
+    for (u0, v0, u1, v1, bend) in ((-0.20, 0.04, -0.12, 0.50, -0.04), (-0.08, 0.03, -0.03, 0.42, -0.03),
+                                   (0.05, 0.03, 0.06, 0.28, 0.02), (0.20, 0.02, 0.22, 0.20, 0.02), (0.34, 0.02, 0.36, 0.14, 0.02)):
+        c.move_to(*P(u0, v0)); c.curve_to(*P(u0 + bend, v0 + (v1 - v0) * 0.4), *P(u1 + bend, v0 + (v1 - v0) * 0.7), *P(u1, v1)); c.stroke()
+    c.move_to(*P(0.14, 0.30)); c.curve_to(*P(0.28, 0.26), *P(0.40, 0.20), *P(0.49, 0.13)); c.stroke()
+    # arms stretched forward towards the mercy seat, hands together
+    poly([(-0.02, 0.60), (0.10, 0.58, 0.24, 0.52, 0.36, 0.44), (0.42, 0.44, 0.44, 0.38, 0.40, 0.35),
+          (0.30, 0.38, 0.16, 0.46, 0.02, 0.50)], _gold(c, *P(0.0, 0.62), *P(0.4, 0.36), 1.06))
+    c.set_source_rgba(*GOLD_D, 0.75); c.set_line_width(1.3)
+    c.move_to(*P(0.06, 0.55)); c.curve_to(*P(0.14, 0.52), *P(0.22, 0.48), *P(0.30, 0.43)); c.stroke()
+    # head bowed towards the mercy seat: face in profile, hair to the neck
+    hx, hy = P(0.10, 0.76)
+    c.save(); c.translate(hx, hy); c.rotate(f * 0.45); c.scale(size * 0.092, size * 0.115)
+    c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    _fill(c, _gold(c, hx - size * 0.08, hy - size * 0.1, hx + size * 0.08, hy + size * 0.08, 1.08))
+    poly([(0.03, 0.84), (0.10, 0.88, 0.17, 0.84, 0.17, 0.80), (0.10, 0.80, 0.06, 0.76, 0.04, 0.68),
+          (0.00, 0.66), (-0.02, 0.74, -0.01, 0.80, 0.03, 0.84)], _gold(c, *P(0.0, 0.88), *P(0.12, 0.66), 0.88))
+    # brow, nose and chin on the face
+    c.set_source_rgba(*GOLD_D, 0.8); c.set_line_width(1.4)
+    c.move_to(*P(0.155, 0.775)); c.line_to(*P(0.175, 0.735)); c.line_to(*P(0.155, 0.725)); c.stroke()
+    # near wing
+    wing((-0.08, 0.62), (-0.36, 1.25), (0.05, 1.70), tip, 0.13, 0.30, 1.0)
+
+
+def fig6():
+    W, H = 1700, 1200
+    s, c = canvas(W, H)
+    text(c, W / 2, 70, "The ark of the covenant", size=36, bold=True, align="center")
+    text(c, W / 2, 112, "Acacia wood overlaid with pure gold · Exodus 25:10-22", size=24, color=MUTED, align="center")
+    x, w, h, d = 570, 520, 280, 190
+    y = 1000 - h
+    ry = y + h - 55
+    c.set_source_rgb(*WOOD); c.set_line_width(16)
+    c.move_to(x - 190 + d * 0.75, ry - d * 0.55); c.line_to(x + w + 190 + d * 0.75, ry - d * 0.55); c.stroke()
+    dx, dy = box(c, x, y, w, h, d)
+    # decorative panels on the front
+    for px in (x + 30, x + w / 2 + 10):
+        rect(c, px, y + 50, w / 2 - 40, h - 120, stroke=GOLD_D, lw=1.5)
+    c.set_source_rgb(*WOOD); c.set_line_width(16)
+    c.move_to(x - 190, ry); c.line_to(x + w + 190, ry); c.stroke()
+    for rx in (x + 40, x + w - 40):
+        c.arc(rx, ry, 17, 0, 2 * math.pi); c.set_source_rgb(*GOLD_D); c.set_line_width(5); c.stroke()
+    # gold moulding and the mercy seat (lid) of pure gold
+    rect(c, x - 8, y, w + 16, 26, fill=GOLD_L, stroke=GOLD_D, lw=2)
+    c.move_to(x - 8, y); c.line_to(x - 8 + dx, y + dy); c.line_to(x + w + 8 + dx, y + dy); c.line_to(x + w + 8, y); c.close_path()
+    c.set_source_rgb(*GOLD_L); c.fill_preserve(); c.set_source_rgb(*GOLD_D); c.set_line_width(2); c.stroke()
+    # two cherubim at the two ends, facing one another, wingtips meeting above the centre
+    cy = y + dy * 0.5
+    S = 300
+    lx, rx2 = x + 70 + dx * 0.5, x + w - 70 + dx * 0.5
+    tip = (rx2 - lx) / 2 / S
+    for xx, f in ((lx, 1), (rx2, -1)):
+        cherub(c, xx, cy, f, S, tip, back=True)
+    for xx, f in ((lx, 1), (rx2, -1)):
+        cherub(c, xx, cy, f, S, tip)
+    # labels
+    leader(c, lx - 70, cy - S * 1.1, 390, 330)
+    text(c, 380, 300, "Two cherubim of beaten gold,\nfacing each other, their wings\nspread over the mercy seat", size=25, align="right")
+    leader(c, x + w + dx * 0.7, y + dy * 0.7, 1330, 640)
+    text(c, 1340, 648, "Mercy seat:\nthe lid of pure gold", size=25)
+    leader(c, x + w + 150, ry, 1330, 880)
+    text(c, 1340, 888, "Rings at its four feet;\nthe poles were never\nremoved", size=25)
+    leader(c, x + w * 0.25, y + h * 0.55, 390, 700)
+    text(c, 380, 680, "Kept inside: the two\ntablets of the testimony\n(Exodus 25:16; Hebrews 9:4)", size=25, align="right")
+    text(c, W / 2, 1075, "Size: 2½ cubits long, 1½ cubits wide, 1½ cubits high (about 113 × 68 × 68 cm)", size=24, color=MUTED, align="center")
+    text(c, W / 2, H - 50, "It stood in the Holy of Holies, behind the veil (Exodus 26:33-34)", size=24, color=MUTED, align="center", italic=True)
+    s.write_to_png(f"{OUT}/fig-06.png")
+
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6()

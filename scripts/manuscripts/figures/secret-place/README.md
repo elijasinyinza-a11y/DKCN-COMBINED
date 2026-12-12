@@ -13,6 +13,12 @@ the Strategic Plan ("Fig. N below shows…"). They were replaced by original lab
 - Fig. 2: The Holy Place and its articles (lampstand left/south, incense altar, table right/north)
 - Fig. 3: The table of showbread (two rows of six loaves)
 - Fig. 4: The golden lampstand (centre stem, six branches, seven lamps)
+- Fig. 5: The altar of incense (Exodus 30:1-10) — added 12 Dec at the owner's request
+- Fig. 6: The ark of the covenant with the mercy seat and two kneeling cherubim, wings meeting above
+  (Exodus 25:10-22) — added 12 Dec; owner asked for more realistic cherubim (feathered wings, robes)
+
+Figs 5–6 are drawn but not yet placed in the chapters: they wait for the owner's approval of the
+introducing sentences and for the Word file to re-run the converter.
 
 Captions come from `figureCaptions` in the JSON (the manuscript has none); `moveFigures` puts Fig. 2
 after the sentence that introduces it. To change a drawing: edit `draw.py`, run
