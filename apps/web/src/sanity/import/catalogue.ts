@@ -80,8 +80,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 5,
     "description": "Isolation is not rejection — it is preparation. This volume reveals how God uses seasons of isolation to distinguish you and ready you for the manifestation of His purpose in your life.",
     "pullQuote": "Isolation is God's formula for distinction.",
-    "cover": "/import/covers/isolated-for-distinction-2026-12.jpg",
-    "replacesCovers": ["isolated-for-distinction.jpg"]
+    "cover": "/import/covers/isolated-for-distinction-2026-12b.jpg",
+    "replacesCovers": ["isolated-for-distinction.jpg", "isolated-for-distinction-2026-12.jpg"]
   },
   {
     "slug": "laws-of-money",
