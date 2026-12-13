@@ -1,0 +1,116 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Container } from "@dkcn/ui";
+import { getCircleSettings } from "@dkcn/content";
+import { PageHeader } from "@/components/PageHeader";
+import { Button } from "@/components/Button";
+import { AccountsComingSoon } from "@/components/account/AuthCard";
+import { CircleApplyForm, CirclePayForm } from "@/components/circle/CircleForms";
+import { getMyCircle } from "@/lib/circle/access";
+import { circlePlans } from "@/lib/circle/plans";
+import { isPaymentsConfigured } from "@/lib/payments/flutterwave";
+import { isAdminConfigured } from "@/lib/supabase/admin";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient, getCurrentUser } from "@/lib/supabase/server";
+
+export const metadata: Metadata = { title: "Join City Builders' Circle", robots: { index: false } };
+
+const longDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" });
+
+function Card({ children }: { children: React.ReactNode }) {
+  return <div className="flex max-w-2xl flex-col gap-5 rounded-2xl border border-line bg-white p-6 text-[17px] leading-relaxed text-muted sm:p-9">{children}</div>;
+}
+
+/**
+ * Apply → team approves → pay (owner, 13 Dec 2026). One page shows the step
+ * the signed-in user is at: the form, "application received", the payment
+ * plans once approved, or their membership.
+ */
+export default async function JoinCirclePage() {
+  if (!isSupabaseConfigured) return <AccountsComingSoon />;
+  const user = await getCurrentUser();
+  if (!user) redirect("/account/sign-in?next=/city-builders/join");
+
+  const [{ member, endsAt }, settings] = await Promise.all([getMyCircle(), getCircleSettings()]);
+  const plans = circlePlans(settings.prices);
+  const open = plans.length > 0 && isPaymentsConfigured && isAdminConfigured;
+
+  let body: React.ReactNode;
+  let title = "Apply to join";
+  if (!member || member.status === "declined") {
+    const supabase = await createClient();
+    const { data: profile } = await supabase.from("profiles").select("full_name, phone").eq("id", user.id).maybeSingle();
+    body = (
+      <Card>
+        {member?.status === "declined" && (
+          <p role="status" className="rounded-lg bg-[#fbe9e5] px-4 py-3 text-sm text-[#8a2a1a]">
+            Your earlier application was not approved{member.decision_note ? `: ${member.decision_note}` : "."} You may apply again below, or{" "}
+            <Link href="/contact" className="font-semibold">
+              contact us
+            </Link>{" "}
+            to talk about it.
+          </p>
+        )}
+        <p>Tell us about yourself and your business. The team reviews each application and lets you know by email. You pay only once you&apos;re approved.</p>
+        <CircleApplyForm
+          initial={
+            member
+              ? member
+              : { full_name: profile?.full_name ?? "", whatsapp: profile?.phone ?? "" }
+          }
+        />
+      </Card>
+    );
+  } else if (member.status === "pending") {
+    title = "Application received";
+    body = (
+      <Card>
+        <p>
+          Thank you, {member.full_name.split(" ")[0]}. We received your application on {longDate(member.applied_at)}. The team will review it and let you know by
+          email at <strong className="text-text">{user.email}</strong>.
+        </p>
+        <p className="text-[15px]">
+          Business: <strong className="text-text">{member.business_name}</strong> · {member.sector} · {member.town}
+        </p>
+        <div>
+          <Button href="/city-builders" variant="outline-dark">
+            Back to City Builders&apos; Circle
+          </Button>
+        </div>
+      </Card>
+    );
+  } else if (endsAt) {
+    title = "You're a member";
+    body = (
+      <Card>
+        <p>
+          Your membership is active until <strong className="text-text">{longDate(endsAt)}</strong>. It includes the DKCN library for the same time.
+        </p>
+        <div>
+          <Button href="/city-builders/members">Go to the members&apos; area</Button>
+        </div>
+        <h2 className="mt-4 font-display text-2xl font-semibold text-text">Renew early</h2>
+        <CirclePayForm plans={plans} open={open} renew />
+      </Card>
+    );
+  } else {
+    title = "You're approved";
+    body = (
+      <Card>
+        <p>
+          Welcome, {member.full_name.split(" ")[0]}. Your application has been approved. Pay for your membership to open the members&apos; area — training,
+          meetings, the member directory and the WhatsApp community — and the DKCN library.
+        </p>
+        <CirclePayForm plans={plans} open={open} />
+      </Card>
+    );
+  }
+
+  return (
+    <>
+      <PageHeader eyebrow="City Builders' Circle" title={title} />
+      <Container className="py-14">{body}</Container>
+    </>
+  );
+}

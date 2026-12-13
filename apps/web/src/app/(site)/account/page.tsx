@@ -15,6 +15,7 @@ import { cancelPartnership } from "@/lib/payments/actions";
 import { formatKwacha } from "@/lib/payments/designations";
 import { isTeamEmail } from "@/lib/team";
 import { myEbooks } from "@/lib/ebooks/access";
+import { getMyCircle } from "@/lib/circle/access";
 import { downloadEbook } from "@/lib/ebooks/actions";
 
 const EBOOK_MESSAGES: Record<string, { error?: string; message?: string }> = {
@@ -49,7 +50,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   if (!user) redirect("/account/sign-in?next=/account");
 
   const supabase = await createClient();
-  const [subscriptionEnd, ebooks] = await Promise.all([getSubscriptionEnd(), myEbooks()]);
+  const [subscriptionEnd, ebooks, circle] = await Promise.all([getSubscriptionEnd(), myEbooks(), getMyCircle()]);
   const [{ data: profile }, { data: progress }, { data: saved }, { data: reads }, { data: gifts }, { data: partnerships }] = await Promise.all([
     supabase.from("profiles").select("full_name, phone, country").eq("id", user.id).maybeSingle(),
     supabase.from("reading_progress").select("*").order("updated_at", { ascending: false }).limit(6),
@@ -281,6 +282,31 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               </>
             )}
           </section>
+          {circle.member && (
+            <section aria-labelledby="circle" className="rounded-2xl border border-gold-soft bg-white p-7">
+              <h2 id="circle" className="mb-3 font-display text-2xl font-bold">
+                City Builders&apos; Circle
+              </h2>
+              <p className="text-[15px] text-muted">
+                {circle.endsAt ? (
+                  <>
+                    Member until{" "}
+                    <strong className="text-text">{new Date(circle.endsAt).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" })}</strong>. Your
+                    membership includes the library.
+                  </>
+                ) : circle.member.status === "pending" ? (
+                  "Your application is with the team."
+                ) : circle.member.status === "approved" ? (
+                  "Your application is approved. Pay for your membership to join."
+                ) : (
+                  "Your application was not approved."
+                )}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {circle.endsAt ? <Button href="/city-builders/members">Members&apos; area</Button> : <Button href="/city-builders/join">View</Button>}
+              </div>
+            </section>
+          )}
           <section aria-labelledby="details" className="rounded-2xl border border-line bg-white p-7">
             <h2 id="details" className="mb-5 font-display text-2xl font-bold">
               Your details

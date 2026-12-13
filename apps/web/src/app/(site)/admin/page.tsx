@@ -35,6 +35,7 @@ const content: Item[] = [
   { title: "Articles", text: "Articles shown under Read.", href: "/studio/structure/article" },
   { title: "Missions", text: "Mission areas and stories.", href: "/studio/structure/missions" },
   { title: "Testimonies", text: "Testimonies published on the site.", href: "/studio/structure/testimony" },
+  { title: "City Builders' Circle", text: "Membership prices, page wording, set reading, WhatsApp community link, training lessons and meetings.", href: "/studio/structure/circle" },
   { title: "Pages", text: "Other pages, such as the Statement of Faith.", href: "/studio/structure/page" },
 ];
 
@@ -64,18 +65,24 @@ export default async function AdminPage() {
   if (!member) notFound();
 
   const db = getAdminClient();
-  const [openMessages, newTestimonies] = db
+  const [openMessages, newTestimonies, pendingApplications] = db
     ? await Promise.all([
         db.from("contact_messages").select("id", { count: "exact", head: true }).eq("handled", false),
         db.from("testimony_submissions").select("id", { count: "exact", head: true }),
-      ]).then(([m, t]) => [m.error ? null : (m.count ?? 0), t.error ? null : (t.count ?? 0)])
-    : [null, null];
+        db.from("circle_members").select("user_id", { count: "exact", head: true }).eq("status", "pending"),
+      ]).then((r) => r.map((x) => (x.error ? null : (x.count ?? 0))))
+    : [null, null, null];
 
   const count = (n: number | null, one: string, many: string) => (n == null ? "" : ` · ${n} ${n === 1 ? one : many}`);
   const inbox: Item[] = [
     { title: `Messages${count(openMessages, "open", "open")}`, text: "Contact form and Divine Keys Media enquiries: reply and mark handled.", href: "/account/team" },
     { title: `Testimonies${count(newTestimonies, "received", "received")}`, text: "Testimonies sent through the site.", href: "/account/team?tab=testimonies" },
     { title: "Readers", text: "Find a reader by email; give library access or an ebook; add downloads.", href: "/account/team?tab=readers" },
+    {
+      title: `City Builders${count(pendingApplications, "to review", "to review")}`,
+      text: "City Builders' Circle applications: approve or decline, give membership, see who has joined.",
+      href: "/account/team?tab=members",
+    },
   ];
 
   const setup: { label: string; ok: boolean; note: string }[] = [

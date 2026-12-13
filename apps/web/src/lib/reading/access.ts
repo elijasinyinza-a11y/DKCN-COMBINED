@@ -4,24 +4,28 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 /**
- * When the signed-in reader's library subscription ends (ISO time), or null
- * if none is running now. Uses the reader's own session (row level security).
+ * When the signed-in user's chain of periods in `table` that is running now
+ * ends (follow-on periods, from renewing early, included), or null if none is
+ * running. Uses the user's own session (row level security).
  */
-export async function getSubscriptionEnd(): Promise<string | null> {
+export async function activePeriodEnd(table: "reading_access" | "circle_periods"): Promise<string | null> {
   if (!isSupabaseConfigured) return null;
   const supabase = await createClient();
   const now = new Date().toISOString();
-  const { data } = await supabase
-    .from("reading_access")
-    .select("ends_at")
-    .lte("starts_at", now)
-    .gt("ends_at", now)
-    .order("ends_at", { ascending: false })
-    .limit(1);
+  const { data } = await supabase.from(table).select("ends_at").lte("starts_at", now).gt("ends_at", now).order("ends_at", { ascending: false }).limit(1);
   if (!data?.[0]) return null;
-  // Follow-on periods (renewed early) extend the end date.
-  const { data: later } = await supabase.from("reading_access").select("ends_at").gte("starts_at", now).order("ends_at", { ascending: false }).limit(1);
+  const { data: later } = await supabase.from(table).select("ends_at").gte("starts_at", now).order("ends_at", { ascending: false }).limit(1);
   return later?.[0]?.ends_at && later[0].ends_at > data[0].ends_at ? later[0].ends_at : data[0].ends_at;
+}
+
+/**
+ * When the signed-in reader's library access ends (ISO time), or null if none
+ * is running now. A City Builders' Circle membership includes the library
+ * (owner, 13 Dec 2026), so a running membership counts too.
+ */
+export async function getSubscriptionEnd(): Promise<string | null> {
+  const [library, circle] = await Promise.all([activePeriodEnd("reading_access"), activePeriodEnd("circle_periods")]);
+  return library && circle ? (library > circle ? library : circle) : (library ?? circle);
 }
 
 /** Add days to a date. */

@@ -84,6 +84,41 @@ export const structure: StructureResolver = (S) =>
             .title("Missions")
             .items([S.documentTypeListItem("missionArea").title("Mission areas"), S.documentTypeListItem("missionStory").title("Mission stories")]),
         ),
+      S.listItem()
+        .title("City Builders' Circle")
+        .id("circle")
+        .child(
+          S.list()
+            .title("City Builders' Circle")
+            .items([
+              S.listItem().title("Settings (prices, page, WhatsApp)").id("circleSettings").child(S.document().schemaType("circleSettings").documentId("circleSettings")),
+              S.listItem()
+                .title("Training tracks")
+                .id("circleTracks")
+                .child(S.documentTypeList("circleTrack").title("Training tracks").defaultOrdering([{ field: "order", direction: "asc" }])),
+              S.listItem()
+                .title("Lessons by track")
+                .id("circleLessons")
+                .child(
+                  S.documentTypeList("circleTrack")
+                    .title("Choose a track")
+                    .defaultOrdering([{ field: "order", direction: "asc" }])
+                    .child((trackId) =>
+                      S.documentList()
+                        .title("Lessons")
+                        .schemaType("circleLesson")
+                        .filter('_type == "circleLesson" && track._ref == $trackId')
+                        .params({ trackId })
+                        .defaultOrdering([{ field: "order", direction: "asc" }])
+                        .initialValueTemplates([S.initialValueTemplateItem("circleLesson-in-track", { trackId })]),
+                    ),
+                ),
+              S.listItem()
+                .title("Meetings")
+                .id("circleMeetings")
+                .child(S.documentTypeList("circleMeeting").title("Meetings").defaultOrdering([{ field: "startsAt", direction: "desc" }])),
+            ]),
+        ),
       S.documentTypeListItem("testimony").title("Testimonies"),
       S.documentTypeListItem("page").title("Pages"),
     ]);

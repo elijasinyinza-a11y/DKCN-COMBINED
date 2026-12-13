@@ -18,7 +18,14 @@ export default defineConfig({
     types: schemaTypes,
     // Site settings is a single document: hide it from "create new".
     templates: (templates) => [
-      ...templates.filter((t) => t.schemaType !== "siteSettings"),
+      ...templates.filter((t) => t.schemaType !== "siteSettings" && t.schemaType !== "circleSettings"),
+      {
+        id: "circleLesson-in-track",
+        title: "Lesson in this track",
+        schemaType: "circleLesson",
+        parameters: [{ name: "trackId", type: "string" }],
+        value: (params: { trackId: string }) => ({ track: { _type: "reference", _ref: params.trackId } }),
+      },
       // New chapter created from inside a volume's list starts linked to it.
       {
         id: "dkseChapter-in-volume",
@@ -38,7 +45,7 @@ export default defineConfig({
   },
   document: {
     actions: (actions, ctx) =>
-      ctx.schemaType === "siteSettings" ? actions.filter((a) => !["delete", "duplicate", "unpublish"].includes(a.action ?? "")) : actions,
+      ctx.schemaType === "siteSettings" || ctx.schemaType === "circleSettings" ? actions.filter((a) => !["delete", "duplicate", "unpublish"].includes(a.action ?? "")) : actions,
   },
   plugins: [structureTool({ structure })],
   tools: (prev) => [

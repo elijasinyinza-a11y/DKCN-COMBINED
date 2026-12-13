@@ -7,7 +7,8 @@ import { button, esc, layout, sendEmail, siteUrl } from "@/lib/email";
  * within a week, once per period, unless they've already paid for the next
  * period. 7-day passes (shorter than two weeks) get no "ends soon" email —
  * they'd get it the day they buy — but one "your pass has ended" email after
- * they end, unless a later period follows. Vercel calls it with "Bearer CRON_SECRET".
+ * they end, unless a later period follows. City Builders' Circle memberships
+ * get an "ends soon" email a week before they end. Vercel calls it with "Bearer CRON_SECRET".
  */
 const DAY = 24 * 60 * 60 * 1000;
 const SHORT = 14 * DAY;
@@ -45,7 +46,14 @@ export async function GET(request: NextRequest) {
       .select("id", { count: "exact", head: true })
       .eq("user_id", period.user_id)
       .gt("ends_at", period.ends_at);
-    if (!count) {
+    // A City Builders' Circle membership running past this date includes the library.
+    const { count: circle } = await db
+      .from("circle_periods")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", period.user_id)
+      .lte("starts_at", period.ends_at)
+      .gt("ends_at", period.ends_at);
+    if (!count && !circle) {
       const { data: user } = await db.auth.admin.getUserById(period.user_id);
       const email = user?.user?.email;
       const { data: profile } = await db.from("profiles").select("full_name").eq("id", period.user_id).maybeSingle();
@@ -84,5 +92,55 @@ export async function GET(request: NextRequest) {
     // Mark either way so nobody gets the email every day.
     await db.from("reading_access").update({ reminded_at: now.toISOString() }).eq("id", period.id);
   }
+  sent += await circleReminders(db, now, inAWeek);
   return NextResponse.json({ ok: true, sent });
+}
+
+/**
+ * City Builders' Circle: email members whose membership ends within a week,
+ * once per period, unless they've already paid for the next one.
+ */
+async function circleReminders(db: NonNullable<ReturnType<typeof getAdminClient>>, now: Date, inAWeek: Date): Promise<number> {
+  const { data: candidates, error } = await db
+    .from("circle_periods")
+    .select("id, user_id, ends_at")
+    .is("reminded_at", null)
+    .gt("ends_at", now.toISOString())
+    .lte("ends_at", inAWeek.toISOString())
+    .limit(200);
+  if (error) {
+    console.error("[cron] circle reminders failed", error.message);
+    return 0;
+  }
+  let sent = 0;
+  for (const period of candidates ?? []) {
+    const { count } = await db
+      .from("circle_periods")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", period.user_id)
+      .gt("ends_at", period.ends_at);
+    if (!count) {
+      const { data: user } = await db.auth.admin.getUserById(period.user_id);
+      const email = user?.user?.email;
+      const { data: member } = await db.from("circle_members").select("full_name").eq("user_id", period.user_id).maybeSingle();
+      const greeting = member?.full_name ? `Dear ${esc(member.full_name.split(" ")[0])},` : "Dear member,";
+      const until = new Date(period.ends_at).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" });
+      if (email) {
+        const ok = await sendEmail({
+          to: email,
+          subject: "Your City Builders' Circle membership ends soon",
+          html: layout(
+            "Your membership ends soon",
+            `<p>${greeting}</p>
+             <p>Your City Builders' Circle membership ends on <strong>${esc(until)}</strong>. Renew now to keep the training, the meetings, the member directory and the library without a break. Any time left is kept: the new period starts when this one ends.</p>
+             ${button(`${siteUrl}/city-builders/join`, "Renew my membership")}`,
+          ),
+          text: `Your City Builders' Circle membership ends on ${until}. Renew: ${siteUrl}/city-builders/join`,
+        });
+        if (ok) sent++;
+      }
+    }
+    await db.from("circle_periods").update({ reminded_at: now.toISOString() }).eq("id", period.id);
+  }
+  return sent;
 }

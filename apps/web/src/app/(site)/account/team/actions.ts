@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getOnlineBooks } from "@dkcn/content";
 import { grantManualAccess } from "@/lib/reading/access";
+import { grantManualCircle } from "@/lib/circle/access";
+import { button, esc, layout, sendEmail, siteUrl } from "@/lib/email";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { getTeamMember } from "@/lib/team";
 
@@ -114,4 +116,95 @@ export async function addEbookDownloads(fd: FormData): Promise<void> {
   if (error) console.error("[team] download limit update failed", error.message);
   revalidatePath("/account/team");
   redirect(readersHref(reader.email, !error && updated?.length ? { done: "downloads" } : { error: "downloads" }));
+}
+
+// ---------- City Builders' Circle: applications and free membership ----------
+
+const CIRCLE_MONTHS = new Set([1, 3, 6, 12]);
+type CircleShow = "pending" | "approved" | "declined";
+
+function membersHref(show: string, result: Record<string, string>): string {
+  const p = new URLSearchParams({ tab: "members", ...(show && show !== "pending" ? { show } : {}), ...result });
+  return `/account/team?${p.toString()}`;
+}
+
+async function applicantEmail(db: NonNullable<ReturnType<typeof getAdminClient>>, userId: string): Promise<string | null> {
+  const { data } = await db.auth.admin.getUserById(userId);
+  return data?.user?.email ?? null;
+}
+
+/** Approve or decline an application. The applicant is told by email. */
+export async function decideCircleApplication(fd: FormData): Promise<void> {
+  const member = await getTeamMember();
+  const db = getAdminClient();
+  if (!member || !db) return;
+  const show = String(fd.get("show") ?? "pending") as CircleShow;
+  const id = String(fd.get("user") ?? "");
+  const decision = String(fd.get("decision") ?? "");
+  if (!UUID.test(id) || (decision !== "approved" && decision !== "declined")) redirect(membersHref(show, { error: "decide" }));
+  const note = cleanNote(fd.get("note"));
+  const { data, error } = await db
+    .from("circle_members")
+    .update({ status: decision, decided_by: member.email, decided_at: new Date().toISOString(), decision_note: note, updated_at: new Date().toISOString() })
+    .eq("user_id", id)
+    .select("full_name")
+    .maybeSingle();
+  if (error || !data) {
+    if (error) console.error("[team] circle decision failed", error.message);
+    redirect(membersHref(show, { error: "decide" }));
+  }
+  const email = await applicantEmail(db, id);
+  if (email) {
+    const first = esc(data.full_name.split(" ")[0]);
+    if (decision === "approved") {
+      await sendEmail({
+        to: email,
+        subject: "Your City Builders' Circle application is approved",
+        html: layout(
+          "You're approved",
+          `<p>Dear ${first},</p>
+           <p>Your application to join City Builders' Circle has been approved. Pay for your membership to open the members' area and the DKCN library.</p>
+           ${note ? `<p>${esc(note)}</p>` : ""}
+           ${button(`${siteUrl}/city-builders/join`, "Complete your membership")}`,
+        ),
+        text: `Your application to join City Builders' Circle has been approved. Complete your membership: ${siteUrl}/city-builders/join`,
+      });
+    } else {
+      await sendEmail({
+        to: email,
+        subject: "Your City Builders' Circle application",
+        html: layout(
+          "Your application",
+          `<p>Dear ${first},</p>
+           <p>Thank you for applying to join City Builders' Circle. We are not able to approve your application at this time.${note ? ` ${esc(note)}` : ""}</p>
+           <p>If you'd like to talk about it, reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
+        ),
+        text: `Thank you for applying to join City Builders' Circle. We are not able to approve your application at this time.${note ? ` ${note}` : ""}`,
+      });
+    }
+  }
+  revalidatePath("/account/team");
+  redirect(membersHref(show, { done: decision }));
+}
+
+/** Give membership by hand (paid another way, or free). Approves the applicant if needed. */
+export async function giveCircleMembership(fd: FormData): Promise<void> {
+  const member = await getTeamMember();
+  const db = getAdminClient();
+  if (!member || !db) return;
+  const show = String(fd.get("show") ?? "pending");
+  const id = String(fd.get("user") ?? "");
+  const months = Number(fd.get("months"));
+  if (!UUID.test(id) || !CIRCLE_MONTHS.has(months)) redirect(membersHref(show, { error: "give" }));
+  const { data: row } = await db.from("circle_members").select("status").eq("user_id", id).maybeSingle();
+  if (!row) redirect(membersHref(show, { error: "give" }));
+  if (row.status !== "approved") {
+    await db
+      .from("circle_members")
+      .update({ status: "approved", decided_by: member.email, decided_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+      .eq("user_id", id);
+  }
+  const ends = await grantManualCircle({ userId: id, months, grantedBy: member.email, note: cleanNote(fd.get("note")) });
+  revalidatePath("/account/team");
+  redirect(membersHref("approved", ends ? { done: "give" } : { error: "give" }));
 }

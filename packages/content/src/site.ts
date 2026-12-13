@@ -53,6 +53,15 @@ export const mainNav: NavGroup[] = [
     ],
   },
   {
+    label: "City Builders",
+    href: "/city-builders",
+    children: [
+      { label: "City Builders' Circle", href: "/city-builders" },
+      { label: "Apply to join", href: "/city-builders/join" },
+      { label: "Members' area", href: "/city-builders/members" },
+    ],
+  },
+  {
     label: "Missions",
     href: "/missions",
     children: [

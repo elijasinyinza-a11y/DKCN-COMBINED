@@ -31,5 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     full?.chapters.forEach((c) => paths.add(bookChapterHref(b.slug, c.slug)));
   }
   paths.delete("/partner/login");
+  paths.delete("/city-builders/join");
+  paths.delete("/city-builders/members");
   return [...paths].map((p) => ({ url: `${base}${p}` }));
 }

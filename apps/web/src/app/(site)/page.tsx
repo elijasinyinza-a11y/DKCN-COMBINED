@@ -4,6 +4,7 @@ import { Destinations } from "@/components/home/Destinations";
 import { MomentsOfWisdom } from "@/components/home/MomentsOfWisdom";
 import { FeaturedBook } from "@/components/home/FeaturedBook";
 import { Missions } from "@/components/home/Missions";
+import { CityBuildersCard } from "@/components/home/CityBuildersCard";
 import { PartnerCta } from "@/components/home/PartnerCta";
 import { AppAndNewsletter } from "@/components/home/AppAndNewsletter";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
@@ -38,6 +39,7 @@ export default async function HomePage() {
       <MomentsOfWisdom />
       <FeaturedBook />
       <Missions />
+      <CityBuildersCard />
       <PartnerCta />
       <AppAndNewsletter />
     </>
