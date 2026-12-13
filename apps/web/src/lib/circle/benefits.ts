@@ -1,4 +1,4 @@
-import { OPPORTUNITY_AREAS, type CircleSettings } from "@dkcn/content";
+import type { CircleSettings } from "@dkcn/content";
 
 /**
  * What each membership category includes (owner, 13 Dec 2026).
@@ -18,14 +18,20 @@ export const ASSOCIATE_BENEFITS = [
 ];
 
 export const GENERAL_BENEFITS = [
-  "The whole DKCN library: every ebook online",
+  "The whole DKCN library, every ebook online",
   "Training videos and learning materials",
-  "Discounts on conferences and seminars",
+  "Conference and seminar discounts",
   "The monthly members' meeting and its recordings",
   "The member directory and the members' WhatsApp community",
 ];
 
-export const PREMIUM_BENEFITS = OPPORTUNITY_AREAS.map((a) => `${a.title}: ${a.summary.charAt(0).toLowerCase()}${a.summary.slice(1).replace(/\.$/, "")}`);
+/** Short lines so the Premium card ends level with the others; the members' area gives the full detail of each area. */
+export const PREMIUM_BENEFITS = [
+  "Investment: pitch sessions and joint ventures",
+  "Financing: links to lenders and grant funders",
+  "Tenders, supply contracts and subcontracting",
+  "Partnerships, market links and mentoring",
+];
 
 export function circleBenefits(settings: Pick<CircleSettings, "associateExtras" | "generalExtras" | "premiumExtras">) {
   const clean = (a?: string[]) => (a ?? []).map((s) => s?.trim()).filter(Boolean) as string[];
