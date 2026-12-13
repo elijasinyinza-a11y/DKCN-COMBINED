@@ -69,8 +69,8 @@ export const catalogue: CatalogueBook[] = [
     "volume": 4,
     "description": "Before God entrusts you with exploits, He builds your character. This volume walks through the narrow paths of submission, purity, loneliness, isolation, rejection and integrity that prepare you for kingdom trust.",
     "pullQuote": "The narrow path is not your obstacle to manifestation. It is your gateway to it.",
-    "cover": "/import/covers/walk-the-narrow-path-2026-12.jpg",
-    "replacesCovers": ["walk-the-narrow-path.jpg"]
+    "cover": "/import/covers/walk-the-narrow-path-2026-12b.jpg",
+    "replacesCovers": ["walk-the-narrow-path.jpg", "walk-the-narrow-path-2026-12.jpg"]
   },
   {
     "slug": "isolated-for-distinction",
