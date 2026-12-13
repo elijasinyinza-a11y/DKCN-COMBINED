@@ -17,7 +17,7 @@ export type CircleProfileValues = {
   tier?: string;
 };
 
-export type TierOption = { tier: "general" | "premium"; label: string; price: number | null; points: string[] };
+export type TierOption = { tier: "associate" | "general" | "premium"; label: string; price: number | null; points: string[] };
 
 const kwacha = (n: number) => `K${n.toLocaleString("en-ZM", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
@@ -48,12 +48,12 @@ function ProfileFields({ v }: { v: CircleProfileValues }) {
   );
 }
 
-/** Choose General or Premium (radio cards). */
+/** Choose Associate, General or Premium (radio cards). */
 function TierChoice({ tiers, value, onChange }: { tiers: TierOption[]; value: string; onChange: (t: string) => void }) {
   return (
     <fieldset>
       <legend className="mb-3 text-sm font-semibold text-text">Membership category</legend>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-3">
         {tiers.map((t) => {
           const checked = t.tier === value;
           return (
@@ -146,21 +146,22 @@ export function CirclePayForm({ plan, open, renew }: { plan: { tier: string; lab
   );
 }
 
-/** General members: move up to Premium for the rest of the year by paying the difference. */
-export function CircleUpgradeForm({ amount, years, endsAt, open }: { amount: number; years: number; endsAt: string; open: boolean }) {
+/** Associate and General members: move up for the rest of the year by paying the difference. */
+export function CircleUpgradeForm({ target, label, amount, years, endsAt, open }: { target: string; label: string; amount: number; years: number; endsAt: string; open: boolean }) {
   const [state, action, pending] = useActionState<CircleFormState, FormData>(startCircleUpgrade, {});
   return (
     <form action={action} className="flex flex-col gap-4">
+      <input type="hidden" name="target" value={target} />
       <input type="hidden" name="amount" value={amount} />
       <p className="leading-relaxed">
         Pay the difference of <strong className="text-text">{kwacha(amount)}</strong>
-        {years > 1 ? ` for your ${years} paid years` : ""} and your membership becomes Premium until <strong className="text-text">{endsAt}</strong>, the
-        same end date.
+        {years > 1 ? ` for your ${years} paid years` : ""} and your membership becomes {label} until <strong className="text-text">{endsAt}</strong>, the same
+        end date.
       </p>
       <FormMessage error={state.error} />
       {open ? (
         <div>
-          <SubmitButton pending={pending}>{`Upgrade to Premium — ${kwacha(amount)}`}</SubmitButton>
+          <SubmitButton pending={pending}>{`Upgrade to ${label} — ${kwacha(amount)}`}</SubmitButton>
         </div>
       ) : (
         <p className="rounded-lg border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">Online payment opens soon. Contact us to upgrade in the meantime.</p>

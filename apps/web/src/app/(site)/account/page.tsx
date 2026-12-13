@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getSubscriptionEnd } from "@/lib/reading/access";
 import { redirect } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { formatDate, keyHref, progressChapterHref } from "@dkcn/content";
+import { circleTierLabel, formatDate, keyHref, progressChapterHref, tierHasLibrary } from "@dkcn/content";
 import { AccountsComingSoon } from "@/components/account/AuthCard";
 import { FormMessage } from "@/components/account/Field";
 import { ProfileForm } from "@/components/account/ProfileForm";
@@ -290,14 +290,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <p className="text-[15px] text-muted">
                 {circle.endsAt ? (
                   <>
-                    {circle.tier === "premium" ? "Premium" : "General"} member until{" "}
-                    <strong className="text-text">{new Date(circle.endsAt).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" })}</strong>. Your
-                    membership includes the library.
+                    {circleTierLabel(circle.tier ?? "general")} member until{" "}
+                    <strong className="text-text">{new Date(circle.endsAt).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" })}</strong>.{" "}
+                    {tierHasLibrary(circle.tier) ? "Your membership includes the library." : "Your membership includes the library books chosen for Associate members."}
                   </>
                 ) : circle.member.status === "pending" ? (
                   "Your application is with the team."
                 ) : circle.member.status === "approved" ? (
-                  `Approved for ${circle.member.tier === "premium" ? "Premium" : "General"} membership. Pay for the year to join.`
+                  `Approved for ${circleTierLabel(circle.member.tier)} membership. Pay for the year to join.`
                 ) : (
                   "Your application was not approved."
                 )}

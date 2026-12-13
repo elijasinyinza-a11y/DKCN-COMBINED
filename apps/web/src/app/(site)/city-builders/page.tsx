@@ -15,14 +15,14 @@ import { isAdminConfigured } from "@/lib/supabase/admin";
 export const metadata: Metadata = {
   title: "City Builders' Circle",
   description:
-    "A DKCN membership that trains entrepreneurs and strengthens networking. General membership: the library, learning materials, conference and seminar discounts. Premium: investment, financing and business opportunities too.",
+    "A DKCN membership that trains entrepreneurs and strengthens networking. Associate: selected library books, monthly online meetings, recorded training and the member directory. General: the whole library and conference and seminar discounts. Premium: investment, financing, tenders and contracts, partnerships and mentoring.",
 };
 
 const DEFAULT_INTRO = "A membership of Divine Keys Christian Network that trains entrepreneurs and strengthens networking between them.";
 const DEFAULT_WHO = "Entrepreneurs, and people starting or growing a business. Anyone can apply: the team reviews each application.";
 
 const steps = [
-  { title: "Apply", text: "Sign in with your DKCN account, choose General or Premium, and tell us about your business." },
+  { title: "Apply", text: "Sign in with your DKCN account, choose Associate, General or Premium, and tell us about your business." },
   { title: "Approval", text: "The team reviews your application and lets you know by email." },
   { title: "Pay and join", text: "Once approved, pay for the year by mobile money or card and the members' area opens." },
 ];
@@ -33,7 +33,8 @@ export default async function CityBuildersPage() {
   const paymentsOpen = plans.length > 0 && isPaymentsConfigured && isAdminConfigured;
   const reading = settings.setReading ?? [];
   const benefits = circleBenefits(settings);
-  const price = (tier: "general" | "premium") => plans.find((p) => p.tier === tier)?.price;
+  const associateBooks = settings.associateBooks ?? [];
+  const price = (tier: "associate" | "general" | "premium") => plans.find((p) => p.tier === tier)?.price;
 
   return (
     <>
@@ -52,9 +53,10 @@ export default async function CityBuildersPage() {
             <h2 id="what" className="font-display text-3xl font-semibold">
               Membership categories
             </h2>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-3">
               {(
                 [
+                  { tier: "associate", title: "Associate membership", intro: "Associates get:", items: benefits.associate },
                   { tier: "general", title: "General membership", intro: "Members get:", items: benefits.general },
                   { tier: "premium", title: "Premium membership", intro: "Everything in General membership, plus:", items: benefits.premium },
                 ] as const
@@ -64,7 +66,7 @@ export default async function CityBuildersPage() {
                   <section
                     key={c.tier}
                     aria-labelledby={`tier-${c.tier}`}
-                    className={`flex flex-col gap-4 rounded-2xl border bg-white p-6 ${c.tier === "premium" ? "border-gold" : "border-line"}`}
+                    className={`flex flex-col gap-4 rounded-2xl border bg-white p-5 lg:p-6 ${c.tier === "premium" ? "border-gold" : "border-line"}`}
                   >
                     <div className="flex flex-col gap-1">
                       <h3 id={`tier-${c.tier}`} className="font-display text-2xl font-bold text-text">
@@ -85,11 +87,19 @@ export default async function CityBuildersPage() {
                         <li key={b}>{b}</li>
                       ))}
                     </ul>
+                    {c.tier === "associate" && associateBooks.length > 0 && (
+                      <p className="mt-auto text-sm leading-relaxed text-muted">
+                        <span className="font-semibold text-text">Library books included: </span>
+                        {associateBooks.map((b) => b.title).join(", ")}
+                      </p>
+                    )}
                   </section>
                 );
               })}
             </div>
-            <p className="text-sm text-muted">A General member can move up to Premium during the year by paying the difference.</p>
+            <p className="text-sm text-muted">
+              You can move up during the year by paying the difference (Associate to General or Premium, General to Premium); your end date stays the same.
+            </p>
           </section>
 
           {settings.about?.length ? (

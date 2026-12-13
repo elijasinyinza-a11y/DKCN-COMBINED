@@ -8,23 +8,25 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
  * ends (follow-on periods, from renewing early, included), or null if none is
  * running. Uses the user's own session (row level security).
  */
-export async function activePeriodEnd(table: "reading_access" | "circle_periods"): Promise<string | null> {
+export async function activePeriodEnd(table: "reading_access" | "circle_periods", circleTiers?: string[]): Promise<string | null> {
   if (!isSupabaseConfigured) return null;
   const supabase = await createClient();
   const now = new Date().toISOString();
-  const { data } = await supabase.from(table).select("ends_at").lte("starts_at", now).gt("ends_at", now).order("ends_at", { ascending: false }).limit(1);
+  const base = () => (circleTiers ? supabase.from(table).select("ends_at").in("tier", circleTiers) : supabase.from(table).select("ends_at"));
+  const { data } = await base().lte("starts_at", now).gt("ends_at", now).order("ends_at", { ascending: false }).limit(1);
   if (!data?.[0]) return null;
-  const { data: later } = await supabase.from(table).select("ends_at").gte("starts_at", now).order("ends_at", { ascending: false }).limit(1);
+  const { data: later } = await base().gte("starts_at", now).order("ends_at", { ascending: false }).limit(1);
   return later?.[0]?.ends_at && later[0].ends_at > data[0].ends_at ? later[0].ends_at : data[0].ends_at;
 }
 
 /**
  * When the signed-in reader's library access ends (ISO time), or null if none
- * is running now. A City Builders' Circle membership includes the library
- * (owner, 13 Dec 2026), so a running membership counts too.
+ * is running now. A General or Premium City Builders' Circle membership
+ * includes the library (owner, 13 Dec 2026), so it counts too. Associate
+ * membership opens only the books chosen in the Studio (see readerCanOpen).
  */
 export async function getSubscriptionEnd(): Promise<string | null> {
-  const [library, circle] = await Promise.all([activePeriodEnd("reading_access"), activePeriodEnd("circle_periods")]);
+  const [library, circle] = await Promise.all([activePeriodEnd("reading_access"), activePeriodEnd("circle_periods", ["general", "premium"])]);
   return library && circle ? (library > circle ? library : circle) : (library ?? circle);
 }
 

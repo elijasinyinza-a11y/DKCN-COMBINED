@@ -1,13 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getBookChapterBody, getChapterBody, getSiteSettings, getVolumeBookSlug, type RichText } from "@dkcn/content";
+import { getAssociateBookSlugs, getBookChapterBody, getChapterBody, getSiteSettings, getVolumeBookSlug, type RichText } from "@dkcn/content";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { siteUrl } from "@/lib/email";
 import { createCheckoutLink, isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { ORDER_REF_PREFIX } from "@/lib/payments/orders";
-import { getSubscriptionEnd } from "./access";
+import { activePeriodEnd, getSubscriptionEnd } from "./access";
 import { ownsBook } from "@/lib/ebooks/access";
 import { plansFromSettings } from "./plans";
 
@@ -31,12 +31,19 @@ export async function loadLockedChapter(source: ChapterSource, chapter: string):
   return body ? { state: "ok", body } : { state: "missing" };
 }
 
-/** A library subscription running now, or this book bought (bought ebooks stay open online for good). */
+/**
+ * A library subscription running now (or a General/Premium Circle
+ * membership), this book bought (bought ebooks stay open online for good), or
+ * an Associate Circle membership and this book is one chosen for Associates.
+ */
 async function readerCanOpen(source: ChapterSource): Promise<boolean> {
   if (await getSubscriptionEnd()) return true;
-  // Purchases are recorded per Bookstore book.
+  // Purchases and the Associate list are kept per Bookstore book.
   const bookSlug = source.type === "book" ? source.slug : await getVolumeBookSlug(source.slug);
-  return !!bookSlug && (await ownsBook(bookSlug));
+  if (!bookSlug) return false;
+  if (await ownsBook(bookSlug)) return true;
+  const [associate, books] = await Promise.all([activePeriodEnd("circle_periods", ["associate"]), getAssociateBookSlugs()]);
+  return !!associate && books.includes(bookSlug);
 }
 
 /**

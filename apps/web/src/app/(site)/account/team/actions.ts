@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { circleTierLabel, isCircleTier, tierHasLibrary } from "@dkcn/content";
 import { getOnlineBooks } from "@dkcn/content";
 import { grantManualAccess } from "@/lib/reading/access";
 import { grantManualCircle, upgradeCircle } from "@/lib/circle/access";
@@ -144,7 +145,7 @@ export async function decideCircleApplication(fd: FormData): Promise<void> {
   if (!UUID.test(id) || (decision !== "approved" && decision !== "declined")) redirect(membersHref(show, { error: "decide" }));
   const note = cleanNote(fd.get("note"));
   const tierIn = String(fd.get("tier") ?? "");
-  const tier = tierIn === "premium" || tierIn === "general" ? tierIn : null;
+  const tier = isCircleTier(tierIn) ? tierIn : null;
   const { data, error } = await db
     .from("circle_members")
     .update({ ...(tier ? { tier } : {}), status: decision, decided_by: member.email, decided_at: new Date().toISOString(), decision_note: note, updated_at: new Date().toISOString() })
@@ -165,11 +166,11 @@ export async function decideCircleApplication(fd: FormData): Promise<void> {
         html: layout(
           "You're approved",
           `<p>Dear ${first},</p>
-           <p>Your application to join City Builders' Circle has been approved for <strong>${data.tier === "premium" ? "Premium" : "General"}</strong> membership. Pay for the year to open the members' area and the DKCN library.</p>
+           <p>Your application to join City Builders' Circle has been approved for <strong>${circleTierLabel(data.tier)}</strong> membership. Pay for the year to open the members' area and ${tierHasLibrary(data.tier) ? "the DKCN library" : "the library books chosen for Associate members"}.</p>
            ${note ? `<p>${esc(note)}</p>` : ""}
            ${button(`${siteUrl}/city-builders/join`, "Complete your membership")}`,
         ),
-        text: `Your application to join City Builders' Circle has been approved for ${data.tier === "premium" ? "Premium" : "General"} membership. Complete your membership: ${siteUrl}/city-builders/join`,
+        text: `Your application to join City Builders' Circle has been approved for ${circleTierLabel(data.tier)} membership. Complete your membership: ${siteUrl}/city-builders/join`,
       });
     } else {
       await sendEmail({
@@ -198,7 +199,7 @@ export async function giveCircleMembership(fd: FormData): Promise<void> {
   const id = String(fd.get("user") ?? "");
   const months = Number(fd.get("months"));
   const tier = String(fd.get("tier") ?? "");
-  if (!UUID.test(id) || !CIRCLE_MONTHS.has(months) || (tier !== "general" && tier !== "premium")) redirect(membersHref(show, { error: "give" }));
+  if (!UUID.test(id) || !CIRCLE_MONTHS.has(months) || !isCircleTier(tier)) redirect(membersHref(show, { error: "give" }));
   const { data: row } = await db.from("circle_members").select("status").eq("user_id", id).maybeSingle();
   if (!row) redirect(membersHref(show, { error: "give" }));
   if (row.status !== "approved") {
@@ -215,14 +216,16 @@ export async function giveCircleMembership(fd: FormData): Promise<void> {
   redirect(membersHref("approved", ends ? { done: "give" } : { error: "give" }));
 }
 
-/** Make a General member's running (and paid-ahead) membership Premium, e.g. difference paid another way. */
+/** Move a member's running (and paid-ahead) membership up to General or Premium, e.g. difference paid another way. */
 export async function upgradeCircleByHand(fd: FormData): Promise<void> {
   const member = await getTeamMember();
   const db = getAdminClient();
   if (!member || !db) return;
   const id = String(fd.get("user") ?? "");
   if (!UUID.test(id)) redirect(membersHref("approved", { error: "upgrade" }));
-  const changed = await upgradeCircle({ userId: id });
+  const target = String(fd.get("target") ?? "premium");
+  if (target !== "general" && target !== "premium") redirect(membersHref("approved", { error: "upgrade" }));
+  const changed = await upgradeCircle({ userId: id, target });
   revalidatePath("/account/team");
   redirect(membersHref("approved", changed ? { done: "upgrade" } : { error: "upgrade" }));
 }

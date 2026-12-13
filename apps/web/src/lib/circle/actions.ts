@@ -8,8 +8,8 @@ import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { esc, layout, sendEmail, siteUrl, teamInbox, button } from "@/lib/email";
 import { createCheckoutLink, isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { ORDER_REF_PREFIX } from "@/lib/payments/orders";
-import { circlePlans, isTier, upgradePricePerYear } from "./plans";
-import { generalPeriodsAhead } from "./access";
+import { circlePlans, isTier, upgradeQuote } from "./plans";
+import { periodsAheadFor } from "./access";
 
 export type CircleFormState = { error?: string; ok?: boolean; message?: string; fields?: Record<string, string> };
 
@@ -61,7 +61,7 @@ export async function applyToCircle(_: CircleFormState, fd: FormData): Promise<C
   const { profile, error, fields } = await readProfile(fd);
   const tier = fd.get("tier");
   if (!profile) return { error, fields: { ...fields, tier: String(tier ?? "") } };
-  if (!isTier(tier)) return { error: "Please choose General or Premium membership.", fields };
+  if (!isTier(tier)) return { error: "Please choose Associate, General or Premium membership.", fields };
 
   const { data: existing } = await db.from("circle_members").select("status").eq("user_id", user.id).maybeSingle();
   if (existing && existing.status !== "declined") return { error: "You have already applied. Your application is shown on this page.", fields };
@@ -185,33 +185,34 @@ export async function startCircleMembership(_: CircleFormState, fd: FormData): P
 }
 
 /**
- * General members: move up to Premium for the rest of the year by paying the
- * difference (owner, 13 Dec 2026). Covers every General year running now or
+ * Associate and General members: move up for the rest of the year by paying
+ * the difference (owner, 13 Dec 2026). Covers every lower year running now or
  * already paid ahead, so the end date stays the same.
  */
 export async function startCircleUpgrade(_: CircleFormState, fd: FormData): Promise<CircleFormState> {
   const settings = await getCircleSettings();
-  const perYear = upgradePricePerYear(settings.prices);
   const ctx = await approvedMember();
-  if (!ctx || !perYear || !isPaymentsConfigured) return { error: "Upgrading online isn't open yet. Please try again soon." };
+  if (!ctx || !isPaymentsConfigured) return { error: "Upgrading online isn't open yet. Please try again soon." };
   const { user, db, member, name } = ctx;
   if (!user.email) return { error: "Your account has no email address. Please contact us." };
   if (member?.status !== "approved") return { error: "Please refresh the page and try again." };
-  const years = await generalPeriodsAhead(user.id);
-  if (!years) return { error: "There is no General membership running to upgrade." };
-  const amount = perYear * years;
+  const target = fd.get("target");
+  if (!isTier(target) || target === "associate") return { error: "Please refresh the page and try again." };
+  const periods = await periodsAheadFor(user.id);
+  const quote = upgradeQuote(settings.prices, periods, target);
+  if (!quote) return { error: `There is no membership running to move up to ${circleTierLabel(target)}.` };
   // The page shows the price; refuse if it changed in between.
-  if (Number(fd.get("amount")) !== amount) return { error: "The upgrade price has changed. Please refresh the page and try again." };
-  const label = `City Builders' Circle upgrade to Premium${years > 1 ? ` (${years} years)` : ""}`;
+  if (Number(fd.get("amount")) !== quote.amount) return { error: "The upgrade price has changed. Please refresh the page and try again." };
+  const label = `City Builders' Circle upgrade to ${circleTierLabel(target)}${quote.years > 1 ? ` (${quote.years} years)` : ""}`;
 
   const { data: order, error } = await db
     .from("orders")
-    .insert({ user_id: user.id, email: user.email, name, product: "circle_upgrade", tier: "premium", label, amount })
+    .insert({ user_id: user.id, email: user.email, name, product: "circle_upgrade", tier: target, label, amount: quote.amount })
     .select("id")
     .single();
   if (error || !order) {
     console.error("[circle] upgrade order insert failed", error?.message);
     return { error: "Something went wrong. Please try again." };
   }
-  return checkout(db, { orderId: order.id, amount, email: user.email, name, label });
+  return checkout(db, { orderId: order.id, amount: quote.amount, email: user.email, name, label });
 }

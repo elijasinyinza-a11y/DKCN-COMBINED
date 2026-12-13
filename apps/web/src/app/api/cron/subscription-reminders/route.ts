@@ -46,11 +46,12 @@ export async function GET(request: NextRequest) {
       .select("id", { count: "exact", head: true })
       .eq("user_id", period.user_id)
       .gt("ends_at", period.ends_at);
-    // A City Builders' Circle membership running past this date includes the library.
+    // A General or Premium City Builders' Circle membership running past this date includes the library.
     const { count: circle } = await db
       .from("circle_periods")
       .select("id", { count: "exact", head: true })
       .eq("user_id", period.user_id)
+      .in("tier", ["general", "premium"])
       .lte("starts_at", period.ends_at)
       .gt("ends_at", period.ends_at);
     if (!count && !circle) {
@@ -103,7 +104,7 @@ export async function GET(request: NextRequest) {
 async function circleReminders(db: NonNullable<ReturnType<typeof getAdminClient>>, now: Date, inAWeek: Date): Promise<number> {
   const { data: candidates, error } = await db
     .from("circle_periods")
-    .select("id, user_id, ends_at")
+    .select("id, user_id, ends_at, tier")
     .is("reminded_at", null)
     .gt("ends_at", now.toISOString())
     .lte("ends_at", inAWeek.toISOString())
@@ -132,7 +133,7 @@ async function circleReminders(db: NonNullable<ReturnType<typeof getAdminClient>
           html: layout(
             "Your membership ends soon",
             `<p>${greeting}</p>
-             <p>Your City Builders' Circle membership ends on <strong>${esc(until)}</strong>. Renew now to keep the training, the meetings, the member directory and the library without a break. Any time left is kept: the new period starts when this one ends.</p>
+             <p>Your City Builders' Circle membership ends on <strong>${esc(until)}</strong>. Renew now to keep the training, the meetings, the member directory and ${period.tier === "associate" ? "your library books" : "the library"} without a break. Any time left is kept: the new period starts when this one ends.</p>
              ${button(`${siteUrl}/city-builders/join`, "Renew my membership")}`,
           ),
           text: `Your City Builders' Circle membership ends on ${until}. Renew: ${siteUrl}/city-builders/join`,

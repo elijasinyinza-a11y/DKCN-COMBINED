@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Container } from "@dkcn/ui";
-import { circleTierLabel, getCircleSettings } from "@dkcn/content";
+import { circleTierLabel, getCircleSettings, tierHasLibrary } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/Button";
 import { AccountsComingSoon } from "@/components/account/AuthCard";
 import { CircleApplyForm, CirclePayForm, CircleUpgradeForm, type TierOption } from "@/components/circle/CircleForms";
 import { getMyCircle } from "@/lib/circle/access";
-import { CIRCLE_TIERS, circlePlans, upgradePricePerYear } from "@/lib/circle/plans";
+import { CIRCLE_TIERS, circlePlans, higherTiers, upgradeQuote } from "@/lib/circle/plans";
 import { TIER_POINTS } from "@/lib/circle/benefits";
 import { isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { isAdminConfigured } from "@/lib/supabase/admin";
@@ -33,7 +33,7 @@ export default async function JoinCirclePage() {
   const user = await getCurrentUser();
   if (!user) redirect("/account/sign-in?next=/city-builders/join");
 
-  const [{ member, endsAt, tier: currentTier, generalYears }, settings] = await Promise.all([getMyCircle(), getCircleSettings()]);
+  const [{ member, endsAt, tier: currentTier, periodsAhead }, settings] = await Promise.all([getMyCircle(), getCircleSettings()]);
   const plans = circlePlans(settings.prices);
   const open = isPaymentsConfigured && isAdminConfigured;
   const tiers: TierOption[] = CIRCLE_TIERS.map((t) => ({
@@ -43,7 +43,17 @@ export default async function JoinCirclePage() {
     points: TIER_POINTS[t],
   }));
   const plan = member ? (plans.find((p) => p.tier === member.tier) ?? null) : null;
-  const perYear = upgradePricePerYear(settings.prices);
+  // Move up (owner, 13 Dec 2026): Associate → General or Premium, General → Premium, paying the difference.
+  const upgrades = currentTier
+    ? higherTiers(currentTier).flatMap((t) => {
+        const q = upgradeQuote(settings.prices, periodsAhead, t);
+        return q ? [{ target: t, ...q }] : [];
+      })
+    : [];
+  const UPGRADE_ADDS: Record<string, string> = {
+    general: "General adds the whole DKCN library and members' discounts on conferences and seminars.",
+    premium: "Premium adds investment, financing, tenders and contracts, and partnerships and mentoring opportunities",
+  };
 
   let body: React.ReactNode;
   let title = "Apply to join";
@@ -97,18 +107,24 @@ export default async function JoinCirclePage() {
       <Card>
         <p>
           Your <strong className="text-text">{circleTierLabel(currentTier ?? "general")}</strong> membership is active until{" "}
-          <strong className="text-text">{longDate(endsAt)}</strong>. It includes the DKCN library for the same time.
+          <strong className="text-text">{longDate(endsAt)}</strong>.{" "}
+          {tierHasLibrary(currentTier) ? "It includes the DKCN library for the same time." : "It includes the library books chosen for Associate members."}
         </p>
         <div>
           <Button href="/city-builders/members">Go to the members&apos; area</Button>
         </div>
-        {currentTier === "general" && perYear && generalYears > 0 && (
-          <>
-            <h2 className="mt-4 font-display text-2xl font-semibold text-text">Move up to Premium</h2>
-            <p>Premium adds investment, financing and other business opportunities.</p>
-            <CircleUpgradeForm amount={perYear * generalYears} years={generalYears} endsAt={longDate(endsAt)} open={open} />
-          </>
-        )}
+        {upgrades.map((u) => (
+          <section key={u.target} aria-labelledby={`up-${u.target}`} className="flex flex-col gap-3">
+            <h2 id={`up-${u.target}`} className="mt-4 font-display text-2xl font-semibold text-text">
+              Move up to {circleTierLabel(u.target)}
+            </h2>
+            <p>
+              {UPGRADE_ADDS[u.target]}
+              {u.target === "premium" && currentTier === "associate" ? ", as well as everything in General." : u.target === "premium" ? "." : ""}
+            </p>
+            <CircleUpgradeForm target={u.target} label={circleTierLabel(u.target)} amount={u.amount} years={u.years} endsAt={longDate(endsAt)} open={open} />
+          </section>
+        ))}
         <h2 className="mt-4 font-display text-2xl font-semibold text-text">Renew early</h2>
         <CirclePayForm plan={plan} open={open} renew />
       </Card>
@@ -119,7 +135,7 @@ export default async function JoinCirclePage() {
       <Card>
         <p>
           Welcome, {member.full_name.split(" ")[0]}. You&apos;re approved for <strong className="text-text">{circleTierLabel(member.tier)}</strong> membership.
-          Pay for the year to open the members&apos; area and the DKCN library.
+          Pay for the year to open the members&apos; area and {tierHasLibrary(member.tier) ? "the DKCN library" : "the library books chosen for Associate members"}.
         </p>
         <CirclePayForm plan={plan} open={open} />
         <p className="text-sm">

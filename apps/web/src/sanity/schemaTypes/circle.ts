@@ -2,6 +2,22 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 import { richText } from "./shared";
 
 /**
+ * Premium opportunity areas and their activities (owner, 13 Dec 2026). Keep in
+ * sync with OPPORTUNITY_AREAS in packages/content/src/circle.ts (schema files
+ * don't import from @dkcn/content).
+ */
+const OPPORTUNITY_AREAS = [
+  { kind: "investment", title: "Investment", activities: [["pitch", "Investor pitch session"], ["coInvestment", "Co-investment or joint venture"], ["seekingInvestors", "Business seeking investors"]] },
+  {
+    kind: "financing",
+    title: "Financing",
+    activities: [["introduction", "Introduction to a bank, microfinance or grant funder"], ["applicationHelp", "Help with a loan or grant application"], ["fundingCall", "Funding or grant call"]],
+  },
+  { kind: "tenders", title: "Tenders and contracts", activities: [["tender", "Tender or procurement notice"], ["supplyContract", "Supply contract"], ["subcontracting", "Subcontracting among members"]] },
+  { kind: "partnerships", title: "Partnerships and mentoring", activities: [["partnerMatch", "Supplier or partner match"], ["marketLinkage", "Market linkage"], ["mentoring", "Business clinic or mentorship"]] },
+] as const;
+
+/**
  * City Builders' Circle (owner, 13 Dec 2026): a paid membership that trains
  * entrepreneurs and strengthens networking. Applications, approvals and
  * payments live in Supabase; the page copy, prices, training and meetings
@@ -22,12 +38,29 @@ export const circleSettings = defineType({
       title: "Yearly membership prices (ZMW)",
       type: "object",
       description:
-        "Two categories, paid yearly (owner, 13 Dec 2026: General K1,000, Premium K2,500). A category with no price can't be paid for yet. A General member can move up to Premium during the year by paying the difference. Paying stays closed (\"opens soon\") until online payment is connected.",
+        "Three categories, paid yearly (owner, 13 Dec 2026: Associate K300, General K1,000, Premium K2,500). A category with no price can't be paid for yet. Members can move up during the year by paying the difference. Paying stays closed (\"opens soon\") until online payment is connected.",
       options: { collapsible: true, collapsed: false },
       fields: [
+        { name: "associate", title: "Associate membership, per year" },
         { name: "general", title: "General membership, per year" },
         { name: "premium", title: "Premium membership, per year" },
       ].map((f) => defineField({ ...f, type: "number", validation: (r) => r.min(1).precision(2) })),
+    }),
+    defineField({
+      name: "associateBooks",
+      title: "Library books for Associate members",
+      type: "array",
+      description:
+        "Associate membership includes limited access to the library: these books open in full online for Associates. Other books stay at the free introduction and chapter 1. General and Premium members have the whole library.",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "book" }] })],
+      validation: (r) => r.unique(),
+    }),
+    defineField({
+      name: "associateExtras",
+      title: "More Associate benefits",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+      description: "Optional extra lines for the Associate list. The page already lists the selected library books, the monthly online meeting, recorded training and downloadable materials, the directory and the WhatsApp community.",
     }),
     defineField({
       name: "generalExtras",
@@ -41,7 +74,7 @@ export const circleSettings = defineType({
       title: "More Premium benefits",
       type: "array",
       of: [defineArrayMember({ type: "string" })],
-      description: "Optional extra lines for the Premium list. The page already lists investment, financing and other business opportunities.",
+      description: "Optional extra lines for the Premium list. The page already lists the four opportunity areas: investment, financing, tenders and contracts, partnerships and mentoring.",
     }),
     defineField({
       name: "intro",
@@ -197,7 +230,7 @@ export const circleEvent = defineType({
     defineField({ name: "place", title: "Where", type: "string", description: "Venue and town, or \"Online\"." }),
     defineField({ name: "summary", type: "text", rows: 3 }),
     defineField({ name: "infoUrl", title: "Details or registration link", type: "url", validation: (r) => r.uri({ scheme: ["https"] }) }),
-    defineField({ name: "generalDiscount", title: "Discount for General members", type: "string", description: "e.g. 20% off, or K200 off" }),
+    defineField({ name: "generalDiscount", title: "Discount for General members", type: "string", description: "e.g. 20% off, or K200 off. Associate members have no conference discount (they see that General and Premium members get one)." }),
     defineField({ name: "premiumDiscount", title: "Discount for Premium members", type: "string", description: "Leave empty if the same as General." }),
     defineField({ name: "howToClaim", title: "How members claim the discount", type: "text", rows: 2, description: "e.g. \"Give your DKCN email when you register\"." }),
   ],
@@ -215,16 +248,31 @@ export const circleOpportunity = defineType({
   name: "circleOpportunity",
   title: "Business opportunity (Premium)",
   type: "document",
-  description: "Investment, financing and other business opportunities. Shown to Premium members only.",
+  description: "Shown to Premium members only, under four headings: Investment, Financing, Tenders and contracts, Partnerships and mentoring.",
   fields: [
     defineField({ name: "title", type: "string", validation: (r) => r.required().max(140) }),
     defineField({
       name: "kind",
-      title: "Type",
+      title: "Area",
       type: "string",
-      options: { list: [{ title: "Investment", value: "investment" }, { title: "Financing", value: "financing" }, { title: "Business opportunity", value: "business" }], layout: "radio" },
-      initialValue: "business",
-      validation: (r) => r.required(),
+      description: "The heading it appears under in the members' area.",
+      options: { list: OPPORTUNITY_AREAS.map((a) => ({ title: a.title, value: a.kind })), layout: "radio" },
+      validation: (r) =>
+        r.required().custom((v) => (v === "business" ? "\"Business opportunity\" has been split into four areas: choose one (other business items usually fit Partnerships and mentoring)." : true)),
+    }),
+    defineField({
+      name: "activity",
+      title: "Activity",
+      type: "string",
+      description: "What kind of item this is. Choose one that belongs to the area above.",
+      options: { list: OPPORTUNITY_AREAS.flatMap((a) => a.activities.map(([value, title]) => ({ title: `${a.title} — ${title}`, value }))) },
+      validation: (r) =>
+        r.required().custom((v, ctx) => {
+          const kind = (ctx.document as { kind?: string } | undefined)?.kind;
+          const area = OPPORTUNITY_AREAS.find((a) => a.kind === kind);
+          if (!v || !area) return true;
+          return area.activities.some(([value]) => value === v) ? true : `Choose an activity under ${area.title}.`;
+        }),
     }),
     defineField({ name: "summary", type: "text", rows: 3, validation: (r) => r.required().max(400) }),
     richText("body", "Details"),
@@ -236,7 +284,11 @@ export const circleOpportunity = defineType({
   ],
   orderings: [{ title: "Newest first", name: "posted", by: [{ field: "postedOn", direction: "desc" }] }],
   preview: {
-    select: { title: "title", kind: "kind", closesOn: "closesOn", show: "show" },
-    prepare: ({ title, kind, closesOn, show }) => ({ title, subtitle: [kind, closesOn ? `closes ${closesOn}` : null, show === false ? "Hidden" : null].filter(Boolean).join(" · ") }),
+    select: { title: "title", kind: "kind", activity: "activity", closesOn: "closesOn", show: "show" },
+    prepare: ({ title, kind, activity, closesOn, show }) => {
+      const area = OPPORTUNITY_AREAS.find((a) => a.kind === kind);
+      const act = area?.activities.find(([v]) => v === activity)?.[1];
+      return { title, subtitle: [area?.title ?? kind, act, closesOn ? `closes ${closesOn}` : null, show === false ? "Hidden" : null].filter(Boolean).join(" · ") };
+    },
   },
 });

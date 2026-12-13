@@ -4,6 +4,7 @@ import { esc, layout, sendEmail, siteUrl, button } from "@/lib/email";
 import { grantAccess } from "@/lib/reading/access";
 import { grantEbook } from "@/lib/ebooks/access";
 import { grantCircle, upgradeCircle } from "@/lib/circle/access";
+import { circleTierLabel, isCircleTier, tierHasLibrary, type CircleTier } from "@dkcn/content";
 import { verifyTransaction, type VerifiedTransaction } from "./flutterwave";
 import { processTransaction } from "./record";
 import { formatKwacha } from "./designations";
@@ -18,7 +19,7 @@ export type OrderRow = {
   name: string | null;
   product: "library_subscription" | "ebook" | "circle_membership" | "circle_upgrade";
   /** City Builders' Circle category, for membership and upgrade orders. */
-  tier: "general" | "premium" | null;
+  tier: CircleTier | null;
   label: string;
   /** Subscription length; null for an ebook. */
   months: number | null;
@@ -108,7 +109,9 @@ async function processOrder(tx: VerifiedTransaction): Promise<OrderRow | null> {
   const paid = updated ?? order;
   if (paid.product === "ebook") await grantEbook(paid);
   else if (paid.product === "circle_membership") await grantCircle(paid);
-  else if (paid.product === "circle_upgrade") await upgradeCircle({ userId: paid.user_id, orderId: paid.id });
+  else if (paid.product === "circle_upgrade") {
+    if (isCircleTier(paid.tier)) await upgradeCircle({ userId: paid.user_id, target: paid.tier, orderId: paid.id });
+  }
   else if (paid.months || paid.days) await grantAccess(paid);
   if (!updated) return { ...order, status: "successful" };
   await sendConfirmation(updated);
@@ -167,20 +170,30 @@ async function sendCircleConfirmation(order: OrderRow) {
     .limit(1)
     .maybeSingle()) ?? { data: null };
   const until = period?.ends_at ? new Date(period.ends_at).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" }) : null;
-  const tier = order.tier === "premium" ? "Premium" : "General";
+  const tierKey: CircleTier = isCircleTier(order.tier) ? order.tier : "general";
+  const tier = circleTierLabel(tierKey);
+  const library = tierHasLibrary(tierKey)
+    ? " Your membership also opens every ebook in the DKCN library."
+    : " Your membership also opens the library books chosen for Associate members (listed in the members' area).";
   const what = upgrade
-    ? `You are now a <strong>Premium</strong> member${until ? ` until <strong>${esc(until)}</strong>` : ""}. The investment, financing and business opportunities in the members' area are open to you.`
-    : `Your <strong>${tier}</strong> membership of City Builders' Circle is active${until ? ` until <strong>${esc(until)}</strong>` : ""}. The members' area has the training and learning materials, meetings, conferences and seminars with members' discounts, the member directory and the WhatsApp community${order.tier === "premium" ? ", and investment, financing and business opportunities" : ""}. Your membership also opens every ebook in the DKCN library.`;
+    ? `You are now a <strong>${tier}</strong> member${until ? ` until <strong>${esc(until)}</strong>` : ""}. ${
+        tierKey === "premium"
+          ? "The whole DKCN library and the Premium opportunities in the members' area (investment, financing, tenders and contracts, partnerships and mentoring) are open to you."
+          : "The whole DKCN library and the members' discounts on conferences and seminars are open to you."
+      }`
+    : `Your <strong>${tier}</strong> membership of City Builders' Circle is active${until ? ` until <strong>${esc(until)}</strong>` : ""}. The members' area has the training and learning materials, the monthly meetings${
+        tierKey === "associate" ? "" : ", conferences and seminars with members' discounts"
+      }, the member directory and the WhatsApp community${tierKey === "premium" ? ", and the Premium opportunities: investment, financing, tenders and contracts, partnerships and mentoring" : ""}.${library}`;
   await sendEmail({
     to: order.email,
-    subject: upgrade ? "You're now a Premium member of City Builders' Circle" : `Welcome to City Builders' Circle (${tier})`,
+    subject: upgrade ? `You're now a ${tier} member of City Builders' Circle` : `Welcome to City Builders' Circle (${tier})`,
     html: layout(
-      upgrade ? "Welcome to Premium" : "Welcome to the Circle",
+      upgrade ? `Welcome to ${tier}` : "Welcome to the Circle",
       `<p>${order.name ? `Dear ${esc(order.name.split(" ")[0])},` : "Dear member,"}</p>
        <p>We have received your payment of <strong>${esc(formatKwacha(Number(order.amount)))}</strong>. ${what}</p>
        ${button(`${siteUrl}/city-builders/members`, "Go to the members' area")}
        <p style="font-size:13px;color:#6b6257">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
     ),
-    text: `We have received your payment of ${formatKwacha(Number(order.amount))}. ${upgrade ? "You are now a Premium member" : `Your ${tier} membership is active`}${until ? ` until ${until}` : ""}.\n\nMembers' area: ${siteUrl}/city-builders/members`,
+    text: `We have received your payment of ${formatKwacha(Number(order.amount))}. ${upgrade ? `You are now a ${tier} member` : `Your ${tier} membership is active`}${until ? ` until ${until}` : ""}.\n\nMembers' area: ${siteUrl}/city-builders/members`,
   });
 }

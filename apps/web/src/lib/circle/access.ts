@@ -1,5 +1,5 @@
 import "server-only";
-import type { CircleTier } from "@dkcn/content";
+import { circleTierRank, CIRCLE_TIERS, type CircleTier } from "@dkcn/content";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -35,15 +35,19 @@ export type MyCircle = {
   member: CircleMember | null;
   /** When the running membership ends (follow-on years included), or null. */
   endsAt: string | null;
-  /** Category of the membership running now, or null. */
+  /** Category of the membership running now (the highest, if periods differ), or null. */
   tier: CircleTier | null;
-  /** General years running now or paid ahead: what an upgrade to Premium covers. */
-  generalYears: number;
+  /** Categories of the periods running now or paid ahead: what an upgrade covers. */
+  periodsAhead: CircleTier[];
 };
+
+/** The highest category in a list, or null. */
+const highest = (tiers: CircleTier[]): CircleTier | null =>
+  tiers.reduce<CircleTier | null>((best, t) => (best === null || circleTierRank(t) > circleTierRank(best) ? t : best), null);
 
 /** The signed-in user's application / member profile and membership. */
 export async function getMyCircle(): Promise<MyCircle> {
-  if (!isSupabaseConfigured) return { member: null, endsAt: null, tier: null, generalYears: 0 };
+  if (!isSupabaseConfigured) return { member: null, endsAt: null, tier: null, periodsAhead: [] };
   const supabase = await createClient();
   const now = new Date().toISOString();
   const [{ data }, endsAt, { data: periods }] = await Promise.all([
@@ -53,21 +57,16 @@ export async function getMyCircle(): Promise<MyCircle> {
   ]);
   const rows = (periods ?? []) as { starts_at: string; ends_at: string; tier: CircleTier }[];
   const running = rows.filter((p) => new Date(p.starts_at).getTime() <= Date.now());
-  const tier = !endsAt ? null : running.some((p) => p.tier === "premium") ? "premium" : "general";
-  return { member: data ?? null, endsAt, tier, generalYears: rows.filter((p) => p.tier === "general").length };
+  const tier = endsAt ? (highest(running.map((p) => p.tier)) ?? "general") : null;
+  return { member: data ?? null, endsAt, tier, periodsAhead: endsAt ? rows.map((p) => p.tier) : [] };
 }
 
-/** Periods an upgrade covers: General periods running now or paid ahead. */
-export async function generalPeriodsAhead(userId: string): Promise<number> {
+/** Categories of a member's periods running now or paid ahead (server, for upgrade prices). */
+export async function periodsAheadFor(userId: string): Promise<CircleTier[]> {
   const db = getAdminClient();
-  if (!db) return 0;
-  const { count } = await db
-    .from("circle_periods")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .eq("tier", "general")
-    .gt("ends_at", new Date().toISOString());
-  return count ?? 0;
+  if (!db) return [];
+  const { data } = await db.from("circle_periods").select("tier").eq("user_id", userId).gt("ends_at", new Date().toISOString());
+  return ((data ?? []) as { tier: CircleTier }[]).map((p) => p.tier);
 }
 
 type Db = NonNullable<ReturnType<typeof getAdminClient>>;
@@ -122,22 +121,25 @@ export async function grantManualCircle(input: { userId: string; months: number;
 }
 
 /**
- * Move a member up to Premium: every General period running now or paid
- * ahead becomes Premium, end dates unchanged. From a paid upgrade order or by
- * the team. Safe to repeat. Returns how many periods changed.
+ * Move a member up to `target` (General or Premium): every lower period
+ * running now or paid ahead takes the new category, end dates unchanged. From
+ * a paid upgrade order or by the team. Safe to repeat. Returns how many
+ * periods changed.
  */
-export async function upgradeCircle(input: { userId: string; orderId?: string | null }): Promise<number> {
+export async function upgradeCircle(input: { userId: string; target: CircleTier; orderId?: string | null }): Promise<number> {
   const db = getAdminClient();
   if (!db) return 0;
+  const lower = CIRCLE_TIERS.filter((t) => circleTierRank(t) < circleTierRank(input.target));
+  if (!lower.length) return 0;
   const { data, error } = await db
     .from("circle_periods")
-    .update({ tier: "premium", upgrade_order_id: input.orderId ?? null })
+    .update({ tier: input.target, upgrade_order_id: input.orderId ?? null })
     .eq("user_id", input.userId)
-    .eq("tier", "general")
+    .in("tier", lower)
     .gt("ends_at", new Date().toISOString())
     .select("id");
   if (error) console.error("[circle] upgrade failed", error.message);
-  // Renewals follow the member's category.
-  await db.from("circle_members").update({ tier: "premium", updated_at: new Date().toISOString() }).eq("user_id", input.userId);
+  // Renewals follow the member's category (never moved down here).
+  await db.from("circle_members").update({ tier: input.target, updated_at: new Date().toISOString() }).eq("user_id", input.userId).in("tier", lower);
   return data?.length ?? 0;
 }

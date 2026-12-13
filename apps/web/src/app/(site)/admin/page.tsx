@@ -35,7 +35,7 @@ const content: Item[] = [
   { title: "Articles", text: "Articles shown under Read.", href: "/studio/structure/article" },
   { title: "Missions", text: "Mission areas and stories.", href: "/studio/structure/missions" },
   { title: "Testimonies", text: "Testimonies published on the site.", href: "/studio/structure/testimony" },
-  { title: "City Builders' Circle", text: "General and Premium prices, benefits, page wording, set reading, WhatsApp link, lessons and materials, meetings, conferences and seminars, Premium opportunities.", href: "/studio/structure/circle" },
+  { title: "City Builders' Circle", text: "Associate, General and Premium prices, benefits, books for Associates, page wording, set reading, WhatsApp link, lessons and materials, meetings, conferences and seminars, Premium opportunities (four areas).", href: "/studio/structure/circle" },
   { title: "Pages", text: "Other pages, such as the Statement of Faith.", href: "/studio/structure/page" },
 ];
 

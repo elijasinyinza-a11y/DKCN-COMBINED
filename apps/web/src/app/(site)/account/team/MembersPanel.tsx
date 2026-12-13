@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { circleTierLabel, type CircleTier } from "@dkcn/content";
 import { FormMessage } from "@/components/account/Field";
 import { decideCircleApplication, giveCircleMembership, upgradeCircleByHand } from "./actions";
 
@@ -15,7 +16,7 @@ type Row = {
   wants_to_learn: string;
   can_offer: string;
   status: Show;
-  tier: "general" | "premium";
+  tier: CircleTier;
   in_directory: boolean;
   decided_by: string | null;
   decided_at: string | null;
@@ -23,7 +24,7 @@ type Row = {
   applied_at: string;
 };
 
-type Period = { user_id: string; starts_at: string; ends_at: string; source: "purchase" | "manual"; granted_by: string | null; tier: "general" | "premium" };
+type Period = { user_id: string; starts_at: string; ends_at: string; source: "purchase" | "manual"; granted_by: string | null; tier: CircleTier };
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "Africa/Lusaka" });
 
@@ -31,12 +32,12 @@ const DONE: Record<string, string> = {
   approved: "Application approved. The applicant has been emailed a link to pay.",
   declined: "Application declined. The applicant has been told by email.",
   give: "Membership given. The member can open the members' area and the library now.",
-  upgrade: "Membership moved up to Premium, with the same end date.",
+  upgrade: "Membership moved up, with the same end date.",
 };
 const ERRORS: Record<string, string> = {
   decide: "The application couldn't be updated. Please try again.",
   give: "The membership couldn't be given. Please try again.",
-  upgrade: "There was no running General membership to move up.",
+  upgrade: "There was no running membership in a lower category to move up.",
 };
 
 const fieldClass = "min-h-11 rounded-lg border border-[#8f826b] bg-white px-3 text-[15px] text-text focus:border-gold";
@@ -130,8 +131,8 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
                     <div className="flex flex-col gap-1">
                       <h2 id={`c-${r.user_id}`} className="font-display text-2xl font-bold">
                         {r.full_name}{" "}
-                        <span className={`ml-1 align-middle rounded-full px-2.5 py-0.5 font-sans text-xs font-semibold ${r.tier === "premium" ? "bg-ink text-cream" : "bg-sand text-text"}`}>
-                          {r.tier === "premium" ? "Premium" : "General"}
+                        <span className={`ml-1 align-middle rounded-full px-2.5 py-0.5 font-sans text-xs font-semibold ${r.tier === "premium" ? "bg-ink text-cream" : r.tier === "associate" ? "border border-line bg-white text-text" : "bg-sand text-text"}`}>
+                          {circleTierLabel(r.tier)}
                         </span>
                       </h2>
                       <p className="text-sm text-muted">
@@ -176,7 +177,7 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
                   {r.status === "approved" && (
                     <p className="text-sm text-muted">
                       {active
-                        ? `${p.tier === "premium" ? "Premium" : "General"} member until ${day(p.ends_at)} · ${p.source === "purchase" ? "paid online" : `given by ${p.granted_by ?? "the team"}`}`
+                        ? `${circleTierLabel(p.tier)} member until ${day(p.ends_at)} · ${p.source === "purchase" ? "paid online" : `given by ${p.granted_by ?? "the team"}`}`
                         : p
                           ? `Membership ended ${day(p.ends_at)}`
                           : "Approved, not paid yet"}
@@ -194,6 +195,7 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
                         <label className="flex flex-col gap-1.5 text-sm font-semibold text-text">
                           Category
                           <select name="tier" defaultValue={r.tier} className={fieldClass}>
+                            <option value="associate">Associate</option>
                             <option value="general">General</option>
                             <option value="premium">Premium</option>
                           </select>
@@ -218,6 +220,7 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
                       <label className="flex flex-col gap-1.5 text-sm font-semibold text-text">
                         Category
                         <select name="tier" defaultValue={r.tier} className={fieldClass}>
+                          <option value="associate">Associate</option>
                           <option value="general">General</option>
                           <option value="premium">Premium</option>
                         </select>
@@ -239,11 +242,18 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
                         {r.status === "approved" ? (active ? "Add time" : "Give membership") : "Approve and give membership"}
                       </button>
                     </form>
-                    {active && p.tier === "general" && (
-                      <form action={upgradeCircleByHand} className="flex flex-wrap items-center gap-3">
+                    {active && p.tier !== "premium" && (
+                      <form action={upgradeCircleByHand} className="flex flex-wrap items-end gap-3">
                         <input type="hidden" name="user" value={r.user_id} />
+                        <label className="flex flex-col gap-1.5 text-sm font-semibold text-text">
+                          Move up to
+                          <select name="target" defaultValue="premium" className={fieldClass}>
+                            {p.tier === "associate" && <option value="general">General</option>}
+                            <option value="premium">Premium</option>
+                          </select>
+                        </label>
                         <button type="submit" className={secondary}>
-                          Move up to Premium (same end date)
+                          Move up (same end date)
                         </button>
                         <span className="text-sm text-muted">For a difference paid another way.</span>
                       </form>
@@ -256,7 +266,7 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
         </ul>
       )}
       <p className="text-xs text-subtle">
-        Approving sends the applicant a link to pay for the category chosen. Giving membership sets the category for later renewals too. A paid or given membership opens the members&apos; area and the library for the same time. Showing the
+        Approving sends the applicant a link to pay for the category chosen. Giving membership sets the category for later renewals too. A paid or given membership opens the members&apos; area for the same time, and the library (whole library for General and Premium; the books chosen in the Studio for Associates). Showing the
         latest 100 in each list.
       </p>
     </div>

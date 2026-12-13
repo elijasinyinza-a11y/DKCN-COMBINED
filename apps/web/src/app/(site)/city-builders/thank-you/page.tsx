@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@dkcn/ui";
+import { circleTierLabel, isCircleTier, tierHasLibrary } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/Button";
 import { formatKwacha } from "@/lib/payments/designations";
@@ -23,6 +24,8 @@ export default async function CircleThankYouPage({ searchParams }: { searchParam
   }
   if (order && order.product !== "circle_membership" && order.product !== "circle_upgrade") order = null;
   const upgrade = order?.product === "circle_upgrade";
+  const tier = isCircleTier(order?.tier) ? order.tier : "general";
+  const tierName = circleTierLabel(tier);
   let until: string | null = null;
   if (order?.status === "successful") {
     const { data } = (await getAdminClient()
@@ -38,7 +41,7 @@ export default async function CircleThankYouPage({ searchParams }: { searchParam
   const paid = order?.status === "successful";
   const cancelled = !paid && (status === "cancelled" || order?.status === "cancelled");
   const failed = !paid && !cancelled && (status === "failed" || order?.status === "failed");
-  const title = paid ? (upgrade ? "Welcome to Premium" : "Welcome to the Circle") : cancelled ? "Payment cancelled" : failed ? "Payment not completed" : "Payment being confirmed";
+  const title = paid ? (upgrade ? `Welcome to ${tierName}` : "Welcome to the Circle") : cancelled ? "Payment cancelled" : failed ? "Payment not completed" : "Payment being confirmed";
 
   return (
     <>
@@ -48,8 +51,12 @@ export default async function CircleThankYouPage({ searchParams }: { searchParam
           <p>
             We have received your payment of <strong className="text-text">{formatKwacha(Number(order.amount))}</strong>.{" "}
             {upgrade
-              ? `You are now a Premium member${until ? ` until ${until}` : ""}: the investment, financing and business opportunities are open to you.`
-              : `Your ${order.tier === "premium" ? "Premium" : "General"} membership is active${until ? ` until ${until}` : ""}, and the DKCN library is open to you for the same time.`}{" "}
+              ? `You are now a ${tierName} member${until ? ` until ${until}` : ""}: ${
+                  tier === "premium" ? "the whole library and the Premium opportunities are open to you." : "the whole library and the members' conference and seminar discounts are open to you."
+                }`
+              : `Your ${tierName} membership is active${until ? ` until ${until}` : ""}, and ${
+                  tierHasLibrary(tier) ? "the DKCN library is open to you for the same time." : "the library books chosen for Associate members are open to you for the same time."
+                }`}{" "}
             A receipt is on its way to your email.
           </p>
         ) : cancelled ? (
