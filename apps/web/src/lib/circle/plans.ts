@@ -1,17 +1,26 @@
-import type { CirclePrices } from "@dkcn/content";
+import { circleTierLabel, type CirclePrices, type CircleTier } from "@dkcn/content";
 
 /**
- * City Builders' Circle membership plans (owner, 13 Dec 2026): monthly and/or
- * yearly, priced in the Studio (City Builders' Circle → Settings). A plan with
- * no price is not offered. `key` is what the form sends.
+ * City Builders' Circle membership categories (owner, 13 Dec 2026): General
+ * and Premium, each paid yearly, priced in the Studio (City Builders' Circle →
+ * Settings). A category with no price can't be paid for yet.
  */
-export type CirclePlan = { key: "1" | "12"; months: 1 | 12; label: string; price: number; perMonth: number; saving: number };
+export type CirclePlan = { tier: CircleTier; label: string; price: number };
+
+export const CIRCLE_TIERS: CircleTier[] = ["general", "premium"];
 
 export function circlePlans(prices: CirclePrices | null | undefined): CirclePlan[] {
-  const monthly = Number(prices?.monthly);
-  const yearly = Number(prices?.yearly);
-  const plans: CirclePlan[] = [];
-  if (monthly > 0) plans.push({ key: "1", months: 1, label: "1 month", price: monthly, perMonth: monthly, saving: 0 });
-  if (yearly > 0) plans.push({ key: "12", months: 12, label: "12 months", price: yearly, perMonth: yearly / 12, saving: monthly > 0 ? Math.max(0, monthly * 12 - yearly) : 0 });
-  return plans;
+  return CIRCLE_TIERS.flatMap((tier) => {
+    const price = Number(prices?.[tier]);
+    return price > 0 ? [{ tier, label: circleTierLabel(tier), price }] : [];
+  });
 }
+
+/** What a General member pays to move up to Premium for one year already paid (the difference), or null. */
+export function upgradePricePerYear(prices: CirclePrices | null | undefined): number | null {
+  const general = Number(prices?.general);
+  const premium = Number(prices?.premium);
+  return general > 0 && premium > general ? premium - general : null;
+}
+
+export const isTier = (v: unknown): v is CircleTier => v === "general" || v === "premium";

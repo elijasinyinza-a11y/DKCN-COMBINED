@@ -2,7 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { getCircleCommunityLink, getCircleMeetings, getCircleSettings, getCircleTraining, whatsappChatHref, youtubeId } from "@dkcn/content";
+import {
+  circleTierLabel,
+  getCircleCommunityLink,
+  getCircleEvents,
+  getCircleMeetings,
+  getCircleOpportunities,
+  getCircleSettings,
+  getCircleTraining,
+  whatsappChatHref,
+  youtubeId,
+  type CircleEvent,
+  type CircleOpportunity,
+} from "@dkcn/content";
 import { AccountsComingSoon } from "@/components/account/AuthCard";
 import { Button } from "@/components/Button";
 import { YouTubeEmbed } from "@/components/cms/YouTubeEmbed";
@@ -55,6 +67,47 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow?: strin
   );
 }
 
+const OPPORTUNITY_KIND: Record<string, string> = { investment: "Investment", financing: "Financing", business: "Business opportunity" };
+const EVENT_KIND: Record<string, string> = { conference: "Conference", seminar: "Seminar", workshop: "Workshop", other: "Event" };
+
+const fileSize = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+
+function EventCard({ e, premium }: { e: CircleEvent; premium: boolean }) {
+  const discount = premium && e.premiumDiscount ? e.premiumDiscount : e.generalDiscount;
+  const start = new Date(e.startsAt);
+  const end = e.endsAt ? new Date(e.endsAt) : null;
+  const sameDay = end && start.toLocaleDateString("en-CA", { timeZone: "Africa/Lusaka" }) === end.toLocaleDateString("en-CA", { timeZone: "Africa/Lusaka" });
+  return (
+    <li className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-6">
+      <span className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-deep">{EVENT_KIND[e.kind] ?? "Event"}</span>
+      <span className="font-display text-2xl font-bold leading-tight text-text">{e.title}</span>
+      <span className="text-sm text-muted">
+        <time dateTime={e.startsAt}>{longDate(e.startsAt)}</time>
+        {end && !sameDay ? (
+          <>
+            {" – "}
+            <time dateTime={e.endsAt}>{longDate(e.endsAt!)}</time>
+          </>
+        ) : null}
+        {e.place ? ` · ${e.place}` : ""}
+      </span>
+      {e.summary && <p className="text-[15px] leading-relaxed text-muted">{e.summary}</p>}
+      {discount && (
+        <p className="rounded-lg bg-[#fbf3e2] px-3 py-2 text-[15px] text-text">
+          <strong>Members&apos; discount: </strong>
+          {discount}
+          {e.howToClaim ? <span className="block text-sm text-muted">{e.howToClaim}</span> : null}
+        </p>
+      )}
+      {e.infoUrl && (
+        <a href={e.infoUrl} target="_blank" rel="noopener noreferrer" className="mt-auto font-semibold">
+          Details and registration<span className="sr-only"> for {e.title} (opens in a new tab)</span>
+        </a>
+      )}
+    </li>
+  );
+}
+
 const empty = "rounded-2xl border border-dashed border-line bg-white p-6 text-muted";
 
 /** Members only: active members (and the team, to check content). Never cached. */
@@ -62,15 +115,19 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
   if (!isSupabaseConfigured) return <AccountsComingSoon />;
   const user = await getCurrentUser();
   if (!user) redirect("/account/sign-in?next=/city-builders/members");
-  const [{ member, endsAt }, team] = await Promise.all([getMyCircle(), getTeamMember()]);
+  const [{ member, endsAt, tier }, team] = await Promise.all([getMyCircle(), getTeamMember()]);
   if (!endsAt && !team) redirect("/city-builders/join");
+  // Premium-only content is fetched only for Premium members (and the team).
+  const premium = tier === "premium" || !!team;
 
-  const [training, meetings, community, settings, directory] = await Promise.all([
+  const [training, meetings, community, settings, directory, events, opportunities] = await Promise.all([
     getCircleTraining(),
     getCircleMeetings(),
     getCircleCommunityLink(),
     getCircleSettings(),
     getDirectory(),
+    getCircleEvents(),
+    premium ? getCircleOpportunities() : Promise.resolve([] as CircleOpportunity[]),
   ]);
 
   const now = Date.now();
@@ -86,6 +143,8 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
   const nav = [
     { href: "#training", label: "Training" },
     { href: "#meetings", label: "Meetings" },
+    { href: "#events", label: "Conferences and seminars" },
+    { href: "#opportunities", label: "Opportunities" },
     { href: "#directory", label: "Member directory" },
     { href: "#community", label: "WhatsApp community" },
     ...(reading.length ? [{ href: "#reading", label: "Set reading" }] : []),
@@ -101,7 +160,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
           <p className="text-cream-muted">
             {endsAt ? (
               <>
-                Your membership is active until {longDate(endsAt)}.{" "}
+                {circleTierLabel(tier ?? "general")} member until {longDate(endsAt)}.{" "}
                 <Link href="/city-builders/join" className="font-semibold text-gold-pale hover:text-cream">
                   Renew
                 </Link>
@@ -121,7 +180,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
       </section>
 
       <Container className="flex flex-col gap-16 py-14">
-        <Section id="training" eyebrow="Learn" title="Training">
+        <Section id="training" eyebrow="Learn" title="Training and learning materials">
           {training.length ? (
             <div className="flex flex-col gap-10">
               {training.map((track) => (
@@ -149,6 +208,24 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                             <YouTubeEmbed url={lesson.videoUrl} title={lesson.title} />
                             {lesson.summary && <p className="leading-relaxed text-muted">{lesson.summary}</p>}
                             {lesson.notes?.length ? <RichText value={lesson.notes} /> : null}
+                            {lesson.files?.length ? (
+                              <div>
+                                <h4 className="mb-2 text-sm font-semibold text-text">Learning materials</h4>
+                                <ul className="flex flex-col gap-1.5">
+                                  {lesson.files.map((f) => (
+                                    <li key={f._key}>
+                                      <a href={`${f.url}?dl=`} className="font-semibold">
+                                        {f.title}
+                                      </a>
+                                      <span className="text-sm text-subtle">
+                                        {" "}
+                                        ({[f.extension?.toUpperCase(), f.size ? fileSize(f.size) : null].filter(Boolean).join(", ")})
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ) : null}
                             {lesson.reading && (
                               <p className="text-[15px] text-muted">
                                 Read with this lesson:{" "}
@@ -224,6 +301,68 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
               </div>
             )}
           </div>
+        </Section>
+
+        <Section id="events" eyebrow="Discounts for members" title="Conferences and seminars">
+          {events.length ? (
+            <ul className="grid gap-4 md:grid-cols-2">
+              {events.map((e) => (
+                <EventCard key={e._id} e={e} premium={tier === "premium"} />
+              ))}
+            </ul>
+          ) : (
+            <p className={empty}>Coming conferences and seminars, with members&apos; discounts, will be listed here.</p>
+          )}
+        </Section>
+
+        <Section id="opportunities" eyebrow="Premium members" title="Investment, financing and business opportunities">
+          {!premium ? (
+            <div className="flex max-w-2xl flex-col items-start gap-4 rounded-2xl border border-gold-soft bg-white p-6">
+              <p className="text-muted">
+                Opportunities are for Premium members. Move up to Premium during your year by paying the difference, and they open straight away.
+              </p>
+              <Button href="/city-builders/join">Upgrade to Premium</Button>
+            </div>
+          ) : opportunities.length ? (
+            <ul className="flex flex-col gap-4">
+              {opportunities.map((o) => (
+                <li key={o._id}>
+                  <article aria-labelledby={`o-${o._id}`} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-deep">
+                      {OPPORTUNITY_KIND[o.kind] ?? "Opportunity"} · Posted {longDate(o.postedOn)}
+                      {o.closesOn ? ` · Closes ${longDate(o.closesOn)}` : ""}
+                    </p>
+                    <h3 id={`o-${o._id}`} className="font-display text-2xl font-bold">
+                      {o.title}
+                    </h3>
+                    <p className="leading-relaxed text-muted">{o.summary}</p>
+                    {(o.body?.length || o.howToRespond || o.link) && (
+                      <details className="group">
+                        <summary className="cursor-pointer font-semibold text-gold-deep">Details and how to respond</summary>
+                        <div className="mt-3 flex flex-col gap-3">
+                          {o.body?.length ? <RichText value={o.body} /> : null}
+                          {o.howToRespond && (
+                            <p className="whitespace-pre-line text-[15px] leading-relaxed text-text">
+                              <strong>How to respond: </strong>
+                              {o.howToRespond}
+                            </p>
+                          )}
+                          {o.link && (
+                            <a href={o.link} target="_blank" rel="noopener noreferrer" className="font-semibold">
+                              More information<span className="sr-only"> about {o.title} (opens in a new tab)</span>
+                            </a>
+                          )}
+                        </div>
+                      </details>
+                    )}
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={empty}>New opportunities will be posted here.</p>
+          )}
+          {premium && <p className="mt-4 max-w-2xl text-sm text-subtle">Shared with Premium members only. Please keep the details within the Circle.</p>}
         </Section>
 
         <Section id="directory" eyebrow="Connect" title="Member directory">

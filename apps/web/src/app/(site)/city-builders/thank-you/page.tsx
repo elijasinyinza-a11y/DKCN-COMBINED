@@ -21,17 +21,24 @@ export default async function CircleThankYouPage({ searchParams }: { searchParam
     const { data } = (await getAdminClient()?.from("orders").select("*").eq("id", id).maybeSingle<OrderRow>()) ?? { data: null };
     order = data;
   }
-  if (order && order.product !== "circle_membership") order = null;
+  if (order && order.product !== "circle_membership" && order.product !== "circle_upgrade") order = null;
+  const upgrade = order?.product === "circle_upgrade";
   let until: string | null = null;
   if (order?.status === "successful") {
-    const { data } = (await getAdminClient()?.from("circle_periods").select("ends_at").eq("order_id", order.id).maybeSingle()) ?? { data: null };
+    const { data } = (await getAdminClient()
+      ?.from("circle_periods")
+      .select("ends_at")
+      .eq(upgrade ? "upgrade_order_id" : "order_id", order.id)
+      .order("ends_at", { ascending: false })
+      .limit(1)
+      .maybeSingle()) ?? { data: null };
     if (data?.ends_at) until = new Date(data.ends_at).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" });
   }
 
   const paid = order?.status === "successful";
   const cancelled = !paid && (status === "cancelled" || order?.status === "cancelled");
   const failed = !paid && !cancelled && (status === "failed" || order?.status === "failed");
-  const title = paid ? "Welcome to the Circle" : cancelled ? "Payment cancelled" : failed ? "Payment not completed" : "Payment being confirmed";
+  const title = paid ? (upgrade ? "Welcome to Premium" : "Welcome to the Circle") : cancelled ? "Payment cancelled" : failed ? "Payment not completed" : "Payment being confirmed";
 
   return (
     <>
@@ -39,8 +46,11 @@ export default async function CircleThankYouPage({ searchParams }: { searchParam
       <Container className="flex max-w-2xl flex-col gap-6 py-14 text-lg leading-relaxed text-muted">
         {paid && order ? (
           <p>
-            We have received your payment of <strong className="text-text">{formatKwacha(Number(order.amount))}</strong>. Your membership is active
-            {until ? ` until ${until}` : ""}, and the DKCN library is open to you for the same time. A receipt is on its way to your email.
+            We have received your payment of <strong className="text-text">{formatKwacha(Number(order.amount))}</strong>.{" "}
+            {upgrade
+              ? `You are now a Premium member${until ? ` until ${until}` : ""}: the investment, financing and business opportunities are open to you.`
+              : `Your ${order.tier === "premium" ? "Premium" : "General"} membership is active${until ? ` until ${until}` : ""}, and the DKCN library is open to you for the same time.`}{" "}
+            A receipt is on its way to your email.
           </p>
         ) : cancelled ? (
           <p>No money was taken. You can pay whenever you&apos;re ready.</p>

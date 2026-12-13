@@ -1,4 +1,5 @@
 import "server-only";
+import type { CircleTier } from "@dkcn/content";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -16,6 +17,8 @@ export type CircleMember = {
   wants_to_learn: string;
   can_offer: string;
   status: CircleStatus;
+  /** Category asked for, or approved by the team. */
+  tier: CircleTier;
   in_directory: boolean;
   decision_note: string | null;
   decided_at: string | null;
@@ -28,12 +31,43 @@ export async function getCircleEnd(): Promise<string | null> {
   return activePeriodEnd("circle_periods");
 }
 
-/** The signed-in user's application / member profile and membership end. */
-export async function getMyCircle(): Promise<{ member: CircleMember | null; endsAt: string | null }> {
-  if (!isSupabaseConfigured) return { member: null, endsAt: null };
+export type MyCircle = {
+  member: CircleMember | null;
+  /** When the running membership ends (follow-on years included), or null. */
+  endsAt: string | null;
+  /** Category of the membership running now, or null. */
+  tier: CircleTier | null;
+  /** General years running now or paid ahead: what an upgrade to Premium covers. */
+  generalYears: number;
+};
+
+/** The signed-in user's application / member profile and membership. */
+export async function getMyCircle(): Promise<MyCircle> {
+  if (!isSupabaseConfigured) return { member: null, endsAt: null, tier: null, generalYears: 0 };
   const supabase = await createClient();
-  const [{ data }, endsAt] = await Promise.all([supabase.from("circle_members").select("*").maybeSingle<CircleMember>(), getCircleEnd()]);
-  return { member: data ?? null, endsAt };
+  const now = new Date().toISOString();
+  const [{ data }, endsAt, { data: periods }] = await Promise.all([
+    supabase.from("circle_members").select("*").maybeSingle<CircleMember>(),
+    getCircleEnd(),
+    supabase.from("circle_periods").select("starts_at, ends_at, tier").gt("ends_at", now),
+  ]);
+  const rows = (periods ?? []) as { starts_at: string; ends_at: string; tier: CircleTier }[];
+  const running = rows.filter((p) => new Date(p.starts_at).getTime() <= Date.now());
+  const tier = !endsAt ? null : running.some((p) => p.tier === "premium") ? "premium" : "general";
+  return { member: data ?? null, endsAt, tier, generalYears: rows.filter((p) => p.tier === "general").length };
+}
+
+/** Periods an upgrade covers: General periods running now or paid ahead. */
+export async function generalPeriodsAhead(userId: string): Promise<number> {
+  const db = getAdminClient();
+  if (!db) return 0;
+  const { count } = await db
+    .from("circle_periods")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("tier", "general")
+    .gt("ends_at", new Date().toISOString());
+  return count ?? 0;
 }
 
 type Db = NonNullable<ReturnType<typeof getAdminClient>>;
@@ -51,7 +85,7 @@ async function nextStart(db: Db, userId: string): Promise<Date> {
  * Safe to call twice for the same order (order id is unique). Library access
  * comes with it: getSubscriptionEnd() counts running membership periods.
  */
-export async function grantCircle(order: { id: string; user_id: string; months: number | null }): Promise<void> {
+export async function grantCircle(order: { id: string; user_id: string; months: number | null; tier?: CircleTier | null }): Promise<void> {
   const db = getAdminClient();
   if (!db || !order.months) return;
   const start = await nextStart(db, order.user_id);
@@ -60,12 +94,13 @@ export async function grantCircle(order: { id: string; user_id: string; months: 
     starts_at: start.toISOString(),
     ends_at: addMonths(start, order.months).toISOString(),
     order_id: order.id,
+    tier: order.tier ?? "general",
   });
   if (error && error.code !== "23505") console.error("[circle] grant failed", error.message);
 }
 
 /** Membership given by the team (paid another way, or free). Returns the new end date. */
-export async function grantManualCircle(input: { userId: string; months: number; grantedBy: string; note: string | null }): Promise<string | null> {
+export async function grantManualCircle(input: { userId: string; months: number; tier: CircleTier; grantedBy: string; note: string | null }): Promise<string | null> {
   const db = getAdminClient();
   if (!db) return null;
   const start = await nextStart(db, input.userId);
@@ -75,6 +110,7 @@ export async function grantManualCircle(input: { userId: string; months: number;
     starts_at: start.toISOString(),
     ends_at: ends,
     source: "manual",
+    tier: input.tier,
     granted_by: input.grantedBy,
     note: input.note,
   });
@@ -83,4 +119,25 @@ export async function grantManualCircle(input: { userId: string; months: number;
     return null;
   }
   return ends;
+}
+
+/**
+ * Move a member up to Premium: every General period running now or paid
+ * ahead becomes Premium, end dates unchanged. From a paid upgrade order or by
+ * the team. Safe to repeat. Returns how many periods changed.
+ */
+export async function upgradeCircle(input: { userId: string; orderId?: string | null }): Promise<number> {
+  const db = getAdminClient();
+  if (!db) return 0;
+  const { data, error } = await db
+    .from("circle_periods")
+    .update({ tier: "premium", upgrade_order_id: input.orderId ?? null })
+    .eq("user_id", input.userId)
+    .eq("tier", "general")
+    .gt("ends_at", new Date().toISOString())
+    .select("id");
+  if (error) console.error("[circle] upgrade failed", error.message);
+  // Renewals follow the member's category.
+  await db.from("circle_members").update({ tier: "premium", updated_at: new Date().toISOString() }).eq("user_id", input.userId);
+  return data?.length ?? 0;
 }

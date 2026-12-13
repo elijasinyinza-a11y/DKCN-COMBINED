@@ -19,15 +19,29 @@ export const circleSettings = defineType({
   fields: [
     defineField({
       name: "prices",
-      title: "Membership prices (ZMW)",
+      title: "Yearly membership prices (ZMW)",
       type: "object",
       description:
-        "Membership includes the library subscription for as long as it runs. Joining stays closed (the site says \"coming soon\") until at least one price is set and online payment is connected. Set one or both.",
+        "Two categories, paid yearly (owner, 13 Dec 2026: General K1,000, Premium K2,500). A category with no price can't be paid for yet. A General member can move up to Premium during the year by paying the difference. Paying stays closed (\"opens soon\") until online payment is connected.",
       options: { collapsible: true, collapsed: false },
       fields: [
-        { name: "monthly", title: "1 month" },
-        { name: "yearly", title: "12 months" },
+        { name: "general", title: "General membership, per year" },
+        { name: "premium", title: "Premium membership, per year" },
       ].map((f) => defineField({ ...f, type: "number", validation: (r) => r.min(1).precision(2) })),
+    }),
+    defineField({
+      name: "generalExtras",
+      title: "More General benefits",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+      description: "Optional extra lines for the General list on the page (Premium members get these too). The page already lists the library, learning materials and training, conference and seminar discounts, the monthly meeting, the directory and the WhatsApp community.",
+    }),
+    defineField({
+      name: "premiumExtras",
+      title: "More Premium benefits",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+      description: "Optional extra lines for the Premium list. The page already lists investment, financing and other business opportunities.",
     }),
     defineField({
       name: "intro",
@@ -97,6 +111,23 @@ export const circleLesson = defineType({
     defineField({ name: "reading", title: "Related book", type: "reference", to: [{ type: "book" }], description: "Optional: a book to read with this lesson." }),
     richText("notes", "Lesson notes"),
     defineField({
+      name: "files",
+      title: "Learning materials",
+      type: "array",
+      description: "Handouts, templates or slides members can download (PDF, Word, Excel, PowerPoint).",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "material",
+          fields: [
+            defineField({ name: "title", type: "string", validation: (r) => r.required().max(120) }),
+            defineField({ name: "file", type: "file", options: { accept: ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" }, validation: (r) => r.required() }),
+          ],
+          preview: { select: { title: "title" } },
+        }),
+      ],
+    }),
+    defineField({
       name: "ready",
       title: "Show to members",
       type: "boolean",
@@ -143,5 +174,69 @@ export const circleMeeting = defineType({
         .filter(Boolean)
         .join(" · "),
     }),
+  },
+});
+
+export const circleEvent = defineType({
+  name: "circleEvent",
+  title: "Conference or seminar",
+  type: "document",
+  description: "Shown in the members' area with the members' discount.",
+  fields: [
+    defineField({ name: "title", type: "string", validation: (r) => r.required().max(140) }),
+    defineField({
+      name: "kind",
+      title: "Type",
+      type: "string",
+      options: { list: [{ title: "Conference", value: "conference" }, { title: "Seminar", value: "seminar" }, { title: "Workshop", value: "workshop" }, { title: "Other event", value: "other" }], layout: "radio" },
+      initialValue: "conference",
+      validation: (r) => r.required(),
+    }),
+    defineField({ name: "startsAt", title: "Starts", type: "datetime", validation: (r) => r.required() }),
+    defineField({ name: "endsAt", title: "Ends", type: "datetime" }),
+    defineField({ name: "place", title: "Where", type: "string", description: "Venue and town, or \"Online\"." }),
+    defineField({ name: "summary", type: "text", rows: 3 }),
+    defineField({ name: "infoUrl", title: "Details or registration link", type: "url", validation: (r) => r.uri({ scheme: ["https"] }) }),
+    defineField({ name: "generalDiscount", title: "Discount for General members", type: "string", description: "e.g. 20% off, or K200 off" }),
+    defineField({ name: "premiumDiscount", title: "Discount for Premium members", type: "string", description: "Leave empty if the same as General." }),
+    defineField({ name: "howToClaim", title: "How members claim the discount", type: "text", rows: 2, description: "e.g. \"Give your DKCN email when you register\"." }),
+  ],
+  orderings: [{ title: "Date", name: "date", by: [{ field: "startsAt", direction: "asc" }] }],
+  preview: {
+    select: { title: "title", startsAt: "startsAt", kind: "kind" },
+    prepare: ({ title, startsAt, kind }) => ({
+      title,
+      subtitle: [kind, startsAt ? new Date(startsAt).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "Africa/Lusaka" }) : null].filter(Boolean).join(" · "),
+    }),
+  },
+});
+
+export const circleOpportunity = defineType({
+  name: "circleOpportunity",
+  title: "Business opportunity (Premium)",
+  type: "document",
+  description: "Investment, financing and other business opportunities. Shown to Premium members only.",
+  fields: [
+    defineField({ name: "title", type: "string", validation: (r) => r.required().max(140) }),
+    defineField({
+      name: "kind",
+      title: "Type",
+      type: "string",
+      options: { list: [{ title: "Investment", value: "investment" }, { title: "Financing", value: "financing" }, { title: "Business opportunity", value: "business" }], layout: "radio" },
+      initialValue: "business",
+      validation: (r) => r.required(),
+    }),
+    defineField({ name: "summary", type: "text", rows: 3, validation: (r) => r.required().max(400) }),
+    richText("body", "Details"),
+    defineField({ name: "howToRespond", title: "How to respond", type: "text", rows: 2, description: "e.g. who to contact and what to send." }),
+    defineField({ name: "link", title: "Link (optional)", type: "url", validation: (r) => r.uri({ scheme: ["https"] }) }),
+    defineField({ name: "postedOn", title: "Posted", type: "date", initialValue: () => new Date().toISOString().slice(0, 10), validation: (r) => r.required() }),
+    defineField({ name: "closesOn", title: "Closes", type: "date", description: "Leave empty if open-ended. Hidden from members after this date." }),
+    defineField({ name: "show", title: "Show to Premium members", type: "boolean", initialValue: true }),
+  ],
+  orderings: [{ title: "Newest first", name: "posted", by: [{ field: "postedOn", direction: "desc" }] }],
+  preview: {
+    select: { title: "title", kind: "kind", closesOn: "closesOn", show: "show" },
+    prepare: ({ title, kind, closesOn, show }) => ({ title, subtitle: [kind, closesOn ? `closes ${closesOn}` : null, show === false ? "Hidden" : null].filter(Boolean).join(" · ") }),
   },
 });

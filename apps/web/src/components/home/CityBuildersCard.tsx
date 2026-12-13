@@ -13,8 +13,8 @@ export function CityBuildersCard() {
               City Builders&apos; Circle
             </h2>
             <p className="max-w-xl text-[17px] leading-relaxed text-muted">
-              Training for entrepreneurs and a network of members: video lessons, a monthly members&apos; meeting, a member directory, and the DKCN library
-              included.
+              Training for entrepreneurs and a network of members. General membership includes the DKCN library, learning materials and discounts on
+              conferences and seminars; Premium adds investment, financing and business opportunities.
             </p>
           </div>
           <div className="flex w-full max-w-[260px] flex-col gap-3">

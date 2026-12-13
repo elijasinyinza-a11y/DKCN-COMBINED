@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Container } from "@dkcn/ui";
-import { getCircleSettings } from "@dkcn/content";
+import { circleTierLabel, getCircleSettings } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/Button";
 import { AccountsComingSoon } from "@/components/account/AuthCard";
-import { CircleApplyForm, CirclePayForm } from "@/components/circle/CircleForms";
+import { CircleApplyForm, CirclePayForm, CircleUpgradeForm, type TierOption } from "@/components/circle/CircleForms";
 import { getMyCircle } from "@/lib/circle/access";
-import { circlePlans } from "@/lib/circle/plans";
+import { CIRCLE_TIERS, circlePlans, upgradePricePerYear } from "@/lib/circle/plans";
+import { TIER_POINTS } from "@/lib/circle/benefits";
 import { isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { isAdminConfigured } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -32,9 +33,17 @@ export default async function JoinCirclePage() {
   const user = await getCurrentUser();
   if (!user) redirect("/account/sign-in?next=/city-builders/join");
 
-  const [{ member, endsAt }, settings] = await Promise.all([getMyCircle(), getCircleSettings()]);
+  const [{ member, endsAt, tier: currentTier, generalYears }, settings] = await Promise.all([getMyCircle(), getCircleSettings()]);
   const plans = circlePlans(settings.prices);
-  const open = plans.length > 0 && isPaymentsConfigured && isAdminConfigured;
+  const open = isPaymentsConfigured && isAdminConfigured;
+  const tiers: TierOption[] = CIRCLE_TIERS.map((t) => ({
+    tier: t,
+    label: circleTierLabel(t),
+    price: plans.find((p) => p.tier === t)?.price ?? null,
+    points: TIER_POINTS[t],
+  }));
+  const plan = member ? (plans.find((p) => p.tier === member.tier) ?? null) : null;
+  const perYear = upgradePricePerYear(settings.prices);
 
   let body: React.ReactNode;
   let title = "Apply to join";
@@ -54,6 +63,7 @@ export default async function JoinCirclePage() {
         )}
         <p>Tell us about yourself and your business. The team reviews each application and lets you know by email. You pay only once you&apos;re approved.</p>
         <CircleApplyForm
+          tiers={tiers}
           initial={
             member
               ? member
@@ -71,7 +81,8 @@ export default async function JoinCirclePage() {
           email at <strong className="text-text">{user.email}</strong>.
         </p>
         <p className="text-[15px]">
-          Business: <strong className="text-text">{member.business_name}</strong> · {member.sector} · {member.town}
+          Category: <strong className="text-text">{circleTierLabel(member.tier)}</strong> · Business: <strong className="text-text">{member.business_name}</strong> ·{" "}
+          {member.sector} · {member.town}
         </p>
         <div>
           <Button href="/city-builders" variant="outline-dark">
@@ -85,13 +96,21 @@ export default async function JoinCirclePage() {
     body = (
       <Card>
         <p>
-          Your membership is active until <strong className="text-text">{longDate(endsAt)}</strong>. It includes the DKCN library for the same time.
+          Your <strong className="text-text">{circleTierLabel(currentTier ?? "general")}</strong> membership is active until{" "}
+          <strong className="text-text">{longDate(endsAt)}</strong>. It includes the DKCN library for the same time.
         </p>
         <div>
           <Button href="/city-builders/members">Go to the members&apos; area</Button>
         </div>
+        {currentTier === "general" && perYear && generalYears > 0 && (
+          <>
+            <h2 className="mt-4 font-display text-2xl font-semibold text-text">Move up to Premium</h2>
+            <p>Premium adds investment, financing and other business opportunities.</p>
+            <CircleUpgradeForm amount={perYear * generalYears} years={generalYears} endsAt={longDate(endsAt)} open={open} />
+          </>
+        )}
         <h2 className="mt-4 font-display text-2xl font-semibold text-text">Renew early</h2>
-        <CirclePayForm plans={plans} open={open} renew />
+        <CirclePayForm plan={plan} open={open} renew />
       </Card>
     );
   } else {
@@ -99,10 +118,13 @@ export default async function JoinCirclePage() {
     body = (
       <Card>
         <p>
-          Welcome, {member.full_name.split(" ")[0]}. Your application has been approved. Pay for your membership to open the members&apos; area — training,
-          meetings, the member directory and the WhatsApp community — and the DKCN library.
+          Welcome, {member.full_name.split(" ")[0]}. You&apos;re approved for <strong className="text-text">{circleTierLabel(member.tier)}</strong> membership.
+          Pay for the year to open the members&apos; area and the DKCN library.
         </p>
-        <CirclePayForm plans={plans} open={open} />
+        <CirclePayForm plan={plan} open={open} />
+        <p className="text-sm">
+          To change category, <Link href="/contact">contact us</Link>.
+        </p>
       </Card>
     );
   }

@@ -14,7 +14,11 @@ let client: SanityClient | null = null;
 
 function getClient(): SanityClient | null {
   if (!isSanityConfigured) return null;
-  client ??= createClient({ ...sanityConfig, useCdn: true, perspective: "published" });
+  // With a read token (server only) the dataset can be made private in
+  // sanity.io/manage, so members-only content (Circle opportunities, lessons,
+  // subscriber chapters) can't be read through the public API.
+  const token = typeof window === "undefined" ? process.env.SANITY_API_READ_TOKEN || undefined : undefined;
+  client ??= createClient({ ...sanityConfig, useCdn: true, perspective: "published", token });
   return client;
 }
 

@@ -91,7 +91,7 @@ export const structure: StructureResolver = (S) =>
           S.list()
             .title("City Builders' Circle")
             .items([
-              S.listItem().title("Settings (prices, page, WhatsApp)").id("circleSettings").child(S.document().schemaType("circleSettings").documentId("circleSettings")),
+              S.listItem().title("Settings (prices, benefits, page, WhatsApp)").id("circleSettings").child(S.document().schemaType("circleSettings").documentId("circleSettings")),
               S.listItem()
                 .title("Training tracks")
                 .id("circleTracks")
@@ -117,6 +117,14 @@ export const structure: StructureResolver = (S) =>
                 .title("Meetings")
                 .id("circleMeetings")
                 .child(S.documentTypeList("circleMeeting").title("Meetings").defaultOrdering([{ field: "startsAt", direction: "desc" }])),
+              S.listItem()
+                .title("Conferences and seminars")
+                .id("circleEvents")
+                .child(S.documentTypeList("circleEvent").title("Conferences and seminars").defaultOrdering([{ field: "startsAt", direction: "desc" }])),
+              S.listItem()
+                .title("Business opportunities (Premium)")
+                .id("circleOpportunities")
+                .child(S.documentTypeList("circleOpportunity").title("Business opportunities").defaultOrdering([{ field: "postedOn", direction: "desc" }])),
             ]),
         ),
       S.documentTypeListItem("testimony").title("Testimonies"),

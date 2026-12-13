@@ -290,14 +290,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <p className="text-[15px] text-muted">
                 {circle.endsAt ? (
                   <>
-                    Member until{" "}
+                    {circle.tier === "premium" ? "Premium" : "General"} member until{" "}
                     <strong className="text-text">{new Date(circle.endsAt).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" })}</strong>. Your
                     membership includes the library.
                   </>
                 ) : circle.member.status === "pending" ? (
                   "Your application is with the team."
                 ) : circle.member.status === "approved" ? (
-                  "Your application is approved. Pay for your membership to join."
+                  `Approved for ${circle.member.tier === "premium" ? "Premium" : "General"} membership. Pay for the year to join.`
                 ) : (
                   "Your application was not approved."
                 )}

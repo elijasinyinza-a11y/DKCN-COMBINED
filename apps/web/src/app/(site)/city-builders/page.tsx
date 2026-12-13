@@ -7,30 +7,24 @@ import { Button } from "@/components/Button";
 import { RichText } from "@/components/cms/RichText";
 import { BookGrid } from "@/components/cms/BookCard";
 import { circlePlans } from "@/lib/circle/plans";
+import { circleBenefits } from "@/lib/circle/benefits";
 import { formatKwacha } from "@/lib/payments/designations";
 import { isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { isAdminConfigured } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = {
   title: "City Builders' Circle",
-  description: "A DKCN membership that trains entrepreneurs and strengthens networking: training, monthly meetings, a member directory and the DKCN library.",
+  description:
+    "A DKCN membership that trains entrepreneurs and strengthens networking. General membership: the library, learning materials, conference and seminar discounts. Premium: investment, financing and business opportunities too.",
 };
 
 const DEFAULT_INTRO = "A membership of Divine Keys Christian Network that trains entrepreneurs and strengthens networking between them.";
 const DEFAULT_WHO = "Entrepreneurs, and people starting or growing a business. Anyone can apply: the team reviews each application.";
 
-const benefits = [
-  { title: "Training", text: "Short video lessons grouped into tracks, from starting a business to growing and leading one." },
-  { title: "Monthly meeting", text: "A live members' session every month, with the recordings kept for you to watch later." },
-  { title: "Member directory", text: "Find other members by business, sector and town, and message them on WhatsApp. Seen by members only." },
-  { title: "Members' WhatsApp community", text: "Stay in touch with other members between meetings." },
-  { title: "The DKCN library", text: "Membership includes the library subscription: every ebook online, for as long as you're a member." },
-];
-
 const steps = [
-  { title: "Apply", text: "Sign in with your DKCN account and tell us about your business." },
+  { title: "Apply", text: "Sign in with your DKCN account, choose General or Premium, and tell us about your business." },
   { title: "Approval", text: "The team reviews your application and lets you know by email." },
-  { title: "Pay and join", text: "Once approved, pay for your membership by mobile money or card and the members' area opens." },
+  { title: "Pay and join", text: "Once approved, pay for the year by mobile money or card and the members' area opens." },
 ];
 
 export default async function CityBuildersPage() {
@@ -38,6 +32,8 @@ export default async function CityBuildersPage() {
   const plans = circlePlans(settings.prices);
   const paymentsOpen = plans.length > 0 && isPaymentsConfigured && isAdminConfigured;
   const reading = settings.setReading ?? [];
+  const benefits = circleBenefits(settings);
+  const price = (tier: "general" | "premium") => plans.find((p) => p.tier === tier)?.price;
 
   return (
     <>
@@ -54,16 +50,46 @@ export default async function CityBuildersPage() {
 
           <section aria-labelledby="what" className="flex flex-col gap-5">
             <h2 id="what" className="font-display text-3xl font-semibold">
-              What members get
+              Membership categories
             </h2>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {benefits.map((b) => (
-                <li key={b.title} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-white p-6">
-                  <span className="font-display text-2xl font-bold text-text">{b.title}</span>
-                  <span className="text-[15px] leading-relaxed text-muted">{b.text}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="grid gap-4 md:grid-cols-2">
+              {(
+                [
+                  { tier: "general", title: "General membership", intro: "Members get:", items: benefits.general },
+                  { tier: "premium", title: "Premium membership", intro: "Everything in General membership, plus:", items: benefits.premium },
+                ] as const
+              ).map((c) => {
+                const p = price(c.tier);
+                return (
+                  <section
+                    key={c.tier}
+                    aria-labelledby={`tier-${c.tier}`}
+                    className={`flex flex-col gap-4 rounded-2xl border bg-white p-6 ${c.tier === "premium" ? "border-gold" : "border-line"}`}
+                  >
+                    <div className="flex flex-col gap-1">
+                      <h3 id={`tier-${c.tier}`} className="font-display text-2xl font-bold text-text">
+                        {c.title}
+                      </h3>
+                      {p ? (
+                        <p className="font-display text-3xl font-bold text-text">
+                          {formatKwacha(p)}
+                          <span className="font-sans text-sm font-normal text-muted"> a year</span>
+                        </p>
+                      ) : (
+                        <p className="text-[15px] text-muted">Price to be announced</p>
+                      )}
+                    </div>
+                    <p className="text-sm font-semibold text-text">{c.intro}</p>
+                    <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-muted">
+                      {c.items.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+            <p className="text-sm text-muted">A General member can move up to Premium during the year by paying the difference.</p>
           </section>
 
           {settings.about?.length ? (
@@ -96,8 +122,8 @@ export default async function CityBuildersPage() {
           {plans.length ? (
             <ul className="flex flex-col gap-2">
               {plans.map((p) => (
-                <li key={p.key} className="flex items-baseline justify-between gap-3 border-b border-ink-line pb-2">
-                  <span className="text-cream-muted">{p.months === 1 ? "Monthly" : "Yearly"}</span>
+                <li key={p.tier} className="flex items-baseline justify-between gap-3 border-b border-ink-line pb-2">
+                  <span className="text-cream-muted">{p.label}, per year</span>
                   <span className="font-display text-2xl font-bold">{formatKwacha(p.price)}</span>
                 </li>
               ))}
@@ -107,7 +133,7 @@ export default async function CityBuildersPage() {
           )}
           <p className="text-sm leading-relaxed text-cream-muted">
             {paymentsOpen
-              ? "Apply first. Once the team approves you, you pay by mobile money (Airtel, MTN, Zamtel) or card. Nothing renews automatically."
+              ? "Apply first and choose your category. Once the team approves you, you pay for the year by mobile money (Airtel, MTN, Zamtel) or card. Nothing renews automatically."
               : "Applications are open. Online payment opens soon: we'll let approved members know when they can pay."}
           </p>
           <Button href="/city-builders/join">Apply to join</Button>

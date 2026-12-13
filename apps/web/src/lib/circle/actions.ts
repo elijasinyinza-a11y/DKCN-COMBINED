@@ -2,13 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getCircleSettings } from "@dkcn/content";
+import { circleTierLabel, getCircleSettings, type CircleTier } from "@dkcn/content";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { esc, layout, sendEmail, siteUrl, teamInbox, button } from "@/lib/email";
 import { createCheckoutLink, isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { ORDER_REF_PREFIX } from "@/lib/payments/orders";
-import { circlePlans } from "./plans";
+import { circlePlans, isTier, upgradePricePerYear } from "./plans";
+import { generalPeriodsAhead } from "./access";
 
 export type CircleFormState = { error?: string; ok?: boolean; message?: string; fields?: Record<string, string> };
 
@@ -58,7 +59,9 @@ export async function applyToCircle(_: CircleFormState, fd: FormData): Promise<C
   const db = getAdminClient();
   if (!db) return { error: "Applications aren't open yet. Please try again soon." };
   const { profile, error, fields } = await readProfile(fd);
-  if (!profile) return { error, fields };
+  const tier = fd.get("tier");
+  if (!profile) return { error, fields: { ...fields, tier: String(tier ?? "") } };
+  if (!isTier(tier)) return { error: "Please choose General or Premium membership.", fields };
 
   const { data: existing } = await db.from("circle_members").select("status").eq("user_id", user.id).maybeSingle();
   if (existing && existing.status !== "declined") return { error: "You have already applied. Your application is shown on this page.", fields };
@@ -67,6 +70,7 @@ export async function applyToCircle(_: CircleFormState, fd: FormData): Promise<C
   const { error: dbError } = await db.from("circle_members").upsert({
     user_id: user.id,
     ...profile,
+    tier,
     status: "pending",
     decided_by: null,
     decided_at: null,
@@ -86,7 +90,7 @@ export async function applyToCircle(_: CircleFormState, fd: FormData): Promise<C
       html: layout(
         "New application",
         `<p><strong>${esc(profile.full_name)}</strong> (${esc(user.email ?? "")}) has applied to join City Builders' Circle.</p>
-         <p>${esc(profile.business_name)} · ${esc(profile.sector)} · ${esc(profile.town)}</p>
+         <p>Category: <strong>${esc(circleTierLabel(tier))}</strong> · ${esc(profile.business_name)} · ${esc(profile.sector)} · ${esc(profile.town)}</p>
          ${button(`${siteUrl}/account/team?tab=members`, "Review applications")}`,
       ),
       text: `${profile.full_name} (${user.email}) has applied to join City Builders' Circle. Review: ${siteUrl}/account/team?tab=members`,
@@ -118,52 +122,96 @@ export async function updateCircleProfile(_: CircleFormState, fd: FormData): Pro
   return { ok: true, message: "Your profile is saved." };
 }
 
-/** Approved applicants: record a pending order for the chosen plan, then go to Flutterwave's checkout. */
-export async function startCircleMembership(_: CircleFormState, fd: FormData): Promise<CircleFormState> {
-  const settings = await getCircleSettings();
-  const plan = circlePlans(settings.prices).find((p) => p.key === String(fd.get("plan") ?? ""));
-  const db = getAdminClient();
-  if (!plan || !db || !isPaymentsConfigured) return { error: "Online payment isn't open yet. Please try again soon." };
+/** Start a Flutterwave checkout for a recorded order. */
+async function checkout(db: NonNullable<ReturnType<typeof getAdminClient>>, input: { orderId: string; amount: number; email: string; name: string | null; label: string }): Promise<CircleFormState> {
+  let link: string;
+  try {
+    link = await createCheckoutLink({
+      txRef: `${ORDER_REF_PREFIX}${input.orderId}`,
+      amount: input.amount,
+      email: input.email,
+      name: input.name ?? undefined,
+      redirectUrl: `${siteUrl}/city-builders/thank-you`,
+      title: "Divine Keys Christian Network",
+      description: input.label,
+      paymentOptions: "card,mobilemoneyzambia",
+      meta: { order_id: input.orderId },
+    });
+  } catch (e) {
+    console.error("[circle] checkout failed", e);
+    await db.from("orders").update({ status: "cancelled" }).eq("id", input.orderId);
+    return { error: "We couldn't reach the payment service. Please try again in a moment." };
+  }
+  redirect(link);
+}
 
+/** Approved member, signed in: their row and a display name. */
+async function approvedMember() {
   const user = await getCurrentUser();
   if (!user) redirect(`/account/sign-in?next=${encodeURIComponent(JOIN)}`);
-  if (!user.email) return { error: "Your account has no email address. Please contact us." };
-
-  const { data: member } = await db.from("circle_members").select("status, full_name").eq("user_id", user.id).maybeSingle();
-  if (member?.status !== "approved") return { error: "Membership can be paid once your application has been approved." };
-
+  const db = getAdminClient();
+  if (!db) return null;
+  const { data: member } = await db.from("circle_members").select("status, full_name, tier").eq("user_id", user.id).maybeSingle();
   const supabase = await createClient();
   const { data: profile } = await supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
-  const name = profile?.full_name ?? member.full_name ?? null;
-  const label = `City Builders' Circle membership, ${plan.label}`;
+  return { user, db, member: member as { status: string; full_name: string; tier: CircleTier } | null, name: (profile?.full_name ?? member?.full_name ?? null) as string | null };
+}
+
+/**
+ * Approved applicants and members: pay for a year in the category the team
+ * approved. Renewing early adds the year after the current one.
+ */
+export async function startCircleMembership(_: CircleFormState, fd: FormData): Promise<CircleFormState> {
+  const settings = await getCircleSettings();
+  const ctx = await approvedMember();
+  if (!ctx || !isPaymentsConfigured) return { error: "Online payment isn't open yet. Please try again soon." };
+  const { user, db, member, name } = ctx;
+  if (!user.email) return { error: "Your account has no email address. Please contact us." };
+  if (member?.status !== "approved") return { error: "Membership can be paid once your application has been approved." };
+  const plan = circlePlans(settings.prices).find((p) => p.tier === member.tier);
+  if (!plan || String(fd.get("tier") ?? "") !== plan.tier) return { error: "Please refresh the page and try again." };
+  const label = `City Builders' Circle ${plan.label} membership, 1 year`;
 
   const { data: order, error } = await db
     .from("orders")
-    .insert({ user_id: user.id, email: user.email, name, product: "circle_membership", months: plan.months, label, amount: plan.price })
+    .insert({ user_id: user.id, email: user.email, name, product: "circle_membership", months: 12, tier: plan.tier, label, amount: plan.price })
     .select("id")
     .single();
   if (error || !order) {
     console.error("[circle] order insert failed", error?.message);
     return { error: "Something went wrong. Please try again." };
   }
+  return checkout(db, { orderId: order.id, amount: plan.price, email: user.email, name, label });
+}
 
-  let link: string;
-  try {
-    link = await createCheckoutLink({
-      txRef: `${ORDER_REF_PREFIX}${order.id}`,
-      amount: plan.price,
-      email: user.email,
-      name: name ?? undefined,
-      redirectUrl: `${siteUrl}/city-builders/thank-you`,
-      title: "Divine Keys Christian Network",
-      description: label,
-      paymentOptions: "card,mobilemoneyzambia",
-      meta: { order_id: order.id },
-    });
-  } catch (e) {
-    console.error("[circle] checkout failed", e);
-    await db.from("orders").update({ status: "cancelled" }).eq("id", order.id);
-    return { error: "We couldn't reach the payment service. Please try again in a moment." };
+/**
+ * General members: move up to Premium for the rest of the year by paying the
+ * difference (owner, 13 Dec 2026). Covers every General year running now or
+ * already paid ahead, so the end date stays the same.
+ */
+export async function startCircleUpgrade(_: CircleFormState, fd: FormData): Promise<CircleFormState> {
+  const settings = await getCircleSettings();
+  const perYear = upgradePricePerYear(settings.prices);
+  const ctx = await approvedMember();
+  if (!ctx || !perYear || !isPaymentsConfigured) return { error: "Upgrading online isn't open yet. Please try again soon." };
+  const { user, db, member, name } = ctx;
+  if (!user.email) return { error: "Your account has no email address. Please contact us." };
+  if (member?.status !== "approved") return { error: "Please refresh the page and try again." };
+  const years = await generalPeriodsAhead(user.id);
+  if (!years) return { error: "There is no General membership running to upgrade." };
+  const amount = perYear * years;
+  // The page shows the price; refuse if it changed in between.
+  if (Number(fd.get("amount")) !== amount) return { error: "The upgrade price has changed. Please refresh the page and try again." };
+  const label = `City Builders' Circle upgrade to Premium${years > 1 ? ` (${years} years)` : ""}`;
+
+  const { data: order, error } = await db
+    .from("orders")
+    .insert({ user_id: user.id, email: user.email, name, product: "circle_upgrade", tier: "premium", label, amount })
+    .select("id")
+    .single();
+  if (error || !order) {
+    console.error("[circle] upgrade order insert failed", error?.message);
+    return { error: "Something went wrong. Please try again." };
   }
-  redirect(link);
+  return checkout(db, { orderId: order.id, amount, email: user.email, name, label });
 }
