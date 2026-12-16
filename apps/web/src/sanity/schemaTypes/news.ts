@@ -18,6 +18,7 @@ export const newsStory = defineType({
           { title: "Zambia", value: "zambia" },
           { title: "Africa", value: "africa" },
           { title: "World", value: "world" },
+          { title: "Business and tech", value: "business" },
           { title: "Church", value: "church" },
           { title: "Community", value: "community" },
         ],

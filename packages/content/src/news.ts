@@ -12,12 +12,13 @@
 import { sanityFetch, type SanityImage } from "./sanity";
 import type { RichText } from "./types";
 
-export type NewsSection = "zambia" | "africa" | "world" | "church" | "community";
+export type NewsSection = "zambia" | "africa" | "world" | "business" | "church" | "community";
 
 export const newsSections: { value: NewsSection; label: string }[] = [
   { value: "zambia", label: "Zambia" },
   { value: "africa", label: "Africa" },
   { value: "world", label: "World" },
+  { value: "business", label: "Business and tech" },
   { value: "church", label: "Church" },
   { value: "community", label: "Community" },
 ];
@@ -191,6 +192,198 @@ export const newsDesk: DeskStory[] = [
       "Such projects “increase food production, create employment opportunities and improve household incomes,” he said, adding that rural communities stand to benefit most.",
     ],
     sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/01/ccc-recognizes-churchs-role-in-supporting-gza/", date: "2026-12-01" }],
+  },
+  {
+    status: "candidate",
+    slug: "g20-doral-declaration-debt-ai",
+    title: "G20 leaders call for faster debt relief and back AI investment at Florida summit",
+    date: "2026-12-15",
+    section: "business",
+    place: "Doral, Florida, United States",
+    byline: desk,
+    summary:
+      "The G20’s Doral Declaration covers growth, trade, energy and AI, and asks for faster debt relief under the Common Framework, the process Zambia used to restructure its debt. It makes no specific commitments on African debt.",
+    paragraphs: [
+      "Leaders at the G20 summit hosted by President Donald Trump at Doral, Florida, endorsed the Doral Declaration on 15 December. The African Union was among the endorsing leaders, and Kenya, Nigeria and Egypt attended as guests.",
+      "On growth, the leaders called for cutting “overly burdensome” regulation, lowering the high cost of capital and supporting small and medium-sized businesses. On trade, they condemned “food weaponization” and urged countries to avoid unnecessary export restrictions.",
+      "On debt, the declaration welcomes progress on the G20 Common Framework and calls for “more predictable, timely, orderly, and coordinated sovereign debt treatments.” It supports IMF and World Bank work for countries with heavy debt-service burdens, but sets out no specific measures for Africa.",
+      "On artificial intelligence, the text commits to secure and trustworthy use, stronger protection of intellectual property and training for workers, and says each country will set its own rules. Ahead of the summit, President Trump said he was “totally against” broad global AI regulation.",
+      "Leaders also welcomed more than US$2.5 billion pledged for the Ebola response in the Democratic Republic of the Congo and other affected countries.",
+    ],
+    sources: [
+      { name: "The White House: Doral Declaration", url: "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/", date: "2026-12-15" },
+      { name: "Havana Times (Democracy Now news briefs)", url: "https://havanatimes.org/news/international-news-briefs-for-wednesday-december-16-2026", date: "2026-12-16" },
+    ],
+  },
+  {
+    status: "candidate",
+    slug: "afdb-us-dfc-joint-financing-framework",
+    title: "African Development Bank and US finance agency agree to look for joint projects",
+    date: "2026-12-07",
+    section: "business",
+    place: "Mauritius",
+    byline: desk,
+    summary:
+      "A two-year, non-binding framework aims to bring more private money into African energy, transport, minerals, farming and health projects. No money has been committed yet.",
+    paragraphs: [
+      "The African Development Bank Group and the US International Development Finance Corporation (DFC) signed a partnership framework on 7 December on the sidelines of the US-Africa Business Summit in Mauritius.",
+      "The two institutions will look for projects to finance together, using tools such as parallel loans, guarantees, risk-sharing and syndicated loans. Priority sectors are energy, transport and logistics, critical minerals, agriculture and food security, health and industry.",
+      "The framework runs for two years and is non-binding. No projects or amounts have been announced, and each loan will still go through each institution’s own approval process.",
+      "“Africa needs investment on a large scale. Public resources alone cannot meet these needs,” said the Bank’s President, Dr Sidi Ould Tah. “We have signed the partnership framework. Now, let us turn it into concrete investments.”",
+      "The Bank says the deal could also help Mission 300, the plan with the World Bank to connect 300 million Africans to electricity by 2030.",
+    ],
+    sources: [
+      { name: "African Development Bank (press release)", url: "https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-group-us-dfc-open-new-99287", date: "2026-12-09" },
+      { name: "Ecofin Agency", url: "https://www.ecofinagency.com/news-finances/1112-61784-afdb-u-s-dfc-sign-agreement-to-explore-joint-financing-for-african-projects", date: "2026-12-11" },
+    ],
+  },
+  {
+    status: "candidate",
+    slug: "zambia-signs-9-billion-investment-agreements",
+    title: "Zambia signs US$9 billion in investment agreements, almost double its target",
+    date: "2026-12-14",
+    section: "business",
+    place: "Lusaka",
+    byline: desk,
+    summary:
+      "Twenty-three agreements worth US$9.04 billion were signed at the Invest-Zambia International Conference. The Finance Minister says the next test is turning them into jobs.",
+    paragraphs: [
+      "Investors signed 23 agreements worth US$9.04 billion at the second Invest-Zambia International Conference in Lusaka, according to Zambia Development Agency figures. The target was US$5 billion.",
+      "Among the deals, the Industrial Development Corporation agreed a US$50 million joint venture with Good Nature Agro to process fortified precooked beans at the Figtree plant in Chisamba, and a US$30 million memorandum of understanding with CNMC International Trading to start a logistics park at Kapiri Mposhi, Ecofin Agency reported.",
+      "Opening the conference, President Hakainde Hichilema said: “Our success will be measured not by discussions, but by capital deployed.”",
+      "Finance Minister Dr Situmbeko Musokotwane has urged investors to move from commitments to implementation, so that the agreements become factories, jobs and business for local suppliers. Agreements signed at a conference are promises; they are not yet money spent.",
+    ],
+    sources: [
+      { name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/14/zambia-pledges-must-become-jobs-musokotwane-hichilema-100-days/", date: "2026-12-14" },
+      { name: "IntelliNews", url: "https://www.intellinews.com/zambia-prioritises-job-creation-project-implementation-following-9bn-investment-pledges/", date: "2026-12-14" },
+      { name: "Ecofin Agency", url: "https://www.ecofinagency.com/news-agriculture/1112-61785-zambias-idc-signs-50-million-food-processing-deal-30-million-logistics-mou", date: "2026-12-11" },
+    ],
+  },
+  {
+    status: "candidate",
+    slug: "windhoek-declaration-ai-future-of-work",
+    title: "African governments, employers and unions agree how AI should change work",
+    date: "2026-12-04",
+    section: "business",
+    place: "Windhoek, Namibia",
+    byline: desk,
+    summary:
+      "The Windhoek Declaration, adopted at the ILO’s African Regional Meeting, commits countries to use AI to raise productivity and create decent jobs while protecting workers’ rights.",
+    paragraphs: [
+      "Governments, employers and workers from across Africa adopted the Windhoek Declaration at the close of the International Labour Organization’s 15th African Regional Meeting, held in Windhoek, Namibia, from 2 to 4 December. More than 250 delegates from 35 countries took part, Tribune Online reported.",
+      "The declaration commits countries to “harness digitalization and artificial intelligence to enhance human capabilities,” while keeping technology “human-centred” and protecting privacy, non-discrimination and human oversight at work.",
+      "It also calls for investment in skills and apprenticeships, more local processing of minerals, wider social protection and support for small businesses to move workers into formal jobs. An implementation plan goes to the ILO Governing Body in March 2027.",
+      "“Africa’s future of work is not predetermined,” said ILO Director-General Gilbert Houngbo.",
+    ],
+    sources: [
+      { name: "International Labour Organization: Windhoek Declaration", url: "https://www.ilo.org/sites/default/files/2026-12/AFRM-15-D1-Declaration-EN.pdf", date: "2026-12-04" },
+      { name: "Tribune Online", url: "https://tribuneonlineng.com/ai-revolution-africa-adopts-18-point-declaration-to-shape-future-of-work/", date: "2026-12-15" },
+    ],
+  },
+  {
+    status: "candidate",
+    slug: "ethiopia-africa-ai-creator",
+    title: "Ethiopia urges Africa to build its own AI, not just buy it",
+    date: "2026-12-13",
+    section: "business",
+    place: "Addis Ababa, Ethiopia",
+    byline: desk,
+    summary:
+      "The head of Ethiopia’s AI institute says Africa must become a creator of AI, pointing to datasets in five local languages and AI training for young people from 12 countries.",
+    paragraphs: [
+      "Worku Gachena, Director General of the Ethiopian Artificial Intelligence Institute, has called on African countries to share data and expertise and build their own AI tools. “Africa must not only be a consumer, it must also be a creator,” he told the Ethiopian News Agency.",
+      "He said the institute is building datasets in five Ethiopian languages and has made an AI assistant called Mella Agent available to the media and the public. Young people from 12 African countries recently received AI training in Ethiopia.",
+      "On data sovereignty, he said it “doesn’t mean we fence it off and give it to no one,” but that countries keep informed control over how their data is used.",
+    ],
+    sources: [{ name: "Ethiopian News Agency (via AllAfrica)", url: "https://allafrica.com/stories/202612140062.html", date: "2026-12-13" }],
+  },
+  {
+    status: "candidate",
+    slug: "zambia-validates-ai-readiness-assessment",
+    title: "Zambia checks how ready it is for AI in a review with UNESCO",
+    date: "2026-12-16",
+    section: "business",
+    place: "Lusaka",
+    byline: desk,
+    summary:
+      "Government, universities, business and civil society have reviewed Zambia’s AI readiness report under UNESCO’s method, as the national AI strategy for 2024 to 2026 nears its end.",
+    paragraphs: [
+      "The Ministry of Technology and Science has held a national workshop to validate Zambia’s artificial intelligence readiness assessment, carried out with UNESCO’s Readiness Assessment Methodology.",
+      "The report measures Zambia against the 11 policy areas of UNESCO’s Recommendation on the Ethics of Artificial Intelligence. It comes as the National AI Strategy for 2024 to 2026 reaches the end of its period.",
+      "Permanent Secretary Brilliant Habeenzu asked participants to take “an honest look at where Zambia stands across the 11 policy action areas.” UNESCO’s Abdul Lamin said the central question “is not simply how rapidly we can adopt AI.”",
+    ],
+    sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/16/zambia-validates-ai-readiness-framework/", date: "2026-12-16" }],
+  },
+  {
+    status: "candidate",
+    slug: "zambia-investment-attractiveness-dashboard",
+    title: "New online dashboard shows investors what Zambia offers",
+    date: "2026-12-11",
+    section: "business",
+    place: "Lusaka",
+    byline: desk,
+    summary:
+      "The Zambia Development Agency has launched a digital dashboard with data on investment flows, skills, infrastructure and markets, built with the International Trade Centre and the European Union.",
+    paragraphs: [
+      "The Government launched the Zambia Investment Attractiveness Dashboard at the Invest-Zambia International Conference at Mulungushi International Conference Centre.",
+      "Built by the Zambia Development Agency with the International Trade Centre and the European Union, the platform shows foreign investment flows, where investment comes from, the sectors attracting it, and available skills, infrastructure and markets. It also compares Zambia with other countries in COMESA and across Africa.",
+      "Minister of Industry Noel Nkoma, in a speech delivered by Permanent Secretary Crusivia Hichikumba, said the platform will “provide investors with critical information to assess the country’s investment potential.”",
+    ],
+    sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/11/government-launches-zambia-investment-attractiveness-dashboard/", date: "2026-12-11" }],
+  },
+  {
+    status: "candidate",
+    slug: "infratel-hackathon-local-innovators",
+    title: "INFRATEL challenges Zambian innovators to turn ideas into products",
+    date: "2026-12-15",
+    section: "business",
+    place: "Lusaka",
+    byline: desk,
+    summary:
+      "Nineteen finalists in INFRATEL’s iHub Hackathon solved real problems from the company’s operations. INFRATEL plans to mentor and incubate the best entries.",
+    paragraphs: [
+      "INFRATEL Corporation has handed out prizes in its 2026 iHub Hackathon at Digital House in Lusaka. Out of 36 shortlisted innovators, 19 reached the final demonstrations.",
+      "The challenges came from INFRATEL’s own work: monitoring telecom towers, automating commercial operations, market intelligence and IT service management. The company says it will support promising entries with mentorship and incubation.",
+      "Chief Executive Dr Evans Silavwe urged innovators to build solutions that “address real challenges faced by businesses and institutions,” and called on banks, farms, hospitals, energy firms and mines to open their own problems to local innovators.",
+    ],
+    sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/15/infratel-challenges-local-innovators/", date: "2026-12-15" }],
+  },
+  {
+    status: "candidate",
+    slug: "agreenect-ai-satellites-farmers",
+    title: "Zambian startup uses AI and satellites to help farmers restore damaged land",
+    date: "2026-12-15",
+    section: "business",
+    place: "Copperbelt",
+    byline: desk,
+    summary:
+      "AgreeNect Technologies gives smallholder farmers AI soil and crop advice, satellite warnings and a marketplace. It has a government grant and Mastercard Foundation support, and aims to reach 20,000 farmers by 2028.",
+    paragraphs: [
+      "AgreeNect Technologies, founded in 2022 by agronomist David Chapoloko, gives smallholder farmers AI-based soil and crop advice, satellite early warnings, tools to restore degraded land and a marketplace where they can find buyers and pool land to bid for contracts.",
+      "Its pilot reached 500 farmers on 500 hectares. The company has a US$30,000 grant from the Zambian Government and funding from the Mastercard Foundation, and aims to reach 20,000 farmers and restore 200,000 hectares by 2028, with plans for Malawi and Botswana.",
+      "Chapoloko started the company after seeing land near his childhood home in Roan Township damaged by mining pollution, iAfrica reported, citing Forbes Africa.",
+    ],
+    sources: [{ name: "iAfrica (citing Forbes Africa)", url: "https://iafrica.com/zambian-agritech-agreenect-uses-ai-and-satellites-to-help-farmers-restore-degraded-land/", date: "2026-12-15" }],
+  },
+  {
+    status: "candidate",
+    slug: "zambia-national-ai-data-centre-plan",
+    title: "Zambia’s national AI data centre: still a plan, with no cost or site named",
+    date: "2026-11-10",
+    section: "business",
+    place: "Lusaka",
+    byline: desk,
+    summary:
+      "Zambia has asked China and Huawei to help build a data centre powerful enough for advanced AI. So far there is a memorandum and a training plan, but no budget, financier, site or start date.",
+    paragraphs: [
+      "Minister of Technology and Science Felix Mutati met Chinese Ambassador Han Jing on 9 November and asked for Chinese support to build a data centre that can run advanced AI, calling it a national priority. He proposed drawing up a roadmap in the coming weeks, Ecofin Agency reported.",
+      "Smart Zambia and Huawei announced a memorandum of understanding at the Zambia Mobile Congress in May to support a National AI Data Centre, train 5,000 ICT professionals by 2028 and bring AI services to 25 government ministries.",
+      "No cost, financier, site or construction date has been announced. The existing government data centres were built mainly for storage, not for the computing power advanced AI needs.",
+    ],
+    sources: [
+      { name: "Ecofin Agency", url: "https://www.ecofinagency.com/news-digital/1011-60662-zambia-turns-to-china-in-race-to-build-its-own-ai-computing-muscle", date: "2026-11-10" },
+      { name: "iAfrica", url: "https://iafrica.com/zambia-and-huawei-sign-partnership-to-build-national-ai-data-centre-and-train-5000-ict-professionals/", date: "2026-05-29" },
+    ],
   },
 ];
 
