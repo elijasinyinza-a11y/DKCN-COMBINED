@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { formatDate, getNewsStory, imageUrl, newsSectionLabel, site } from "@dkcn/content";
+import { formatDate, getNewsStory, newsSectionLabel, site } from "@dkcn/content";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
-import { Media } from "@/components/cms/Media";
+import { NewsImage, newsShareImage } from "@/components/cms/NewsImage";
 import { RichText } from "@/components/cms/RichText";
 import { ShareLinks } from "@/components/ShareLinks";
 
@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await getNewsStory((await params).slug);
   if (!s) return {};
-  const img = imageUrl(s.image, 1200, 630);
+  const img = newsShareImage(s);
   return {
     title: s.title,
     description: s.summary,
@@ -42,7 +42,7 @@ export default async function NewsStoryPage({ params }: Props) {
           datePublished: story.date,
           dateline: story.place,
           author: { "@type": "Organization", name: story.byline ?? "DKCN News" },
-          image: imageUrl(story.image, 1200, 630) ?? undefined,
+          image: newsShareImage(story) ?? undefined,
           url,
           publisher: { "@type": "Organization", name: site.name, url: siteUrl },
         }}
@@ -66,7 +66,7 @@ export default async function NewsStoryPage({ params }: Props) {
           {formatDate(story.date)}
         </p>
         <p className="text-lg leading-relaxed text-muted">{story.summary}</p>
-        {story.image?.asset && <Media image={story.image} width={1200} priority />}
+        <NewsImage story={story} width={1200} priority caption />
         <RichText value={story.body} />
         {story.sources?.length ? (
           <section aria-labelledby="sources" className="flex flex-col gap-2 border-t border-line pt-6">

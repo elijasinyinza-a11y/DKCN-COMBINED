@@ -27,6 +27,27 @@ export const newsSectionLabel = (s?: string) => newsSections.find((x) => x.value
 
 export type NewsSource = { name: string; url?: string; date?: string };
 
+/**
+ * An openly licensed photo (Unsplash Licence) hotlinked from images.unsplash.com.
+ * It illustrates the subject and is not a photo of the event, so it is captioned
+ * "Illustrative photo" with the photographer's credit.
+ */
+export type NewsPhoto = {
+  /** Base images.unsplash.com URL, without a query string. */
+  src: string;
+  alt: string;
+  credit: string;
+  /** The photo's page on Unsplash. */
+  creditUrl: string;
+};
+
+/** The photo URL at a given size, cropped to fill. */
+export function newsPhotoUrl(photo: NewsPhoto, width: number, height?: number) {
+  const q = new URLSearchParams({ auto: "format", fit: "crop", q: "75", w: String(width) });
+  if (height) q.set("h", String(height));
+  return `${photo.src}?${q.toString()}`;
+}
+
 export type NewsStory = {
   _id: string;
   slug: string;
@@ -39,6 +60,8 @@ export type NewsStory = {
   summary: string;
   body?: RichText;
   image?: SanityImage;
+  /** Illustrative photo for desk stories (CMS stories use `image`). */
+  photo?: NewsPhoto;
   sources?: NewsSource[];
   /** "perspective" is commentary and is labelled as opinion. */
   kind?: "news" | "perspective";
@@ -385,7 +408,175 @@ export const newsDesk: DeskStory[] = [
       { name: "iAfrica", url: "https://iafrica.com/zambia-and-huawei-sign-partnership-to-build-national-ai-data-centre-and-train-5000-ict-professionals/", date: "2026-05-29" },
     ],
   },
+
+  {
+    status: "candidate",
+    slug: "russia-ukraine-prisoner-exchange-belarus",
+    title: "Russia and Ukraine each free 500 prisoners of war in a US-brokered exchange",
+    date: "2026-12-15",
+    section: "world",
+    place: "Homel, Belarus",
+    byline: desk,
+    summary:
+      "Moscow and Kyiv each released 500 prisoners of war on 15 December, the first stage of an exchange expected to be the largest of the war.",
+    paragraphs: [
+      "Russia and Ukraine each released 500 prisoners of war on Tuesday 15 December, in the first stage of an exchange expected to be the largest since the war began nearly five years ago, the Associated Press reported.",
+      "The handover took place in Belarus’s Homel region, according to Belarus’s state news agency Belta. Three planes carrying Ukrainian prisoners landed at Homel airport before buses took them to the border. The exchange was due to be completed on Wednesday.",
+      "The United States mediated the arrangement. Talks in Abu Dhabi in November involved Russian, Ukrainian and US envoys, and the details were announced on 11 December after a call between President Donald Trump and President Vladimir Putin. Mr Trump said the call finalised an exchange of 3,404 prisoners, split evenly between the two sides.",
+      "Ukrainian President Volodymyr Zelenskyy said some of those freed had been held since 2022, and thanked the United States for its mediation.",
+    ],
+    sources: [
+      { name: "PBS NewsHour (Associated Press)", url: "https://www.pbs.org/newshour/world/russia-and-ukraine-say-theyve-exchanged-500-prisoners-of-war-from-each-side", date: "2026-12-15" },
+    ],
+  },
+  {
+    status: "candidate",
+    slug: "qatari-lng-carrier-hit-strait-of-hormuz",
+    title: "Qatari gas carrier hit by an unidentified object in the Strait of Hormuz",
+    date: "2026-12-14",
+    section: "world",
+    place: "Strait of Hormuz",
+    byline: desk,
+    summary:
+      "Nakilat says its LNG carrier Al Kharsaah was damaged while passing through the strait on 14 December. No crew were hurt.",
+    paragraphs: [
+      "The Qatari shipping company Nakilat says its jointly owned liquefied natural gas (LNG) carrier, Al Kharsaah, was hit by an unidentified object while passing through the Strait of Hormuz on Monday 14 December.",
+      "In a statement, the company said none of the crew were injured. The ship was damaged, and checks on the full extent of the damage and on any pollution were still going on. Nakilat did not say what struck the vessel or who was responsible.",
+      "The company said any action that puts seafarers and commercial shipping at risk is unacceptable, and promised further updates as verified information becomes available.",
+      "The strait carries a large share of the world’s oil and LNG trade. Several commercial ships have been struck in and near it in recent weeks.",
+    ],
+    sources: [
+      { name: "Nakilat (company statement)", url: "https://www.nakilat.com/al-kharsaah-vessel-incident-in-the-strait-of-hormuz/", date: "2026-12-14" },
+      { name: "Gulf News (earlier incident, background)", url: "https://gulfnews.com/world/mena/middle-east-war-maritime-security-concerns-rise-as-lng-tanker-hit-in-hormuz-1.500769118", date: "2026-12-02" },
+    ],
+  },
+  {
+    status: "candidate",
+    slug: "congo-ebola-outbreak-passes-13000-cases",
+    title: "DR Congo Ebola outbreak passes 13,000 confirmed cases as WHO asks for a truce",
+    date: "2026-12-11",
+    section: "africa",
+    place: "Eastern DR Congo",
+    byline: desk,
+    summary:
+      "Congolese health authorities have confirmed 13,037 cases and 6,495 deaths since May. The WHO chief says fighting is now the biggest obstacle to ending the outbreak.",
+    paragraphs: [
+      "The Ebola outbreak in the Democratic Republic of the Congo has passed 13,000 confirmed cases, UN News reported on 11 December, citing Congolese health authorities. They count 13,037 confirmed cases and 6,495 deaths since the outbreak began in May, which means nearly half of those infected have died.",
+      "Ituri and North Kivu provinces account for 94 percent of all cases and almost all new ones. More than 80 new cases were reported in a single day.",
+      "World Health Organization Director-General Tedros Adhanom Ghebreyesus asked the UN Security Council for a humanitarian truce of at least six months. He warned that unless the violence stops immediately, it will become almost impossible to contain the outbreak.",
+      "The UN’s senior Ebola coordinator, Julien Harneis, said violence in eastern Congo is one of the biggest obstacles to the response.",
+    ],
+    sources: [{ name: "UN News", url: "https://news.un.org/en/story/2026/12/1168991", date: "2026-12-11" }],
+  },
+  {
+    status: "candidate",
+    slug: "school-health-rooms-muchinga",
+    title: "School health rooms let Muchinga learners get treated without leaving school",
+    date: "2026-12-12",
+    section: "community",
+    place: "Nakonde and Chinsali",
+    byline: desk,
+    summary:
+      "Leaders in Nakonde and Chinsali praised the health rooms that the Government and Healthy Learners are putting in schools, and urged ward committees to fund more.",
+    paragraphs: [
+      "Health rooms in schools are letting learners in Muchinga Province get basic care without leaving school, local leaders said at stakeholder meetings in Nakonde and Chinsali districts.",
+      "Tabitha Ngulube, who runs the Nakonde school health room, thanked the Government and its partner Healthy Learners. She said minor illnesses are now treated at school, while serious cases are referred to a health facility.",
+      "Muchinga Province Minister Jairo Simbeye said the rooms have cut the distances learners travel for care. He urged Ward Development Committees to consider building more with Constituency Development Fund money. Chinsali Mayor Martin Chitondo said the rooms help detect disease outbreaks early.",
+      "Healthy Learners says the rooms are built by local builders chosen by the community, with the council supervising the work.",
+    ],
+    sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/12/government-praised-for-health-learners-programme/", date: "2026-12-12" }],
+  },
+  {
+    status: "candidate",
+    slug: "unicef-900000-water-sanitation-zambia",
+    title: "UNICEF approves about US$900,000 for Zambia’s water and sanitation",
+    date: "2026-12-11",
+    section: "community",
+    place: "Abu Dhabi",
+    byline: desk,
+    summary:
+      "The money follows talks at the UN Water Conference on water and sanitation in schools, health facilities and cholera-hit settlements.",
+    paragraphs: [
+      "UNICEF has approved about US$900,000 to support Zambia’s water and sanitation sector, the Ministry of Information and Media said.",
+      "The approval followed a meeting on the sidelines of the 2026 UN Water Conference in Abu Dhabi between Water Development and Sanitation Minister Elisha Matambo and UNICEF Deputy Executive Director Ted Chaiban.",
+      "They discussed safe water and sanitation in schools, health facilities and communities, including informal settlements affected by cholera. UNICEF said it will prioritise Zambia in its proposed WASH Global Acceleration Programme, and both sides agreed to draw up an operational plan.",
+      "The ministry did not say when the money will be released or which projects it will fund.",
+    ],
+    sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/11/unicef-approves-approximately-us900000-to-support-zambias-water-and-sanitation-sector/", date: "2026-12-11" }],
+  },
+  {
+    status: "candidate",
+    slug: "rainwater-harvesting-guidelines-launched",
+    title: "Government launches national guidelines for harvesting rainwater",
+    date: "2026-12-16",
+    section: "community",
+    place: "Lusaka",
+    byline: desk,
+    summary:
+      "New guidelines and training manuals aim to help communities store rainwater and look after small dams ahead of a possible El Niño season.",
+    paragraphs: [
+      "Water Development and Sanitation Minister Elisha Matambo has launched National Rainwater Harvesting Guidelines, with three training manuals for national, district and community levels.",
+      "The guidelines set common technical standards and say who is responsible for building, running and maintaining rainwater harvesting systems. They are meant to help communities choose systems that suit local rainfall and water needs.",
+      "Mr Matambo recalled the severe drought of 2024. Axel Ulmer, GIZ Country Director for Zambia and Zimbabwe, linked the work to preparations for possible El Niño effects in the 2026–2027 rainy season.",
+      "Germany is funding the work, including repairs to small dams, new boreholes and solar-powered water systems in Pemba, Monze, Mazabuka and Mumbwa districts.",
+    ],
+    sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/16/matambo-launches-rainwater-harvesting-guidelines/", date: "2026-12-16" }],
+  },
+  {
+    status: "candidate",
+    slug: "mansa-diocese-extends-pastoral-theme",
+    title: "Mansa Catholic Diocese carries its 2026 theme into 2027",
+    date: "2026-11-30",
+    section: "church",
+    place: "Mansa",
+    byline: desk,
+    summary:
+      "Bishop Patrick Chisanga says the theme “Go and repair my Church” needs more than one year to bear fruit.",
+    paragraphs: [
+      "The Bishop of the Catholic Diocese of Mansa, Patrick Chilekwa Chisanga, has extended the diocese’s 2026 pastoral theme into 2027, ACI Africa reported.",
+      "The theme, “Go and Repair my Church which as you can see is Falling Apart”, has three aims: faith formation, building and repairing church property, and responsible stewardship. The bishop said feedback showed it was too much to achieve in one year.",
+      "He asked parishes, institutions and departments to align their programmes with the theme and with the diocese’s Strategic Plan 2025–2030, and said the theme’s prayer should be said at the end of every Mass.",
+    ],
+    sources: [{ name: "ACI Africa", url: "https://www.aciafrica.org/index.php/news/25665/mansa-catholic-diocese-in-zambia-extends-2026-pastoral-theme-into-2027-for-more-outcomes", date: "2026-11-30" }],
+  },
 ];
+
+const unsplash = (id: string, slug: string, alt: string, credit: string): NewsPhoto => ({
+  src: `https://images.unsplash.com/${id}`,
+  alt,
+  credit,
+  creditUrl: `https://unsplash.com/photos/${slug}`,
+});
+
+/**
+ * Illustrative photos for desk stories, by story slug. All are free under the
+ * Unsplash Licence. None shows the event itself; the caption says so.
+ */
+export const deskPhotos: Record<string, NewsPhoto> = {
+  "unza-ai-innovation-centre": unsplash("photo-1694175271713-a6e2cc378980", "a-man-with-a-laptop-in-his-hand-DeqswsZEO3Y", "A student working on a laptop", "Seth Ebenezer Tetteh"),
+  "g20-doral-declaration-debt-ai": unsplash("photo-1535483102974-fa1e64d0ca86", "photo-of-assorted-color-nation-flags-on-wall-during-daytime-jCBzW_Q_UGI", "National flags on a wall", "Jason Leung"),
+  "zambia-signs-9-billion-investment-agreements": unsplash("photo-1643580018337-5af73fe3c21a", "a-large-building-with-a-crane-on-top-of-it-IZHcwmcp6Zw", "Cranes over a large building under construction in Lusaka", "Bernard Chama"),
+  "zambia-validates-ai-readiness-assessment": unsplash("photo-1697577418970-95d99b5a55cf", "a-computer-chip-with-the-letter-a-on-top-of-it-eGGFZ5X2LnA", "A computer chip marked AI on a circuit board", "Igor Omilaev"),
+  "zambia-investment-attractiveness-dashboard": unsplash("photo-1551288049-bebda4e38f71", "graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00", "Charts on a laptop screen", "Luke Chesser"),
+  "infratel-hackathon-local-innovators": unsplash("photo-1684181417136-3b03e7352ab3", "a-close-up-of-a-person-typing-on-a-laptop-u6hEezrhMOM", "A hand typing on a laptop keyboard", "William Mathews Walele"),
+  "agreenect-ai-satellites-farmers": unsplash("photo-1741874299706-2b8e16839aaa", "a-farmer-tends-to-his-crops-in-a-green-field-1AoGjqdyDLU", "A farmer tending crops in a green field", "Richard Nyoni"),
+  "tabernacle-of-david-leaves-paogz": unsplash("photo-1525104171570-308e54169ae1", "lined-brown-pew-benches-ZwaqicZOAgc", "Rows of church pews", "Andrew Seaman"),
+  "november-releases-k11-5-billion-maize-farmers": unsplash("photo-1567547921486-f280c2f53b5d", "corn-field-JYU14tnbfOA", "A maize field", "Jesse Gardner"),
+  "government-will-buy-maize-in-2027": unsplash("photo-1634467524884-897d0af5e104", "a-close-up-of-corn-on-the-cob-HE_MjmWh9eQ", "Maize cobs", "Wouter Supardi Salari"),
+  "chipata-bishop-advent-message": unsplash("photo-1577025728734-7ec67bdb97d0", "shallow-focus-photo-of-four-red-lighted-candles-c72eCrOstC4", "Four lit Advent candles", "Max Beck"),
+  "ccz-urges-churches-to-farm": unsplash("photo-1509099381441-ea3c0cf98b94", "woman-planting-during-daytime-QYcSeY7vuZM", "A woman planting crops in a field", "Annie Spratt"),
+  "afdb-us-dfc-joint-financing-framework": unsplash("photo-1521791136064-7986c2920216", "two-people-shaking-hands-n95VMLxqM2I", "Two people shaking hands", "Cytonn Photography"),
+  "windhoek-declaration-ai-future-of-work": unsplash("photo-1740057419431-b0a488f7503c", "a-city-street-filled-with-lots-of-traffic-next-to-tall-buildings-9dM9XfNuRfk", "A street in central Windhoek", "Peinge Nakale"),
+  "ethiopia-africa-ai-creator": unsplash("photo-1775743241025-5d354dcefcd6", "city-skyline-with-lush-green-trees-and-blue-sky-WBBkY_fpLiI", "The Addis Ababa skyline", "Abenezer Muluken"),
+  "zambia-national-ai-data-centre-plan": unsplash("photo-1584169417032-d34e8d805e8b", "server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8", "Racks of servers in a data centre", "İsmail Enes Ayhan"),
+  "russia-ukraine-prisoner-exchange-belarus": unsplash("photo-1565711561500-49678a10a63f", "blue-and-yellow-striped-country-flag-qbc3Zmxw0G8", "The flag of Ukraine", "Max Kukurudziak"),
+  "qatari-lng-carrier-hit-strait-of-hormuz": unsplash("photo-1784914179849-8f96de95b2fd", "large-lng-tanks-on-a-cargo-ship-Ou2pf_Nvba4", "LNG tanks on the deck of a ship", "Julia Taubitz"),
+  "congo-ebola-outbreak-passes-13000-cases": unsplash("photo-1505751172876-fa1923c5c528", "black-and-gray-stethoscope-yo01Z-9HQAw", "A stethoscope", "Hush Naidoo Jade Photography"),
+  "school-health-rooms-muchinga": unsplash("photo-1632215861513-130b66fe97f4", "a-woman-standing-in-front-of-a-group-of-children-VC6MGt9ZoBA", "Learners in a classroom", "Emmanuel Ikwuegbu"),
+  "unicef-900000-water-sanitation-zambia": unsplash("photo-1760873059715-7c7cfbe2a2c6", "children-stand-by-a-water-pump-in-a-village-e0N0tpl26EU", "Children by a village water pump", "Andrew Itaga"),
+  "rainwater-harvesting-guidelines-launched": unsplash("photo-1606050309588-741702cceb9b", "gray-concrete-dam-under-blue-sky-during-daytime-o8iXJVAahUc", "A small concrete dam", "Tejj"),
+  "mansa-diocese-extends-pastoral-theme": unsplash("photo-1519491050282-cf00c82424b4", "cathedral-interior-sgdyBq6kheQ", "Inside a cathedral", "Debby Hudson"),
+};
 
 /** Plain paragraphs as Portable Text, so desk stories render like CMS stories. */
 function paragraphsToRichText(slug: string, paragraphs: string[]): RichText {
@@ -404,6 +595,7 @@ function deskStories(): NewsStory[] {
     .map(({ status, paragraphs, ...s }) => ({
       ...s,
       _id: `desk-${s.slug}`,
+      photo: s.photo ?? deskPhotos[s.slug],
       body: paragraphsToRichText(s.slug, paragraphs),
       candidate: status === "candidate",
     }));

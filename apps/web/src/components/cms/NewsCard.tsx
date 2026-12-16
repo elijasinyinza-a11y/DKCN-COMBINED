@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { formatDate, newsSectionLabel, type NewsStory } from "@dkcn/content";
+import { NewsImage } from "./NewsImage";
 
-/** A news story in a list: section, place and date, headline, summary. */
+/** A news story in a list: picture, section, place and date, headline, summary. */
 export function NewsCard({ story, lead = false }: { story: NewsStory; lead?: boolean }) {
   return (
     <Link
       href={`/watch/news/${story.slug}`}
       className={`flex flex-col gap-3 rounded-2xl border border-line bg-white p-6 text-text hover:text-text hover:border-gold-soft ${lead ? "sm:p-8" : ""}`}
     >
+      <NewsImage story={story} width={lead ? 1200 : 640} priority={lead} />
       <span className="flex flex-wrap items-center gap-2 text-xs text-subtle">
         <span className="font-semibold uppercase tracking-[0.15em] text-gold-deep">{newsSectionLabel(story.section)}</span>
         <span>
