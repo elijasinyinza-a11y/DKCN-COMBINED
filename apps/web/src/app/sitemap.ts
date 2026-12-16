@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { bookChapterHref, bookSections, chapterHref, getLibraryBook, getLibraryBooks, libraryBookHref, getPastKeys, getVolume, getVolumes, keyHref, getArticles, getBooks, getEpisodes, getMissionAreas, episodeHref, legalLinks, mainNav, utilityLinks } from "@dkcn/content";
+import { bookChapterHref, bookSections, chapterHref, getLibraryBook, getLibraryBooks, libraryBookHref, getPastKeys, getVolume, getVolumes, keyHref, getArticles, getNewsStories, getBooks, getEpisodes, getMissionAreas, episodeHref, legalLinks, mainNav, utilityLinks } from "@dkcn/content";
 
 export const revalidate = 3600;
 
@@ -12,12 +12,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   utilityLinks.forEach((l) => paths.add(l.href));
   legalLinks.forEach((l) => paths.add(l.href));
-  const [areas, episodes, books, articles] = await Promise.all([getMissionAreas(), getEpisodes({ limit: 500 }), getBooks(), getArticles(500)]);
+  const [areas, episodes, books, articles, news] = await Promise.all([getMissionAreas(), getEpisodes({ limit: 500 }), getBooks(), getArticles(500), getNewsStories({ limit: 500 })]);
   areas.forEach((m) => paths.add(`/missions/${m.slug}`));
   episodes.filter((e) => !e._id.startsWith("p-")).forEach((e) => paths.add(episodeHref(e)));
   books.filter((b) => !b._id.startsWith("p-")).forEach((b) => paths.add(`/bookstore/${b.slug}`));
   bookSections.forEach((s) => paths.add(s.href));
   articles.forEach((a) => paths.add(`/read/articles/${a.slug}`));
+  news.filter((n) => !n.candidate).forEach((n) => paths.add(`/watch/news/${n.slug}`));
+  paths.add("/watch/news/standards");
+  paths.add("/watch/news/send-a-story");
   const [volumes, { keys }] = await Promise.all([getVolumes(), getPastKeys(1, 1000)]);
   keys.forEach((k) => paths.add(keyHref(k.date)));
   for (const v of volumes.filter((x) => !x._id.startsWith("p-"))) {

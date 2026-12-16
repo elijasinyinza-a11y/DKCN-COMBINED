@@ -51,6 +51,10 @@ export const structure: StructureResolver = (S) =>
               S.listItem()
                 .title("Moments of Wisdom")
                 .child(S.documentList().title("Moments of Wisdom").filter('_type == "episode" && programme == "moments-of-wisdom"').defaultOrdering([{ field: "date", direction: "desc" }])),
+              S.listItem()
+                .title("DKCN News videos")
+                .child(S.documentList().title("DKCN News videos").filter('_type == "episode" && programme == "news"').defaultOrdering([{ field: "date", direction: "desc" }])),
+              S.documentTypeListItem("newsStory").title("DKCN News stories"),
               S.listItem().title("All episodes").child(S.documentTypeList("episode").title("All episodes")),
             ]),
         ),

@@ -11,3 +11,4 @@ export * from "./social";
 export * from "./ebooks";
 export { imageUrl, isSanityConfigured, sanityConfig, type SanityImage } from "./sanity";
 export * from "./circle";
+export * from "./news";
