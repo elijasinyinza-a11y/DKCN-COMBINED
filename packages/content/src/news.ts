@@ -81,7 +81,7 @@ export const newsDesk: DeskStory[] = [
     ],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "unza-ai-innovation-centre",
     title: "UNZA to get a K8.7 million artificial intelligence innovation centre",
     date: "2026-12-15",
@@ -194,7 +194,7 @@ export const newsDesk: DeskStory[] = [
     sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/01/ccc-recognizes-churchs-role-in-supporting-gza/", date: "2026-12-01" }],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "g20-doral-declaration-debt-ai",
     title: "G20 leaders call for faster debt relief and back AI investment at Florida summit",
     date: "2026-12-15",
@@ -238,7 +238,7 @@ export const newsDesk: DeskStory[] = [
     ],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "zambia-signs-9-billion-investment-agreements",
     title: "Zambia signs US$9 billion in investment agreements, almost double its target",
     date: "2026-12-14",
@@ -298,7 +298,7 @@ export const newsDesk: DeskStory[] = [
     sources: [{ name: "Ethiopian News Agency (via AllAfrica)", url: "https://allafrica.com/stories/202612140062.html", date: "2026-12-13" }],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "zambia-validates-ai-readiness-assessment",
     title: "Zambia checks how ready it is for AI in a review with UNESCO",
     date: "2026-12-16",
@@ -315,7 +315,7 @@ export const newsDesk: DeskStory[] = [
     sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/16/zambia-validates-ai-readiness-framework/", date: "2026-12-16" }],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "zambia-investment-attractiveness-dashboard",
     title: "New online dashboard shows investors what Zambia offers",
     date: "2026-12-11",
@@ -332,7 +332,7 @@ export const newsDesk: DeskStory[] = [
     sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/11/government-launches-zambia-investment-attractiveness-dashboard/", date: "2026-12-11" }],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "infratel-hackathon-local-innovators",
     title: "INFRATEL challenges Zambian innovators to turn ideas into products",
     date: "2026-12-15",
@@ -349,7 +349,7 @@ export const newsDesk: DeskStory[] = [
     sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/15/infratel-challenges-local-innovators/", date: "2026-12-15" }],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "agreenect-ai-satellites-farmers",
     title: "Zambian startup uses AI and satellites to help farmers restore damaged land",
     date: "2026-12-15",
