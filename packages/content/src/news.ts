@@ -87,6 +87,33 @@ const desk = "DKCN News Desk";
 
 export const newsDesk: DeskStory[] = [
   {
+    status: "published",
+    slug: "karislab-technologies-ocam-gold-caspa",
+    title: "Karislab Technologies develops tools for workplace culture, leadership and strategy",
+    date: "2026-12-16",
+    section: "business",
+    place: "Mufulira",
+    byline: desk,
+    summary:
+      "A Mufulira technology company is developing three tools, OCAM, GOLD and CASPA, to help organisations understand their culture, grow their leaders and turn their plans into action.",
+    paragraphs: [
+      "A technology company based in Mufulira, Karislab Technologies Limited, is developing a set of tools to help organisations understand their culture, grow their leaders and turn their strategic plans into action. The three tools are OCAM, GOLD and CASPA.",
+      "The company describes its work as building intelligent platforms that strengthen how organisations lead, align and perform. Each of the three tools takes on one part of that work.",
+      "OCAM, the Organisational Culture Assessment Model, looks at how staff and leaders experience their workplace. According to its website, it turns what they say into a clear verdict on which part of the culture to work on first, with three actions and a named owner for each. It is meant for public and private organisations, and it grew out of practice in the water sector.",
+      "GOLD, which stands for Growth Oriented Leadership Development, is a framework for assessing leaders and growing them deliberately. Its 360-degree assessment, GOLD 360, is designed to gather views on a leader from staff, the leader’s manager and peers, alongside the leader’s own rating, and to give the leader a report on where to grow next.",
+      "CASPA is about carrying out strategy. It links each goal in a strategic plan to the objectives, KPIs, budget lines and people that deliver it, and checks that nothing is missing. The work is organised in four workspaces: Strategy, Cascade, Budget and Performance.",
+      "The tools draw on frameworks developed by Karislab’s founder, Elijah Sinyinza, an electrical engineer and author: the GOLD leadership development framework, the OCAM culture assessment model and the 7Cs of Leading Strategy. The GOLD framework is set out in his book Business Beyond the Strategic Plan.",
+      "Disclosure: DKCN and Karislab Technologies have the same owner, Elijah Sinyinza. This story is based on the websites of Karislab and its products.",
+    ],
+    sources: [
+      { name: "Karislab Technologies: Solutions", url: "https://karislab-technologies.vercel.app/solutions", date: "2026-12-16" },
+      { name: "Karislab Technologies: About", url: "https://karislab-technologies.vercel.app/about", date: "2026-12-16" },
+      { name: "OCAM website", url: "https://ocam-2.vercel.app", date: "2026-12-16" },
+      { name: "OCAM website: GOLD 360", url: "https://ocam-2.vercel.app/gold", date: "2026-12-16" },
+      { name: "CASPA website", url: "https://caspa-system.vercel.app", date: "2026-12-16" },
+    ],
+  },
+  {
     status: "candidate",
     slug: "seven-arrested-after-plateau-attacks",
     title: "Seven arrested after attacks that killed more than 100 in Nigeria’s Plateau State",
@@ -583,6 +610,7 @@ const unsplash = (id: string, slug: string, alt: string, credit: string): NewsPh
  * Unsplash Licence. None shows the event itself; the caption says so.
  */
 export const deskPhotos: Record<string, NewsPhoto> = {
+  "karislab-technologies-ocam-gold-caspa": unsplash("photo-1739298061707-cefee19941b7", "a-group-of-people-sitting-around-a-white-table-AekHsx1SxXQ", "A team meeting around a conference table", "Ninthgrid"),
   "unza-ai-innovation-centre": unsplash("photo-1694175271713-a6e2cc378980", "a-man-with-a-laptop-in-his-hand-DeqswsZEO3Y", "A student working on a laptop", "Seth Ebenezer Tetteh"),
   "g20-doral-declaration-debt-ai": unsplash("photo-1535483102974-fa1e64d0ca86", "photo-of-assorted-color-nation-flags-on-wall-during-daytime-jCBzW_Q_UGI", "National flags on a wall", "Jason Leung"),
   "zambia-signs-9-billion-investment-agreements": unsplash("photo-1643580018337-5af73fe3c21a", "a-large-building-with-a-crane-on-top-of-it-IZHcwmcp6Zw", "Cranes over a large building under construction in Lusaka", "Bernard Chama"),
