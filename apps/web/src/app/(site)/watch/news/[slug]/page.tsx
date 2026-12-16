@@ -80,7 +80,14 @@ export default async function NewsStoryPage({ params }: Props) {
           {formatDate(story.date)}
         </p>
         <p className="text-lg leading-relaxed text-muted">{story.summary}</p>
-        {videoId ? <YouTubeEmbed url={story.videoUrl} title={story.title} /> : <NewsImage story={story} width={1200} priority caption />}
+        {videoId ? (
+          <figure className="flex flex-col gap-2">
+            <YouTubeEmbed url={story.videoUrl} title={story.title} />
+            {story.videoCredit && <figcaption className="text-xs text-subtle">Video: {story.videoCredit}.</figcaption>}
+          </figure>
+        ) : (
+          <NewsImage story={story} width={1200} priority caption />
+        )}
         <RichText value={story.body} />
         {story.sources?.length ? (
           <section aria-labelledby="sources" className="flex flex-col gap-2 border-t border-line pt-6">

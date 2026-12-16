@@ -64,6 +64,8 @@ export type NewsStory = {
   photo?: NewsPhoto;
   /** YouTube link when DKCN filmed the story: the video plays in place of the picture. */
   videoUrl?: string;
+  /** Who made the video, when it is not DKCN's own, e.g. "Bloomberg Television on YouTube". */
+  videoCredit?: string;
   sources?: NewsSource[];
   /** "perspective" is commentary and is labelled as opinion. */
   kind?: "news" | "perspective";
@@ -471,6 +473,32 @@ export const newsDesk: DeskStory[] = [
     sources: [{ name: "UN News", url: "https://news.un.org/en/story/2026/12/1168991", date: "2026-12-11" }],
   },
   {
+    status: "published",
+    slug: "bitcoin-falls-below-45000-crypto-hacks-record",
+    title: "Bitcoin falls below US$45,000 as crypto hacks reach a record US$9.6 billion for 2026",
+    date: "2026-12-15",
+    section: "business",
+    place: "Global markets",
+    byline: desk,
+    summary:
+      "Bitcoin dropped under US$45,000 on 15 December and is heading for its worst final quarter on record, while a security firm counts US$9.6 billion lost to crypto hacks and theft this year.",
+    videoUrl: "https://www.youtube.com/watch?v=MHlU37Wz51M",
+    videoCredit: "Bloomberg Crypto, Bloomberg Television on YouTube, 15 December 2026",
+    paragraphs: [
+      "Bitcoin fell below US$45,000 on 15 December. CoinMarketCap put it at about US$44,870, down 4 percent in 24 hours, after it dipped as low as about US$43,650 overnight.",
+      "CoinDesk reported that Bitcoin is on track for its worst fourth quarter ever, down about 46 percent since 1 October and 48 percent since the start of the year. A strong US dollar and higher interest rates weighed on markets. New York Federal Reserve president John Williams said further rate rises will be needed next year to bring inflation down.",
+      "Investors also pulled money from US spot Bitcoin funds: US$531.3 million left them over three trading sessions, according to SoSoValue data cited by CoinMarketCap.",
+      "Security is the other worry. The security firm CertiK counts US$9.6 billion lost to crypto theft and hacks in 2026, up 149 percent from 2025. Most of the rise comes from the US$6.4 billion hack of the Binance exchange in late October.",
+      "Wallet maker Ledger traced a flaw to the way its software generated random numbers. It released a fix on 11 December but says users still need to move funds out of previously used Taproot addresses.",
+      "In the video, Bloomberg’s crypto programme discusses the sell-off and crypto security with industry guests.",
+    ],
+    sources: [
+      { name: "CoinDesk", url: "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain", date: "2026-12-15" },
+      { name: "CoinMarketCap Academy", url: "https://coinmarketcap.com/academy/article/crypto-news-today-dec-15-2026", date: "2026-12-15" },
+      { name: "Bloomberg Television (video)", url: "https://www.youtube.com/watch?v=MHlU37Wz51M", date: "2026-12-15" },
+    ],
+  },
+  {
     status: "candidate",
     slug: "school-health-rooms-muchinga",
     title: "School health rooms let Muchinga learners get treated without leaving school",
@@ -603,7 +631,7 @@ function deskStories(): NewsStory[] {
     }));
 }
 
-const storyFields = `_id, title, "slug": slug.current, date, section, place, byline, summary, image, videoUrl, sources, kind, correction`;
+const storyFields = `_id, title, "slug": slug.current, date, section, place, byline, summary, image, videoUrl, videoCredit, sources, kind, correction`;
 
 function byNewest(a: NewsStory, b: NewsStory) {
   return b.date.localeCompare(a.date);

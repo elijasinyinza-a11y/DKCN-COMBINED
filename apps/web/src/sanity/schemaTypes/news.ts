@@ -42,6 +42,13 @@ export const newsStory = defineType({
       type: "url",
       description: "If DKCN filmed this story, paste its YouTube link. The video plays in place of the picture, and the story is listed under Videos.",
     }),
+    defineField({
+      name: "videoCredit",
+      title: "Video credit",
+      type: "string",
+      description: "Only when the video is not DKCN's own: who made it and where, e.g. Bloomberg Television on YouTube.",
+      hidden: ({ document }) => !document?.videoUrl,
+    }),
     richText(),
     defineField({
       name: "sources",
