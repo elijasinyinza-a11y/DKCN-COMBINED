@@ -430,7 +430,7 @@ export const newsDesk: DeskStory[] = [
     ],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "qatari-lng-carrier-hit-strait-of-hormuz",
     title: "Qatari gas carrier hit by an unidentified object in the Strait of Hormuz",
     date: "2026-12-14",
@@ -451,7 +451,7 @@ export const newsDesk: DeskStory[] = [
     ],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "congo-ebola-outbreak-passes-13000-cases",
     title: "DR Congo Ebola outbreak passes 13,000 confirmed cases as WHO asks for a truce",
     date: "2026-12-11",
@@ -487,7 +487,7 @@ export const newsDesk: DeskStory[] = [
     sources: [{ name: "Lusaka Times", url: "https://www.lusakatimes.com/2026/12/12/government-praised-for-health-learners-programme/", date: "2026-12-12" }],
   },
   {
-    status: "candidate",
+    status: "published",
     slug: "unicef-900000-water-sanitation-zambia",
     title: "UNICEF approves about US$900,000 for Zambia’s water and sanitation",
     date: "2026-12-11",
