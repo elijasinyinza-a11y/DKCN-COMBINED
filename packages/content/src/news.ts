@@ -95,12 +95,12 @@ export const newsDesk: DeskStory[] = [
     place: "Mufulira",
     byline: desk,
     summary:
-      "A Mufulira technology company is developing strategic management, culture assessment and leadership assessment tools to help organisations understand their culture, grow their leaders and turn their plans into action.",
+      "A Mufulira technology company is developing strategic management, culture and leadership diagnostic tools to help organisations understand their culture, grow their leaders and turn their plans into action.",
     paragraphs: [
-      "A technology company based in Mufulira, Karislab Technologies Limited, is developing a set of tools to help organisations understand their culture, grow their leaders and turn their strategic plans into action. They cover three areas: culture assessment, leadership assessment and strategic management.",
+      "A technology company based in Mufulira, Karislab Technologies Limited, is developing a set of tools to help organisations understand their culture, grow their leaders and turn their strategic plans into action. They cover three areas: culture diagnostics, leadership diagnostics and strategic management.",
       "The company describes its work as building intelligent platforms that strengthen how organisations lead, align and perform. Each of the three tools takes on one part of that work.",
-      "The culture assessment tool looks at how staff and leaders experience their workplace. According to the company, it turns what they say into a clear verdict on which part of the culture to work on first, with three actions and a named owner for each. It is meant for public and private organisations, and it grew out of practice in the water sector.",
-      "The leadership assessment tool is built on a framework for assessing leaders and growing them deliberately. It is designed to gather views on a leader from staff, the leader’s manager and peers, alongside the leader’s own rating, and to give the leader a report on where to grow next.",
+      "The culture diagnostic tool looks at how staff and leaders experience their workplace. According to the company, it turns what they say into a clear verdict on which part of the culture to work on first, with three actions and a named owner for each. It is meant for public and private organisations, and it grew out of practice in the water sector.",
+      "The leadership diagnostic tool is built on a framework for understanding leaders and growing them deliberately. It is designed to gather views on a leader from staff, the leader’s manager and peers, alongside the leader’s own rating, and to give the leader a report on where to grow next.",
       "The strategic management tool is about carrying out strategy. It links each goal in a strategic plan to the objectives, KPIs, budget lines and people that deliver it, and checks that nothing is missing. The work is organised in four areas: strategy, cascading goals, budget and performance.",
       "The tools draw on frameworks on leadership, organisational culture and strategy developed by Karislab’s founder, Elijah Sinyinza, an electrical engineer and author. His leadership framework is set out in his book Business Beyond the Strategic Plan.",
       "Disclosure: DKCN and Karislab Technologies have the same owner, Elijah Sinyinza. This story is based on the websites of Karislab and its products.",
@@ -108,8 +108,8 @@ export const newsDesk: DeskStory[] = [
     sources: [
       { name: "Karislab Technologies: Solutions", url: "https://karislab-technologies.vercel.app/solutions", date: "2026-12-16" },
       { name: "Karislab Technologies: About", url: "https://karislab-technologies.vercel.app/about", date: "2026-12-16" },
-      { name: "Karislab culture assessment website", url: "https://ocam-2.vercel.app", date: "2026-12-16" },
-      { name: "Karislab leadership assessment page", url: "https://ocam-2.vercel.app/gold", date: "2026-12-16" },
+      { name: "Karislab culture diagnostic website", url: "https://ocam-2.vercel.app", date: "2026-12-16" },
+      { name: "Karislab leadership diagnostic page", url: "https://ocam-2.vercel.app/gold", date: "2026-12-16" },
       { name: "Karislab strategic management website", url: "https://caspa-system.vercel.app", date: "2026-12-16" },
     ],
   },
