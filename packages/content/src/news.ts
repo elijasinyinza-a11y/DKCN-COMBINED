@@ -62,6 +62,8 @@ export type NewsStory = {
   image?: SanityImage;
   /** Illustrative photo for desk stories (CMS stories use `image`). */
   photo?: NewsPhoto;
+  /** YouTube link when DKCN filmed the story: the video plays in place of the picture. */
+  videoUrl?: string;
   sources?: NewsSource[];
   /** "perspective" is commentary and is labelled as opinion. */
   kind?: "news" | "perspective";
@@ -601,7 +603,7 @@ function deskStories(): NewsStory[] {
     }));
 }
 
-const storyFields = `_id, title, "slug": slug.current, date, section, place, byline, summary, image, sources, kind, correction`;
+const storyFields = `_id, title, "slug": slug.current, date, section, place, byline, summary, image, videoUrl, sources, kind, correction`;
 
 function byNewest(a: NewsStory, b: NewsStory) {
   return b.date.localeCompare(a.date);

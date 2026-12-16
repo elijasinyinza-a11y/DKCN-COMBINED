@@ -36,6 +36,12 @@ export const newsStory = defineType({
       validation: (r) => r.required().max(300),
     }),
     imageWithAlt(),
+    defineField({
+      name: "videoUrl",
+      title: "Video (YouTube link)",
+      type: "url",
+      description: "If DKCN filmed this story, paste its YouTube link. The video plays in place of the picture, and the story is listed under Videos.",
+    }),
     richText(),
     defineField({
       name: "sources",

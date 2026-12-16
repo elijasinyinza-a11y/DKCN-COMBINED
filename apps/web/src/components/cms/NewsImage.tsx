@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { cn } from "@dkcn/ui";
-import { imageUrl, newsPhotoUrl, newsSectionLabel, type NewsStory } from "@dkcn/content";
+import { imageUrl, newsPhotoUrl, newsSectionLabel, youtubeId, type NewsStory } from "@dkcn/content";
 
 /**
  * A news story's picture, in a 16:9 frame:
  * the CMS image if the story has one, else its illustrative photo,
- * else a plain DKCN News panel for its section, so every story has an image.
+ * else its video's YouTube thumbnail, else a plain DKCN News panel for its
+ * section, so every story has an image.
  */
 export function NewsImage({
   story,
@@ -55,6 +56,10 @@ export function NewsImage({
       </figure>
     );
   }
+  const thumb = newsVideoThumbnail(story);
+  if (thumb) {
+    return <Image src={thumb} alt="" width={width} height={height} priority={priority} className={frame} />;
+  }
   return (
     <div
       role="img"
@@ -71,7 +76,13 @@ export function NewsImage({
   );
 }
 
+/** The YouTube thumbnail of a story's video, if it has one. */
+export function newsVideoThumbnail(story: NewsStory): string | null {
+  const id = youtubeId(story.videoUrl);
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+}
+
 /** The share-preview image URL for a story, if it has a picture. */
 export function newsShareImage(story: NewsStory): string | null {
-  return imageUrl(story.image, 1200, 630) ?? (story.photo ? newsPhotoUrl(story.photo, 1200, 630) : null);
+  return imageUrl(story.image, 1200, 630) ?? (story.photo ? newsPhotoUrl(story.photo, 1200, 630) : null) ?? newsVideoThumbnail(story);
 }

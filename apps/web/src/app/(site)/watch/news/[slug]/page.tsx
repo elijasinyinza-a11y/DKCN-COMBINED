@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { formatDate, getNewsStory, newsSectionLabel, site } from "@dkcn/content";
+import { formatDate, getNewsStory, newsSectionLabel, site, youtubeId } from "@dkcn/content";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
-import { NewsImage, newsShareImage } from "@/components/cms/NewsImage";
+import { NewsImage, newsShareImage, newsVideoThumbnail } from "@/components/cms/NewsImage";
+import { YouTubeEmbed } from "@/components/cms/YouTubeEmbed";
 import { RichText } from "@/components/cms/RichText";
 import { ShareLinks } from "@/components/ShareLinks";
 
@@ -31,6 +32,7 @@ export default async function NewsStoryPage({ params }: Props) {
   const story = await getNewsStory((await params).slug);
   if (!story) notFound();
   const url = `${siteUrl}/watch/news/${story.slug}`;
+  const videoId = youtubeId(story.videoUrl);
   return (
     <Container className="py-14">
       <JsonLd
@@ -45,6 +47,18 @@ export default async function NewsStoryPage({ params }: Props) {
           image: newsShareImage(story) ?? undefined,
           url,
           publisher: { "@type": "Organization", name: site.name, url: siteUrl },
+          ...(videoId
+            ? {
+                video: {
+                  "@type": "VideoObject",
+                  name: story.title,
+                  description: story.summary,
+                  uploadDate: story.date,
+                  thumbnailUrl: newsVideoThumbnail(story) ?? undefined,
+                  embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
+                },
+              }
+            : {}),
         }}
       />
       <Link href="/watch/news" className="text-sm">
@@ -66,7 +80,7 @@ export default async function NewsStoryPage({ params }: Props) {
           {formatDate(story.date)}
         </p>
         <p className="text-lg leading-relaxed text-muted">{story.summary}</p>
-        <NewsImage story={story} width={1200} priority caption />
+        {videoId ? <YouTubeEmbed url={story.videoUrl} title={story.title} /> : <NewsImage story={story} width={1200} priority caption />}
         <RichText value={story.body} />
         {story.sources?.length ? (
           <section aria-labelledby="sources" className="flex flex-col gap-2 border-t border-line pt-6">
