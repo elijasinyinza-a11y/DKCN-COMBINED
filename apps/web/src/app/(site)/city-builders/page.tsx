@@ -43,7 +43,7 @@ export default async function CityBuildersPage() {
       <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-10">
           <section aria-labelledby="who" className="flex flex-col gap-3">
-            <h2 id="who" className="font-display text-3xl font-semibold">
+            <h2 id="who" className="font-display text-3xl font-normal tracking-tight">
               Who it is for
             </h2>
             <p className="max-w-2xl whitespace-pre-line text-lg leading-relaxed text-muted">{settings.whoFor || DEFAULT_WHO}</p>
@@ -66,10 +66,10 @@ export default async function CityBuildersPage() {
                   <section
                     key={c.tier}
                     aria-labelledby={`tier-${c.tier}`}
-                    className={`flex flex-col gap-4 rounded-xl border bg-white p-5 lg:p-6 ${c.tier === "premium" ? "border-[#c91f32] shadow-[inset_0_3px_0_#c91f32]" : "border-line"}`}
+                    className={`flex flex-col gap-4 border-t bg-white py-6 ${c.tier === "premium" ? "border-[#c91f32]" : "border-line"}`}
                   >
                     <div className="flex flex-col gap-1">
-                      <h3 id={`tier-${c.tier}`} className="font-display text-2xl font-bold text-text">
+                      <h3 id={`tier-${c.tier}`} className="font-display text-2xl font-semibold tracking-tight text-text">
                         {c.title}
                       </h3>
                       {p ? (
