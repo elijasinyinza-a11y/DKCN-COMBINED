@@ -59,7 +59,7 @@ export default async function NewsPage({ searchParams }: Props) {
         </nav>
 
         {bulletin && (
-          <section aria-labelledby="latest-bulletin" className="grid items-center gap-6 rounded-xl bg-ink p-6 text-cream sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <section aria-labelledby="latest-bulletin" className="grid items-center gap-6 bg-[#090909] p-5 text-white sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             {youtubeId(bulletin.videoUrl) ? (
               <YouTubeEmbed url={bulletin.videoUrl} title={bulletin.title} />
             ) : (
@@ -67,12 +67,12 @@ export default async function NewsPage({ searchParams }: Props) {
             )}
             <div className="flex flex-col gap-3">
               <Eyebrow tone="light">Latest bulletin</Eyebrow>
-              <h2 id="latest-bulletin" className="font-display text-3xl font-semibold leading-tight">
+              <h2 id="latest-bulletin" className="font-display text-3xl font-normal leading-tight tracking-tight">
                 {bulletin.title}
               </h2>
               <p className="text-sm text-cream-muted">{formatDate(bulletin.date)}</p>
               {bulletin.summary && <p className="text-[15px] leading-relaxed text-cream-muted">{bulletin.summary}</p>}
-              <Link href="/watch/news?section=videos" className="text-sm font-semibold text-[#f08b97] hover:text-white">
+              <Link href="/watch/news?section=videos" className="text-sm font-semibold text-[#ef6672] hover:text-white">
                 All DKCN News videos →
               </Link>
             </div>
