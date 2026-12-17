@@ -66,7 +66,7 @@ export default async function CityBuildersPage() {
                   <section
                     key={c.tier}
                     aria-labelledby={`tier-${c.tier}`}
-                    className={`flex flex-col gap-4 rounded-2xl border bg-white p-5 lg:p-6 ${c.tier === "premium" ? "border-gold" : "border-line"}`}
+                    className={`flex flex-col gap-4 rounded-xl border bg-white p-5 lg:p-6 ${c.tier === "premium" ? "border-[#c91f32] shadow-[inset_0_3px_0_#c91f32]" : "border-line"}`}
                   >
                     <div className="flex flex-col gap-1">
                       <h3 id={`tier-${c.tier}`} className="font-display text-2xl font-bold text-text">
@@ -124,7 +124,7 @@ export default async function CityBuildersPage() {
           </section>
         </div>
 
-        <aside aria-labelledby="join" className="flex h-fit flex-col gap-5 rounded-2xl bg-ink p-7 text-cream lg:sticky lg:top-28">
+        <aside aria-labelledby="join" className="flex h-fit flex-col gap-5 rounded-xl bg-[#090909] p-7 text-white lg:sticky lg:top-28">
           <Eyebrow tone="light">Membership</Eyebrow>
           <h2 id="join" className="font-display text-3xl font-semibold">
             Join the Circle
@@ -147,14 +147,14 @@ export default async function CityBuildersPage() {
               : "Applications are open. Online payment opens soon: we'll let approved members know when they can pay."}
           </p>
           <Button href="/city-builders/join">Apply to join</Button>
-          <Link href="/city-builders/members" className="text-center text-sm font-semibold text-gold-pale hover:text-cream">
+          <Link href="/city-builders/members" className="text-center text-sm font-semibold text-[#f08b97] hover:text-white">
             Already a member? Members&apos; area →
           </Link>
         </aside>
       </Container>
 
       {reading.length > 0 && (
-        <section aria-labelledby="reading" className="border-t border-line bg-[#f3ead9]">
+        <section aria-labelledby="reading" className="border-t border-line bg-[#f5f5f5]">
           <Container className="py-14">
             <Eyebrow>Included with membership</Eyebrow>
             <h2 id="reading" className="mb-6 mt-2 font-display text-4xl font-semibold">
