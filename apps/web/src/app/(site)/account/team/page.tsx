@@ -65,7 +65,7 @@ function Pill({ href: to, current, children }: { href: string; current: boolean;
       className={
         current
           ? "inline-flex min-h-10 items-center rounded-full bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
-          : "inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text"
+          : "inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-[#c91f32] hover:text-text"
       }
     >
       {children}
@@ -147,7 +147,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
             <h1 className="font-display text-4xl font-semibold sm:text-5xl">Team inbox</h1>
             <p className="text-cream-muted">Messages and testimonies sent through the site, and readers&apos; library access and ebooks, and City Builders&apos; Circle members.</p>
           </div>
-          <Link href="/account" className="text-sm font-semibold text-gold-pale hover:text-cream">
+          <Link href="/account" className="text-sm font-semibold text-[#f08b97] hover:text-white">
             ← My account
           </Link>
         </Container>
@@ -233,7 +233,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
                     </div>
                     <div className="flex flex-col items-end gap-1 text-xs text-subtle">
                       <time dateTime={m.created_at}>{when(m.created_at)}</time>
-                      <span className={m.handled ? "font-semibold text-muted" : "font-semibold text-gold-deep"}>{m.handled ? "Handled" : "Open"}</span>
+                      <span className={m.handled ? "font-semibold text-muted" : "font-semibold text-[#b51d2b]"}>{m.handled ? "Handled" : "Open"}</span>
                     </div>
                   </header>
                   <p className="whitespace-pre-wrap break-words leading-relaxed text-text">{m.message}</p>
@@ -249,7 +249,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
                       <input type="hidden" name="handled" value={m.handled ? "false" : "true"} />
                       <button
                         type="submit"
-                        className="min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-text hover:border-gold-soft"
+                        className="min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-text hover:border-[#c91f32]"
                       >
                         {m.handled ? "Mark as open" : "Mark as handled"}
                       </button>
