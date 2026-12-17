@@ -1,19 +1,21 @@
-import Image from "next/image";
 import Link from "next/link";
-import logoMark from "../../../public/logo-mark.png";
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3">
-      {/* Decorative: the link's name comes from the text beside it. */}
-      <Image src={logoMark} alt="" priority className="h-12 w-auto" sizes="52px" />
-      <span className="flex flex-col leading-[1.05]">
-        <span className={`font-display text-2xl font-bold tracking-[0.04em] ${light ? "text-cream" : "text-text"}`}>
-          DIVINE KEYS
-        </span>
-        <span className={`text-[11px] tracking-[0.22em] ${light ? "text-cream-muted" : "text-subtle"}`}>
-          CHRISTIAN NETWORK
-        </span>
+    <Link
+      href="/"
+      aria-label="DKCN — Divine Keys Christian Network home"
+      className="inline-flex flex-col items-start gap-1 leading-none"
+    >
+      <span
+        className={`font-sans text-[2rem] font-extrabold tracking-[-0.065em] sm:text-[2.2rem] ${light ? "text-white" : "text-[#111]"}`}
+      >
+        DKCN<span className="text-[#c91f32]">.</span>
+      </span>
+      <span
+        className={`text-[9px] font-semibold uppercase tracking-[0.19em] sm:text-[10px] ${light ? "text-white/65" : "text-black/60"}`}
+      >
+        Divine Keys Christian Network
       </span>
     </Link>
   );
