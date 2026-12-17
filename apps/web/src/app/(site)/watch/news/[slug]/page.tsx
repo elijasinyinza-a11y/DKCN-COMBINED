@@ -66,7 +66,7 @@ export default async function NewsStoryPage({ params }: Props) {
       </Link>
       <article className="mt-8 flex max-w-3xl flex-col gap-6">
         {story.candidate && (
-          <p className="rounded-2xl border border-dashed border-gold-soft bg-white p-4 text-sm text-muted">
+          <p className="rounded-xl border border-dashed border-[#e8b9be] bg-white p-4 text-sm text-muted">
             Candidate story: shown on preview only. It goes on the live site once the editor approves it.
           </p>
         )}
@@ -91,7 +91,7 @@ export default async function NewsStoryPage({ params }: Props) {
         <RichText value={story.body} />
         {story.sources?.length ? (
           <section aria-labelledby="sources" className="flex flex-col gap-2 border-t border-line pt-6">
-            <h2 id="sources" className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+            <h2 id="sources" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b51d2b]">
               Sources
             </h2>
             <ul className="flex flex-col gap-1 text-[15px] text-muted">
@@ -111,7 +111,7 @@ export default async function NewsStoryPage({ params }: Props) {
           </section>
         ) : null}
         {story.correction && (
-          <p className="rounded-2xl border border-line bg-white p-4 text-[15px] text-muted">
+          <p className="rounded-xl border border-line bg-white p-4 text-[15px] text-muted">
             <strong className="text-text">Correction:</strong> {story.correction}
           </p>
         )}
