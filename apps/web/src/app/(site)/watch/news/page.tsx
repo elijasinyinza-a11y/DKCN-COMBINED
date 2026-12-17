@@ -35,7 +35,7 @@ export default async function NewsPage({ searchParams }: Props) {
   // The latest bulletin leads the main view, playing on the page.
   const bulletin = !section && !videosView ? bulletins[0] : undefined;
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-1.5 text-sm font-semibold ${active ? "border-ink bg-ink text-cream hover:text-cream" : "border-line bg-white text-text hover:text-text hover:border-gold-soft"}`;
+    `rounded-full border px-4 py-1.5 text-sm font-semibold ${active ? "border-ink bg-[#090909] text-white hover:text-cream" : "border-line bg-white text-text hover:text-text hover:border-[#c91f32]"}`;
   const isAll = !section && !videosView;
 
   return (
@@ -59,7 +59,7 @@ export default async function NewsPage({ searchParams }: Props) {
         </nav>
 
         {bulletin && (
-          <section aria-labelledby="latest-bulletin" className="grid items-center gap-6 rounded-2xl bg-ink p-6 text-cream sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <section aria-labelledby="latest-bulletin" className="grid items-center gap-6 rounded-xl bg-ink p-6 text-cream sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             {youtubeId(bulletin.videoUrl) ? (
               <YouTubeEmbed url={bulletin.videoUrl} title={bulletin.title} />
             ) : (
@@ -72,7 +72,7 @@ export default async function NewsPage({ searchParams }: Props) {
               </h2>
               <p className="text-sm text-cream-muted">{formatDate(bulletin.date)}</p>
               {bulletin.summary && <p className="text-[15px] leading-relaxed text-cream-muted">{bulletin.summary}</p>}
-              <Link href="/watch/news?section=videos" className="text-sm font-semibold text-gold-pale hover:text-cream">
+              <Link href="/watch/news?section=videos" className="text-sm font-semibold text-[#f08b97] hover:text-white">
                 All DKCN News videos →
               </Link>
             </div>
@@ -114,7 +114,7 @@ export default async function NewsPage({ searchParams }: Props) {
           </>
         )}
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-xl border border-line bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-[15px] leading-relaxed text-muted">
             Seen something your community should know about? Send it to the DKCN News desk. We check every tip before we publish.
           </p>
