@@ -41,6 +41,9 @@ export const mainNav: NavGroup[] = [
       { label: "Bookstore", href: "/bookstore" },
       { label: "Publish With Us", href: "/bookstore/publish-with-us" },
       { label: "Subscribe", href: "/subscribe" },
+      { label: "Our Story", href: "/about" },
+      { label: "Statement of Faith", href: "/about/statement-of-faith" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
