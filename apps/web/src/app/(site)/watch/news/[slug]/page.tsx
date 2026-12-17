@@ -34,7 +34,7 @@ export default async function NewsStoryPage({ params }: Props) {
   const url = `${siteUrl}/watch/news/${story.slug}`;
   const videoId = youtubeId(story.videoUrl);
   return (
-    <Container className="py-14">
+    <Container className="py-10 sm:py-14">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -64,9 +64,9 @@ export default async function NewsStoryPage({ params }: Props) {
       <Link href="/watch/news" className="text-sm">
         ← DKCN News
       </Link>
-      <article className="mt-8 flex max-w-3xl flex-col gap-6">
+      <article className="mt-8 flex max-w-4xl flex-col gap-6">
         {story.candidate && (
-          <p className="rounded-xl border border-dashed border-[#e8b9be] bg-white p-4 text-sm text-muted">
+          <p className="border-l-2 border-[#c91f32] bg-[#f5f5f5] p-4 text-sm text-muted">
             Candidate story: shown on preview only. It goes on the live site once the editor approves it.
           </p>
         )}
@@ -74,7 +74,7 @@ export default async function NewsStoryPage({ params }: Props) {
           {newsSectionLabel(story.section)}
           {story.kind === "perspective" ? " · Kingdom Perspective (opinion)" : ""}
         </Eyebrow>
-        <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{story.title}</h1>
+        <h1 className="font-display text-4xl font-normal leading-[1.08] tracking-tight sm:text-6xl">{story.title}</h1>
         <p className="text-sm text-subtle">
           {story.byline ?? "DKCN News"} · {story.place ? `${story.place}, ` : ""}
           {formatDate(story.date)}
