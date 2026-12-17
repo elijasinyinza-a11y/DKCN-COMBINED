@@ -35,7 +35,7 @@ export default async function MissionsPage() {
         </div>
       </Container>
       <Container className="pb-16">
-        <Eyebrow>From the field</Eyebrow>
+        <Eyebrow tone="red">From the field</Eyebrow>
         <h2 className="mb-6 mt-2 font-display text-3xl font-semibold">Mission stories</h2>
         {stories.length ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
