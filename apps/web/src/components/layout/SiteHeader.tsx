@@ -17,7 +17,7 @@ export function SiteHeader() {
               <li key={group.label} className="group relative">
                 <Link
                   href={group.href}
-                  className={`block rounded-md px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] transition hover:bg-white/10 hover:text-white ${group.label === "DKCN News" ? "bg-[#c91f32] text-white hover:bg-[#a91828]" : "text-white/85"}`}
+                  className="block whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/85 transition hover:bg-white/10 hover:text-white"
                 >
                   {group.label}
                 </Link>
