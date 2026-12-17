@@ -29,7 +29,7 @@ export default async function ArticlePage({ params }: Props) {
   const article = await getArticle((await params).slug);
   if (!article) notFound();
   return (
-    <Container className="py-14">
+    <Container className="py-10 sm:py-14">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -45,9 +45,9 @@ export default async function ArticlePage({ params }: Props) {
       <Link href="/read/articles" className="text-sm">
         ← Articles
       </Link>
-      <article className="mt-8 flex flex-col gap-6">
+      <article className="mt-8 flex max-w-4xl flex-col gap-6">
         <Eyebrow>{formatDate(article.date)}</Eyebrow>
-        <h1 className="max-w-4xl font-display text-4xl font-semibold leading-tight sm:text-5xl">{article.title}</h1>
+        <h1 className="max-w-4xl font-display text-4xl font-normal leading-[1.08] tracking-tight sm:text-6xl">{article.title}</h1>
         {article.image?.asset && <Media image={article.image} width={1200} priority />}
         <RichText value={article.body} />
       </article>
