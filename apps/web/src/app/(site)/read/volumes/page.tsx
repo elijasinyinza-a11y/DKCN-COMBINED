@@ -23,7 +23,7 @@ export default async function VolumesPage() {
       />
       <Container className="flex flex-col gap-16 py-14">
         <section aria-labelledby="dkse-volumes" className="flex flex-col gap-8">
-          <h2 id="dkse-volumes" className="font-display text-3xl font-semibold">
+          <h2 id="dkse-volumes" className="font-display text-3xl font-normal tracking-tight">
             Divine Keys for Spiritual Exploits
           </h2>
           {volumes.length ? <VolumeGrid volumes={volumes} /> : <EmptyState>Volumes will appear here.</EmptyState>}
@@ -35,10 +35,10 @@ export default async function VolumesPage() {
             </h2>
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
               {books.map((b) => (
-                <Link key={b._id} href={libraryBookHref(b)} className="flex flex-col gap-2 text-text hover:text-text">
+                <Link key={b._id} href={libraryBookHref(b)} className="group flex flex-col gap-3 text-text hover:text-text">
                   <BookCover book={b} />
                   {b.author && <span className="mt-2 text-xs text-subtle">{b.author}</span>}
-                  <span className={`font-display text-xl font-bold leading-tight ${b.author ? "" : "mt-2"}`}>{b.title}</span>
+                  <span className={`font-display text-xl font-semibold leading-tight group-hover:text-[#c91f32] ${b.author ? "" : "mt-2"}`}>{b.title}</span>
                   <span className="text-sm text-muted">
                     {b.chapterCount} {b.chapterCount === 1 ? "part" : "parts"}
                     {b.freeInFull ? " · Free to read" : ""}
