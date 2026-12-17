@@ -4,10 +4,11 @@ import { Container } from "@dkcn/ui";
 /** Centred card used by sign-in, sign-up and password pages. */
 export function AuthCard({ title, intro, children, footer }: { title: string; intro?: string; children: ReactNode; footer?: ReactNode }) {
   return (
-    <Container className="flex justify-center py-16">
+    <Container className="flex justify-center py-16 sm:py-20">
       <div className="w-full max-w-md">
-        <div className="rounded-2xl border border-line bg-white p-8 shadow-[0_12px_32px_rgba(20,17,13,0.06)]">
-          <h1 className="font-display text-4xl font-semibold">{title}</h1>
+        <div className="border border-line bg-white p-6 shadow-[0_16px_48px_rgba(0,0,0,0.07)] sm:p-8">
+          <span className="mb-4 block h-1 w-12 bg-[#c91f32]" aria-hidden="true" />
+          <h1 className="font-display text-4xl font-semibold text-[#090909]">{title}</h1>
           {intro && <p className="mt-2 leading-relaxed text-muted">{intro}</p>}
           <div className="mt-6">{children}</div>
         </div>
