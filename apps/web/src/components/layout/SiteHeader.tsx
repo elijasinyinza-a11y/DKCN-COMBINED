@@ -17,19 +17,21 @@ export function SiteHeader() {
               <li key={group.label} className="group relative">
                 <Link
                   href={group.href}
-                  className="block rounded-md px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/85 transition hover:bg-white/10 hover:text-white"
+                  className={`block rounded-md px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] transition hover:bg-white/10 hover:text-white ${group.label === "DKCN News" ? "bg-[#c91f32] text-white hover:bg-[#a91828]" : "text-white/85"}`}
                 >
                   {group.label}
                 </Link>
-                <ul className={`invisible absolute ${i >= mainNav.length - 2 ? "right-0" : "left-0"} top-full min-w-60 translate-y-1 rounded-xl border border-white/10 bg-[#111] p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}>
-                  {group.children.map((c) => (
-                    <li key={c.href + c.label}>
-                      <Link href={c.href} className="block rounded-md px-3 py-2 text-sm text-white/85 transition hover:bg-white/10 hover:text-white">
-                        {c.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                {group.children.length > 0 && (
+                  <ul className={`invisible absolute ${i >= mainNav.length - 2 ? "right-0" : "left-0"} top-full min-w-60 translate-y-1 rounded-xl border border-white/10 bg-[#111] p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}>
+                    {group.children.map((c) => (
+                      <li key={c.href + c.label}>
+                        <Link href={c.href} className="block rounded-md px-3 py-2 text-sm text-white/85 transition hover:bg-white/10 hover:text-white">
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
             <li className="ml-2">
