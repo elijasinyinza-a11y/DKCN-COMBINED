@@ -20,7 +20,7 @@ export const metadata: Metadata = { title: "Join City Builders' Circle", robots:
 const longDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" });
 
 function Card({ children }: { children: React.ReactNode }) {
-  return <div className="flex max-w-2xl flex-col gap-5 rounded-2xl border border-line bg-white p-6 text-[17px] leading-relaxed text-muted sm:p-9">{children}</div>;
+  return <div className="flex max-w-2xl flex-col gap-5 rounded-xl border border-line bg-white p-6 text-[17px] leading-relaxed text-muted sm:p-9">{children}</div>;
 }
 
 /**
@@ -63,7 +63,7 @@ export default async function JoinCirclePage() {
     body = (
       <Card>
         {member?.status === "declined" && (
-          <p role="status" className="rounded-lg bg-[#fbe9e5] px-4 py-3 text-sm text-[#8a2a1a]">
+          <p role="status" className="rounded-lg bg-[#f8e8ea] px-4 py-3 text-sm text-[#8f1524]">
             Your earlier application was not approved{member.decision_note ? `: ${member.decision_note}` : "."} You may apply again below, or{" "}
             <Link href="/contact" className="font-semibold">
               contact us
