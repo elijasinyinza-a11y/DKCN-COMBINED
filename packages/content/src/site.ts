@@ -30,30 +30,27 @@ export const mainNav: NavGroup[] = [
       { label: "Moments of Wisdom", href: "/watch/moments-of-wisdom" },
       { label: "DKCN-TV Live", href: "/watch/live" },
       { label: "On Demand", href: "/watch/on-demand" },
-      { label: "DKCN News", href: "/watch/news" },
-      { label: "Divine Keys Media", href: "/media" },
     ],
   },
   {
-    label: "Read",
+    label: "DKCN News",
+    href: "/watch/news",
+    children: [],
+  },
+  {
+    label: "Read & Resources",
     href: "/read",
     children: [
       { label: "Divine Keys for Spiritual Exploits", href: "/read" },
       { label: "Volumes", href: "/read/volumes" },
       { label: "Articles", href: "/read/articles" },
+      { label: "Bookstore", href: "/bookstore" },
+      { label: "Publish With Us", href: "/bookstore/publish-with-us" },
       { label: "Subscribe", href: "/subscribe" },
     ],
   },
   {
-    label: "Bookstore",
-    href: "/bookstore",
-    children: [
-      { label: "Shop Books", href: "/bookstore" },
-      { label: "Publish With Us", href: "/bookstore/publish-with-us" },
-    ],
-  },
-  {
-    label: "City Builders",
+    label: "Community",
     href: "/city-builders",
     children: [
       { label: "City Builders' Circle", href: "/city-builders" },
@@ -62,17 +59,11 @@ export const mainNav: NavGroup[] = [
     ],
   },
   {
-    label: "Missions",
+    label: "Missions & Partnership",
     href: "/missions",
     children: [
       { label: "Community Outreach", href: "/missions/outreach" },
       { label: "Humanitarian Work", href: "/missions/humanitarian" },
-    ],
-  },
-  {
-    label: "Partner",
-    href: "/partner",
-    children: [
       { label: "Become a Partner", href: "/partner" },
       { label: "Give Once", href: "/partner/give" },
       { label: "Where Your Gift Goes", href: "/partner/where-your-gift-goes" },
