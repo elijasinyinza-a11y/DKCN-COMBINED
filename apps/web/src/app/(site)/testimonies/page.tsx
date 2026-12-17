@@ -20,8 +20,8 @@ export default async function TestimoniesPage() {
         {items.length ? (
           <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
             {items.map((t) => (
-              <figure key={t._id} className="mb-6 break-inside-avoid rounded-2xl border border-line bg-white p-7">
-                <blockquote className="whitespace-pre-line font-display text-xl leading-snug text-text">&ldquo;{t.text}&rdquo;</blockquote>
+              <figure key={t._id} className="mb-6 break-inside-avoid border-t border-line py-6">
+                <blockquote className="whitespace-pre-line font-display text-2xl leading-snug tracking-tight text-text">&ldquo;{t.text}&rdquo;</blockquote>
                 <figcaption className="mt-4 text-sm text-muted">
                   <span className="font-semibold text-text">{t.name}</span>
                   {t.location && <> · {t.location}</>}
@@ -35,7 +35,7 @@ export default async function TestimoniesPage() {
         )}
       </Container>
       {isAdminConfigured && (
-        <section className="border-t border-line bg-white">
+        <section className="border-t border-line bg-[#f5f5f5]>
           <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_1.4fr]">
             <div className="flex flex-col gap-3">
               <h2 id="share" className="font-display text-3xl font-semibold">
