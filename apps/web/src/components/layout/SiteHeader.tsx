@@ -7,9 +7,9 @@ import { DismissMenus } from "./DismissMenus";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090909] text-white shadow-[0_8px_30px_rgba(0,0,0,0.16)]">
       <Container className="flex items-center justify-between gap-6 py-4">
-        <Logo />
+        <Logo light />
         <nav id="main-nav" aria-label="Main" className="hidden lg:block">
           <DismissMenus navId="main-nav" />
           <ul className="flex items-center gap-1">
@@ -17,14 +17,14 @@ export function SiteHeader() {
               <li key={group.label} className="group relative">
                 <Link
                   href={group.href}
-                  className="block rounded-md px-3 py-2 text-[15px] font-medium text-text hover:bg-sand hover:text-text"
+                  className="block rounded-md px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/85 transition hover:bg-white/10 hover:text-white"
                 >
                   {group.label}
                 </Link>
-                <ul className={`invisible absolute ${i >= mainNav.length - 2 ? "right-0" : "left-0"} top-full min-w-60 translate-y-1 rounded-xl border border-line bg-white p-2 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}>
+                <ul className={`invisible absolute ${i >= mainNav.length - 2 ? "right-0" : "left-0"} top-full min-w-60 translate-y-1 rounded-xl border border-white/10 bg-[#111] p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}>
                   {group.children.map((c) => (
                     <li key={c.href + c.label}>
-                      <Link href={c.href} className="block rounded-md px-3 py-2 text-sm text-text hover:bg-sand hover:text-text">
+                      <Link href={c.href} className="block rounded-md px-3 py-2 text-sm text-white/85 transition hover:bg-white/10 hover:text-white">
                         {c.label}
                       </Link>
                     </li>
@@ -32,6 +32,11 @@ export function SiteHeader() {
                 </ul>
               </li>
             ))}
+            <li className="ml-2">
+              <Link href="/account/sign-up" className="inline-flex items-center justify-center bg-[#c91f32] px-5 py-3 text-[12px] font-bold uppercase tracking-[0.13em] text-white transition hover:bg-[#a91828]">
+                Join DKCN
+              </Link>
+            </li>
           </ul>
         </nav>
         <MobileMenu groups={mainNav} />
