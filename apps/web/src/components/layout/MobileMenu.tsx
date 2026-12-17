@@ -42,7 +42,7 @@ export function MobileMenu({ groups }: { groups: NavGroup[] }) {
         <nav id="mobile-menu" aria-label="Main" className="absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-b border-white/10 bg-[#090909] px-6 pb-8 pt-2 text-white shadow-2xl">
           {groups.map((g) => (
             <div key={g.label} className="border-b border-white/15 py-4">
-              <Link href={g.href} aria-current={pathname === g.href ? "page" : undefined} className={g.label === "DKCN News" ? "inline-flex rounded-md bg-[#c91f32] px-4 py-2 font-sans text-lg font-bold uppercase tracking-[0.1em] text-white hover:bg-[#a91828]" : "font-display text-2xl font-semibold text-white aria-[current=page]:text-[#ef6672]"}>
+              <Link href={g.href} aria-current={pathname === g.href ? "page" : undefined} className="font-display text-2xl font-semibold text-white aria-[current=page]:text-white">
                 {g.label}
               </Link>
               <ul className="mt-2 grid gap-1">
@@ -56,7 +56,7 @@ export function MobileMenu({ groups }: { groups: NavGroup[] }) {
               </ul>
             </div>
           ))}
-          <Link href="/account/sign-up" className="mt-6 flex items-center justify-center bg-[#c91f32] px-5 py-3 text-xs font-bold uppercase tracking-[0.13em] text-white transition hover:bg-[#a91828]">
+          <Link href="/account/sign-up" className="mt-6 flex items-center justify-center whitespace-nowrap bg-[#c91f32] px-5 py-3 text-xs font-bold uppercase tracking-[0.13em] text-white transition hover:bg-[#a91828]">
             Join DKCN
           </Link>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm text-white/60">
