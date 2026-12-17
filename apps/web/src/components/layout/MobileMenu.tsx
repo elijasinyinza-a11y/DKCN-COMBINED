@@ -39,7 +39,7 @@ export function MobileMenu({ groups }: { groups: NavGroup[] }) {
         </svg>
       </button>
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-white/10 bg-[#090909] px-6 pb-8 pt-2 text-white shadow-2xl">
+        <nav id="mobile-menu" aria-label="Main" className="absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-b border-white/10 bg-[#090909] px-6 pb-8 pt-2 text-white shadow-2xl">
           {groups.map((g) => (
             <div key={g.label} className="border-b border-white/15 py-4">
               <Link href={g.href} aria-current={pathname === g.href ? "page" : undefined} className="font-display text-2xl font-semibold text-white aria-[current=page]:text-[#ef6672]">
