@@ -25,7 +25,7 @@ export default async function MomentsOfWisdomPage() {
               <Eyebrow>Latest episode · {formatDate(latest.date)}</Eyebrow>
               <h2 className="font-display text-4xl font-bold leading-tight">{latest.title}</h2>
               {latest.summary && <p className="leading-relaxed text-muted">{latest.summary}</p>}
-              <span className="font-semibold text-gold-deep">Watch now →</span>
+              <span className="font-semibold text-[#b51d2b]">Watch now →</span>
             </div>
           </Link>
         ) : (
