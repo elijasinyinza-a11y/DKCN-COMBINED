@@ -26,14 +26,14 @@ export default async function WatchPage() {
       <PageHeader eyebrow="Watch" title="Watch" intro="DKCN-TV live programmes, Moments of Wisdom, on-demand teaching, DKCN News and Divine Keys Media." />
       <Container className="grid gap-5 py-14 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((s) => (
-          <Link key={s.href} href={s.href} className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-6 text-text hover:border-gold-soft hover:text-text">
+          <Link key={s.href} href={s.href} className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-6 text-text hover:border-[#c91f32] hover:text-text">
             <span className="font-display text-2xl font-bold">{s.title}</span>
             <span className="text-[15px] text-muted">{s.text}</span>
           </Link>
         ))}
       </Container>
       <Container className="pb-20">
-        <Eyebrow>Latest</Eyebrow>
+        <Eyebrow tone="red">Latest</Eyebrow>
         <h2 className="mb-6 mt-2 font-display text-4xl font-semibold">Recently added</h2>
         {latest.length ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
