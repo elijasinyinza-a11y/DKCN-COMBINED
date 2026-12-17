@@ -21,7 +21,7 @@ export async function MomentsOfWisdom() {
       <Container>
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-6">
           <div className="flex flex-col gap-2">
-            <Eyebrow>Weekly on DKCN-TV</Eyebrow>
+            <Eyebrow tone="red">Weekly on DKCN-TV</Eyebrow>
             <h2 id="mow" className="font-display text-4xl font-semibold sm:text-5xl">
               Moments of Wisdom
             </h2>
