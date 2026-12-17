@@ -40,7 +40,7 @@ export default async function Page() {
               </Link>
             </p>
           </div>
-          <div className="rounded-2xl border border-line bg-white p-6 sm:p-9">
+          <div className="rounded-xl border border-line bg-white p-6 sm:p-9">
             <GiveForm amounts={amounts} designations={designations} initialFrequency="monthly" />
           </div>
         </Container>
