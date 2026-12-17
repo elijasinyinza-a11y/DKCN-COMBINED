@@ -4,21 +4,31 @@ import { destinationTiles } from "@dkcn/content";
 
 export function Destinations() {
   return (
-    <section aria-labelledby="destinations" className="pb-6 pt-24">
+    <section aria-labelledby="destinations" className="bg-white py-20 text-[#111] sm:py-24">
       <Container>
-        <h2 id="destinations" className="mb-8 font-display text-4xl font-semibold sm:text-[44px]">
-          Choose where to go
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {destinationTiles.map((t) => (
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-black/10 pb-6">
+          <div>
+            <Eyebrow>Explore the network</Eyebrow>
+            <h2 id="destinations" className="mt-2 max-w-2xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-[42px]">
+              Find your place in the DKCN community.
+            </h2>
+          </div>
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c91f32]">Discover / Connect / Grow</span>
+        </div>
+        <div className="grid gap-0 sm:grid-cols-2 lg:grid-cols-3">
+          {destinationTiles.map((t, index) => (
             <Link
               key={t.href}
               href={t.href}
-              className="flex min-h-36 flex-col gap-2.5 rounded-2xl border border-line bg-white p-7 text-text transition hover:-translate-y-0.5 hover:border-gold-soft hover:text-text hover:shadow-md"
+              className="group flex min-h-44 flex-col gap-3 border-b border-black/10 p-6 text-[#111] transition hover:bg-[#f6f6f6] sm:border-r sm:p-8 lg:min-h-48"
             >
-              <Eyebrow>{t.tag}</Eyebrow>
-              <span className="font-display text-[28px] font-bold leading-tight">{t.title}</span>
-              <span className="text-[15px] leading-relaxed text-muted">{t.text}</span>
+              <span className="flex items-center justify-between">
+                <Eyebrow>{t.tag}</Eyebrow>
+                <span className="text-xs text-black/35">{String(index + 1).padStart(2, "0")}</span>
+              </span>
+              <span className="font-display text-[26px] font-semibold leading-tight transition group-hover:text-[#c91f32]">{t.title}</span>
+              <span className="text-sm leading-relaxed text-black/65">{t.text}</span>
+              <span className="mt-auto pt-2 text-xs font-bold uppercase tracking-[0.12em] text-[#c91f32]">Explore <span aria-hidden="true">→</span></span>
             </Link>
           ))}
         </div>
