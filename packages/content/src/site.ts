@@ -24,23 +24,17 @@ export const utilityLinks: NavLink[] = [
 
 export const mainNav: NavGroup[] = [
   {
-    label: "Watch",
-    href: "/watch",
-    children: [
-      { label: "Moments of Wisdom", href: "/watch/moments-of-wisdom" },
-      { label: "DKCN-TV Live", href: "/watch/live" },
-      { label: "On Demand", href: "/watch/on-demand" },
-    ],
-  },
-  {
-    label: "DKCN News",
+    label: "News",
     href: "/watch/news",
     children: [],
   },
   {
-    label: "Read & Resources",
+    label: "Resources",
     href: "/read",
     children: [
+      { label: "Watch: Moments of Wisdom", href: "/watch/moments-of-wisdom" },
+      { label: "DKCN-TV Live", href: "/watch/live" },
+      { label: "On Demand", href: "/watch/on-demand" },
       { label: "Divine Keys for Spiritual Exploits", href: "/read" },
       { label: "Volumes", href: "/read/volumes" },
       { label: "Articles", href: "/read/articles" },
@@ -56,10 +50,11 @@ export const mainNav: NavGroup[] = [
       { label: "City Builders' Circle", href: "/city-builders" },
       { label: "Apply to join", href: "/city-builders/join" },
       { label: "Members' area", href: "/city-builders/members" },
+      { label: "Testimonies", href: "/testimonies" },
     ],
   },
   {
-    label: "Missions & Partnership",
+    label: "Mission",
     href: "/missions",
     children: [
       { label: "Community Outreach", href: "/missions/outreach" },
@@ -67,16 +62,6 @@ export const mainNav: NavGroup[] = [
       { label: "Become a Partner", href: "/partner" },
       { label: "Give Once", href: "/partner/give" },
       { label: "Where Your Gift Goes", href: "/partner/where-your-gift-goes" },
-    ],
-  },
-  {
-    label: "About",
-    href: "/about",
-    children: [
-      { label: "Our Story", href: "/about" },
-      { label: "Statement of Faith", href: "/about/statement-of-faith" },
-      { label: "Testimonies", href: "/testimonies" },
-      { label: "Contact", href: "/contact" },
     ],
   },
 ];
