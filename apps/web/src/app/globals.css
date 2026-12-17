@@ -20,7 +20,7 @@
     text-decoration: none;
   }
   a:hover {
-    color: #4e3205;
+    color: #8f1524;
   }
   :focus-visible {
     outline: 2px solid var(--color-gold);
