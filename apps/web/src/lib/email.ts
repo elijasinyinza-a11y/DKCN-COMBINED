@@ -49,7 +49,7 @@ export function esc(s: string | null | undefined): string {
 export function layout(title: string, bodyHtml: string): string {
   return `<!doctype html><html><body style="margin:0;background:#F4F2ED;font-family:Inter,Arial,sans-serif;color:#0B0E10">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border-radius:2px;border:1px solid #D8D8D2">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:2px;border:1px solid #D8D8D2">
 <tr><td style="padding:24px 32px 16px;background:#0B0E10;border-bottom:3px solid #EF343A">
 <div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1;color:#ffffff">DKCN<span style="display:inline-block;width:3px;height:19px;margin-left:4px;background:#EF343A;vertical-align:-1px"></span></div>
 <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#B3BDBC;padding-top:6px">Divine Keys Christian Network</div>
