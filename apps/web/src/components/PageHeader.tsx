@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Container, Eyebrow } from "@dkcn/ui";
 
 /** A heading ends in a full stop, SEERWIRE style, unless it already ends in punctuation. */
-const withStop = (t: string) => (/[.!?…:”"’')]$/.test(t.trim()) ? t : `${t}.`);
+export const withStop = (t: string) => (/[.!?…:”"’')]$/.test(t.trim()) ? t : `${t}.`);
 
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: ReactNode }) {
   return (

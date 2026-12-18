@@ -1,7 +1,7 @@
 import { Container } from "@dkcn/ui";
 import { getBooks } from "@dkcn/content";
 import { BookCard } from "@/components/cms/BookCard";
-import { SectionHead } from "./SectionHead";
+import { SectionHead } from "@/components/SectionHead";
 
 /** "New in the Bookstore." — four titles from Divine Keys Publishing. */
 export async function NewBooks() {

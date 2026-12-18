@@ -3,7 +3,7 @@ import { Container } from "@dkcn/ui";
 import { getVolumes, volumeHref } from "@dkcn/content";
 import { Button } from "@/components/Button";
 import { VolumeCover } from "@/components/dkse/VolumeCover";
-import { SectionHead } from "./SectionHead";
+import { SectionHead } from "@/components/SectionHead";
 
 /** "Read." — the DKSE library and the subscription that opens it. */
 export async function ReadSection() {

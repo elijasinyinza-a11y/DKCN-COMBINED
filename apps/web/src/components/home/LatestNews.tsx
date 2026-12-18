@@ -3,7 +3,7 @@ import { Container } from "@dkcn/ui";
 import { formatDate, getNewsStories, newsSectionLabel, youtubeId, type NewsStory } from "@dkcn/content";
 import { NewsImage } from "@/components/cms/NewsImage";
 import { PlayBadge } from "@/components/cms/PlayBadge";
-import { SectionHead } from "./SectionHead";
+import { SectionHead } from "@/components/SectionHead";
 
 function Meta({ story }: { story: NewsStory }) {
   return (

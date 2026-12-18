@@ -3,10 +3,10 @@ import { Container } from "@dkcn/ui";
 import { episodeHref, formatDate, getEpisodes, mediaProgrammes } from "@dkcn/content";
 import { Media } from "@/components/cms/Media";
 import { Button } from "@/components/Button";
-import { SectionHead } from "./SectionHead";
+import { SectionHead } from "@/components/SectionHead";
+import { ProgrammeTiles } from "@/components/ProgrammeTiles";
 import { getHeroEpisode } from "./Hero";
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** "DKCN-TV." — latest Moments of Wisdom episode, then a tile for each programme. */
 export async function DkcnTv() {
@@ -18,12 +18,6 @@ export async function DkcnTv() {
   ]);
   // Skip the episode already playing at the top of the page.
   const latest = wisdom.find((e) => e._id !== heroEpisode?._id);
-  const tiles = [
-    { title: "DKCN-TV Live", note: "On the broadcast schedule", href: "/watch/live" },
-    { title: "Moments of Wisdom", note: plural(wisdom.length, "episode", "episodes"), href: "/watch/moments-of-wisdom" },
-    { title: "On Demand", note: plural(teaching.length, "teaching", "teachings"), href: "/watch/on-demand" },
-    { title: "Divine Keys Media", note: plural(media.length, "video", "videos"), href: "/media" },
-  ];
 
   return (
     <section aria-labelledby="dkcn-tv" className="border-t border-line bg-white py-16 sm:py-20">
@@ -48,19 +42,7 @@ export async function DkcnTv() {
             </div>
           </div>
         )}
-        <ul className="mt-12 grid border-y border-line lg:grid-cols-4">
-          {tiles.map((t) => (
-            <li key={t.href} className="border-line [&:not(:last-child)]:border-b lg:[&:not(:last-child)]:border-b-0 lg:[&:not(:last-child)]:border-r">
-              <Link href={t.href} className="group flex items-center justify-between gap-4 px-1 py-6 text-text hover:text-text sm:px-6">
-                <span className="flex flex-col gap-1">
-                  <span className="font-display text-2xl font-bold group-hover:text-gold">{t.title}</span>
-                  <span className="text-sm text-subtle">{t.note}</span>
-                </span>
-                <span className="text-xl text-gold" aria-hidden="true">→</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ProgrammeTiles counts={{ wisdom: wisdom.length, teaching: teaching.length, media: media.length }} className="mt-12" />
       </Container>
     </section>
   );

@@ -5,6 +5,8 @@ import { formatDate, getPastKeys, getTodaysKey, getVolumes, keyHref, todayInZamb
 import { Button } from "@/components/Button";
 import { VolumeGrid } from "@/components/dkse/VolumeGrid";
 import { EmptyState } from "@/components/cms/EmptyState";
+import { SectionHead } from "@/components/SectionHead";
+import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   title: "Divine Keys for Spiritual Exploits",
@@ -50,32 +52,44 @@ export default async function ReadPage() {
         </Container>
       </section>
 
-      <Container className="py-16">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-4xl font-semibold">The library</h2>
-          <Link href="/read/volumes" className="text-[15px] font-semibold">
-            Browse the library →
-          </Link>
-        </div>
-        {volumes.length ? <VolumeGrid volumes={volumes.slice(0, 8)} /> : <EmptyState>Volumes will appear here.</EmptyState>}
-      </Container>
+      <section aria-labelledby="library" className="py-16 sm:py-20">
+        <Container>
+          <SectionHead id="library" label="Divine Keys for Spiritual Exploits" title="The library." link={{ href: "/read/volumes", text: "All volumes" }} />
+          {volumes.length ? <VolumeGrid volumes={volumes.slice(0, 8)} /> : <EmptyState>Volumes will appear here.</EmptyState>}
+        </Container>
+      </section>
 
       {earlier.length > 0 && (
-        <section className="bg-sand">
-          <Container className="py-16">
-            <h2 className="mb-8 font-display text-4xl font-semibold">Recent keys</h2>
-            <div className="grid gap-5 sm:grid-cols-2">
+        <section aria-labelledby="recent-keys" className="border-t border-line bg-white py-16 sm:py-20">
+          <Container>
+            <SectionHead id="recent-keys" label="Daily keys" title="Recent keys." />
+            <ul className="grid border-t border-line sm:grid-cols-2">
               {earlier.map((k) => (
-                <Link key={k._id} href={keyHref(k.date)} className="flex flex-col gap-2 rounded-sm border border-line bg-white p-6 text-text hover:border-gold hover:text-text">
-                  <span className="text-xs text-subtle">{formatDate(k.date, { weekday: true })}</span>
-                  <span className="font-display text-2xl font-bold">{k.title}</span>
-                  <span className="line-clamp-2 text-[15px] text-muted">{k.key}</span>
-                </Link>
+                <li key={k._id} className="border-b border-line sm:[&:nth-child(odd)]:border-r">
+                  <Link href={keyHref(k.date)} className="group flex h-full flex-col gap-2 py-6 text-text hover:text-text sm:px-6">
+                    <span className="text-xs font-semibold uppercase tracking-[0.15em] text-gold">{formatDate(k.date, { weekday: true })}</span>
+                    <span className="font-display text-2xl font-bold group-hover:text-gold">{k.title}</span>
+                    <span className="line-clamp-2 font-display text-lg text-muted">&ldquo;{k.key}&rdquo;</span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </Container>
         </section>
       )}
+
+      <CtaBand
+        id="subscribe-cta"
+        label="Library subscription"
+        title="Open the whole library."
+        text="The daily key and the first chapters of every volume are free. A subscription opens every volume and book on the site."
+        actions={
+          <>
+            <Button href="/subscribe">See subscription plans</Button>
+            <Button href="/read/volumes" variant="outline-light">Browse the volumes</Button>
+          </>
+        }
+      />
     </>
   );
 }

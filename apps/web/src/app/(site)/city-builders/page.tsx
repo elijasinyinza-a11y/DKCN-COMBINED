@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container, Eyebrow } from "@dkcn/ui";
 import { getCircleSettings } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
+import { SectionHead } from "@/components/SectionHead";
 import { Button } from "@/components/Button";
 import { RichText } from "@/components/cms/RichText";
 import { BookGrid } from "@/components/cms/BookCard";
@@ -40,19 +41,15 @@ export default async function CityBuildersPage() {
     <>
       <PageHeader eyebrow="Divine Keys Christian Network" title="City Builders' Circle" intro={settings.intro || DEFAULT_INTRO} />
 
-      <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-10">
           <section aria-labelledby="who" className="flex flex-col gap-3">
-            <h2 id="who" className="font-display text-3xl font-semibold tracking-tight">
-              Who it is for
-            </h2>
+            <SectionHead id="who" label="The Circle" title="Who it is for." className="mb-2" />
             <p className="max-w-2xl whitespace-pre-line text-lg leading-relaxed text-muted">{settings.whoFor || DEFAULT_WHO}</p>
           </section>
 
           <section aria-labelledby="what" className="flex flex-col gap-5">
-            <h2 id="what" className="font-display text-3xl font-semibold">
-              Membership categories
-            </h2>
+            <SectionHead id="what" label="Membership" title="Membership categories." className="mb-2" />
             <div className="grid gap-4 md:grid-cols-3">
               {(
                 [
@@ -109,13 +106,11 @@ export default async function CityBuildersPage() {
           ) : null}
 
           <section aria-labelledby="how" className="flex flex-col gap-5">
-            <h2 id="how" className="font-display text-3xl font-semibold">
-              How to join
-            </h2>
+            <SectionHead id="how" label="Joining" title="How to join." className="mb-2" />
             <ol className="grid gap-4 sm:grid-cols-3">
               {steps.map((s, i) => (
                 <li key={s.title} className="flex flex-col gap-1.5 rounded-sm border border-line bg-white p-6">
-                  <span className="text-sm font-semibold text-gold-deep">Step {i + 1}</span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Step {i + 1}</span>
                   <span className="font-display text-2xl font-bold text-text">{s.title}</span>
                   <span className="text-[15px] leading-relaxed text-muted">{s.text}</span>
                 </li>
@@ -124,8 +119,8 @@ export default async function CityBuildersPage() {
           </section>
         </div>
 
-        <aside aria-labelledby="join" className="flex h-fit flex-col gap-5 rounded-sm bg-ink p-7 text-white lg:sticky lg:top-28">
-          <Eyebrow tone="light">Membership</Eyebrow>
+        <aside aria-labelledby="join" className="flex h-fit flex-col gap-5 rounded-sm border-t-4 border-gold-soft bg-ink p-7 text-white lg:sticky lg:top-28">
+          <Eyebrow tone="ondark">Membership</Eyebrow>
           <h2 id="join" className="font-display text-3xl font-semibold">
             Join the Circle
           </h2>
@@ -155,11 +150,8 @@ export default async function CityBuildersPage() {
 
       {reading.length > 0 && (
         <section aria-labelledby="reading" className="border-t border-line bg-sand">
-          <Container className="py-14">
-            <Eyebrow>Included with membership</Eyebrow>
-            <h2 id="reading" className="mb-6 mt-2 font-display text-4xl font-semibold">
-              Set reading
-            </h2>
+          <Container className="py-16 sm:py-20">
+            <SectionHead id="reading" label="Included with membership" title="Set reading." />
             <BookGrid books={reading} />
           </Container>
         </section>
