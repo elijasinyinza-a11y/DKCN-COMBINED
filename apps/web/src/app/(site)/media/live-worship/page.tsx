@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { ProgrammeGrid } from "@/components/cms/ProgrammeGrid";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "Live Worship",
@@ -25,6 +26,7 @@ export default function LiveWorshipPage() {
           ; recordings of services and concerts are added here.
         </p>
       </ProgrammeGrid>
+      <WeeklyKey />
     </>
   );
 }

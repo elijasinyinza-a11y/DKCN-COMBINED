@@ -6,6 +6,7 @@ import { bookSections, booksInSection, findBookSection, getBooks, type BookSecti
 import { PageHeader } from "@/components/PageHeader";
 import { BookGrid } from "./BookCard";
 import { EmptyState } from "./EmptyState";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 /** Static params and metadata for /bookstore/series/[slug] and /bookstore/category/[slug]. */
 export const sectionParams = (kind: BookSection["kind"]) => bookSections.filter((s) => s.kind === kind).map((s) => ({ slug: s.slug }));
@@ -23,7 +24,7 @@ export async function BookSectionPage({ kind, slug }: { kind: BookSection["kind"
   return (
     <>
       <PageHeader eyebrow={kind === "series" ? "Bookstore · Series" : "Bookstore · Category"} title={section.title} intro={section.intro} />
-      <Container className="flex flex-col gap-10 py-14">
+      <Container className="flex flex-col gap-10 py-16 sm:py-20">
         <Link href="/bookstore" className="text-sm">
           ← All books
         </Link>
@@ -37,6 +38,7 @@ export async function BookSectionPage({ kind, slug }: { kind: BookSection["kind"
           ))}
         </nav>
       </Container>
+      <WeeklyKey />
     </>
   );
 }

@@ -12,6 +12,7 @@ import {
 import { RichText } from "@/components/cms/RichText";
 import { ShareKey } from "./ShareKey";
 import { SaveKeyButton } from "./SaveKeyButton";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -23,7 +24,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
       <section className="bg-ink text-cream">
         <Container className="flex max-w-[880px] flex-col gap-6 py-16 sm:py-20">
           <Eyebrow tone="light">{isToday ? "Today's Key" : "Daily Key"} · {formatDate(dailyKey.date, { weekday: true })}</Eyebrow>
-          <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{dailyKey.title}</h1>
+          <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-5xl lg:text-6xl">{dailyKey.title}</h1>
           <p className="font-display text-2xl leading-snug text-gold-pale sm:text-3xl">&ldquo;{dailyKey.key}&rdquo;</p>
           <div className="flex flex-wrap items-center gap-2.5">
             {!dailyKey._id.startsWith("p-") && <SaveKeyButton date={dailyKey.date} title={dailyKey.title} />}
@@ -32,9 +33,9 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
         </Container>
       </section>
 
-      <Container className="flex max-w-[880px] flex-col gap-10 py-14">
+      <Container className="flex max-w-[880px] flex-col gap-10 py-16 sm:py-20">
         {(dailyKey.scripture || dailyKey.scriptureText) && (
-          <figure className="rounded-sm border border-line bg-white p-7">
+          <figure className="rounded-sm border-t-2 border-gold-soft bg-white p-7">
             <Eyebrow>Scripture</Eyebrow>
             {dailyKey.scriptureText && (
               <blockquote className="mt-3 whitespace-pre-line font-display text-2xl leading-snug text-text">{dailyKey.scriptureText}</blockquote>
@@ -95,6 +96,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
           )}
         </nav>
       </Container>
+      <WeeklyKey />
     </>
   );
 }

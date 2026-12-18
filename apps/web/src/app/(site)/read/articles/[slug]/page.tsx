@@ -6,6 +6,7 @@ import { formatDate, getArticle, imageUrl, site } from "@dkcn/content";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
 import { Media } from "@/components/cms/Media";
 import { RichText } from "@/components/cms/RichText";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,7 +30,7 @@ export default async function ArticlePage({ params }: Props) {
   const article = await getArticle((await params).slug);
   if (!article) notFound();
   return (
-    <Container className="py-10 sm:py-14">
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -42,15 +43,26 @@ export default async function ArticlePage({ params }: Props) {
           publisher: { "@type": "Organization", name: site.name, url: siteUrl },
         }}
       />
-      <Link href="/read/articles" className="text-sm">
-        ← Articles
-      </Link>
-      <article className="mt-8 flex max-w-4xl flex-col gap-6">
-        <Eyebrow>{formatDate(article.date)}</Eyebrow>
-        <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">{article.title}</h1>
-        {article.image?.asset && <Media image={article.image} width={1200} priority />}
-        <RichText value={article.body} />
+      <article>
+        <header className="border-b border-line bg-white">
+          <Container className="py-12 sm:py-16">
+            <Link href="/read/articles" className="text-sm">
+              ← Articles
+            </Link>
+            <div className="mt-8 flex max-w-4xl flex-col gap-6">
+              <Eyebrow>{formatDate(article.date)}</Eyebrow>
+              <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-5xl lg:text-6xl">{article.title}</h1>
+            </div>
+          </Container>
+        </header>
+        <Container className="py-12 sm:py-16">
+          <div className="flex max-w-4xl flex-col gap-6">
+            {article.image?.asset && <Media image={article.image} width={1200} priority />}
+            <RichText value={article.body} />
+          </div>
+        </Container>
       </article>
-    </Container>
+      <WeeklyKey />
+    </>
   );
 }

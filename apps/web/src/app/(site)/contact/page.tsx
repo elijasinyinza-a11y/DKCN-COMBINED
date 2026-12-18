@@ -5,6 +5,7 @@ import { ComingSoon, PageHeader } from "@/components/PageHeader";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { SocialLinks, WhatsAppButton } from "@/components/SocialLinks";
 import { isAdminConfigured } from "@/lib/supabase/admin";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -52,6 +53,7 @@ export default async function Page() {
           {aside && <Container className="pb-14">{aside}</Container>}
         </>
       )}
+      <WeeklyKey />
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@dkcn/ui";
 import { PageHeader } from "@/components/PageHeader";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "DKCN News standards",
@@ -24,10 +25,10 @@ export default function NewsStandardsPage() {
   return (
     <>
       <PageHeader eyebrow="DKCN News" title="Our standards" intro="How DKCN News gathers, checks and corrects the news." />
-      <Container className="py-14">
+      <Container className="py-16 sm:py-20">
         <ol className="grid max-w-4xl gap-6 sm:grid-cols-2">
           {standards.map((s) => (
-            <li key={s.title} className="flex flex-col gap-2 rounded-sm border border-line bg-white p-6">
+            <li key={s.title} className="flex flex-col gap-2 rounded-sm border-t-2 border-gold-soft bg-white p-6">
               <h2 className="font-display text-xl font-bold">{s.title}</h2>
               <p className="text-[15px] leading-relaxed text-muted">{s.text}</p>
             </li>
@@ -37,6 +38,7 @@ export default function NewsStandardsPage() {
           Something we published is wrong, or you have a story for us? <Link href="/watch/news/send-a-story">Tell the news desk</Link>.
         </p>
       </Container>
+      <WeeklyKey />
     </>
   );
 }

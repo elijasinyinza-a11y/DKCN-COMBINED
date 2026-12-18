@@ -8,6 +8,7 @@ import { EpisodeCard } from "@/components/cms/EpisodeCard";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { WhatsAppButton } from "@/components/SocialLinks";
 import { isAdminConfigured } from "@/lib/supabase/admin";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "Divine Keys Media",
@@ -92,7 +93,7 @@ export default async function MediaPage() {
               </div>
             )}
           </div>
-          <div className="rounded-sm border border-line bg-white p-6 sm:p-8">
+          <div className="rounded-sm border-t-2 border-gold-soft bg-white p-6 sm:p-8">
             {isAdminConfigured ? (
               <ContactForm subject="Divine Keys Media production enquiry" />
             ) : (
@@ -103,6 +104,7 @@ export default async function MediaPage() {
           </div>
         </Container>
       </section>
+      <WeeklyKey />
     </>
   );
 }

@@ -8,6 +8,7 @@ import { GiveForm } from "@/components/giving/GiveForm";
 import { getDesignations, getGivingAmounts } from "@/lib/payments/designations";
 import { isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { isAdminConfigured } from "@/lib/supabase/admin";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "Become a Partner",
@@ -171,6 +172,7 @@ export default async function Page() {
           </div>
         </Container>
       </section>
+      <WeeklyKey />
     </>
   );
 }

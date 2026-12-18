@@ -7,6 +7,7 @@ import { VolumeGrid } from "@/components/dkse/VolumeGrid";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { SectionHead } from "@/components/SectionHead";
 import { CtaBand } from "@/components/CtaBand";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "Divine Keys for Spiritual Exploits",
@@ -90,6 +91,7 @@ export default async function ReadPage() {
           </>
         }
       />
+      <WeeklyKey />
     </>
   );
 }

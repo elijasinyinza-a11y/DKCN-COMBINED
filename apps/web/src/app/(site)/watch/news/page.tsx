@@ -7,6 +7,7 @@ import { BulletinCard } from "@/components/cms/BulletinCard";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { NewsCard } from "@/components/cms/NewsCard";
 import { YouTubeEmbed } from "@/components/cms/YouTubeEmbed";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "DKCN News",
@@ -41,7 +42,7 @@ export default async function NewsPage({ searchParams }: Props) {
   return (
     <>
       <PageHeader eyebrow="Watch" title="DKCN News" intro="Accurate news from Zambia, Africa and the world, and what it means for believers." />
-      <Container className="flex flex-col gap-10 py-14">
+      <Container className="flex flex-col gap-10 py-16 sm:py-20">
         <nav aria-label="News sections" className="flex flex-wrap gap-2">
           <Link href="/watch/news" className={chip(isAll)} aria-current={isAll ? "page" : undefined}>
             All
@@ -114,7 +115,7 @@ export default async function NewsPage({ searchParams }: Props) {
           </>
         )}
 
-        <div className="flex flex-col gap-3 rounded-sm border border-line bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-sm border-t-2 border-gold-soft bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-[15px] leading-relaxed text-muted">
             Seen something your community should know about? Send it to the DKCN News desk. We check every tip before we publish.
           </p>
@@ -124,6 +125,7 @@ export default async function NewsPage({ searchParams }: Props) {
           </div>
         </div>
       </Container>
+      <WeeklyKey />
     </>
   );
 }

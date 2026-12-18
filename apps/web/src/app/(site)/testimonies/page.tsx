@@ -5,6 +5,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { TestimonyForm } from "@/components/forms/TestimonyForm";
 import { isAdminConfigured } from "@/lib/supabase/admin";
+import { SectionHead } from "@/components/SectionHead";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "Testimonies",
@@ -16,7 +18,7 @@ export default async function TestimoniesPage() {
   return (
     <>
       <PageHeader eyebrow="Community" title="Testimonies" intro="Stories of what God is doing through DKCN." />
-      <Container className="py-14">
+      <Container className="py-16 sm:py-20">
         {items.length ? (
           <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
             {items.map((t) => (
@@ -31,24 +33,20 @@ export default async function TestimoniesPage() {
             ))}
           </div>
         ) : (
-          <EmptyState>Testimonies will appear here once they are approved in the Studio.</EmptyState>
+          <EmptyState>Testimonies will appear here.</EmptyState>
         )}
       </Container>
       {isAdminConfigured && (
-        <section className="border-t border-line bg-sand">
-          <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_1.4fr]">
-            <div className="flex flex-col gap-3">
-              <h2 id="share" className="font-display text-3xl font-semibold">
-                Share your testimony.
-              </h2>
-              <p className="leading-relaxed text-muted">
-                Tell us what God has done. Our team reads every testimony before it appears on this page.
-              </p>
+        <section aria-labelledby="share" className="border-t border-line bg-sand py-16 sm:py-20">
+          <Container>
+            <SectionHead id="share" label="Your story" title="Share your testimony" intro="Tell us what God has done. Our team reads every testimony before it appears on this page." />
+            <div className="max-w-2xl">
+              <TestimonyForm />
             </div>
-            <TestimonyForm />
           </Container>
         </section>
       )}
+      <WeeklyKey />
     </>
   );
 }

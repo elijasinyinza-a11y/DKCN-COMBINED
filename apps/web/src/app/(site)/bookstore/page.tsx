@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/cms/EmptyState";
 import { Button } from "@/components/Button";
 import { SectionHead } from "@/components/SectionHead";
 import { CtaBand } from "@/components/CtaBand";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "Bookstore",
@@ -63,6 +64,7 @@ export default async function BookstorePage() {
         text="Divine Keys Publishing offers publishing and printing services to other writers."
         actions={<Button href="/bookstore/publish-with-us">Publish with us</Button>}
       />
+      <WeeklyKey />
     </>
   );
 }

@@ -12,6 +12,7 @@ import { circleBenefits } from "@/lib/circle/benefits";
 import { formatKwacha } from "@/lib/payments/designations";
 import { isPaymentsConfigured } from "@/lib/payments/flutterwave";
 import { isAdminConfigured } from "@/lib/supabase/admin";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "City Builders' Circle",
@@ -109,7 +110,7 @@ export default async function CityBuildersPage() {
             <SectionHead id="how" label="Joining" title="How to join." className="mb-2" />
             <ol className="grid gap-4 sm:grid-cols-3">
               {steps.map((s, i) => (
-                <li key={s.title} className="flex flex-col gap-1.5 rounded-sm border border-line bg-white p-6">
+                <li key={s.title} className="flex flex-col gap-1.5 rounded-sm border-t-2 border-gold-soft bg-white p-6">
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Step {i + 1}</span>
                   <span className="font-display text-2xl font-bold text-text">{s.title}</span>
                   <span className="text-[15px] leading-relaxed text-muted">{s.text}</span>
@@ -156,6 +157,7 @@ export default async function CityBuildersPage() {
           </Container>
         </section>
       )}
+      <WeeklyKey />
     </>
   );
 }

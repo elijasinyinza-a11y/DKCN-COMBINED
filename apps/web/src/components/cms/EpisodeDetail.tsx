@@ -6,6 +6,8 @@ import { EpisodeCard } from "./EpisodeCard";
 import { Media } from "./Media";
 import { RichText } from "./RichText";
 import { YouTubeEmbed } from "./YouTubeEmbed";
+import { SectionHead } from "@/components/SectionHead";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export async function EpisodeDetail({ slug, backHref, backLabel }: { slug: string; backHref: string; backLabel: string }) {
   const episode = await getEpisode(slug);
@@ -28,7 +30,7 @@ export async function EpisodeDetail({ slug, backHref, backLabel }: { slug: strin
             <Eyebrow tone="light">
               {programmeLabels[episode.programme]} · {formatDate(episode.date)}
             </Eyebrow>
-            <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{episode.title}</h1>
+            <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-5xl lg:text-6xl">{episode.title}</h1>
             {episode.artist && <p className="text-lg font-semibold text-cream">{episode.artist}</p>}
             {episode.summary && <p className="max-w-3xl text-lg leading-relaxed text-cream-muted">{episode.summary}</p>}
             {mediaProgrammes.includes(episode.programme) && (
@@ -43,20 +45,32 @@ export async function EpisodeDetail({ slug, backHref, backLabel }: { slug: strin
         </Container>
       </section>
       {episode.body?.length ? (
-        <Container className="py-14">
-          <RichText value={episode.body} />
-        </Container>
+        <section className="py-12 sm:py-16">
+          <Container>
+            <div className="max-w-3xl">
+              <RichText value={episode.body} />
+            </div>
+          </Container>
+        </section>
       ) : null}
       {more.length > 0 && (
-        <Container className="pb-20 pt-6">
-          <h2 className="mb-6 font-display text-3xl font-semibold">{mediaProgrammes.includes(episode.programme) ? "More to watch." : "More episodes."}</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {more.map((e) => (
-              <EpisodeCard key={e._id} episode={e} />
-            ))}
-          </div>
-        </Container>
+        <section aria-labelledby="more-episodes" className="border-t border-line bg-white py-16 sm:py-20">
+          <Container>
+            <SectionHead
+              id="more-episodes"
+              label={programmeLabels[episode.programme]}
+              title={mediaProgrammes.includes(episode.programme) ? "More to watch" : "More episodes"}
+              link={{ href: backHref, text: "See all" }}
+            />
+            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {more.map((e) => (
+                <EpisodeCard key={e._id} episode={e} />
+              ))}
+            </div>
+          </Container>
+        </section>
       )}
+      <WeeklyKey />
     </>
   );
 }

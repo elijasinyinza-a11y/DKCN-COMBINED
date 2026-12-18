@@ -5,6 +5,7 @@ import { destinationTiles, site } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHead } from "@/components/SectionHead";
 import { PartnerBand } from "@/components/home/PartnerBand";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "About",
@@ -74,6 +75,7 @@ export default function AboutPage() {
       </section>
 
       <PartnerBand />
+      <WeeklyKey />
     </>
   );
 }

@@ -6,6 +6,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { EmptyState } from "@/components/cms/EmptyState";
 import { BookCover } from "@/components/cms/BookCover";
 import { VolumeGrid } from "@/components/dkse/VolumeGrid";
+import { SectionHead } from "@/components/SectionHead";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 
 export const metadata: Metadata = {
   title: "The library",
@@ -21,18 +23,16 @@ export default async function VolumesPage() {
         title="The library"
         intro="Every volume of Divine Keys for Spiritual Exploits, and other books from Divine Keys Publishing as they're added. The introduction and chapter 1 of each are free to read; library subscribers read them all."
       />
-      <Container className="flex flex-col gap-16 py-14">
-        <section aria-labelledby="dkse-volumes" className="flex flex-col gap-8">
-          <h2 id="dkse-volumes" className="font-display text-3xl font-semibold tracking-tight">
-            Divine Keys for Spiritual Exploits
-          </h2>
+      <section aria-labelledby="dkse-volumes" className="py-16 sm:py-20">
+        <Container>
+          <SectionHead id="dkse-volumes" label="The series" title="Divine Keys for Spiritual Exploits" />
           {volumes.length ? <VolumeGrid volumes={volumes} /> : <EmptyState>Volumes will appear here.</EmptyState>}
-        </section>
-        {books.length > 0 && (
-          <section id="other-books" aria-labelledby="other-books-title" className="flex flex-col gap-8">
-            <h2 id="other-books-title" className="font-display text-3xl font-semibold">
-              More books.
-            </h2>
+        </Container>
+      </section>
+      {books.length > 0 && (
+        <section id="other-books" aria-labelledby="other-books-title" className="border-t border-line bg-white py-16 sm:py-20">
+          <Container>
+            <SectionHead id="other-books-title" label="Divine Keys Publishing" title="More books" />
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
               {books.map((b) => (
                 <Link key={b._id} href={libraryBookHref(b)} className="group flex flex-col gap-3 text-text hover:text-text">
@@ -46,9 +46,10 @@ export default async function VolumesPage() {
                 </Link>
               ))}
             </div>
-          </section>
-        )}
-      </Container>
+          </Container>
+        </section>
+      )}
+      <WeeklyKey />
     </>
   );
 }

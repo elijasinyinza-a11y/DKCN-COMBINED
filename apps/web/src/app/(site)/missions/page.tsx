@@ -4,11 +4,11 @@ import { Container } from "@dkcn/ui";
 import { getMissionAreas, getMissionStories } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHead } from "@/components/SectionHead";
-import { CtaBand } from "@/components/CtaBand";
+import { SupportMissionsBand } from "@/components/missions/SupportMissionsBand";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 import { Media } from "@/components/cms/Media";
 import { StoryCard } from "@/components/cms/StoryCard";
 import { EmptyState } from "@/components/cms/EmptyState";
-import { Button } from "@/components/Button";
 
 export const metadata: Metadata = {
   title: "Global Missions",
@@ -52,18 +52,8 @@ export default async function MissionsPage() {
           )}
         </Container>
       </section>
-      <CtaBand
-        id="support-missions"
-        label="Support missions"
-        title="Every gift directed to missions goes to missions."
-        actions={
-          <>
-            <Button href="/partner/give">Support missions</Button>
-            <Button href="/partner" variant="outline-light">Partner monthly</Button>
-          </>
-        }
-        note="Mobile money (Airtel, MTN, Zamtel) or card"
-      />
+      <SupportMissionsBand />
+      <WeeklyKey />
     </>
   );
 }
