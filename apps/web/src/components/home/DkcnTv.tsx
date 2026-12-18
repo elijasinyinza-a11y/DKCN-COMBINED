@@ -4,17 +4,20 @@ import { episodeHref, formatDate, getEpisodes, mediaProgrammes } from "@dkcn/con
 import { Media } from "@/components/cms/Media";
 import { Button } from "@/components/Button";
 import { SectionHead } from "./SectionHead";
+import { getHeroEpisode } from "./Hero";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** "DKCN-TV." — latest Moments of Wisdom episode, then a tile for each programme. */
 export async function DkcnTv() {
-  const [wisdom, teaching, media] = await Promise.all([
+  const [heroEpisode, wisdom, teaching, media] = await Promise.all([
+    getHeroEpisode(),
     getEpisodes({ programme: "moments-of-wisdom", limit: 500 }),
     getEpisodes({ programme: "teaching", limit: 500 }),
     Promise.all(mediaProgrammes.map((p) => getEpisodes({ programme: p, limit: 500 }))).then((l) => l.flat()),
   ]);
-  const latest = wisdom[0];
+  // Skip the episode already playing at the top of the page.
+  const latest = wisdom.find((e) => e._id !== heroEpisode?._id);
   const tiles = [
     { title: "DKCN-TV Live", note: "On the broadcast schedule", href: "/watch/live" },
     { title: "Moments of Wisdom", note: plural(wisdom.length, "episode", "episodes"), href: "/watch/moments-of-wisdom" },
@@ -37,7 +40,7 @@ export async function DkcnTv() {
               </span>
             </Link>
             <div className="flex flex-col items-start gap-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Latest release · Moments of Wisdom</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Moments of Wisdom</span>
               <span className="font-display text-3xl font-bold leading-tight sm:text-4xl">{latest.title}</span>
               {latest.summary && <p className="text-[17px] leading-relaxed text-muted">{latest.summary}</p>}
               <span className="text-sm text-subtle">{formatDate(latest.date)}</span>

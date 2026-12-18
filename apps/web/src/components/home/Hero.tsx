@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@dkcn/ui";
-import { formatDate, getSiteSettings, getTodaysKey, imageUrl, keyHref, site, todayInZambia } from "@dkcn/content";
+import { episodeHref, formatDate, getEpisodes, getSiteSettings, imageUrl, programmeLabels, site, youtubeId, type Episode } from "@dkcn/content";
 import { Button } from "@/components/Button";
+import { Media } from "@/components/cms/Media";
+import { HeroVideo } from "./HeroVideo";
 
 /** Default hero photo: "Megachurch worship" by Nathan Fertig, Unsplash License. */
 const DEFAULT_HERO = {
@@ -10,19 +12,31 @@ const DEFAULT_HERO = {
   alt: "A congregation in worship with hands raised before a lit stage",
 };
 
-/** Compact opening: motto and actions on the left, today's key on the right, so the daily key shows without scrolling. */
+/** The episode shown at the top of the home page: the one chosen in Site settings, else the latest with a YouTube video. */
+export async function getHeroEpisode(): Promise<Episode | null> {
+  const settings = await getSiteSettings();
+  if (settings.homeVideo && youtubeId(settings.homeVideo.videoUrl)) return settings.homeVideo;
+  const recent = await getEpisodes({ limit: 30 });
+  return recent.find((e) => youtubeId(e.videoUrl)) ?? null;
+}
+
+/** Compact opening: motto and actions on the left, a video (or the hero photo) on the right. */
 export async function Hero() {
-  const [settings, todaysKey] = await Promise.all([getSiteSettings(), getTodaysKey()]);
+  const [settings, episode] = await Promise.all([getSiteSettings(), getHeroEpisode()]);
   const studioSrc = imageUrl(settings.heroImage, 2000, 1200);
   const hero = studioSrc ? { src: studioSrc, alt: settings.heroImage?.alt ?? DEFAULT_HERO.alt } : DEFAULT_HERO;
-  const isToday = todaysKey?.date === todayInZambia();
+  const videoId = youtubeId(episode?.videoUrl);
 
   return (
     <section className="relative isolate overflow-hidden bg-ink text-white">
-      <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" className="object-cover object-center" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/40" aria-hidden="true" />
+      {videoId && (
+        <>
+          <Image src={hero.src} alt="" fill priority sizes="100vw" className="object-cover object-center opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/60" aria-hidden="true" />
+        </>
+      )}
 
-      <Container className="relative grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14 lg:py-20">
+      <Container className="relative grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-20">
         <div className="flex flex-col items-start gap-5">
           <span className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/85 sm:text-xs">
             <span className="h-2 w-2 rounded-full bg-gold-soft" aria-hidden="true" />
@@ -39,21 +53,26 @@ export async function Hero() {
           </div>
         </div>
 
-        {todaysKey && (
-          <section aria-labelledby="todays-key" className="flex flex-col gap-4 border-t-2 border-gold-soft bg-ink/85 p-7 backdrop-blur-sm sm:p-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="todays-key" className="text-xs font-semibold uppercase tracking-[0.22em] text-red-ondark">
-                {isToday ? "Today's Key" : "Latest Key"}
-              </h2>
-              <span className="text-sm text-cream-muted">{formatDate(todaysKey.date)}</span>
+        {episode && videoId ? (
+          <figure className="flex flex-col gap-4">
+            <div className="overflow-hidden border-t-2 border-gold-soft shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+              <HeroVideo id={videoId} title={episode.title}>
+                <Media image={episode.thumbnail} videoUrl={episode.videoUrl} ratio="video" width={1100} priority dark label="" />
+              </HeroVideo>
             </div>
-            <p className="font-display text-2xl font-semibold leading-tight">{todaysKey.title}</p>
-            <blockquote className="font-display text-xl leading-snug text-white/85">&ldquo;{todaysKey.key}&rdquo;</blockquote>
-            <p className="text-[13px] text-cream-muted">From Divine Keys for Spiritual Exploits</p>
-            <Link href={keyHref(todaysKey.date)} className="self-start border-b-2 border-red-ondark pb-1 text-[13px] font-bold uppercase tracking-[0.12em] text-white hover:text-red-ondark">
-              Unlock today&apos;s key →
-            </Link>
-          </section>
+            <figcaption className="flex flex-col gap-1.5">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-red-ondark">
+                {programmeLabels[episode.programme]} · {formatDate(episode.date)}
+              </span>
+              <Link href={episodeHref(episode)} className="font-display text-2xl font-semibold leading-tight text-white hover:text-red-ondark">
+                {episode.title}
+              </Link>
+            </figcaption>
+          </figure>
+        ) : (
+          <div className="overflow-hidden border-t-2 border-gold-soft shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+            <Image src={hero.src} alt={hero.alt} width={1100} height={660} priority sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[5/3] w-full object-cover" />
+          </div>
         )}
       </Container>
     </section>

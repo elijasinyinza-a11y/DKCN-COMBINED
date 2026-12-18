@@ -105,6 +105,8 @@ export type SiteSettings = {
   liveStreamUrl?: string;
   /** Large photo in the home page hero (falls back to a default stock photo). */
   heroImage?: SanityImage;
+  /** Episode shown beside the motto at the top of the home page (falls back to the latest episode with a video). */
+  homeVideo?: Episode | null;
   /** Suggested amounts in ZMW for the giving pages (edited in Site settings). */
   givingAmounts?: number[];
   /** Social account links (see social.ts). */

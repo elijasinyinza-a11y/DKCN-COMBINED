@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/Hero";
+import { TodaysKeyStrip } from "@/components/home/TodaysKeyStrip";
 import { LatestNews } from "@/components/home/LatestNews";
 import { DkcnTv } from "@/components/home/DkcnTv";
 import { NewBooks } from "@/components/home/NewBooks";
@@ -33,6 +34,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={orgLd(activeSocials(settings).map((s) => s.url))} />
       <Hero />
+      <TodaysKeyStrip />
       <LatestNews />
       <DkcnTv />
       <NewBooks />
