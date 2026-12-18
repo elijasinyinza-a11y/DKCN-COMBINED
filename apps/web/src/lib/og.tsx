@@ -4,14 +4,15 @@
  * renders with the default font.
  */
 import type { ReactNode } from "react";
-import { logoMarkDataUri, logoMarkSize } from "./logo-data";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
-const ink = "#14110D";
-const ivory = "#FBF8F2";
-const gold = "#C9A65E";
+// SEERWIRE-style palette (18 Dec redesign): ink, paper, brand reds.
+const ink = "#0B0E10";
+const ivory = "#F4F2ED";
+const gold = "#FD6466";
+const rule = "#EF343A";
 
 async function loadGoogleFont(family: string, weight: number, text: string): Promise<ArrayBuffer | null> {
   try {
@@ -29,21 +30,28 @@ async function loadGoogleFont(family: string, weight: number, text: string): Pro
 
 /** Fonts for ImageResponse; returns {} (default font) if they can't be fetched. */
 export async function ogFonts(text: string) {
-  const [display, body] = await Promise.all([
+  // Include upper-case forms: the eyebrow line is drawn in capitals.
+  text = `${text}${text.toUpperCase()}`;
+  const [display, body, heavy] = await Promise.all([
     loadGoogleFont("Cormorant Garamond", 600, text),
     loadGoogleFont("Inter", 600, text),
+    loadGoogleFont("Inter", 800, "DKCN"),
   ]);
-  const fonts: { name: string; data: ArrayBuffer; weight: 600; style: "normal" }[] = [];
+  const fonts: { name: string; data: ArrayBuffer; weight: 600 | 800; style: "normal" }[] = [];
   if (display) fonts.push({ name: "Cormorant", data: display, weight: 600, style: "normal" });
   if (body) fonts.push({ name: "Inter", data: body, weight: 600, style: "normal" });
+  if (heavy) fonts.push({ name: "InterHeavy", data: heavy, weight: 800, style: "normal" });
   return fonts.length ? { fonts } : {};
 }
 
-/** The DKCN emblem (dove over an open book). */
-function Mark({ height = 56 }: { height?: number }) {
-  const width = Math.round((height * logoMarkSize.width) / logoMarkSize.height);
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={logoMarkDataUri} width={width} height={height} alt="" />;
+/** The DKCN wordmark (heavy sans) with a short bright-red rule under it. */
+function Mark() {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div style={{ display: "flex", fontFamily: "InterHeavy", fontSize: 44, fontWeight: 800, letterSpacing: -2, lineHeight: 1, color: "#FFFFFF" }}>DKCN</div>
+      <div style={{ display: "flex", width: 48, height: 4, background: rule }} />
+    </div>
+  );
 }
 
 /** Dark frame with the DKCN mark at the top and a footer line. */
@@ -62,14 +70,14 @@ export function OgFrame({ eyebrow, children, footer, motto = true }: { eyebrow?:
         fontFamily: "Inter",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
         <Mark />
-        <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: gold }}>
-          {eyebrow ?? "Divine Keys Christian Network"}
+        <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, color: gold }}>
+          {(eyebrow ?? "Divine Keys Christian Network").toUpperCase()}
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>{children}</div>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#B8AC96" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#B3BDBC" }}>
         <span>{footer}</span>
         {motto && <span style={{ color: gold }}>Demonstrating Kingdom Reality.</span>}
       </div>

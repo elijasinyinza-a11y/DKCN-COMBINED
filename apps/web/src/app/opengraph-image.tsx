@@ -14,7 +14,7 @@ export default async function Image() {
     (
       <OgFrame footer="Free to watch and read" motto={false}>
         <div style={{ ...ogTitleStyle, fontSize: 96 }}>{title}</div>
-        <div style={{ display: "flex", fontSize: 30, color: "#B8AC96" }}>{sub}</div>
+        <div style={{ display: "flex", fontSize: 30, color: "#B3BDBC" }}>{sub}</div>
       </OgFrame>
     ),
     { ...size, ...(await ogFonts(`${title}${sub}${site.name}Free to watch and read`)) },
