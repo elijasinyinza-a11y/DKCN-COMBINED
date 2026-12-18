@@ -1,5 +1,6 @@
 import { type Book } from "@dkcn/content";
 import { Media } from "./Media";
+import { CoverTilt } from "./CoverTilt";
 
 /**
  * A book's cover. By default it is drawn as a 3D book from the flat cover
@@ -9,7 +10,14 @@ import { Media } from "./Media";
 export function BookCover({ book, width = 400, priority, flat }: { book: Book; width?: number; priority?: boolean; flat?: boolean }) {
   // A 3D mockup is shown whole (owner, 18 Dec 2026): mockups are rarely exactly
   // 2:3, so cropping it to the cover's shape cut off its edges.
-  if (book.mockup?.asset) return <Media image={book.mockup} ratio="book" width={width} priority={priority} fit="contain" />;
+  if (book.mockup?.asset)
+    return (
+      <CoverTilt>
+        <div className="cover-tilt__face">
+          <Media image={book.mockup} ratio="book" width={width} priority={priority} fit="contain" />
+        </div>
+      </CoverTilt>
+    );
   const face = book.cover?.asset ? (
     <Media image={book.cover} ratio="book" width={width} priority={priority} className={flat ? "shadow-[0_18px_40px_rgba(20,17,13,0.25)]" : undefined} />
   ) : (
@@ -25,12 +33,12 @@ export function BookCover({ book, width = 400, priority, flat }: { book: Book; w
   );
   if (flat) return <div className="[container-type:inline-size]">{face}</div>;
   return (
-    <div className="book3d">
+    <CoverTilt className="book3d">
       <div className="book3d__body">
         <div className="book3d__back" aria-hidden="true" />
         <div className="book3d__pages" aria-hidden="true" />
         <div className="book3d__front">{face}</div>
       </div>
-    </div>
+    </CoverTilt>
   );
 }

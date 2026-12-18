@@ -66,12 +66,35 @@ nav[data-dismissed="true"] li > ul {
 .book3d__body {
   position: relative;
   transform-style: preserve-3d;
-  transform: rotateY(-24deg);
+  transform: rotateY(calc(-24deg + var(--tilt-y, 0deg))) rotateX(var(--tilt-x, 0deg));
   transition: transform 0.35s ease;
 }
 .group:hover .book3d__body,
 .book3d:hover .book3d__body {
-  transform: rotateY(-12deg);
+  transform: rotateY(calc(-12deg + var(--tilt-y, 0deg))) rotateX(var(--tilt-x, 0deg));
+}
+/* Follows the pointer quickly while it moves, eases back when it leaves (CoverTilt). */
+.cover-tilt[data-tilting] .book3d__body,
+.cover-tilt[data-tilting] .cover-tilt__face {
+  transition-duration: 0.12s;
+}
+/* An uploaded 3D mockup is a flat picture, so it tilts as a whole. */
+.cover-tilt:has(> .cover-tilt__face) {
+  perspective: 1200px;
+}
+.cover-tilt__face {
+  position: relative;
+  transform: rotateY(var(--tilt-y, 0deg)) rotateX(var(--tilt-x, 0deg));
+  transition: transform 0.35s ease;
+}
+/* A soft light that follows the pointer across the drawn cover (not mockups, which may have a transparent background). */
+.cover-tilt[data-tilting] .book3d__front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 55%);
 }
 .book3d__front {
   position: relative;
