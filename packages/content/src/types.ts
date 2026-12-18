@@ -44,6 +44,8 @@ export type Book = {
   /** Chapters online for a book outside the DKSE series (read at /read/books/<slug>). */
   libraryChapterCount?: number;
   cover?: SanityImage;
+  /** Optional 3D mockup picture from the Studio; shown instead of the 3D book drawn from the cover. */
+  mockup?: SanityImage;
   description?: string;
   body?: RichText;
   formats?: Array<"print" | "digital">;
@@ -52,6 +54,8 @@ export type Book = {
   ebookPriceZmw?: number;
   buyUrl?: string;
   featured?: boolean;
+  /** Publication date set in the Studio (YYYY-MM-DD), if any. */
+  publishedAt?: string;
   /** "comingSoon": listed with a label, not readable or for sale (see reading.ts). */
   visibility?: "shown" | "comingSoon" | "hidden";
 };

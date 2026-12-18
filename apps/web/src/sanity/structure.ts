@@ -60,6 +60,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.documentTypeListItem("article").title("Articles"),
       S.documentTypeListItem("book").title("Bookstore"),
+      S.documentTypeListItem("bookBundle").title("Book bundles"),
       S.listItem()
         .title("Book chapters (other books)")
         .id("bookChapters")

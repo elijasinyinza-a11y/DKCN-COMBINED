@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container, Eyebrow } from "@dkcn/ui";
-import { bookSections, booksInSection, getBooks } from "@dkcn/content";
+import { Container } from "@dkcn/ui";
+import { bookSections, booksInSection, getBooks, getBundles } from "@dkcn/content";
 import { PageHeader } from "@/components/PageHeader";
 import { BookGrid } from "@/components/cms/BookCard";
 import { EmptyState } from "@/components/cms/EmptyState";
+import { BookstoreNav } from "@/components/cms/BookstoreNav";
+import { BundleGrid } from "@/components/cms/BundleCard";
 import { Button } from "@/components/Button";
 import { SectionHead } from "@/components/SectionHead";
 import { CtaBand } from "@/components/CtaBand";
@@ -16,25 +17,26 @@ export const metadata: Metadata = {
 };
 
 export default async function BookstorePage() {
-  const books = await getBooks();
+  const [books, bundles] = await Promise.all([getBooks(), getBundles()]);
   const sections = bookSections.map((s) => ({ ...s, books: booksInSection(books, s.key) })).filter((s) => s.books.length);
   return (
     <>
       <PageHeader eyebrow="Divine Keys Publishing" title="Bookstore" intro="Books from Divine Keys Publishing, in print and digital." />
-      {sections.length > 1 && (
-        <Container className="pt-10 pb-2">
-          <nav aria-label="Bookstore sections" className="flex flex-wrap gap-2">
-            {sections.map((s) => (
-              <a
-                key={s.key}
-                href={`#${s.slug}`}
-                className="inline-flex min-h-10 items-center rounded-sm border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
-              >
-                {s.title}
-              </a>
-            ))}
-          </nav>
-        </Container>
+      <BookstoreNav current="all" />
+      {bundles.length > 0 && (
+        <section id="bundles" aria-labelledby="bundles-title">
+          <Container className="flex flex-col gap-8 py-16 sm:py-20">
+            <SectionHead
+              id="bundles-title"
+              label="Bundles"
+              title="Book bundles"
+              intro="Books sold together at one price."
+              link={{ href: "/bookstore/bundles", text: "All bundles" }}
+              className="mb-0"
+            />
+            <BundleGrid bundles={bundles.slice(0, 3)} />
+          </Container>
+        </section>
       )}
       {sections.length ? (
         sections.map((s, i) => (

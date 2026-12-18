@@ -2,7 +2,7 @@ import "server-only";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { esc, layout, sendEmail, siteUrl, button } from "@/lib/email";
 import { grantAccess } from "@/lib/reading/access";
-import { grantEbook } from "@/lib/ebooks/access";
+import { grantEbook, grantEbookBundle } from "@/lib/ebooks/access";
 import { grantCircle, upgradeCircle } from "@/lib/circle/access";
 import { circleTierLabel, isCircleTier, tierHasLibrary, type CircleTier } from "@dkcn/content";
 import { verifyTransaction, type VerifiedTransaction } from "./flutterwave";
@@ -17,7 +17,7 @@ export type OrderRow = {
   user_id: string;
   email: string;
   name: string | null;
-  product: "library_subscription" | "ebook" | "circle_membership" | "circle_upgrade";
+  product: "library_subscription" | "ebook" | "ebook_bundle" | "circle_membership" | "circle_upgrade";
   /** City Builders' Circle category, for membership and upgrade orders. */
   tier: CircleTier | null;
   label: string;
@@ -25,8 +25,10 @@ export type OrderRow = {
   months: number | null;
   /** Pass length in days (the 7-day pass); null otherwise. */
   days: number | null;
-  /** The book bought, for an ebook order. */
+  /** The book bought, for an ebook order; the bundle, for an ebook bundle order. */
   book_slug: string | null;
+  /** The books in an ebook bundle, as they were when the order was placed. */
+  bundle_books?: Array<{ slug: string; title: string }> | null;
   amount: number;
   status: "pending" | "successful" | "failed" | "cancelled";
   paid_at: string | null;
@@ -108,6 +110,7 @@ async function processOrder(tx: VerifiedTransaction): Promise<OrderRow | null> {
   // Granting is idempotent, so a repeat call still makes sure access exists.
   const paid = updated ?? order;
   if (paid.product === "ebook") await grantEbook(paid);
+  else if (paid.product === "ebook_bundle") await grantEbookBundle({ ...paid, bundle_books: paid.bundle_books ?? null });
   else if (paid.product === "circle_membership") await grantCircle(paid);
   else if (paid.product === "circle_upgrade") {
     if (isCircleTier(paid.tier)) await upgradeCircle({ userId: paid.user_id, target: paid.tier, orderId: paid.id });
@@ -120,6 +123,7 @@ async function processOrder(tx: VerifiedTransaction): Promise<OrderRow | null> {
 
 async function sendConfirmation(order: OrderRow) {
   if (order.product === "ebook") return sendEbookConfirmation(order);
+  if (order.product === "ebook_bundle") return sendBundleConfirmation(order);
   if (order.product === "circle_membership" || order.product === "circle_upgrade") return sendCircleConfirmation(order);
   const { data: access } = (await getAdminClient()
     ?.from("reading_access")
@@ -156,6 +160,25 @@ async function sendEbookConfirmation(order: OrderRow) {
        <p style="font-size:13px;color:#4F4F4F">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address to download. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
     ),
     text: `We have received your payment of ${formatKwacha(Number(order.amount))} for the ebook ${title}.\n\nDownload it from your account: ${siteUrl}/account#ebooks`,
+  });
+}
+
+async function sendBundleConfirmation(order: OrderRow) {
+  const title = order.label.replace(/^Ebook bundle:\s*/, "");
+  const books = order.bundle_books ?? [];
+  await sendEmail({
+    to: order.email,
+    subject: `Your ebooks: ${title}`,
+    html: layout(
+      "Thank you",
+      `<p>${order.name ? `Dear ${esc(order.name.split(" ")[0])},` : "Dear reader,"}</p>
+       <p>We have received your payment of <strong>${esc(formatKwacha(Number(order.amount)))}</strong> for the ebook bundle <strong>${esc(title)}</strong>.</p>
+       ${books.length ? `<p>These books are now yours:</p><ul>${books.map((b) => `<li>${esc(b.title)}</li>`).join("")}</ul>` : ""}
+       <p>Download each one from your account as an EPUB, which opens on any phone, tablet or e-reader. Your copies carry your name and are for your personal use. The books are also open to you in the online reader.</p>
+       ${button(`${siteUrl}/account#ebooks`, "Download your ebooks")}
+       <p style="font-size:13px;color:#4F4F4F">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address to download. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
+    ),
+    text: `We have received your payment of ${formatKwacha(Number(order.amount))} for the ebook bundle ${title}.${books.length ? `\n\nYour books: ${books.map((b) => b.title).join(", ")}.` : ""}\n\nDownload them from your account: ${siteUrl}/account#ebooks`,
   });
 }
 

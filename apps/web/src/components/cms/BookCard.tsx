@@ -1,19 +1,35 @@
 import Link from "next/link";
-import { bookReadHref, isComingSoon, type Book } from "@dkcn/content";
+import { bookReadHref, isComingSoon, isEbookForSale, type Book } from "@dkcn/content";
 import { BookCover } from "./BookCover";
+
+/** Kwacha with no decimals unless needed: K350, K99.50. */
+export const kwacha = (n: number) =>
+  `K${Number(n).toLocaleString("en-ZM", { minimumFractionDigits: Number.isInteger(Number(n)) ? 0 : 2, maximumFractionDigits: 2 })}`;
+
+/** What a book costs, format by format, for cards and lists: "Paperback K350 · Ebook K120". */
+export function bookPrices(book: Book): string[] {
+  return [
+    ...(book.priceZmw != null ? [`Paperback ${kwacha(book.priceZmw)}`] : []),
+    ...(isEbookForSale(book) ? [`Ebook ${kwacha(Number(book.ebookPriceZmw))}`] : []),
+  ];
+}
 
 /** A book in a Bookstore grid. DKSE volumes show their number; any book with chapters online gets a link to read it. */
 export function BookCard({ book }: { book: Book }) {
   const vol = book.volume;
   const readHref = bookReadHref(book);
+  const prices = bookPrices(book);
   return (
-    <div className="flex flex-col gap-3">
-      <Link href={`/bookstore/${book.slug}`} className="flex flex-col gap-3 text-text hover:text-text">
+    <div className="group flex flex-col gap-3">
+      <Link href={`/bookstore/${book.slug}`} className="flex flex-col gap-3 text-text no-underline hover:text-text">
         <BookCover book={book} />
-        {vol && <span className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">Volume {vol.number}</span>}
-        <span className={`font-display text-xl font-bold leading-tight ${vol ? "" : "mt-2"}`}>{book.title}</span>
-        {isComingSoon(book) && <ComingSoon />}
-        {book.priceZmw != null && <span className="text-sm text-muted">K{book.priceZmw.toLocaleString("en-ZM")}</span>}
+        {vol && <span className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Volume {vol.number}</span>}
+        <span className={`font-display text-xl font-bold leading-tight group-hover:underline ${vol ? "" : "mt-2"}`}>{book.title}</span>
+        {isComingSoon(book) ? (
+          <ComingSoon />
+        ) : (
+          prices.length > 0 && <span className="text-sm text-muted">{prices.join(" · ")}</span>
+        )}
       </Link>
       {readHref && (
         <Link href={readHref} className="self-start text-sm font-semibold">
@@ -27,9 +43,7 @@ export function BookCard({ book }: { book: Book }) {
 /** Label for a book listed before it can be read or bought. */
 export function ComingSoon() {
   return (
-    <span className="self-start rounded-sm border border-gold/40 bg-gold-pale/40 px-3 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
-      Coming soon
-    </span>
+    <span className="self-start rounded-sm bg-red-tint px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-deep">Coming soon</span>
   );
 }
 

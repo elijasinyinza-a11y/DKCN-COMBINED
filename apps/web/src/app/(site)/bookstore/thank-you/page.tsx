@@ -21,12 +21,13 @@ export default async function EbookThankYouPage({ searchParams }: { searchParams
     const { data } = (await getAdminClient()?.from("orders").select("*").eq("id", id).maybeSingle<OrderRow>()) ?? { data: null };
     order = data;
   }
-  const title = order?.label.replace(/^Ebook:\s*/, "") ?? "your ebook";
+  const bundle = order?.product === "ebook_bundle";
+  const title = order?.label.replace(/^Ebook( bundle)?:\s*/, "") ?? "your ebook";
   const paid = order?.status === "successful";
   const cancelled = !paid && (status === "cancelled" || order?.status === "cancelled");
   const failed = !paid && !cancelled && (status === "failed" || order?.status === "failed");
-  const heading = paid ? "Your ebook is ready" : cancelled ? "Payment cancelled" : failed ? "Payment not completed" : "Payment being confirmed";
-  const backHref = order?.book_slug ? `/bookstore/${order.book_slug}#ebook` : "/bookstore";
+  const heading = paid ? (bundle ? "Your ebooks are ready" : "Your ebook is ready") : cancelled ? "Payment cancelled" : failed ? "Payment not completed" : "Payment being confirmed";
+  const backHref = order?.book_slug ? (bundle ? `/bookstore/bundles/${order.book_slug}` : `/bookstore/${order.book_slug}#ebook`) : "/bookstore";
 
   return (
     <>
@@ -34,8 +35,11 @@ export default async function EbookThankYouPage({ searchParams }: { searchParams
       <Container className="flex max-w-2xl flex-col gap-6 py-14 text-lg leading-relaxed text-muted">
         {paid && order ? (
           <p>
-            We have received your payment of <strong className="text-text">{formatKwacha(Number(order.amount))}</strong> for <em>{title}</em>. Download
-            it from your account as an EPUB; it is also open to you in the online reader. A receipt is on its way to your email.
+            We have received your payment of <strong className="text-text">{formatKwacha(Number(order.amount))}</strong> for <em>{title}</em>.{" "}
+            {bundle
+              ? "Download each book from your account as an EPUB; they are also open to you in the online reader."
+              : "Download it from your account as an EPUB; it is also open to you in the online reader."}{" "}
+            A receipt is on its way to your email.
           </p>
         ) : cancelled ? (
           <p>No money was taken. You can buy the ebook whenever you&apos;re ready.</p>
@@ -48,7 +52,7 @@ export default async function EbookThankYouPage({ searchParams }: { searchParams
           </p>
         )}
         <div className="flex flex-wrap gap-3">
-          {paid ? <Button href="/account#ebooks">Download your ebook</Button> : <Button href={backHref}>Back to the book</Button>}
+          {paid ? <Button href="/account#ebooks">{bundle ? "Download your ebooks" : "Download your ebook"}</Button> : <Button href={backHref}>{bundle ? "Back to the bundle" : "Back to the book"}</Button>}
           <Button href="/account" variant="outline-dark">
             My account
           </Button>
