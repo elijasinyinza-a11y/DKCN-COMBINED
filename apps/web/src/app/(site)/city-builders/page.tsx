@@ -43,7 +43,7 @@ export default async function CityBuildersPage() {
       <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-10">
           <section aria-labelledby="who" className="flex flex-col gap-3">
-            <h2 id="who" className="font-display text-3xl font-normal tracking-tight">
+            <h2 id="who" className="font-display text-3xl font-semibold tracking-tight">
               Who it is for
             </h2>
             <p className="max-w-2xl whitespace-pre-line text-lg leading-relaxed text-muted">{settings.whoFor || DEFAULT_WHO}</p>
@@ -114,7 +114,7 @@ export default async function CityBuildersPage() {
             </h2>
             <ol className="grid gap-4 sm:grid-cols-3">
               {steps.map((s, i) => (
-                <li key={s.title} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-white p-6">
+                <li key={s.title} className="flex flex-col gap-1.5 rounded-sm border border-line bg-white p-6">
                   <span className="text-sm font-semibold text-gold-deep">Step {i + 1}</span>
                   <span className="font-display text-2xl font-bold text-text">{s.title}</span>
                   <span className="text-[15px] leading-relaxed text-muted">{s.text}</span>
@@ -124,7 +124,7 @@ export default async function CityBuildersPage() {
           </section>
         </div>
 
-        <aside aria-labelledby="join" className="flex h-fit flex-col gap-5 rounded-xl bg-ink p-7 text-white lg:sticky lg:top-28">
+        <aside aria-labelledby="join" className="flex h-fit flex-col gap-5 rounded-sm bg-ink p-7 text-white lg:sticky lg:top-28">
           <Eyebrow tone="light">Membership</Eyebrow>
           <h2 id="join" className="font-display text-3xl font-semibold">
             Join the Circle

@@ -19,7 +19,7 @@ export default async function Page() {
       <PageHeader eyebrow="Partner" title="Give" intro="Give to the work of DKCN by mobile money (Airtel, MTN, Zamtel) or card." />
       {open ? (
         <Container className="py-14">
-          <div className="max-w-2xl rounded-2xl border border-line bg-white p-6 sm:p-9">
+          <div className="max-w-2xl rounded-sm border border-line bg-white p-6 sm:p-9">
             <GiveForm amounts={amounts} designations={designations} />
           </div>
         </Container>

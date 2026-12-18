@@ -22,6 +22,13 @@
   a:hover {
     color: var(--color-gold-deep);
   }
+  /* Links inside running text are underlined, so they don't rely on colour alone (SEERWIRE style). */
+  p a:not([class]),
+  li a:not([class]) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;

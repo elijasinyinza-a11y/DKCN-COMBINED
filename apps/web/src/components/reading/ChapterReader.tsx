@@ -91,7 +91,7 @@ export function ChapterReader({
         )}
         <nav aria-label="Chapters" className="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
           {c.prev ? (
-            <Link href={chapterHref(c.prev.slug)} className="flex flex-col gap-1 rounded-xl border border-line bg-white p-5 text-text hover:border-gold-soft hover:text-text">
+            <Link href={chapterHref(c.prev.slug)} className="flex flex-col gap-1 rounded-sm border border-line bg-white p-5 text-text hover:border-gold-soft hover:text-text">
               <span className="text-xs text-subtle">← {c.prev.kind === "front" ? "Previous" : chapterLabel(c.prev)}</span>
               <span className="font-display text-xl font-bold">{c.prev.title}</span>
             </Link>
@@ -99,12 +99,12 @@ export function ChapterReader({
             <span />
           )}
           {c.next ? (
-            <Link href={chapterHref(c.next.slug)} className="flex flex-col items-end gap-1 rounded-xl border border-line bg-white p-5 text-right text-text hover:border-gold-soft hover:text-text">
+            <Link href={chapterHref(c.next.slug)} className="flex flex-col items-end gap-1 rounded-sm border border-line bg-white p-5 text-right text-text hover:border-gold-soft hover:text-text">
               <span className="text-xs text-subtle">{c.next.kind === "front" ? "Next" : chapterLabel(c.next)} →</span>
               <span className="font-display text-xl font-bold">{c.next.title}</span>
             </Link>
           ) : (
-            <Link href={back.href} className="flex items-center justify-end rounded-xl border border-dashed border-line p-5 text-[15px] font-semibold">
+            <Link href={back.href} className="flex items-center justify-end rounded-sm border border-dashed border-line p-5 text-[15px] font-semibold">
               Back to the {source.type === "volume" ? "volume" : "book"} →
             </Link>
           )}

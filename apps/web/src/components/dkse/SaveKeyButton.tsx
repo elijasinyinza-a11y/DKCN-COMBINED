@@ -12,7 +12,7 @@ export function SaveKeyButton({ date, title }: { date: string; title: string }) 
   const [saved, setSaved] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const cls =
-    "inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink-line px-4 text-sm font-semibold text-cream transition hover:bg-white/5 hover:text-white disabled:opacity-60";
+    "inline-flex min-h-11 items-center gap-2 rounded-sm border border-ink-line px-4 text-sm font-semibold text-cream transition hover:bg-white/5 hover:text-white disabled:opacity-60";
 
   useEffect(() => {
     const supabase = getBrowserClient();

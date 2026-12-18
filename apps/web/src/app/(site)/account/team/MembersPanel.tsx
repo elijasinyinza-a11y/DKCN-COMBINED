@@ -40,9 +40,9 @@ const ERRORS: Record<string, string> = {
   upgrade: "There was no running membership in a lower category to move up.",
 };
 
-const fieldClass = "min-h-11 rounded-lg border border-field bg-white px-3 text-[15px] text-text focus:border-gold";
-const primary = "min-h-11 rounded-lg bg-gold px-5 font-semibold text-white hover:bg-gold-deep";
-const secondary = "min-h-11 rounded-lg border border-line px-5 font-semibold text-text hover:border-gold-soft";
+const fieldClass = "min-h-11 rounded-sm border border-field bg-white px-3 text-[15px] text-text focus:border-gold";
+const primary = "min-h-11 rounded-sm bg-gold px-5 font-semibold text-white hover:bg-gold-deep";
+const secondary = "min-h-11 rounded-sm border border-line px-5 font-semibold text-text hover:border-gold-soft";
 
 function Pill({ href, current, children }: { href: string; current: boolean; children: React.ReactNode }) {
   return (
@@ -109,13 +109,13 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
 
       <FormMessage message={done ? DONE[done] : undefined} error={error ? ERRORS[error] : undefined} />
       {list.error && (
-        <p role="alert" className="rounded-2xl border border-line bg-white p-6 text-text">
+        <p role="alert" className="rounded-sm border border-line bg-white p-6 text-text">
           The applications couldn&apos;t be loaded just now. Please refresh the page in a moment.
         </p>
       )}
 
       {rows.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
+        <p className="rounded-sm border border-dashed border-line bg-white p-6 text-muted">
           {show === "pending" ? "No applications waiting for review." : show === "approved" ? "No approved members yet." : "No declined applications."}
         </p>
       ) : (
@@ -126,7 +126,7 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
             const email = emailOf.get(r.user_id);
             return (
               <li key={r.user_id}>
-                <article aria-labelledby={`c-${r.user_id}`} className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6">
+                <article aria-labelledby={`c-${r.user_id}`} className="flex flex-col gap-4 rounded-sm border border-line bg-white p-6">
                   <header className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex flex-col gap-1">
                       <h2 id={`c-${r.user_id}`} className="font-display text-2xl font-bold">

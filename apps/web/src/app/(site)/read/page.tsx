@@ -37,7 +37,7 @@ export default async function ReadPage() {
           {todaysKey && (
             <Link
               href={todayHref}
-              className="flex min-w-0 flex-[1_1_360px] flex-col gap-4 rounded-2xl border border-ink-line bg-ink-soft p-8 text-cream hover:border-gold hover:text-cream"
+              className="flex min-w-0 flex-[1_1_360px] flex-col gap-4 rounded-sm border border-ink-line bg-ink-soft p-8 text-cream hover:border-gold hover:text-cream"
             >
               <Eyebrow tone="light">
                 {isToday ? "Today's key" : "Latest key"} · {formatDate(todaysKey.date)}
@@ -66,7 +66,7 @@ export default async function ReadPage() {
             <h2 className="mb-8 font-display text-4xl font-semibold">Recent keys</h2>
             <div className="grid gap-5 sm:grid-cols-2">
               {earlier.map((k) => (
-                <Link key={k._id} href={keyHref(k.date)} className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-6 text-text hover:border-gold hover:text-text">
+                <Link key={k._id} href={keyHref(k.date)} className="flex flex-col gap-2 rounded-sm border border-line bg-white p-6 text-text hover:border-gold hover:text-text">
                   <span className="text-xs text-subtle">{formatDate(k.date, { weekday: true })}</span>
                   <span className="font-display text-2xl font-bold">{k.title}</span>
                   <span className="line-clamp-2 text-[15px] text-muted">{k.key}</span>

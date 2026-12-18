@@ -45,7 +45,7 @@ export default async function MediaPage() {
 
       <Container className="grid gap-5 py-14 sm:grid-cols-2">
         {work.map((w) => (
-          <Link key={w.href} href={w.href} className="flex flex-col gap-2 rounded-xl border border-line bg-white p-7 text-text hover:border-gold hover:text-text">
+          <Link key={w.href} href={w.href} className="flex flex-col gap-2 rounded-sm border border-line bg-white p-7 text-text hover:border-gold hover:text-text">
             <span className="font-display text-3xl font-bold">{w.title}</span>
             <span className="text-[15px] leading-relaxed text-muted">{w.text}</span>
             <span className="mt-2 font-semibold text-gold-deep">Watch →</span>
@@ -83,7 +83,7 @@ export default async function MediaPage() {
               </div>
             )}
           </div>
-          <div className="rounded-xl border border-line bg-white p-6 sm:p-8">
+          <div className="rounded-sm border border-line bg-white p-6 sm:p-8">
             {isAdminConfigured ? (
               <ContactForm subject="Divine Keys Media production enquiry" />
             ) : (

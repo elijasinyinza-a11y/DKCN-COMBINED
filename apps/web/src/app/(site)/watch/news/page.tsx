@@ -67,7 +67,7 @@ export default async function NewsPage({ searchParams }: Props) {
             )}
             <div className="flex flex-col gap-3">
               <Eyebrow tone="light">Latest bulletin</Eyebrow>
-              <h2 id="latest-bulletin" className="font-display text-3xl font-normal leading-tight tracking-tight">
+              <h2 id="latest-bulletin" className="font-display text-3xl font-semibold leading-tight tracking-tight">
                 {bulletin.title}
               </h2>
               <p className="text-sm text-cream-muted">{formatDate(bulletin.date)}</p>
@@ -114,7 +114,7 @@ export default async function NewsPage({ searchParams }: Props) {
           </>
         )}
 
-        <div className="flex flex-col gap-3 rounded-xl border border-line bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-sm border border-line bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-[15px] leading-relaxed text-muted">
             Seen something your community should know about? Send it to the DKCN News desk. We check every tip before we publish.
           </p>

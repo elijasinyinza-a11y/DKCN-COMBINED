@@ -81,7 +81,7 @@ function EventCard({ e, discounts }: { e: CircleEvent; discounts: "general" | "p
   const end = e.endsAt ? new Date(e.endsAt) : null;
   const sameDay = end && start.toLocaleDateString("en-CA", { timeZone: "Africa/Lusaka" }) === end.toLocaleDateString("en-CA", { timeZone: "Africa/Lusaka" });
   return (
-    <li className="flex flex-col gap-2 rounded-xl border border-line bg-white p-6">
+    <li className="flex flex-col gap-2 rounded-sm border border-line bg-white p-6">
       <span className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-deep">{EVENT_KIND[e.kind] ?? "Event"}</span>
       <span className="font-display text-2xl font-bold leading-tight text-text">{e.title}</span>
       <span className="text-sm text-muted">
@@ -99,7 +99,7 @@ function EventCard({ e, discounts }: { e: CircleEvent; discounts: "general" | "p
         <p className="text-sm text-muted">General and Premium members get a discount on this event.</p>
       ) : null}
       {discount && (
-        <p className="rounded-lg bg-red-tint px-3 py-2 text-[15px] text-text">
+        <p className="rounded-sm bg-red-tint px-3 py-2 text-[15px] text-text">
           <strong>Members&apos; discount: </strong>
           {discount}
           {e.howToClaim ? <span className="block text-sm text-muted">{e.howToClaim}</span> : null}
@@ -114,7 +114,7 @@ function EventCard({ e, discounts }: { e: CircleEvent; discounts: "general" | "p
   );
 }
 
-const empty = "rounded-xl border border-dashed border-line bg-white p-6 text-muted";
+const empty = "rounded-sm border border-dashed border-line bg-white p-6 text-muted";
 
 /** Members only: active members (and the team, to check content). Never cached. */
 export default async function CircleMembersPage({ searchParams }: { searchParams: Promise<{ sector?: string }> }) {
@@ -205,8 +205,8 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                   <ol className="flex flex-col gap-3">
                     {track.lessons.map((lesson, i) => (
                       <li key={lesson._id}>
-                        <details className="group rounded-xl border border-line bg-white open:border-gold-soft">
-                          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-3 [&::-webkit-details-marker]:hidden">
+                        <details className="group rounded-sm border border-line bg-white open:border-gold-soft">
+                          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-sm px-5 py-3 [&::-webkit-details-marker]:hidden">
                             <span className="flex flex-col">
                               <span className="text-xs font-semibold text-gold-deep">Lesson {i + 1}{lesson.duration ? ` · ${lesson.duration}` : ""}</span>
                               <span className="font-semibold text-text">{lesson.title}</span>
@@ -265,7 +265,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
               {upcoming.length ? (
                 <ul className="flex flex-col gap-3">
                   {upcoming.map((m) => (
-                    <li key={m._id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-white p-5">
+                    <li key={m._id} className="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-line bg-white p-5">
                       <div className="flex flex-col gap-1">
                         <span className="font-semibold text-text">{m.title}</span>
                         <time dateTime={m.startsAt} className="text-sm text-muted">
@@ -278,7 +278,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                           href={m.joinUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center rounded-lg bg-gold px-5 font-semibold text-white hover:bg-gold-deep hover:text-white"
+                          className="inline-flex min-h-11 items-center rounded-sm bg-gold px-5 font-semibold text-white hover:bg-gold-deep hover:text-white"
                         >
                           Join the meeting<span className="sr-only"> (opens in a new tab)</span>
                         </a>
@@ -297,7 +297,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                 <h3 className="mb-3 font-display text-2xl font-bold">Past meetings</h3>
                 <ul className="grid gap-6 sm:grid-cols-2">
                   {past.map((m) => (
-                    <li key={m._id} className="flex flex-col gap-3 rounded-xl border border-line bg-white p-5">
+                    <li key={m._id} className="flex flex-col gap-3 rounded-sm border border-line bg-white p-5">
                       <div className="flex flex-col gap-1">
                         <span className="font-semibold text-text">{m.title}</span>
                         <time dateTime={m.startsAt} className="text-sm text-muted">
@@ -337,7 +337,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
 
         <Section id="opportunities" eyebrow="Premium members" title="Business opportunities">
           {!premium ? (
-            <div className="flex max-w-2xl flex-col items-start gap-4 rounded-xl border border-gold-soft bg-white p-6">
+            <div className="flex max-w-2xl flex-col items-start gap-4 rounded-sm border border-gold-soft bg-white p-6">
               <p className="text-muted">Premium members get opportunities in four areas:</p>
               <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-muted">
                 {OPPORTUNITY_AREAS.map((a) => (
@@ -374,7 +374,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                     <ul className="flex flex-col gap-4">
                       {items.map((o) => (
                         <li key={o._id}>
-                          <article aria-labelledby={`o-${o._id}`} className="flex flex-col gap-3 rounded-xl border border-line bg-white p-6">
+                          <article aria-labelledby={`o-${o._id}`} className="flex flex-col gap-3 rounded-sm border border-line bg-white p-6">
                             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-deep">
                               {opportunityActivityTitle(o.kind, o.activity) ?? area.title} · Posted {longDate(o.postedOn)}
                               {o.closesOn ? ` · Closes ${longDate(o.closesOn)}` : ""}
@@ -456,7 +456,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
               {shown.map((d) => {
                 const chat = whatsappChatHref(d.whatsapp, `Hello ${d.full_name.split(" ")[0]}, I found you in the City Builders' Circle directory. `);
                 return (
-                  <li key={d.user_id} className="flex flex-col gap-2 rounded-xl border border-line bg-white p-6">
+                  <li key={d.user_id} className="flex flex-col gap-2 rounded-sm border border-line bg-white p-6">
                     <span className="font-display text-2xl font-bold leading-tight text-text">{d.business_name}</span>
                     <span className="text-sm text-muted">
                       {d.full_name} · {d.sector} · {d.town}
@@ -470,7 +470,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                         href={chat}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg border border-stone px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
+                        className="mt-auto inline-flex min-h-11 items-center justify-center rounded-sm border border-stone px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
                       >
                         Message on WhatsApp<span className="sr-only"> {d.full_name} (opens in a new tab)</span>
                       </a>
@@ -492,7 +492,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                 href={community}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-lg bg-gold px-5 font-semibold text-white hover:bg-gold-deep hover:text-white"
+                className="inline-flex min-h-11 items-center rounded-sm bg-gold px-5 font-semibold text-white hover:bg-gold-deep hover:text-white"
               >
                 Join the WhatsApp community<span className="sr-only"> (opens in a new tab)</span>
               </a>
@@ -528,7 +528,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
 
         {member?.status === "approved" && (
           <Section id="profile" eyebrow="You" title="My profile">
-            <div className="max-w-2xl rounded-xl border border-line bg-white p-6 sm:p-9">
+            <div className="max-w-2xl rounded-sm border border-line bg-white p-6 sm:p-9">
               <CircleProfileForm initial={member} />
             </div>
           </Section>

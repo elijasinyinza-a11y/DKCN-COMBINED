@@ -37,7 +37,7 @@ function DataTable({ value }: { value: Table }) {
   return (
     <figure className="my-8">
       {/* Focusable so keyboard users can scroll a wide table. */}
-      <div role="region" aria-label={value.caption ?? "Table"} tabIndex={0} className="overflow-x-auto rounded-xl border border-line bg-white">
+      <div role="region" aria-label={value.caption ?? "Table"} tabIndex={0} className="overflow-x-auto rounded-sm border border-line bg-white">
         <table className="w-full min-w-[520px] border-collapse text-left text-[15px] leading-snug">
           {value.caption && <caption className="sr-only">{value.caption}</caption>}
           <tbody>
@@ -109,7 +109,7 @@ const components: PortableTextComponents = {
       const full = imageUrl(value, Math.min(size?.width ?? 2400, 2400));
       return (
         <figure className="my-8">
-          <Image src={src} alt={value.alt ?? ""} width={width} height={height} sizes="(min-width: 768px) 680px, 100vw" className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-xl" />
+          <Image src={src} alt={value.alt ?? ""} width={width} height={height} sizes="(min-width: 768px) 680px, 100vw" className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-sm" />
           {(value.caption || full) && (
             <figcaption className="mt-3 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-center text-sm text-muted">
               {value.caption && <span className="italic">{value.caption}</span>}

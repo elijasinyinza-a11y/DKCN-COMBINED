@@ -12,7 +12,7 @@ const kwacha = (n: number) => `K${n.toLocaleString("en-ZM")}`;
 function Choice({ name, value, checked, onChange, children }: { name: string; value: string; checked: boolean; onChange: (v: string) => void; children: React.ReactNode }) {
   return (
     <label
-      className={`flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 text-center text-[15px] font-semibold transition-colors ${
+      className={`flex min-h-11 cursor-pointer items-center justify-center rounded-sm border px-4 text-center text-[15px] font-semibold transition-colors ${
         checked ? "border-gold bg-gold text-white" : "border-field bg-white text-text hover:border-gold"
       }`}
     >
@@ -87,7 +87,7 @@ export function GiveForm({
               value={custom}
               onChange={(e) => setCustom(e.target.value.replace(/[^\d.]/g, ""))}
               placeholder="Amount"
-              className="min-h-11 w-40 rounded-lg border border-field bg-white px-4 text-[15px]"
+              className="min-h-11 w-40 rounded-sm border border-field bg-white px-4 text-[15px]"
             />
           </div>
         )}
@@ -101,7 +101,7 @@ export function GiveForm({
           id="designation"
           name="designation"
           defaultValue={f.designation || designations[0]?.value}
-          className="min-h-11 rounded-lg border border-field bg-white px-4 text-[15px] text-text"
+          className="min-h-11 rounded-sm border border-field bg-white px-4 text-[15px] text-text"
         >
           {designations.map((d) => (
             <option key={d.value} value={d.value}>

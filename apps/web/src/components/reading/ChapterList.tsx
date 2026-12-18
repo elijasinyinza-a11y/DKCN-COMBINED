@@ -48,7 +48,7 @@ function ChapterGroups({ chapters, href, mark }: ListProps) {
 
 function Chapters({ chapters, href, mark }: ListProps) {
   return (
-    <ol className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white">
+    <ol className="flex flex-col divide-y divide-line rounded-sm border border-line bg-white">
       {chapters.map((c) => (
         <li key={c._id}>
           <Link href={href(c.slug)} className="flex items-baseline gap-4 p-5 text-text hover:bg-ivory hover:text-text">
@@ -74,7 +74,7 @@ function Chapters({ chapters, href, mark }: ListProps) {
  */
 export function AccessNote({ freeInFull, capped = false }: { freeInFull: boolean; capped?: boolean }) {
   return (
-    <p className="max-w-2xl rounded-xl border border-gold-soft bg-white px-5 py-4 text-[15px] text-muted">
+    <p className="max-w-2xl rounded-sm border border-gold-soft bg-white px-5 py-4 text-[15px] text-muted">
       {freeInFull ? (
         <>
           <strong className="text-text">Free to read in full</strong> — this is our featured book.

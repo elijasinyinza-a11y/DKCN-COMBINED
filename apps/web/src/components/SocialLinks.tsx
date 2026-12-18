@@ -30,7 +30,7 @@ export function WhatsAppButton({ href, children = "Chat on WhatsApp", className 
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-11 items-center justify-center rounded-lg bg-ink px-5 text-sm font-semibold text-cream hover:text-white ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-sm bg-ink px-5 text-sm font-semibold text-cream hover:text-white ${className}`}
     >
       {children}
       <span className="sr-only"> (opens WhatsApp)</span>

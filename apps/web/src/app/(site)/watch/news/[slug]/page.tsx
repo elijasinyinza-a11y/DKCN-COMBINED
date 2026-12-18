@@ -74,7 +74,7 @@ export default async function NewsStoryPage({ params }: Props) {
           {newsSectionLabel(story.section)}
           {story.kind === "perspective" ? " · Kingdom Perspective (opinion)" : ""}
         </Eyebrow>
-        <h1 className="font-display text-4xl font-normal leading-[1.08] tracking-tight sm:text-6xl">{story.title}</h1>
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">{story.title}</h1>
         <p className="text-sm text-subtle">
           {story.byline ?? "DKCN News"} · {story.place ? `${story.place}, ` : ""}
           {formatDate(story.date)}
@@ -111,7 +111,7 @@ export default async function NewsStoryPage({ params }: Props) {
           </section>
         ) : null}
         {story.correction && (
-          <p className="rounded-xl border border-line bg-white p-4 text-[15px] text-muted">
+          <p className="rounded-sm border border-line bg-white p-4 text-[15px] text-muted">
             <strong className="text-text">Correction:</strong> {story.correction}
           </p>
         )}

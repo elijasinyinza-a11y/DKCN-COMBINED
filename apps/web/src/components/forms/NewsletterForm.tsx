@@ -15,7 +15,7 @@ export function NewsletterForm() {
       <Honeypot />
       <input type="hidden" name="source" value="home" />
       {state.ok ? (
-        <p role="status" className="rounded-lg bg-[#e8f1e4] px-4 py-3 text-[15px] text-[#2d5a1f]">
+        <p role="status" className="rounded-sm bg-[#e8f1e4] px-4 py-3 text-[15px] text-[#2d5a1f]">
           {state.message}
         </p>
       ) : (
@@ -32,12 +32,12 @@ export function NewsletterForm() {
               autoComplete="email"
               placeholder="you@example.com"
               defaultValue={state.fields?.email}
-              className="min-h-11 min-w-0 flex-[1_1_240px] rounded-lg border border-field bg-white px-4 text-[15px]"
+              className="min-h-11 min-w-0 flex-[1_1_240px] rounded-sm border border-field bg-white px-4 text-[15px]"
             />
             <button
               type="submit"
               disabled={pending}
-              className="min-h-11 rounded-lg bg-gold px-6 font-semibold text-white hover:bg-gold-deep disabled:cursor-wait disabled:opacity-70"
+              className="min-h-11 rounded-sm bg-gold px-6 font-semibold text-white hover:bg-gold-deep disabled:cursor-wait disabled:opacity-70"
             >
               {pending ? "Please wait…" : "Subscribe"}
             </button>

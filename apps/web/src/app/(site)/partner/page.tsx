@@ -25,7 +25,7 @@ export default async function Page() {
       {open ? (
         <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_1.5fr]">
           <div className="flex flex-col gap-4 leading-relaxed text-muted">
-            <h2 className="font-display text-3xl font-normal tracking-tight text-text">Partner monthly</h2>
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-text">Partner monthly</h2>
             <p>Choose an amount and where it goes. Give by card automatically each month, or by mobile money with a monthly one-tap reminder.</p>
             <p>
               Already a partner?{" "}

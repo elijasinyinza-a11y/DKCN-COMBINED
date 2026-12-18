@@ -23,7 +23,7 @@ export default async function VolumesPage() {
       />
       <Container className="flex flex-col gap-16 py-14">
         <section aria-labelledby="dkse-volumes" className="flex flex-col gap-8">
-          <h2 id="dkse-volumes" className="font-display text-3xl font-normal tracking-tight">
+          <h2 id="dkse-volumes" className="font-display text-3xl font-semibold tracking-tight">
             Divine Keys for Spiritual Exploits
           </h2>
           {volumes.length ? <VolumeGrid volumes={volumes} /> : <EmptyState>Volumes will appear here.</EmptyState>}

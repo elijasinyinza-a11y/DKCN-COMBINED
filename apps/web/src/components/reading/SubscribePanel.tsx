@@ -33,7 +33,7 @@ export function SubscribePanel({
   freeBook?: FreeBook | null;
 }) {
   return (
-    <aside aria-labelledby="subscribe-panel" className="my-10 flex flex-col gap-4 rounded-2xl bg-ink p-7 text-cream sm:p-9">
+    <aside aria-labelledby="subscribe-panel" className="my-10 flex flex-col gap-4 rounded-sm bg-ink p-7 text-cream sm:p-9">
       <h2 id="subscribe-panel" className="font-display text-3xl font-semibold leading-tight text-cream">
         {title}
       </h2>

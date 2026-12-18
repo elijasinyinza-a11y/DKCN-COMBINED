@@ -34,7 +34,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
 
       <Container className="flex max-w-[880px] flex-col gap-10 py-14">
         {(dailyKey.scripture || dailyKey.scriptureText) && (
-          <figure className="rounded-2xl border border-line bg-white p-7">
+          <figure className="rounded-sm border border-line bg-white p-7">
             <Eyebrow>Scripture</Eyebrow>
             {dailyKey.scriptureText && (
               <blockquote className="mt-3 whitespace-pre-line font-display text-2xl leading-snug text-text">{dailyKey.scriptureText}</blockquote>
@@ -51,7 +51,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
         ) : null}
 
         {dailyKey.declaration && (
-          <section className="rounded-2xl bg-sand p-7">
+          <section className="rounded-sm bg-sand p-7">
             <Eyebrow>Prayer &amp; declaration</Eyebrow>
             <p className="mt-3 whitespace-pre-line text-[17px] leading-relaxed text-text">{dailyKey.declaration}</p>
           </section>
@@ -78,7 +78,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
 
         <nav aria-label="More keys" className="grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
           {prev ? (
-            <Link href={keyHref(prev.date)} className="flex flex-col gap-1 rounded-xl border border-line bg-white p-5 text-text hover:border-gold-soft hover:text-text">
+            <Link href={keyHref(prev.date)} className="flex flex-col gap-1 rounded-sm border border-line bg-white p-5 text-text hover:border-gold-soft hover:text-text">
               <span className="text-xs text-subtle">← Previous · {formatDate(prev.date)}</span>
               <span className="font-display text-xl font-bold">{prev.title}</span>
             </Link>
@@ -86,7 +86,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
             <span />
           )}
           {next ? (
-            <Link href={keyHref(next.date)} className="flex flex-col items-end gap-1 rounded-xl border border-line bg-white p-5 text-right text-text hover:border-gold-soft hover:text-text">
+            <Link href={keyHref(next.date)} className="flex flex-col items-end gap-1 rounded-sm border border-line bg-white p-5 text-right text-text hover:border-gold-soft hover:text-text">
               <span className="text-xs text-subtle">Next · {formatDate(next.date)} →</span>
               <span className="font-display text-xl font-bold">{next.title}</span>
             </Link>

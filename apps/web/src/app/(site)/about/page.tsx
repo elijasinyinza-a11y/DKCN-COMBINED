@@ -27,15 +27,15 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="flex flex-col gap-5">
-          <div className="rounded-2xl border border-line bg-white p-7">
+          <div className="rounded-sm border border-line bg-white p-7">
             <Eyebrow>Vision</Eyebrow>
             <p className="mt-2 font-display text-2xl leading-snug">{site.vision}</p>
           </div>
-          <div className="rounded-2xl border border-line bg-white p-7">
+          <div className="rounded-sm border border-line bg-white p-7">
             <Eyebrow>Mission</Eyebrow>
             <p className="mt-2 font-display text-2xl leading-snug">{site.mission}</p>
           </div>
-          <div className="rounded-2xl border border-line bg-white p-7">
+          <div className="rounded-sm border border-line bg-white p-7">
             <Eyebrow>Our objectives</Eyebrow>
             <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-muted">
               {site.objectives.map((o) => (

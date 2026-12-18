@@ -10,7 +10,7 @@ export function ShareLinks({ url, text, tone = "light", label = "Share" }: { url
     tone === "dark"
       ? "border-ink-line text-cream hover:bg-white/5 hover:text-white"
       : "border-line bg-white text-text hover:border-gold-soft hover:text-text";
-  const cls = `inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 text-sm font-semibold transition ${base}`;
+  const cls = `inline-flex min-h-11 items-center gap-2 rounded-sm border px-4 text-sm font-semibold transition ${base}`;
 
   async function copy() {
     try {

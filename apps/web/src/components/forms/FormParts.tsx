@@ -3,7 +3,7 @@
 import Script from "next/script";
 import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
-const inputClass = "min-h-11 rounded-lg border border-field bg-white px-4 text-[15px] text-text focus:border-gold";
+const inputClass = "min-h-11 rounded-sm border border-field bg-white px-4 text-[15px] text-text focus:border-gold";
 
 export function TextField({
   label,
@@ -75,7 +75,7 @@ export function Turnstile() {
 /** Replaces a form with a thank-you note once it has been sent. */
 export function SentNote({ children }: { children: React.ReactNode }) {
   return (
-    <div role="status" className="rounded-2xl border border-gold-soft bg-white p-8">
+    <div role="status" className="rounded-sm border border-gold-soft bg-white p-8">
       <p className="font-display text-2xl font-semibold text-text">Thank you</p>
       <p className="mt-2 leading-relaxed text-muted">{children}</p>
     </div>

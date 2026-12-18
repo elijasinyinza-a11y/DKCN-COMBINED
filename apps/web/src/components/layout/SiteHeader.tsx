@@ -4,6 +4,7 @@ import { mainNav } from "@dkcn/content";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { DismissMenus } from "./DismissMenus";
+import { ReadingProgress } from "./ReadingProgress";
 
 export function SiteHeader() {
   return (
@@ -22,7 +23,7 @@ export function SiteHeader() {
                   {group.label}
                 </Link>
                 {group.children.length > 0 && (
-                  <ul className={`invisible absolute ${i >= mainNav.length - 2 ? "right-0" : "left-0"} top-full min-w-60 translate-y-1 rounded-xl border border-white/10 bg-ink-soft p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}>
+                  <ul className={`invisible absolute ${i >= mainNav.length - 2 ? "right-0" : "left-0"} top-full min-w-60 translate-y-1 rounded-sm border border-white/10 bg-ink-soft p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}>
                     {group.children.map((c) => (
                       <li key={c.href + c.label}>
                         <Link href={c.href} className="block rounded-md px-3 py-2 text-sm text-white/85 transition hover:bg-white/10 hover:text-white">
@@ -43,6 +44,7 @@ export function SiteHeader() {
         </nav>
         <MobileMenu groups={mainNav} />
       </Container>
+      <ReadingProgress />
     </header>
   );
 }

@@ -17,7 +17,7 @@ export default async function Page() {
   const hasSocials = activeSocials(settings).length > 0;
   const aside =
     chat || hasSocials ? (
-      <aside aria-labelledby="other-ways" className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-7">
+      <aside aria-labelledby="other-ways" className="flex flex-col gap-5 rounded-sm border border-line bg-white p-7">
         <h2 id="other-ways" className="font-display text-2xl font-bold">
           Other ways to reach us
         </h2>

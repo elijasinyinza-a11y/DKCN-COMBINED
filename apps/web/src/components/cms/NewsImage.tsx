@@ -23,7 +23,7 @@ export function NewsImage({
   className?: string;
 }) {
   const height = Math.round((width * 9) / 16);
-  const frame = cn("aspect-video w-full rounded-xl object-cover", className);
+  const frame = cn("aspect-video w-full rounded-sm object-cover", className);
   const cms = imageUrl(story.image, width, height);
   if (cms) {
     return <Image src={cms} alt={story.image?.alt ?? ""} width={width} height={height} priority={priority} className={frame} />;
@@ -65,7 +65,7 @@ export function NewsImage({
       role="img"
       aria-label={`${newsSectionLabel(story.section)} news`}
       className={cn(
-        "flex aspect-video w-full flex-col justify-end gap-1 rounded-xl bg-gradient-to-br from-ink via-ink-soft to-gold-deep p-5 text-cream",
+        "flex aspect-video w-full flex-col justify-end gap-1 rounded-sm bg-gradient-to-br from-ink via-ink-soft to-gold-deep p-5 text-cream",
         className,
       )}
     >

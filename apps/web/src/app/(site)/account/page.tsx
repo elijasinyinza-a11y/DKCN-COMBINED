@@ -86,7 +86,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             {isTeamEmail(user.email) && (
               <Link
                 href="/admin"
-                className="inline-flex min-h-11 items-center rounded-lg bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
+                className="inline-flex min-h-11 items-center rounded-sm bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
               >
                 Admin
               </Link>
@@ -94,13 +94,13 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             {isTeamEmail(user.email) && (
               <Link
                 href="/account/team"
-                className="inline-flex min-h-11 items-center rounded-lg bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
+                className="inline-flex min-h-11 items-center rounded-sm bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
               >
                 Team inbox
               </Link>
             )}
           <form action="/auth/sign-out" method="post">
-            <button type="submit" className="min-h-11 rounded-lg border border-ink-line px-5 text-sm font-semibold text-cream hover:bg-white/5">
+            <button type="submit" className="min-h-11 rounded-sm border border-ink-line px-5 text-sm font-semibold text-cream hover:bg-white/5">
               Sign out
             </button>
           </form>
@@ -124,7 +124,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                   <li key={p.volume_slug}>
                     <Link
                       href={progressChapterHref(p.volume_slug, p.chapter_slug)}
-                      className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-white p-6 text-text hover:border-gold hover:text-text"
+                      className="flex h-full flex-col gap-1.5 rounded-sm border border-line bg-white p-6 text-text hover:border-gold hover:text-text"
                     >
                       <span className="text-xs text-subtle">
                         {p.volume_number != null ? `Volume ${p.volume_number} · ` : ""}
@@ -140,7 +140,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 ))}
               </ul>
             ) : (
-              <div className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
+              <div className="rounded-sm border border-dashed border-line bg-white p-6 text-muted">
                 Start a book and your place will be kept here.{" "}
                 <Link href="/read/volumes" className="font-semibold">
                   Browse the library →
@@ -155,7 +155,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               Saved keys
             </h2>
             {saved?.length ? (
-              <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white">
+              <ul className="flex flex-col divide-y divide-line rounded-sm border border-line bg-white">
                 {saved.map((k: { key_date: string; title: string | null }) => (
                   <li key={k.key_date}>
                     <Link href={keyHref(k.key_date)} className="flex flex-col gap-1 p-5 text-text hover:bg-ivory hover:text-text">
@@ -166,7 +166,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 ))}
               </ul>
             ) : (
-              <div className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
+              <div className="rounded-sm border border-dashed border-line bg-white p-6 text-muted">
                 Tap <strong>Save</strong> on any daily key to keep it here.{" "}
                 <Link href="/read" className="font-semibold">
                   Go to the daily keys →
@@ -183,7 +183,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               {totalThisYear > 0 && <span className="text-sm text-muted">{formatKwacha(totalThisYear)} given in {yearNow}</span>}
             </div>
             {giftList.length ? (
-              <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white">
+              <ul className="flex flex-col divide-y divide-line rounded-sm border border-line bg-white">
                 {giftList.map((g) => (
                   <li key={g.id} className="flex flex-wrap items-center justify-between gap-2 p-5">
                     <span className="flex flex-col gap-0.5">
@@ -197,7 +197,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 ))}
               </ul>
             ) : (
-              <div className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
+              <div className="rounded-sm border border-dashed border-line bg-white p-6 text-muted">
                 Gifts you make with this email address will appear here.{" "}
                 <Link href="/partner/give" className="font-semibold">
                   Give →
@@ -209,7 +209,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
         <aside className="flex flex-col gap-6">
           {(ebooks.length > 0 || (sp.ebook && EBOOK_MESSAGES[sp.ebook])) && (
-            <section id="ebooks" aria-labelledby="ebooks-title" className="scroll-mt-28 rounded-2xl border border-line bg-white p-7">
+            <section id="ebooks" aria-labelledby="ebooks-title" className="scroll-mt-28 rounded-sm border border-line bg-white p-7">
               <h2 id="ebooks-title" className="mb-3 font-display text-2xl font-bold">
                 My ebooks
               </h2>
@@ -234,7 +234,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                           {left > 0 && (
                             <form action={downloadEbook}>
                               <input type="hidden" name="book" value={e.book_slug} />
-                              <button type="submit" className="min-h-11 rounded-lg bg-gold px-5 text-[15px] font-semibold text-white hover:bg-gold-deep">
+                              <button type="submit" className="min-h-11 rounded-sm bg-gold px-5 text-[15px] font-semibold text-white hover:bg-gold-deep">
                                 Download EPUB<span className="sr-only">: {e.book_title}</span>
                               </button>
                             </form>
@@ -253,7 +253,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               </p>
             </section>
           )}
-          <section aria-labelledby="library" className="rounded-2xl border border-line bg-white p-7">
+          <section aria-labelledby="library" className="rounded-sm border border-line bg-white p-7">
             <h2 id="library" className="mb-3 font-display text-2xl font-bold">
               Library subscription
             </h2>
@@ -283,7 +283,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             )}
           </section>
           {circle.member && (
-            <section aria-labelledby="circle" className="rounded-2xl border border-line bg-white p-7">
+            <section aria-labelledby="circle" className="rounded-sm border border-line bg-white p-7">
               <h2 id="circle" className="mb-3 font-display text-2xl font-bold">
                 City Builders&apos; Circle
               </h2>
@@ -307,7 +307,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               </div>
             </section>
           )}
-          <section aria-labelledby="details" className="rounded-2xl border border-line bg-white p-7">
+          <section aria-labelledby="details" className="rounded-sm border border-line bg-white p-7">
             <h2 id="details" className="mb-5 font-display text-2xl font-bold">
               Your details
             </h2>
@@ -316,14 +316,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               Change password
             </Link>
           </section>
-          <section aria-labelledby="partnership" className="rounded-2xl bg-ink p-7 text-cream">
+          <section aria-labelledby="partnership" className="rounded-sm bg-ink p-7 text-cream">
             <h2 id="partnership" className="font-display text-2xl font-bold">
               Partnership
             </h2>
             {(partnerships as Partnership[] | null)?.length ? (
               <ul className="mt-4 flex flex-col gap-4">
                 {(partnerships as Partnership[]).map((p) => (
-                  <li key={p.id} className="rounded-xl border border-ink-line p-4">
+                  <li key={p.id} className="rounded-sm border border-ink-line p-4">
                     <p className="font-display text-xl font-bold">{formatKwacha(Number(p.amount))} a month</p>
                     <p className="text-sm text-cream-muted">{p.designation_label}</p>
                     <p className="mt-1 text-xs text-cream-muted">
@@ -336,7 +336,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                       <form action={cancelPartnership} className="mt-2 flex flex-col items-start gap-2">
                         <input type="hidden" name="id" value={p.id} />
                         <span className="text-cream-muted">No further monthly gifts or reminders. Past gifts stay in your history.</span>
-                        <button type="submit" className="min-h-10 rounded-lg border border-line px-4 font-semibold text-gold-pale hover:bg-white/5">
+                        <button type="submit" className="min-h-10 rounded-sm border border-line px-4 font-semibold text-gold-pale hover:bg-white/5">
                           Yes, stop it
                         </button>
                       </form>

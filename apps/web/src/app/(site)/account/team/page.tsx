@@ -190,7 +190,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
         )}
 
         {!db ? (
-          <p role="status" className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
+          <p role="status" className="rounded-sm border border-dashed border-line bg-white p-6 text-muted">
             The team inbox needs the Supabase secret key (<code>SUPABASE_SECRET_KEY</code>) to be set in Vercel.
           </p>
         ) : tab === "members" ? (
@@ -203,16 +203,16 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
         ) : tab === "readers" ? (
           <ReadersPanel db={db} email={(sp.email ?? "").trim().slice(0, 254)} done={sp.done} error={sp.error} />
         ) : failed ? (
-          <p role="alert" className="rounded-2xl border border-line bg-white p-6 text-text">
+          <p role="alert" className="rounded-sm border border-line bg-white p-6 text-text">
             The inbox couldn&apos;t be loaded just now. Please refresh the page in a moment.
           </p>
         ) : rows.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">{emptyText}</p>
+          <p className="rounded-sm border border-dashed border-line bg-white p-6 text-muted">{emptyText}</p>
         ) : tab === "messages" ? (
           <ul className="flex flex-col gap-4">
             {(rows as Message[]).map((m) => (
               <li key={m.id}>
-                <article aria-labelledby={`m-${m.id}`} className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6">
+                <article aria-labelledby={`m-${m.id}`} className="flex flex-col gap-4 rounded-sm border border-line bg-white p-6">
                   <header className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex flex-col gap-1">
                       <h2 id={`m-${m.id}`} className="font-display text-2xl font-bold">
@@ -240,7 +240,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
                   <div className="flex flex-wrap items-center gap-3">
                     <a
                       href={replyHref(m.email, m.subject)}
-                      className="inline-flex min-h-10 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
+                      className="inline-flex min-h-10 items-center rounded-sm bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
                     >
                       Reply by email
                     </a>
@@ -249,7 +249,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
                       <input type="hidden" name="handled" value={m.handled ? "false" : "true"} />
                       <button
                         type="submit"
-                        className="min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-text hover:border-gold"
+                        className="min-h-10 rounded-sm border border-line px-4 text-sm font-semibold text-text hover:border-gold"
                       >
                         {m.handled ? "Mark as open" : "Mark as handled"}
                       </button>
@@ -263,7 +263,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
           <ul className="flex flex-col gap-4">
             {(rows as Testimony[]).map((t) => (
               <li key={t.id}>
-                <article aria-labelledby={`t-${t.id}`} className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6">
+                <article aria-labelledby={`t-${t.id}`} className="flex flex-col gap-4 rounded-sm border border-line bg-white p-6">
                   <header className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex flex-col gap-1">
                       <h2 id={`t-${t.id}`} className="font-display text-2xl font-bold">

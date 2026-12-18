@@ -30,7 +30,7 @@ export function SignInForm({ next }: { next: string }) {
           <SubmitButton pending={linkPending}>Email me a sign-in link</SubmitButton>
         </form>
       )}
-      <button type="button" onClick={() => setMode(mode === "password" ? "link" : "password")} className="min-h-11 rounded-lg border border-line text-sm font-semibold text-text hover:border-gold-soft">
+      <button type="button" onClick={() => setMode(mode === "password" ? "link" : "password")} className="min-h-11 rounded-sm border border-line text-sm font-semibold text-text hover:border-gold-soft">
         {mode === "password" ? "Sign in with an email link instead" : "Sign in with a password instead"}
       </button>
     </div>

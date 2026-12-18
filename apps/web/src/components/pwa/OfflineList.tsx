@@ -32,7 +32,7 @@ export function OfflineList() {
   if (pages === null) return null;
   if (!pages.length) return <p className="text-muted">Nothing has been saved on this device yet. Pages you read while online are kept here automatically.</p>;
   return (
-    <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white">
+    <ul className="flex flex-col divide-y divide-line rounded-sm border border-line bg-white">
       {pages.map((p) => (
         <li key={p.href}>
           <Link href={p.href} className="block p-5 font-display text-xl font-bold text-text hover:bg-ivory hover:text-text">

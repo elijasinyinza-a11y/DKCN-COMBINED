@@ -8,7 +8,7 @@ export function AuthCard({ title, intro, children, footer }: { title: string; in
       <div className="w-full max-w-md">
         <div className="border-t-2 border-gold bg-white px-1 py-7 sm:px-2 sm:py-9">
           
-          <h1 className="font-display text-4xl font-normal tracking-tight text-ink">{title}</h1>
+          <h1 className="font-display text-4xl font-semibold tracking-tight text-ink">{title}</h1>
           {intro && <p className="mt-2 leading-relaxed text-muted">{intro}</p>}
           <div className="mt-6">{children}</div>
         </div>

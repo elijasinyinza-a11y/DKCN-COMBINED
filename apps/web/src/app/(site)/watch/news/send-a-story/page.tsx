@@ -19,7 +19,7 @@ export default function SendAStoryPage() {
           <div className="max-w-2xl">
             <ContactForm subject="Story for DKCN News" />
           </div>
-          <aside className="flex flex-col gap-3 rounded-xl border border-line bg-white p-7 text-[15px] leading-relaxed text-muted">
+          <aside className="flex flex-col gap-3 rounded-sm border border-line bg-white p-7 text-[15px] leading-relaxed text-muted">
             <h2 className="font-display text-2xl font-bold text-text">What helps us</h2>
             <p>What happened, where and when, and who we can speak to.</p>
             <p>Photos or videos only with the consent of the people in them. Please don&apos;t send pictures of children or victims.</p>

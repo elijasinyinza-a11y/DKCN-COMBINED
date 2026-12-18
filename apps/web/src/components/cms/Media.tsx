@@ -30,7 +30,7 @@ export function Media({ image, videoUrl, label = "[Image]", className, width = 8
       width={width}
       height={height}
       priority={priority}
-      className={cn(aspect, "w-full rounded-xl object-cover", className)}
+      className={cn(aspect, "w-full rounded-sm object-cover", className)}
     />
   );
 }

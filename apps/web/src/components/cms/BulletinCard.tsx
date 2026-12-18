@@ -8,7 +8,7 @@ export function BulletinCard({ episode }: { episode: Episode }) {
   return (
     <Link
       href={episodeHref(episode)}
-      className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-6 text-text hover:text-text hover:border-gold-soft"
+      className="flex flex-col gap-3 rounded-sm border border-line bg-white p-6 text-text hover:text-text hover:border-gold-soft"
     >
       <span className="relative block">
         <Media image={episode.thumbnail} videoUrl={episode.videoUrl} ratio="video" width={640} dark label="DKCN News" />

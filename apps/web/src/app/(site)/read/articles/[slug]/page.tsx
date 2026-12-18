@@ -47,7 +47,7 @@ export default async function ArticlePage({ params }: Props) {
       </Link>
       <article className="mt-8 flex max-w-4xl flex-col gap-6">
         <Eyebrow>{formatDate(article.date)}</Eyebrow>
-        <h1 className="max-w-4xl font-display text-4xl font-normal leading-[1.08] tracking-tight sm:text-6xl">{article.title}</h1>
+        <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">{article.title}</h1>
         {article.image?.asset && <Media image={article.image} width={1200} priority />}
         <RichText value={article.body} />
       </article>

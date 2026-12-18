@@ -16,7 +16,7 @@ const kwacha = (n: number) => `K${n.toLocaleString("en-ZM", { minimumFractionDig
 export function BuyEbook({ book, price, open, available = true }: { book: string; price: number; open: boolean; available?: boolean }) {
   const [state, action, pending] = useActionState<BuyEbookState, FormData>(startEbookPurchase, {});
   return (
-    <section id="ebook" aria-labelledby="ebook-title" className="max-w-2xl scroll-mt-28 rounded-2xl border border-gold-soft bg-white p-6">
+    <section id="ebook" aria-labelledby="ebook-title" className="max-w-2xl scroll-mt-28 rounded-sm border border-gold-soft bg-white p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id="ebook-title" className="font-display text-2xl font-bold">
           Ebook

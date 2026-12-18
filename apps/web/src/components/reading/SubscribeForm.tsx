@@ -38,7 +38,7 @@ export function SubscribeForm({ plans, open }: { plans: Plan[]; open: boolean })
             return (
               <label
                 key={p.key}
-                className={`flex cursor-pointer flex-col gap-1 rounded-xl border p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold ${
+                className={`flex cursor-pointer flex-col gap-1 rounded-sm border p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold ${
                   checked ? "border-gold bg-red-tint" : "border-field bg-white hover:border-gold"
                 }`}
               >
@@ -77,7 +77,7 @@ export function SubscribeForm({ plans, open }: { plans: Plan[]; open: boolean })
           </p>
         </div>
       ) : (
-        <p className="rounded-lg border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">
+        <p className="rounded-sm border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">
           Online payment opens soon. Until then, you can read the featured book in full, and the introduction and chapter 1 of every other book, free.
         </p>
       )}

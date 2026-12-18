@@ -36,8 +36,8 @@ const ERRORS: Record<string, string> = {
   downloads: "The downloads couldn't be added. Refresh the page and try again.",
 };
 
-const fieldClass = "min-h-11 rounded-lg border border-field bg-white px-4 text-[15px] text-text focus:border-gold";
-const buttonClass = "min-h-11 rounded-lg bg-gold px-5 font-semibold text-white hover:bg-gold-deep";
+const fieldClass = "min-h-11 rounded-sm border border-field bg-white px-4 text-[15px] text-text focus:border-gold";
+const buttonClass = "min-h-11 rounded-sm bg-gold px-5 font-semibold text-white hover:bg-gold-deep";
 
 function Origin({ source, grantedBy, note }: { source: "purchase" | "manual"; grantedBy: string | null; note: string | null }) {
   return (
@@ -111,16 +111,16 @@ export async function ReadersPanel({ db, email, done, error }: { db: SupabaseCli
       </form>
 
       {email && failed ? (
-        <p role="alert" className="rounded-2xl border border-line bg-white p-6 text-text">
+        <p role="alert" className="rounded-sm border border-line bg-white p-6 text-text">
           The reader couldn&apos;t be looked up just now. Please try again in a moment.
         </p>
       ) : email && !reader ? (
-        <p role="status" className="rounded-2xl border border-dashed border-line bg-white p-6 text-muted">
+        <p role="status" className="rounded-sm border border-dashed border-line bg-white p-6 text-muted">
           No account uses <strong className="text-text">{email}</strong>. Ask the reader to sign up on the site with this email first, then search
           again.
         </p>
       ) : reader ? (
-        <section aria-labelledby="reader-name" className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6">
+        <section aria-labelledby="reader-name" className="flex flex-col gap-6 rounded-sm border border-line bg-white p-6">
           <header className="flex flex-col gap-1">
             <h2 id="reader-name" className="font-display text-3xl font-bold">
               {reader.full_name || reader.email}
@@ -147,7 +147,7 @@ export async function ReadersPanel({ db, email, done, error }: { db: SupabaseCli
             {periods.length > 0 && (
               <ul className="flex flex-col gap-2">
                 {periods.map((p) => (
-                  <li key={p.id} className="flex flex-col rounded-lg bg-ivory px-4 py-3">
+                  <li key={p.id} className="flex flex-col rounded-sm bg-ivory px-4 py-3">
                     <span className="text-[15px] font-semibold text-text">
                       {day(p.starts_at)} – {day(p.ends_at)}
                     </span>
@@ -196,7 +196,7 @@ export async function ReadersPanel({ db, email, done, error }: { db: SupabaseCli
                 {purchases.map((b) => {
                   const left = Math.max(0, b.download_limit - b.download_count);
                   return (
-                    <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-ivory px-4 py-3">
+                    <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-sm bg-ivory px-4 py-3">
                       <div className="flex flex-col">
                         <span className="font-semibold text-text">{b.book_title}</span>
                         <Origin source={b.source} grantedBy={b.granted_by} note={b.note} />
@@ -212,7 +212,7 @@ export async function ReadersPanel({ db, email, done, error }: { db: SupabaseCli
                         <button
                           type="submit"
                           aria-label={`Add ${EXTRA_DOWNLOADS} downloads of ${b.book_title}`}
-                          className="min-h-10 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft"
+                          className="min-h-10 rounded-sm border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft"
                         >
                           Add {EXTRA_DOWNLOADS} downloads
                         </button>

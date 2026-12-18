@@ -45,7 +45,7 @@ function Card({ item, external }: { item: Item; external?: boolean }) {
       <a
         href={item.href}
         {...(external ? { target: "_blank", rel: "noopener" } : {})}
-        className="flex h-full flex-col gap-1 rounded-xl border border-line bg-white p-5 text-text hover:border-gold hover:text-text"
+        className="flex h-full flex-col gap-1 rounded-sm border border-line bg-white p-5 text-text hover:border-gold hover:text-text"
       >
         <span className="font-semibold">
           {item.title}
@@ -109,7 +109,7 @@ export default async function AdminPage() {
             <h1 className="font-display text-4xl font-semibold sm:text-5xl">Admin</h1>
             <p className="text-cream-muted">Signed in as {member.email}</p>
           </div>
-          <a href="/studio" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-lg bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink">
+          <a href="/studio" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-sm bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink">
             Open the Studio<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </Container>
@@ -139,7 +139,7 @@ export default async function AdminPage() {
             <h2 id="setup-heading" className="font-display text-3xl font-semibold">Site setup</h2>
             <p className="text-muted">What is connected. Keys are added in Vercel, then the site is redeployed.</p>
           </div>
-          <ul className="divide-y divide-line rounded-xl border border-line bg-white">
+          <ul className="divide-y divide-line rounded-sm border border-line bg-white">
             {setup.map((s) => (
               <li key={s.label} className="flex flex-wrap items-baseline justify-between gap-2 px-5 py-3">
                 <span className="font-semibold">{s.label}</span>

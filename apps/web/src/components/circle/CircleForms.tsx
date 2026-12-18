@@ -59,7 +59,7 @@ function TierChoice({ tiers, value, onChange }: { tiers: TierOption[]; value: st
           return (
             <label
               key={t.tier}
-              className={`flex cursor-pointer flex-col gap-1 rounded-xl border p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold ${
+              className={`flex cursor-pointer flex-col gap-1 rounded-sm border p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold ${
                 checked ? "border-gold bg-red-tint" : "border-field bg-white hover:border-gold"
               }`}
             >
@@ -119,12 +119,12 @@ export function CircleProfileForm({ initial }: { initial: CircleProfileValues })
 export function CirclePayForm({ plan, open, renew }: { plan: { tier: string; label: string; price: number } | null; open: boolean; renew?: boolean }) {
   const [state, action, pending] = useActionState<CircleFormState, FormData>(startCircleMembership, {});
   if (!plan) {
-    return <p className="rounded-lg border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">Membership prices will be announced soon. We&apos;ll let you know by email.</p>;
+    return <p className="rounded-sm border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">Membership prices will be announced soon. We&apos;ll let you know by email.</p>;
   }
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="tier" value={plan.tier} />
-      <p className="flex items-baseline justify-between gap-4 rounded-xl border border-gold bg-red-tint p-5">
+      <p className="flex items-baseline justify-between gap-4 rounded-sm border border-gold bg-red-tint p-5">
         <span className="text-[15px] font-semibold text-text">{plan.label} membership, 1 year</span>
         <span className="font-display text-3xl font-bold text-text">{kwacha(plan.price)}</span>
       </p>
@@ -140,7 +140,7 @@ export function CirclePayForm({ plan, open, renew }: { plan: { tier: string; lab
           </p>
         </div>
       ) : (
-        <p className="rounded-lg border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">Online payment opens soon. We&apos;ll let you know by email.</p>
+        <p className="rounded-sm border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">Online payment opens soon. We&apos;ll let you know by email.</p>
       )}
     </form>
   );
@@ -164,7 +164,7 @@ export function CircleUpgradeForm({ target, label, amount, years, endsAt, open }
           <SubmitButton pending={pending}>{`Upgrade to ${label} — ${kwacha(amount)}`}</SubmitButton>
         </div>
       ) : (
-        <p className="rounded-lg border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">Online payment opens soon. Contact us to upgrade in the meantime.</p>
+        <p className="rounded-sm border border-dashed border-line bg-white px-4 py-3 text-[15px] text-muted">Online payment opens soon. Contact us to upgrade in the meantime.</p>
       )}
     </form>
   );

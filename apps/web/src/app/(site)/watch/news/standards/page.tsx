@@ -27,7 +27,7 @@ export default function NewsStandardsPage() {
       <Container className="py-14">
         <ol className="grid max-w-4xl gap-6 sm:grid-cols-2">
           {standards.map((s) => (
-            <li key={s.title} className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-6">
+            <li key={s.title} className="flex flex-col gap-2 rounded-sm border border-line bg-white p-6">
               <h2 className="font-display text-xl font-bold">{s.title}</h2>
               <p className="text-[15px] leading-relaxed text-muted">{s.text}</p>
             </li>
