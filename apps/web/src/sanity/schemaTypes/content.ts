@@ -77,15 +77,8 @@ export const siteSettings = defineType({
     defineField({ name: "liveStreamUrl", title: "Live stream link", type: "url" }),
     {
       ...imageWithAlt("heroImage", "Home page hero image"),
-      description: "The photo behind the top of the home page (and shown in place of the video when there is none). Landscape works best. Leave empty to use the default worship photo.",
+      description: "The photo beside the motto at the top of the home page. Landscape works best. Leave empty to use the default worship photo.",
     },
-    defineField({
-      name: "homeVideo",
-      title: "Home page video",
-      type: "reference",
-      to: [{ type: "episode" }],
-      description: "The video beside the motto at the top of the home page. Choose any episode with a YouTube link. Leave empty to show the latest episode that has a video.",
-    }),
     defineField({
       name: "givingAmounts",
       title: "Suggested giving amounts (ZMW)",

@@ -5,19 +5,16 @@ import { Media } from "@/components/cms/Media";
 import { Button } from "@/components/Button";
 import { SectionHead } from "@/components/SectionHead";
 import { ProgrammeTiles } from "@/components/ProgrammeTiles";
-import { getHeroEpisode } from "./Hero";
 
 
 /** "DKCN-TV." — latest Moments of Wisdom episode, then a tile for each programme. */
 export async function DkcnTv() {
-  const [heroEpisode, wisdom, teaching, media] = await Promise.all([
-    getHeroEpisode(),
+  const [wisdom, teaching, media] = await Promise.all([
     getEpisodes({ programme: "moments-of-wisdom", limit: 500 }),
     getEpisodes({ programme: "teaching", limit: 500 }),
     Promise.all(mediaProgrammes.map((p) => getEpisodes({ programme: p, limit: 500 }))).then((l) => l.flat()),
   ]);
-  // Skip the episode already playing at the top of the page.
-  const latest = wisdom.find((e) => e._id !== heroEpisode?._id);
+  const latest = wisdom[0];
 
   return (
     <section aria-labelledby="dkcn-tv" className="border-t border-line bg-white py-16 sm:py-20">
@@ -34,7 +31,7 @@ export async function DkcnTv() {
               </span>
             </Link>
             <div className="flex flex-col items-start gap-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Moments of Wisdom</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Latest release · Moments of Wisdom</span>
               <span className="font-display text-3xl font-bold leading-tight sm:text-4xl">{latest.title}</span>
               {latest.summary && <p className="text-[17px] leading-relaxed text-muted">{latest.summary}</p>}
               <span className="text-sm text-subtle">{formatDate(latest.date)}</span>
