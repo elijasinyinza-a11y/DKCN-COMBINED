@@ -7,7 +7,9 @@ import { Media } from "./Media";
  * shown as it is instead. `flat` gives the plain cover.
  */
 export function BookCover({ book, width = 400, priority, flat }: { book: Book; width?: number; priority?: boolean; flat?: boolean }) {
-  if (book.mockup?.asset) return <Media image={book.mockup} ratio="book" width={width} priority={priority} />;
+  // A 3D mockup is shown whole (owner, 18 Dec 2026): mockups are rarely exactly
+  // 2:3, so cropping it to the cover's shape cut off its edges.
+  if (book.mockup?.asset) return <Media image={book.mockup} ratio="book" width={width} priority={priority} fit="contain" />;
   const face = book.cover?.asset ? (
     <Media image={book.cover} ratio="book" width={width} priority={priority} className={flat ? "shadow-[0_18px_40px_rgba(20,17,13,0.25)]" : undefined} />
   ) : (
