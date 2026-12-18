@@ -1,12 +1,11 @@
 import { Hero } from "@/components/home/Hero";
-import { TodaysKey } from "@/components/home/TodaysKey";
-import { Destinations } from "@/components/home/Destinations";
-import { MomentsOfWisdom } from "@/components/home/MomentsOfWisdom";
-import { FeaturedBook } from "@/components/home/FeaturedBook";
-import { Missions } from "@/components/home/Missions";
-import { CityBuildersCard } from "@/components/home/CityBuildersCard";
-import { PartnerCta } from "@/components/home/PartnerCta";
-import { AppAndNewsletter } from "@/components/home/AppAndNewsletter";
+import { LatestNews } from "@/components/home/LatestNews";
+import { DkcnTv } from "@/components/home/DkcnTv";
+import { NewBooks } from "@/components/home/NewBooks";
+import { ReadSection } from "@/components/home/ReadSection";
+import { CommunityAndMissions } from "@/components/home/CommunityAndMissions";
+import { PartnerBand } from "@/components/home/PartnerBand";
+import { WeeklyKey } from "@/components/home/WeeklyKey";
 import { JsonLd, siteUrl } from "@/components/JsonLd";
 import { activeSocials, getSiteSettings, site } from "@dkcn/content";
 
@@ -34,14 +33,13 @@ export default async function HomePage() {
     <>
       <JsonLd data={orgLd(activeSocials(settings).map((s) => s.url))} />
       <Hero />
-      <TodaysKey />
-      <Destinations />
-      <MomentsOfWisdom />
-      <FeaturedBook />
-      <Missions />
-      <CityBuildersCard />
-      <PartnerCta />
-      <AppAndNewsletter />
+      <LatestNews />
+      <DkcnTv />
+      <NewBooks />
+      <ReadSection />
+      <CommunityAndMissions />
+      <PartnerBand />
+      <WeeklyKey />
     </>
   );
 }
