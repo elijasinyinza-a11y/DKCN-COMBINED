@@ -40,7 +40,7 @@ const ERRORS: Record<string, string> = {
   upgrade: "There was no running membership in a lower category to move up.",
 };
 
-const fieldClass = "min-h-11 rounded-lg border border-[#8f826b] bg-white px-3 text-[15px] text-text focus:border-gold";
+const fieldClass = "min-h-11 rounded-lg border border-field bg-white px-3 text-[15px] text-text focus:border-gold";
 const primary = "min-h-11 rounded-lg bg-gold px-5 font-semibold text-white hover:bg-gold-deep";
 const secondary = "min-h-11 rounded-lg border border-line px-5 font-semibold text-text hover:border-gold-soft";
 

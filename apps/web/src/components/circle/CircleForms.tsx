@@ -60,7 +60,7 @@ function TierChoice({ tiers, value, onChange }: { tiers: TierOption[]; value: st
             <label
               key={t.tier}
               className={`flex cursor-pointer flex-col gap-1 rounded-xl border p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold ${
-                checked ? "border-gold bg-[#fbf3e2]" : "border-[#8f826b] bg-white hover:border-gold"
+                checked ? "border-gold bg-red-tint" : "border-field bg-white hover:border-gold"
               }`}
             >
               <input type="radio" name="tier" value={t.tier} checked={checked} onChange={() => onChange(t.tier)} required className="sr-only" />
@@ -124,7 +124,7 @@ export function CirclePayForm({ plan, open, renew }: { plan: { tier: string; lab
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="tier" value={plan.tier} />
-      <p className="flex items-baseline justify-between gap-4 rounded-xl border border-gold bg-[#fbf3e2] p-5">
+      <p className="flex items-baseline justify-between gap-4 rounded-xl border border-gold bg-red-tint p-5">
         <span className="text-[15px] font-semibold text-text">{plan.label} membership, 1 year</span>
         <span className="font-display text-3xl font-bold text-text">{kwacha(plan.price)}</span>
       </p>

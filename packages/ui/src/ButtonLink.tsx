@@ -4,10 +4,10 @@ import { cn } from "./cn";
 export type ButtonVariant = "primary" | "dark" | "outline-light" | "outline-dark";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-[#c91f32] text-white hover:bg-[#a91828]",
-  dark: "bg-[#090909] text-white hover:bg-[#292929]",
+  primary: "bg-gold text-white hover:bg-gold-deep",
+  dark: "bg-ink text-white hover:bg-ink-soft",
   "outline-light": "border border-white/65 text-white hover:border-white hover:bg-white/10",
-  "outline-dark": "border border-[#090909] text-[#090909] hover:bg-[#090909] hover:text-white",
+  "outline-dark": "border border-ink text-ink hover:bg-ink hover:text-white",
 };
 
 export type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {

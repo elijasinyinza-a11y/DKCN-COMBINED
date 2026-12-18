@@ -39,7 +39,7 @@ export function SubscribeForm({ plans, open }: { plans: Plan[]; open: boolean })
               <label
                 key={p.key}
                 className={`flex cursor-pointer flex-col gap-1 rounded-xl border p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold ${
-                  checked ? "border-gold bg-[#fbf3e2]" : "border-[#8f826b] bg-white hover:border-gold"
+                  checked ? "border-gold bg-red-tint" : "border-field bg-white hover:border-gold"
                 }`}
               >
                 <input type="radio" name="plan" value={p.key} checked={checked} onChange={() => setChoice(p.key)} className="sr-only" />

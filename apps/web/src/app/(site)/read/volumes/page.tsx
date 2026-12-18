@@ -38,7 +38,7 @@ export default async function VolumesPage() {
                 <Link key={b._id} href={libraryBookHref(b)} className="group flex flex-col gap-3 text-text hover:text-text">
                   <BookCover book={b} />
                   {b.author && <span className="mt-2 text-xs text-subtle">{b.author}</span>}
-                  <span className={`font-display text-xl font-semibold leading-tight group-hover:text-[#c91f32] ${b.author ? "" : "mt-2"}`}>{b.title}</span>
+                  <span className={`font-display text-xl font-semibold leading-tight group-hover:text-gold ${b.author ? "" : "mt-2"}`}>{b.title}</span>
                   <span className="text-sm text-muted">
                     {b.chapterCount} {b.chapterCount === 1 ? "part" : "parts"}
                     {b.freeInFull ? " · Free to read" : ""}

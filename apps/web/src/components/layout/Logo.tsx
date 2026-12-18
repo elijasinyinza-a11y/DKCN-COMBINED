@@ -8,9 +8,9 @@ export function Logo({ light = false }: { light?: boolean }) {
       className="inline-flex flex-col items-start gap-1 leading-none"
     >
       <span
-        className={`font-sans text-[2rem] font-extrabold tracking-[-0.065em] sm:text-[2.2rem] ${light ? "text-white" : "text-[#111]"}`}
+        className={`font-sans text-[2rem] font-extrabold tracking-[-0.065em] sm:text-[2.2rem] ${light ? "text-white" : "text-ink"}`}
       >
-        DKCN<span className="text-[#c91f32]">.</span>
+        DKCN<span className="text-gold-soft">.</span>
       </span>
       <span
         className={`text-[9px] font-semibold uppercase tracking-[0.19em] sm:text-[10px] ${light ? "text-white/65" : "text-black/60"}`}

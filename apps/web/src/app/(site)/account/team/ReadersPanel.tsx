@@ -36,7 +36,7 @@ const ERRORS: Record<string, string> = {
   downloads: "The downloads couldn't be added. Refresh the page and try again.",
 };
 
-const fieldClass = "min-h-11 rounded-lg border border-[#8f826b] bg-white px-4 text-[15px] text-text focus:border-gold";
+const fieldClass = "min-h-11 rounded-lg border border-field bg-white px-4 text-[15px] text-text focus:border-gold";
 const buttonClass = "min-h-11 rounded-lg bg-gold px-5 font-semibold text-white hover:bg-gold-deep";
 
 function Origin({ source, grantedBy, note }: { source: "purchase" | "manual"; grantedBy: string | null; note: string | null }) {

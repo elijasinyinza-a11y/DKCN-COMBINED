@@ -5,7 +5,7 @@ import { Media } from "@/components/cms/Media";
 
 function PlayIcon() {
   return (
-    <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#c91f32] shadow-lg" aria-hidden="true">
+    <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-gold shadow-lg" aria-hidden="true">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">
         <path d="M8 5v14l11-7z" />
       </svg>
@@ -17,7 +17,7 @@ export async function MomentsOfWisdom() {
   const [latest, ...previous] = await getEpisodes({ programme: "moments-of-wisdom", limit: 4 });
   const base = "/watch/moments-of-wisdom";
   return (
-    <section aria-labelledby="mow" className="bg-white py-20 text-[#111]">
+    <section aria-labelledby="mow" className="bg-white py-20 text-ink">
       <Container>
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-6">
           <div className="flex flex-col gap-2">
@@ -26,27 +26,27 @@ export async function MomentsOfWisdom() {
               Moments of Wisdom
             </h2>
           </div>
-          <Link href={base} className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#c91f32] hover:text-[#a91828]">
+          <Link href={base} className="text-[13px] font-bold uppercase tracking-[0.1em] text-gold hover:text-gold-deep">
             View all episodes →
           </Link>
         </div>
         <div className="flex flex-wrap gap-6">
           {latest && (
-            <Link href={episodeHref(latest)} className="flex min-w-0 flex-[2_1_520px] flex-col gap-3.5 text-[#111] hover:text-[#111]">
+            <Link href={episodeHref(latest)} className="flex min-w-0 flex-[2_1_520px] flex-col gap-3.5 text-ink hover:text-ink">
               <span className="relative block">
                 <Media image={latest.thumbnail} videoUrl={latest.videoUrl} ratio="video" width={960} dark label="" className="rounded-sm" />
                 <span className="absolute inset-0 flex items-center justify-center">
                   <PlayIcon />
                 </span>
               </span>
-              <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#c91f32]">Latest episode · {formatDate(latest.date)}</span>
+              <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-gold">Latest episode · {formatDate(latest.date)}</span>
               <span className="font-display text-3xl font-bold">{latest.title}</span>
             </Link>
           )}
           <ul className="flex min-w-0 flex-[1_1_280px] flex-col gap-5">
             {previous.map((e) => (
               <li key={e.slug}>
-                <Link href={episodeHref(e)} className="flex items-center gap-3.5 text-[#111] hover:text-[#111]">
+                <Link href={episodeHref(e)} className="flex items-center gap-3.5 text-ink hover:text-ink">
                   <span className="w-36 shrink-0">
                     <Media image={e.thumbnail} videoUrl={e.videoUrl} ratio="video" width={288} dark label="" className="rounded-sm" />
                   </span>

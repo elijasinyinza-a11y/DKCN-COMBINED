@@ -45,10 +45,10 @@ export default async function MediaPage() {
 
       <Container className="grid gap-5 py-14 sm:grid-cols-2">
         {work.map((w) => (
-          <Link key={w.href} href={w.href} className="flex flex-col gap-2 rounded-xl border border-line bg-white p-7 text-text hover:border-[#c91f32] hover:text-text">
+          <Link key={w.href} href={w.href} className="flex flex-col gap-2 rounded-xl border border-line bg-white p-7 text-text hover:border-gold hover:text-text">
             <span className="font-display text-3xl font-bold">{w.title}</span>
             <span className="text-[15px] leading-relaxed text-muted">{w.text}</span>
-            <span className="mt-2 font-semibold text-[#b51d2b]">Watch →</span>
+            <span className="mt-2 font-semibold text-gold-deep">Watch →</span>
           </Link>
         ))}
       </Container>
@@ -65,7 +65,7 @@ export default async function MediaPage() {
         </Container>
       )}
 
-      <section id="work-with-us" aria-labelledby="work-with-us-title" className="scroll-mt-28 border-t border-line bg-[#f5f5f5]">
+      <section id="work-with-us" aria-labelledby="work-with-us-title" className="scroll-mt-28 border-t border-line bg-sand">
         <Container className="grid items-start gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div className="flex flex-col gap-4">
             <Eyebrow>For artists, worship groups and singers</Eyebrow>

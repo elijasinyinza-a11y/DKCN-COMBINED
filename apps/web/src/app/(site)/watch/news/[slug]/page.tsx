@@ -66,7 +66,7 @@ export default async function NewsStoryPage({ params }: Props) {
       </Link>
       <article className="mt-8 flex max-w-4xl flex-col gap-6">
         {story.candidate && (
-          <p className="border-l-2 border-[#c91f32] bg-[#f5f5f5] p-4 text-sm text-muted">
+          <p className="border-l-2 border-gold bg-sand p-4 text-sm text-muted">
             Candidate story: shown on preview only. It goes on the live site once the editor approves it.
           </p>
         )}
@@ -91,7 +91,7 @@ export default async function NewsStoryPage({ params }: Props) {
         <RichText value={story.body} />
         {story.sources?.length ? (
           <section aria-labelledby="sources" className="flex flex-col gap-2 border-t border-line pt-6">
-            <h2 id="sources" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b51d2b]">
+            <h2 id="sources" className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
               Sources
             </h2>
             <ul className="flex flex-col gap-1 text-[15px] text-muted">

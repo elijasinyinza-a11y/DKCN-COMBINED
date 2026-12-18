@@ -30,11 +30,11 @@ export async function Missions() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-5 border-y border-black/10 bg-[#f6f6f6] px-6 py-7 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-5 border-y border-black/10 bg-sand px-6 py-7 sm:px-8">
             <p className="max-w-2xl text-[15px] leading-relaxed text-black/65">
               Our mission areas and field stories will be featured here. Visit the missions page to learn more about the work.
             </p>
-            <Link href="/missions" className="text-sm font-bold uppercase tracking-[0.1em] text-[#c91f32] hover:text-[#a91828]">
+            <Link href="/missions" className="text-sm font-bold uppercase tracking-[0.1em] text-gold hover:text-gold-deep">
               Explore our missions →
             </Link>
           </div>

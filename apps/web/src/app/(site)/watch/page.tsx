@@ -27,7 +27,7 @@ export default async function WatchPage() {
       <Container className="grid gap-5 py-14 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((s) => (
           <Link key={s.href} href={s.href} className="group flex flex-col gap-3 border-t border-line py-6 text-text transition-colors hover:text-text">
-            <span className="font-display text-2xl font-semibold group-hover:text-[#c91f32]">{s.title}</span>
+            <span className="font-display text-2xl font-semibold group-hover:text-gold">{s.title}</span>
             <span className="text-[15px] text-muted">{s.text}</span>
           </Link>
         ))}

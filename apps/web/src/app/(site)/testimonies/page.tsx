@@ -35,7 +35,7 @@ export default async function TestimoniesPage() {
         )}
       </Container>
       {isAdminConfigured && (
-        <section className="border-t border-line bg-[#f5f5f5]>
+        <section className="border-t border-line bg-sand">
           <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_1.4fr]">
             <div className="flex flex-col gap-3">
               <h2 id="share" className="font-display text-3xl font-semibold">

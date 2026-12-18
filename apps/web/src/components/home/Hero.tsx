@@ -15,7 +15,7 @@ export async function Hero() {
   const hero = studioSrc ? { src: studioSrc, alt: settings.heroImage?.alt ?? DEFAULT_HERO.alt } : DEFAULT_HERO;
 
   return (
-    <section className="relative isolate min-h-[590px] overflow-hidden bg-[#090909] text-white sm:min-h-[640px] lg:min-h-[690px]">
+    <section className="relative isolate min-h-[590px] overflow-hidden bg-ink text-white sm:min-h-[640px] lg:min-h-[690px]">
       <Image
         src={hero.src}
         alt={hero.alt}
@@ -29,8 +29,8 @@ export async function Hero() {
 
       <Container className="relative z-10 flex min-h-[590px] items-center py-20 sm:min-h-[640px] lg:min-h-[690px]">
         <div className="flex max-w-[790px] flex-col items-start gap-6 sm:gap-7">
-          <span className="inline-flex items-center gap-2.5 border-l-2 border-[#d51f30] pl-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/85 sm:text-xs">
-            <span className="h-2 w-2 rounded-full bg-[#d51f30]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2.5 border-l-2 border-gold-soft pl-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/85 sm:text-xs">
+            <span className="h-2 w-2 rounded-full bg-gold-soft" aria-hidden="true" />
             Faith · Truth · Transformation
           </span>
 
@@ -50,7 +50,7 @@ export async function Hero() {
           </div>
 
           <p className="mt-2 text-xs tracking-wide text-white/65">
-            DKCN-TV Live <span className="px-2 text-[#d51f30]">/</span>
+            DKCN-TV Live <span className="px-2 text-gold-soft">/</span>
             {settings.nextBroadcast ?? "Watch teachings on demand"}
           </p>
         </div>

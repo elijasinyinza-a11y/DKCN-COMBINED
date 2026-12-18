@@ -1,27 +1,30 @@
 /*
  * DKCN design tokens — shared by the website and future mobile app.
- * Brand palette: near-black, white and restrained DKCN red.
- * Existing semantic token names are retained for compatibility with
- * components across the platform.
+ * Palette taken from the owner's reference sites (SEERWIRE, Joseph Z, Dec 2026):
+ * near-black ink, warm paper, restrained red. The old token names (gold, ivory…)
+ * are kept so existing components keep working; "gold" now means the brand red.
  */
 @theme {
-  --color-ink: #090909;
-  --color-ink-soft: #171717;
-  --color-ink-line: #303030;
-  --color-ivory: #ffffff;
-  --color-sand: #f5f5f5;
-  --color-stone: #e5e5e5;
-  --color-line: #e7e7e7;
-  --color-text: #111111;
-  --color-muted: #555555;
-  --color-subtle: #666666;
-  --color-cream: #ffffff;
-  --color-cream-muted: #c9c9c9;
-  --color-gold: #c91f32;
-  --color-gold-deep: #b51b2c;
-  --color-gold-soft: #e7a0a8;
-  --color-gold-pale: #f8e8ea;
-  --color-live: #c91f32;
+  --color-ink: #0b0e10;
+  --color-ink-soft: #171b1c;
+  --color-ink-line: #2c3134;
+  --color-ivory: #f4f2ed; /* page "paper" */
+  --color-sand: #eae7de; /* bands and panels */
+  --color-stone: #d8d8d2;
+  --color-line: #d8d8d2;
+  --color-field: #8a8a84; /* form-field borders (3:1 on white and paper) */
+  --color-text: #0b0e10;
+  --color-muted: #4f4f4f;
+  --color-subtle: #626262;
+  --color-cream: #ffffff; /* text on ink */
+  --color-cream-muted: #b3bdbc;
+  --color-gold: #a9262b; /* brand red: labels, buttons, links */
+  --color-gold-deep: #8e1f24; /* hover / pressed */
+  --color-gold-soft: #ef343a; /* bright red: logo dot, rules, accents on ink */
+  --color-gold-pale: #f4f2ed; /* light text and light buttons on ink */
+  --color-red-ondark: #fd6466; /* small red text on ink */
+  --color-red-tint: #f6e3e1; /* selected / highlighted panels */
+  --color-live: #ef343a;
 
   /* The website sets --font-cormorant / --font-inter (self-hosted, next/font); the names stay as a fallback. */
   --font-display: var(--font-cormorant, "Cormorant Garamond"), Georgia, "Times New Roman", serif;

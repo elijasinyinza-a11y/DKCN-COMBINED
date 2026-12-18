@@ -124,7 +124,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                   <li key={p.volume_slug}>
                     <Link
                       href={progressChapterHref(p.volume_slug, p.chapter_slug)}
-                      className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-white p-6 text-text hover:border-[#c91f32] hover:text-text"
+                      className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-white p-6 text-text hover:border-gold hover:text-text"
                     >
                       <span className="text-xs text-subtle">
                         {p.volume_number != null ? `Volume ${p.volume_number} · ` : ""}
@@ -134,7 +134,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                       <span className="text-[15px] text-muted">
                         {p.chapter_number != null ? `Chapter ${p.chapter_number}: ${p.chapter_title}` : p.chapter_title}
                       </span>
-                      <span className="mt-1 text-sm font-semibold text-[#b51d2b]">Continue →</span>
+                      <span className="mt-1 text-sm font-semibold text-gold-deep">Continue →</span>
                     </Link>
                   </li>
                 ))}
@@ -209,7 +209,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
         <aside className="flex flex-col gap-6">
           {(ebooks.length > 0 || (sp.ebook && EBOOK_MESSAGES[sp.ebook])) && (
-            <section id="ebooks" aria-labelledby="ebooks-title" className="scroll-mt-28 rounded-2xl border border-[#e8b9be] bg-white p-7">
+            <section id="ebooks" aria-labelledby="ebooks-title" className="scroll-mt-28 rounded-2xl border border-line bg-white p-7">
               <h2 id="ebooks-title" className="mb-3 font-display text-2xl font-bold">
                 My ebooks
               </h2>
@@ -253,7 +253,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               </p>
             </section>
           )}
-          <section aria-labelledby="library" className="rounded-2xl border border-[#e8b9be] bg-white p-7">
+          <section aria-labelledby="library" className="rounded-2xl border border-line bg-white p-7">
             <h2 id="library" className="mb-3 font-display text-2xl font-bold">
               Library subscription
             </h2>
@@ -283,7 +283,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             )}
           </section>
           {circle.member && (
-            <section aria-labelledby="circle" className="rounded-2xl border border-[#e8b9be] bg-white p-7">
+            <section aria-labelledby="circle" className="rounded-2xl border border-line bg-white p-7">
               <h2 id="circle" className="mb-3 font-display text-2xl font-bold">
                 City Builders&apos; Circle
               </h2>
@@ -336,7 +336,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                       <form action={cancelPartnership} className="mt-2 flex flex-col items-start gap-2">
                         <input type="hidden" name="id" value={p.id} />
                         <span className="text-cream-muted">No further monthly gifts or reminders. Past gifts stay in your history.</span>
-                        <button type="submit" className="min-h-10 rounded-lg border border-[#e8b9be] px-4 font-semibold text-gold-pale hover:bg-white/5">
+                        <button type="submit" className="min-h-10 rounded-lg border border-line px-4 font-semibold text-gold-pale hover:bg-white/5">
                           Yes, stop it
                         </button>
                       </form>

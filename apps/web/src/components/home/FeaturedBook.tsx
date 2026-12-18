@@ -7,7 +7,7 @@ export async function FeaturedBook() {
   const book = await getFeaturedBook();
   if (!book) return null;
   return (
-    <section aria-labelledby="featured-book" className="bg-[#f4f4f2] text-[#111]">
+    <section aria-labelledby="featured-book" className="bg-sand text-ink">
       <Container className="flex flex-wrap items-center gap-12 py-20 sm:py-24">
         <div className="w-full max-w-[280px]">
           <BookCover book={book} />

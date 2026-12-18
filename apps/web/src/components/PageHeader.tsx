@@ -17,8 +17,8 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title:
 export function ComingSoon({ sprint, children }: { sprint: string; children?: ReactNode }) {
   return (
     <Container className="py-16">
-      <div className="max-w-2xl border border-line bg-[#f5f5f5] p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c91f32]">In progress · {sprint}</p>
+      <div className="max-w-2xl border border-line bg-sand p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">In progress · {sprint}</p>
         <div className="mt-3 leading-relaxed text-muted">{children ?? "This page is being built."}</div>
       </div>
     </Container>

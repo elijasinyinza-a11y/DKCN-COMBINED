@@ -63,7 +63,7 @@ export default async function JoinCirclePage() {
     body = (
       <Card>
         {member?.status === "declined" && (
-          <p role="status" className="rounded-lg bg-[#f8e8ea] px-4 py-3 text-sm text-[#8f1524]">
+          <p role="status" className="rounded-lg bg-red-tint px-4 py-3 text-sm text-gold-deep">
             Your earlier application was not approved{member.decision_note ? `: ${member.decision_note}` : "."} You may apply again below, or{" "}
             <Link href="/contact" className="font-semibold">
               contact us

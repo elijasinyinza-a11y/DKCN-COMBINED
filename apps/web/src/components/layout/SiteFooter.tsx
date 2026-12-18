@@ -8,7 +8,7 @@ export async function SiteFooter() {
   const year = new Date().getFullYear();
   const settings = await getSiteSettings();
   return (
-    <footer className="bg-[#090909] text-sm text-white/65">
+    <footer className="bg-ink text-sm text-white/65">
       <Container className="grid grid-cols-2 gap-8 py-16 sm:grid-cols-3 lg:grid-cols-9">
         <div className="col-span-2 flex flex-col gap-3 sm:col-span-3 lg:col-span-2">
           <Logo light />

@@ -16,11 +16,11 @@
     font-family: var(--font-sans);
   }
   a {
-    color: var(--color-gold-deep);
+    color: var(--color-gold);
     text-decoration: none;
   }
   a:hover {
-    color: #8f1524;
+    color: var(--color-gold-deep);
   }
   :focus-visible {
     outline: 2px solid var(--color-gold);

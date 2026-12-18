@@ -99,7 +99,7 @@ function EventCard({ e, discounts }: { e: CircleEvent; discounts: "general" | "p
         <p className="text-sm text-muted">General and Premium members get a discount on this event.</p>
       ) : null}
       {discount && (
-        <p className="rounded-lg bg-[#f8e8ea] px-3 py-2 text-[15px] text-text">
+        <p className="rounded-lg bg-red-tint px-3 py-2 text-[15px] text-text">
           <strong>Members&apos; discount: </strong>
           {discount}
           {e.howToClaim ? <span className="block text-sm text-muted">{e.howToClaim}</span> : null}
@@ -172,7 +172,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
             {endsAt ? (
               <>
                 {circleTierLabel(tier ?? "general")} member until {longDate(endsAt)}.{" "}
-                <Link href="/city-builders/join" className="font-semibold text-[#f08b97] hover:text-white">
+                <Link href="/city-builders/join" className="font-semibold text-red-ondark hover:text-white">
                   Renew
                 </Link>
               </>
@@ -470,7 +470,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                         href={chat}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg border border-[#d7d7d7] px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
+                        className="mt-auto inline-flex min-h-11 items-center justify-center rounded-lg border border-stone px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
                       >
                         Message on WhatsApp<span className="sr-only"> {d.full_name} (opens in a new tab)</span>
                       </a>

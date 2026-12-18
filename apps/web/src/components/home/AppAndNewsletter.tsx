@@ -3,7 +3,7 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
 export function AppAndNewsletter() {
   return (
-    <section className="border-t border-black/10 bg-[#f4f4f2] text-[#111]">
+    <section className="border-t border-black/10 bg-sand text-ink">
       <Container className="flex flex-wrap gap-12 py-16 sm:py-20">
         <div className="flex min-w-0 flex-[1_1_400px] flex-col items-start gap-4">
           <Eyebrow tone="red">Stay connected</Eyebrow>

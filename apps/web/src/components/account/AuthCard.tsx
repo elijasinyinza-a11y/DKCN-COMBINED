@@ -6,9 +6,9 @@ export function AuthCard({ title, intro, children, footer }: { title: string; in
   return (
     <Container className="flex justify-center py-16 sm:py-20">
       <div className="w-full max-w-md">
-        <div className="border-t-2 border-[#c91f32] bg-white px-1 py-7 sm:px-2 sm:py-9">
+        <div className="border-t-2 border-gold bg-white px-1 py-7 sm:px-2 sm:py-9">
           
-          <h1 className="font-display text-4xl font-normal tracking-tight text-[#090909]">{title}</h1>
+          <h1 className="font-display text-4xl font-normal tracking-tight text-ink">{title}</h1>
           {intro && <p className="mt-2 leading-relaxed text-muted">{intro}</p>}
           <div className="mt-6">{children}</div>
         </div>

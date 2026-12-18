@@ -3,7 +3,7 @@
 import Script from "next/script";
 import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
-const inputClass = "min-h-11 rounded-lg border border-[#8f826b] bg-white px-4 text-[15px] text-text focus:border-gold";
+const inputClass = "min-h-11 rounded-lg border border-field bg-white px-4 text-[15px] text-text focus:border-gold";
 
 export function TextField({
   label,
@@ -43,7 +43,7 @@ export function TextArea({
 export function Checkbox({ id, children, defaultChecked }: { id: string; children: React.ReactNode; defaultChecked?: boolean }) {
   return (
     <label htmlFor={id} className="flex items-start gap-3 text-[15px] leading-snug text-text">
-      <input id={id} name={id} type="checkbox" defaultChecked={defaultChecked} className="mt-0.5 size-5 shrink-0 accent-[#92600a]" />
+      <input id={id} name={id} type="checkbox" defaultChecked={defaultChecked} className="mt-0.5 size-5 shrink-0 accent-gold" />
       <span>{children}</span>
     </label>
   );
