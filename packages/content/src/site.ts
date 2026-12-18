@@ -75,7 +75,7 @@ export const mainNav: NavGroup[] = [
       { label: "Community Outreach", href: "/missions/outreach" },
       { label: "Humanitarian Work", href: "/missions/humanitarian" },
       { label: "Partner Monthly", href: "/partner" },
-      { label: "Give Once", href: "/partner/give" },
+      { label: "Give", href: "/partner/give" },
     ],
   },
 ];

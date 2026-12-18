@@ -62,7 +62,7 @@ export default async function MissionsPage() {
             <Button href="/partner" variant="outline-light">Partner monthly</Button>
           </>
         }
-        note="Mobile money (Airtel, MTN) or card"
+        note="Mobile money (Airtel, MTN, Zamtel) or card"
       />
     </>
   );

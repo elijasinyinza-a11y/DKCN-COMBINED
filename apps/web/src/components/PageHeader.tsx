@@ -16,12 +16,12 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title:
   );
 }
 
-/** Body for pages whose content arrives in a later sprint. */
-export function ComingSoon({ sprint, children }: { sprint: string; children?: ReactNode }) {
+/** Holding box for a part of a page that isn't open yet. Visitors see "Coming soon", never build notes. */
+export function ComingSoon({ label = "Coming soon", children }: { label?: string; children?: ReactNode }) {
   return (
     <Container className="py-16">
-      <div className="max-w-2xl border border-line bg-sand p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">In progress · {sprint}</p>
+      <div className="max-w-2xl rounded-sm border-t-2 border-gold-soft bg-white p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{label}</p>
         <div className="mt-3 leading-relaxed text-muted">{children ?? "This page is being built."}</div>
       </div>
     </Container>

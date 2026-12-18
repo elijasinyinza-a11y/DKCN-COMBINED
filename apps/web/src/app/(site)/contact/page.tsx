@@ -48,7 +48,7 @@ export default async function Page() {
         </Container>
       ) : (
         <>
-          <ComingSoon sprint="Sprint 5">{"The contact form opens once the site's database key is added."}</ComingSoon>
+          <ComingSoon>{aside ? "The contact form opens here soon. Until then, you can reach us in the other ways below." : "The contact form opens here soon."}</ComingSoon>
           {aside && <Container className="pb-14">{aside}</Container>}
         </>
       )}

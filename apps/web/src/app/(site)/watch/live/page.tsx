@@ -14,7 +14,7 @@ export default function Page() {
         title="DKCN-TV Live"
         intro="Live programmes streamed on a set broadcast schedule."
       />
-      <ComingSoon sprint="After launch">{"Live streaming and the programme schedule arrive once DKCN-TV Live begins broadcasting."}</ComingSoon>
+      <ComingSoon>{"Live streaming and the programme schedule arrive once DKCN-TV Live begins broadcasting."}</ComingSoon>
     </>
   );
 }

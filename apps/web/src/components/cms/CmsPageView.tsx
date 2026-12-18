@@ -20,9 +20,8 @@ export async function CmsPageView({ slug, eyebrow, fallbackTitle, fallbackIntro,
           <RichText value={page.body} />
         </Container>
       ) : (
-        <ComingSoon sprint="Add in Studio">
-          Create a <strong>Page</strong> in the Studio with the web address <code>{slug}</code> to publish this content.
-        </ComingSoon>
+        // Editors: create a Page in the Studio with this slug to publish it.
+        <ComingSoon>This page is being written.</ComingSoon>
       )}
       {children}
     </>

@@ -24,7 +24,7 @@ export default async function Page() {
           </div>
         </Container>
       ) : (
-        <ComingSoon sprint="Sprint 5">{"Online giving by mobile money (Airtel, MTN, Zamtel) or card opens once the payment account is connected."}</ComingSoon>
+        <ComingSoon>{"Online giving by mobile money (Airtel, MTN, Zamtel) or card opens here soon."}</ComingSoon>
       )}
     </>
   );

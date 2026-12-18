@@ -30,7 +30,7 @@ export default function SendAStoryPage() {
           </aside>
         </Container>
       ) : (
-        <ComingSoon sprint="Sprint 5">{"The story form opens once the site's database key is added."}</ComingSoon>
+        <ComingSoon>{"The story form opens here soon."}</ComingSoon>
       )}
     </>
   );

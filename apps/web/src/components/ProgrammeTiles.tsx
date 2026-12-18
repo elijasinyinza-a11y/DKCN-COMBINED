@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+/** "4 episodes", or "Coming soon" while a programme has nothing published yet. */
+const plural = (n: number, one: string, many: string) => (n === 0 ? "Coming soon" : `${n} ${n === 1 ? one : many}`);
 
 /** A row of DKCN-TV programme tiles with episode counts, divided by thin rules (home page and Watch). */
 export function ProgrammeTiles({

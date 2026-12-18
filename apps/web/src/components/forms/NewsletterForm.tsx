@@ -5,14 +5,11 @@ import { subscribeNewsletter, type FormResult } from "@/lib/forms/actions";
 import { Honeypot } from "./FormParts";
 import { buttonClasses } from "@dkcn/ui";
 
-/** Home page "Stay connected" signup. Confirmed by email (double opt-in). */
-export function NewsletterForm() {
+/** Email signup (home page band, labelled by its heading). Confirmed by email (double opt-in). */
+export function NewsletterForm({ labelledBy }: { labelledBy: string }) {
   const [state, action, pending] = useActionState<FormResult, FormData>(subscribeNewsletter, {});
   return (
-    <form action={action} className="relative flex min-w-0 flex-[1_1_400px] flex-col gap-3.5" aria-labelledby="newsletter">
-      <h2 id="newsletter" className="font-display text-[34px] font-semibold">
-        Stay connected.
-      </h2>
+    <form action={action} className="relative flex min-w-0 flex-[1_1_400px] flex-col gap-3.5" aria-labelledby={labelledBy}>
       <Honeypot />
       <input type="hidden" name="source" value="home" />
       {state.ok ? (
@@ -21,8 +18,8 @@ export function NewsletterForm() {
         </p>
       ) : (
         <>
-          <label htmlFor="nl-email" className="text-sm text-muted">
-            New episodes, keys and mission updates by email
+          <label htmlFor="nl-email" className="text-sm font-semibold text-text">
+            Your email
           </label>
           <div className="flex flex-wrap gap-2.5">
             <input

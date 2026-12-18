@@ -9,12 +9,12 @@ export function WeeklyKey() {
         <div className="flex flex-col items-start gap-4">
           <Eyebrow tone="red">By email</Eyebrow>
           <h2 id="weekly" className="font-display text-4xl font-semibold leading-tight sm:text-5xl">Keep the Kingdom in view.</h2>
-          <p className="max-w-md font-display text-xl leading-relaxed text-muted">
+          <p className="max-w-md text-base leading-relaxed text-muted sm:text-lg">
             New episodes, keys and mission updates by email. DKCN apps for phone and TV are coming soon.
           </p>
         </div>
-        <div className="min-w-0">
-          <NewsletterForm />
+        <div className="min-w-0 lg:self-end">
+          <NewsletterForm labelledBy="weekly" />
         </div>
       </Container>
     </section>

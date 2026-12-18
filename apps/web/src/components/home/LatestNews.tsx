@@ -14,7 +14,7 @@ function Meta({ story }: { story: NewsStory }) {
         {formatDate(story.date)}
       </span>
       {story.kind === "perspective" && <span className="text-subtle">· Opinion</span>}
-      {story.candidate && <span className="bg-red-tint px-1.5 font-semibold text-gold-deep">Candidate · preview only</span>}
+      {story.candidate && <span className="bg-red-tint px-1.5 font-semibold text-gold-deep">Candidate · not on the live site</span>}
     </span>
   );
 }
