@@ -27,7 +27,7 @@ export function BookCard({ book }: { book: Book }) {
 /** Label for a book listed before it can be read or bought. */
 export function ComingSoon() {
   return (
-    <span className="self-start rounded-full border border-gold/40 bg-gold-pale/40 px-3 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
+    <span className="self-start rounded-sm border border-gold/40 bg-gold-pale/40 px-3 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep">
       Coming soon
     </span>
   );

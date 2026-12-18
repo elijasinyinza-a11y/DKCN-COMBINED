@@ -35,7 +35,7 @@ export default async function NewsPage({ searchParams }: Props) {
   // The latest bulletin leads the main view, playing on the page.
   const bulletin = !section && !videosView ? bulletins[0] : undefined;
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-1.5 text-sm font-semibold ${active ? "border-ink bg-ink text-white hover:text-cream" : "border-line bg-white text-text hover:text-text hover:border-gold"}`;
+    `rounded-sm border px-4 py-1.5 text-sm font-semibold ${active ? "border-ink bg-ink text-white hover:text-cream" : "border-line bg-white text-text hover:text-text hover:border-gold"}`;
   const isAll = !section && !videosView;
 
   return (

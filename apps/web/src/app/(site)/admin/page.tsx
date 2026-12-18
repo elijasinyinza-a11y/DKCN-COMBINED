@@ -106,10 +106,10 @@ export default async function AdminPage() {
         <Container className="flex flex-wrap items-end justify-between gap-6 py-14">
           <div className="flex flex-col gap-3">
             <Eyebrow tone="light">Team</Eyebrow>
-            <h1 className="font-display text-4xl font-semibold sm:text-5xl">Admin</h1>
+            <h1 className="font-display text-4xl font-semibold sm:text-5xl">Admin.</h1>
             <p className="text-cream-muted">Signed in as {member.email}</p>
           </div>
-          <a href="/studio" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-sm bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink">
+          <a href="/studio" target="_blank" rel="noopener" className={buttonClasses("outline-light")}>
             Open the Studio<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </Container>
@@ -117,7 +117,7 @@ export default async function AdminPage() {
       <Container className="flex flex-col gap-14 py-14">
         <section aria-labelledby="content-heading" className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <h2 id="content-heading" className="font-display text-3xl font-semibold">Content</h2>
+            <h2 id="content-heading" className="font-display text-3xl font-semibold">Content.</h2>
             <p className="text-muted">Opens the Studio in a new tab. The Studio asks you to sign in with your Sanity account the first time.</p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,7 +127,7 @@ export default async function AdminPage() {
           </ul>
         </section>
         <section aria-labelledby="inbox-heading" className="flex flex-col gap-4">
-          <h2 id="inbox-heading" className="font-display text-3xl font-semibold">Team inbox</h2>
+          <h2 id="inbox-heading" className="font-display text-3xl font-semibold">Team inbox.</h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {inbox.map((c) => (
               <Card key={c.href} item={c} />
@@ -136,7 +136,7 @@ export default async function AdminPage() {
         </section>
         <section aria-labelledby="setup-heading" className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <h2 id="setup-heading" className="font-display text-3xl font-semibold">Site setup</h2>
+            <h2 id="setup-heading" className="font-display text-3xl font-semibold">Site setup.</h2>
             <p className="text-muted">What is connected. Keys are added in Vercel, then the site is redeployed.</p>
           </div>
           <ul className="divide-y divide-line rounded-sm border border-line bg-white">

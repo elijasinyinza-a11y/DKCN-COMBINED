@@ -49,7 +49,7 @@ export async function EpisodeDetail({ slug, backHref, backLabel }: { slug: strin
       ) : null}
       {more.length > 0 && (
         <Container className="pb-20 pt-6">
-          <h2 className="mb-6 font-display text-3xl font-semibold">{mediaProgrammes.includes(episode.programme) ? "More to watch" : "More episodes"}</h2>
+          <h2 className="mb-6 font-display text-3xl font-semibold">{mediaProgrammes.includes(episode.programme) ? "More to watch." : "More episodes."}</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((e) => (
               <EpisodeCard key={e._id} episode={e} />

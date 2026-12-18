@@ -8,7 +8,7 @@ export function Placeholder({ label, className, dark = false }: { label?: string
   return (
     <div
       className={cn(
-        "flex items-center justify-center rounded-xl p-6 text-center text-sm",
+        "flex items-center justify-center rounded-sm p-6 text-center text-sm",
         dark ? "bg-ink-soft text-field" : "bg-stone text-muted",
         className,
       )}

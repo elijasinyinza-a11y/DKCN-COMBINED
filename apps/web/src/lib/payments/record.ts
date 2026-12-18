@@ -175,7 +175,7 @@ async function sendReceipt(gift: GiftRow) {
     ["Reference", gift.id.slice(0, 8).toUpperCase()],
   ].filter(([, v]) => v);
   const table = `<table style="width:100%;border-collapse:collapse;margin:16px 0">${rows
-    .map(([k, v]) => `<tr><td style="padding:8px 0;color:#6b6257;border-bottom:1px solid #eee">${esc(k)}</td><td style="padding:8px 0;text-align:right;font-weight:600;border-bottom:1px solid #eee">${esc(v)}</td></tr>`)
+    .map(([k, v]) => `<tr><td style="padding:8px 0;color:#4F4F4F;border-bottom:1px solid #eee">${esc(k)}</td><td style="padding:8px 0;text-align:right;font-weight:600;border-bottom:1px solid #eee">${esc(v)}</td></tr>`)
     .join("")}</table>`;
   const monthlyNote =
     gift.kind === "monthly_first" || gift.kind === "monthly_renewal"
@@ -189,7 +189,7 @@ async function sendReceipt(gift: GiftRow) {
       `<p>${gift.name ? `Dear ${esc(gift.name.split(" ")[0])},` : "Dear friend,"}</p>
        <p>We have received your gift to Divine Keys Christian Network. Thank you for helping carry the message further.</p>
        ${table}${monthlyNote}${button(`${siteUrl}/account`, "View my giving")}
-       <p style="font-size:13px;color:#6b6257">Please keep this email as your receipt. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
+       <p style="font-size:13px;color:#4F4F4F">Please keep this email as your receipt. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
     ),
     text: `Thank you for your gift to Divine Keys Christian Network.\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nView your giving: ${siteUrl}/account`,
   });

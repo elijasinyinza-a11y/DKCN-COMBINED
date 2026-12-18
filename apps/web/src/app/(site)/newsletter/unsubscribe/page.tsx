@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Container } from "@dkcn/ui";
+import { Container, buttonClasses } from "@dkcn/ui";
 import { PageHeader } from "@/components/PageHeader";
 import { getAdminClient } from "@/lib/supabase/admin";
 
@@ -35,7 +35,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
           <form action={unsubscribe} className="flex max-w-2xl flex-col items-start gap-5">
             <input type="hidden" name="token" value={token} />
             <p className="text-lg leading-relaxed text-muted">Stop receiving DKCN newsletter emails?</p>
-            <button type="submit" className="min-h-11 rounded-sm bg-gold px-6 font-semibold text-white hover:bg-gold-deep">
+            <button type="submit" className={buttonClasses("primary")}>
               Unsubscribe
             </button>
           </form>

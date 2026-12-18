@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { FreeBook } from "@dkcn/content";
 import { Button } from "@/components/Button";
+import { withStop } from "@/components/PageHeader";
 
 /** A book sold as an ebook: where to buy it and its price ("K150"). */
 export type EbookOffer = { href: string; price: string };
@@ -35,7 +36,7 @@ export function SubscribePanel({
   return (
     <aside aria-labelledby="subscribe-panel" className="my-10 flex flex-col gap-4 rounded-sm bg-ink p-7 text-cream sm:p-9">
       <h2 id="subscribe-panel" className="font-display text-3xl font-semibold leading-tight text-cream">
-        {title}
+        {withStop(title)}
       </h2>
       <div className="flex flex-col gap-3 text-[17px] leading-relaxed text-cream/85">
         {children}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container } from "@dkcn/ui";
+import { Container, buttonClasses } from "@dkcn/ui";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/Button";
 import { FormMessage } from "@/components/account/Field";
@@ -31,7 +31,7 @@ export default async function RenewPage({ params, searchParams }: { params: Prom
               <strong className="text-text">{formatKwacha(Number(p.amount))}</strong> for {p.designation_label}.
             </p>
             {error && <FormMessage error="We couldn't reach the payment service. Please try again in a moment." />}
-            <button type="submit" className="min-h-11 rounded-sm bg-gold px-6 font-semibold text-white hover:bg-gold-deep">
+            <button type="submit" className={buttonClasses("primary")}>
               Give {formatKwacha(Number(p.amount))} now
             </button>
             <p className="text-sm">You&apos;ll pay on Flutterwave&apos;s secure page by mobile money or card.</p>

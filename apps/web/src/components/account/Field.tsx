@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from "react";
+import { buttonClasses } from "@dkcn/ui";
 
 export function Field({ label, id, hint, ...input }: InputHTMLAttributes<HTMLInputElement> & { label: string; id: string; hint?: string }) {
   return (
@@ -21,7 +22,7 @@ export function Field({ label, id, hint, ...input }: InputHTMLAttributes<HTMLInp
 export function FormMessage({ error, message }: { error?: string; message?: string }) {
   if (!error && !message) return null;
   return (
-    <p role={error ? "alert" : "status"} className={`rounded-sm px-4 py-3 text-sm ${error ? "bg-[#fbe9e5] text-[#8a2a1a]" : "bg-[#e8f1e4] text-[#2d5a1f]"}`}>
+    <p role={error ? "alert" : "status"} className={`rounded-sm px-4 py-3 text-sm ${error ? "bg-error-tint text-error" : "bg-success-tint text-success"}`}>
       {error ?? message}
     </p>
   );
@@ -32,7 +33,7 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
     <button
       type="submit"
       disabled={pending}
-      className="min-h-11 rounded-sm bg-gold px-6 font-semibold text-white hover:bg-gold-deep disabled:cursor-wait disabled:opacity-70"
+      className={buttonClasses("primary", "disabled:cursor-wait disabled:opacity-70")}
     >
       {pending ? "Please wait…" : children}
     </button>

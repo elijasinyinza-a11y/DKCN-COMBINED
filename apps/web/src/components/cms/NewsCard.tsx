@@ -21,9 +21,9 @@ export function NewsCard({ story, lead = false }: { story: NewsStory; lead?: boo
           {story.place ? `${story.place} · ` : ""}
           {formatDate(story.date)}
         </span>
-        {video && <span className="rounded-full bg-ink px-2 py-0.5 font-semibold text-cream">Video</span>}
-        {story.kind === "perspective" && <span className="rounded-full border border-line px-2 py-0.5">Opinion</span>}
-        {story.candidate && <span className="rounded-full bg-gold-soft/30 px-2 py-0.5 font-semibold text-gold-deep">Candidate · not on the live site</span>}
+        {video && <span className="rounded-sm bg-ink px-2 py-0.5 font-semibold text-cream">Video</span>}
+        {story.kind === "perspective" && <span className="rounded-sm border border-line px-2 py-0.5">Opinion</span>}
+        {story.candidate && <span className="rounded-sm bg-gold-soft/30 px-2 py-0.5 font-semibold text-gold-deep">Candidate · not on the live site</span>}
       </span>
       <span className={`font-display font-bold leading-tight group-hover:text-gold ${lead ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{story.title}</span>
       <span className="text-[15px] leading-relaxed text-muted">{story.summary}</span>

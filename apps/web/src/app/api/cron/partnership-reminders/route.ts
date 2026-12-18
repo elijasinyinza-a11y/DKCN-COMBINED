@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
         `<p>${p.name ? `Dear ${esc(p.name.split(" ")[0])},` : "Dear partner,"}</p>
          <p>Thank you for standing with Divine Keys Christian Network. Your monthly gift of <strong>${esc(amount)}</strong> for ${esc(p.designation_label)} is due.</p>
          ${button(link, `Give ${amount} now`)}
-         <p style="font-size:13px;color:#6b6257">To change or stop your partnership, sign in at ${esc(siteUrl)}/account or reply to this email.</p>`,
+         <p style="font-size:13px;color:#4F4F4F">To change or stop your partnership, sign in at ${esc(siteUrl)}/account or reply to this email.</p>`,
       ),
       text: `Your monthly DKCN partnership gift of ${amount} for ${p.designation_label} is due. Give now: ${link}\n\nTo change or stop your partnership, sign in at ${siteUrl}/account or reply to this email.`,
     });

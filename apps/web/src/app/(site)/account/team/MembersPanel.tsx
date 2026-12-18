@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { circleTierLabel, type CircleTier } from "@dkcn/content";
 import { FormMessage } from "@/components/account/Field";
 import { decideCircleApplication, giveCircleMembership, upgradeCircleByHand } from "./actions";
+import { buttonClasses } from "@dkcn/ui";
 
 type Show = "pending" | "approved" | "declined";
 
@@ -41,8 +42,8 @@ const ERRORS: Record<string, string> = {
 };
 
 const fieldClass = "min-h-11 rounded-sm border border-field bg-white px-3 text-[15px] text-text focus:border-gold";
-const primary = "min-h-11 rounded-sm bg-gold px-5 font-semibold text-white hover:bg-gold-deep";
-const secondary = "min-h-11 rounded-sm border border-line px-5 font-semibold text-text hover:border-gold-soft";
+const primary = buttonClasses("primary");
+const secondary = buttonClasses("outline-dark");
 
 function Pill({ href, current, children }: { href: string; current: boolean; children: React.ReactNode }) {
   return (
@@ -51,8 +52,8 @@ function Pill({ href, current, children }: { href: string; current: boolean; chi
       aria-current={current ? "page" : undefined}
       className={
         current
-          ? "inline-flex min-h-10 items-center rounded-full bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
-          : "inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text"
+          ? "inline-flex min-h-10 items-center rounded-sm bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
+          : "inline-flex min-h-10 items-center rounded-sm border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text"
       }
     >
       {children}
@@ -131,7 +132,7 @@ export async function MembersPanel({ db, show, done, error }: { db: SupabaseClie
                     <div className="flex flex-col gap-1">
                       <h2 id={`c-${r.user_id}`} className="font-display text-2xl font-bold">
                         {r.full_name}{" "}
-                        <span className={`ml-1 align-middle rounded-full px-2.5 py-0.5 font-sans text-xs font-semibold ${r.tier === "premium" ? "bg-ink text-cream" : r.tier === "associate" ? "border border-line bg-white text-text" : "bg-sand text-text"}`}>
+                        <span className={`ml-1 align-middle rounded-sm px-2.5 py-0.5 font-sans text-xs font-semibold ${r.tier === "premium" ? "bg-ink text-cream" : r.tier === "associate" ? "border border-line bg-white text-text" : "bg-sand text-text"}`}>
                           {circleTierLabel(r.tier)}
                         </span>
                       </h2>

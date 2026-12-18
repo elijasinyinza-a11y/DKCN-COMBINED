@@ -45,24 +45,25 @@ export function esc(s: string | null | undefined): string {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
-/** Wrap email content in the DKCN look (ivory background, ink text, gold accent). */
+/** Wrap email content in the DKCN look (paper background, ink text, red accent, square corners; matches the website). */
 export function layout(title: string, bodyHtml: string): string {
-  return `<!doctype html><html><body style="margin:0;background:#FBF8F2;font-family:Inter,Arial,sans-serif;color:#14110D">
+  return `<!doctype html><html><body style="margin:0;background:#F4F2ED;font-family:Inter,Arial,sans-serif;color:#0B0E10">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border-radius:12px;border:1px solid #e8dfcf">
-<tr><td style="padding:28px 32px 8px;border-bottom:3px solid #92600A">
-<div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:700">Divine Keys Christian Network</div>
-<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#92600A;padding-bottom:12px">Demonstrating Kingdom Reality</div>
+<table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border-radius:2px;border:1px solid #D8D8D2">
+<tr><td style="padding:24px 32px 16px;background:#0B0E10;border-bottom:3px solid #EF343A">
+<div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1;color:#ffffff">DKCN<span style="display:inline-block;width:3px;height:19px;margin-left:4px;background:#EF343A;vertical-align:-1px"></span></div>
+<div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#B3BDBC;padding-top:6px">Divine Keys Christian Network</div>
 </td></tr>
 <tr><td style="padding:24px 32px 32px;font-size:15px;line-height:1.6">
-<h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;margin:0 0 16px">${esc(title)}</h1>
+<div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A9262B;padding-bottom:8px">Demonstrating Kingdom Reality</div>
+<h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;line-height:1.15;margin:0 0 16px">${esc(title)}</h1>
 ${bodyHtml}
 </td></tr></table>
-<p style="font-size:12px;color:#6b6257;margin-top:16px"><a href="${siteUrl}" style="color:#92600A">${siteUrl.replace(/^https?:\/\//, "")}</a></p>
+<p style="font-size:12px;color:#4F4F4F;margin-top:16px"><a href="${siteUrl}" style="color:#A9262B">${siteUrl.replace(/^https?:\/\//, "")}</a></p>
 </td></tr></table></body></html>`;
 }
 
-/** A gold button for links in emails. */
+/** A red button for links in emails (same style as the website's buttons). */
 export function button(href: string, label: string): string {
-  return `<p style="margin:24px 0"><a href="${esc(href)}" style="background:#92600A;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:600;display:inline-block">${esc(label)}</a></p>`;
+  return `<p style="margin:24px 0"><a href="${esc(href)}" style="background:#A9262B;color:#ffffff;text-decoration:none;padding:13px 24px;border-radius:2px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:inline-block">${esc(label)}</a></p>`;
 }

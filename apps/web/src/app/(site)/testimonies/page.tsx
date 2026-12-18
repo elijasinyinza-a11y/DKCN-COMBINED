@@ -39,7 +39,7 @@ export default async function TestimoniesPage() {
           <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_1.4fr]">
             <div className="flex flex-col gap-3">
               <h2 id="share" className="font-display text-3xl font-semibold">
-                Share your testimony
+                Share your testimony.
               </h2>
               <p className="leading-relaxed text-muted">
                 Tell us what God has done. Our team reads every testimony before it appears on this page.

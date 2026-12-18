@@ -129,15 +129,15 @@ h1 { font-size: 1.8em; margin: 0.4em 0 1em; }
 h2 { font-size: 1.35em; margin: 1.6em 0 0.6em; }
 h3 { font-size: 1.12em; margin: 1.3em 0 0.5em; }
 p { margin: 0 0 0.9em; text-align: left; }
-.label { font-family: sans-serif; font-size: 0.75em; letter-spacing: 0.12em; text-transform: uppercase; color: #92600a; margin: 1.5em 0 0; }
-.owner { font-family: sans-serif; font-size: 0.7em; color: #6b6257; border-bottom: 1px solid #ddd; padding-bottom: 0.4em; margin: 0.5em 0 1.2em; }
-blockquote { margin: 1.2em 0; padding-left: 1em; border-left: 3px solid #92600a; font-style: italic; }
+.label { font-family: sans-serif; font-size: 0.75em; letter-spacing: 0.12em; text-transform: uppercase; color: #A9262B; margin: 1.5em 0 0; }
+.owner { font-family: sans-serif; font-size: 0.7em; color: #4F4F4F; border-bottom: 1px solid #ddd; padding-bottom: 0.4em; margin: 0.5em 0 1.2em; }
+blockquote { margin: 1.2em 0; padding-left: 1em; border-left: 3px solid #A9262B; font-style: italic; }
 figure { margin: 1.4em 0; text-align: center; page-break-inside: avoid; }
 figure img { max-width: 100%; height: auto; }
 figcaption, caption { font-size: 0.85em; font-style: italic; color: #555; margin-top: 0.4em; }
 table { border-collapse: collapse; width: 100%; margin: 1.4em 0; font-size: 0.85em; }
 th, td { border: 1px solid #bbb; padding: 0.3em 0.45em; vertical-align: top; text-align: left; }
-th { background: #f3ede1; }
+th { background: #F4F2ED; }
 td ul, th ul { margin: 0; padding-left: 1.1em; }
 sup { font-size: 0.7em; line-height: 0; }
 nav ol { list-style: none; padding-left: 1em; }
@@ -145,7 +145,7 @@ nav li { margin: 0.3em 0; }
 .cover { text-align: center; margin: 0; padding: 0; }
 .cover img { max-width: 100%; max-height: 100%; }
 .titlepage { text-align: center; margin-top: 3em; }
-.titlepage .notice { font-family: sans-serif; font-size: 0.8em; color: #6b6257; margin-top: 3em; border: 1px solid #ddd; padding: 0.8em; }`;
+.titlepage .notice { font-family: sans-serif; font-size: 0.8em; color: #4F4F4F; margin-top: 3em; border: 1px solid #ddd; padding: 0.8em; }`;
 
 export type BuiltEpub = { data: Uint8Array; filename: string };
 

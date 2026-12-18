@@ -20,7 +20,7 @@ export async function SiteFooter() {
         {[...mainNav, { label: "About", href: "/about", children: utilityLinks.filter((l) => l.href !== "/partner/login") }].map((g) => (
           <div key={g.label} className="flex flex-col gap-2.5">
             <Link href={g.href} className="font-semibold uppercase tracking-[0.1em] text-white transition hover:text-red-ondark">{g.label}</Link>
-            {(g.children.length ? g.children : [{ label: "Latest stories", href: g.href }]).map((c) => (
+            {(g.children.length ? g.children : [{ label: "Latest Stories", href: g.href }]).map((c) => (
               <Link key={c.href + c.label} href={c.href} className="text-white/60 transition hover:text-white">{c.label}</Link>
             ))}
           </div>

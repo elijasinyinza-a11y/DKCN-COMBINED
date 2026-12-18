@@ -18,7 +18,7 @@ export function SiteHeader() {
               <li key={group.label} className="group relative">
                 <Link
                   href={group.href}
-                  className="block whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] xl:px-3 text-white/85 transition hover:bg-white/10 hover:text-white"
+                  className="block whitespace-nowrap rounded-sm px-2.5 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] xl:px-3 text-white/85 transition hover:bg-white/10 hover:text-white"
                 >
                   {group.label}
                 </Link>
@@ -26,7 +26,7 @@ export function SiteHeader() {
                   <ul className={`invisible absolute ${i >= mainNav.length - 2 ? "right-0" : "left-0"} top-full min-w-60 translate-y-1 rounded-sm border border-white/10 bg-ink-soft p-2 opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}>
                     {group.children.map((c) => (
                       <li key={c.href + c.label}>
-                        <Link href={c.href} className="block rounded-md px-3 py-2 text-sm text-white/85 transition hover:bg-white/10 hover:text-white">
+                        <Link href={c.href} className="block rounded-sm px-3 py-2 text-sm text-white/85 transition hover:bg-white/10 hover:text-white">
                           {c.label}
                         </Link>
                       </li>

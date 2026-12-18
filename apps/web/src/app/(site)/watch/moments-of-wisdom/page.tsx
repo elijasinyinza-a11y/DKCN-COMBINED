@@ -23,7 +23,7 @@ export default async function MomentsOfWisdomPage() {
             <Media image={latest.thumbnail} videoUrl={latest.videoUrl} ratio="video" width={1000} dark label="" priority />
             <div className="flex flex-col gap-3">
               <Eyebrow>Latest episode · {formatDate(latest.date)}</Eyebrow>
-              <h2 className="font-display text-4xl font-bold leading-tight">{latest.title}</h2>
+              <h2 className="font-display text-4xl font-semibold leading-tight">{latest.title}</h2>
               {latest.summary && <p className="leading-relaxed text-muted">{latest.summary}</p>}
               <span className="font-semibold text-gold-deep">Watch now →</span>
             </div>
@@ -34,7 +34,7 @@ export default async function MomentsOfWisdomPage() {
       </Container>
       {rest.length > 0 && (
         <Container className="pb-20">
-          <h2 className="mb-6 font-display text-3xl font-semibold">All episodes</h2>
+          <h2 className="mb-6 font-display text-3xl font-semibold">All episodes.</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((e) => (
               <EpisodeCard key={e._id} episode={e} />

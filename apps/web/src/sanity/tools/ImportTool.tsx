@@ -170,7 +170,7 @@ export function ImportTool() {
                     {b.cover ? (
                       <img src={b.cover} alt="" width={36} height={54} style={{ objectFit: "cover", borderRadius: 2 }} />
                     ) : (
-                      <div style={{ width: 36, height: 54, borderRadius: 2, background: "#14110D" }} />
+                      <div style={{ width: 36, height: 54, borderRadius: 2, background: "#0B0E10" }} />
                     )}
                     <Stack gap={2} flex={1}>
                       <Text weight="semibold">{b.title}</Text>

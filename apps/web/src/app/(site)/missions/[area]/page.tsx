@@ -31,7 +31,7 @@ export default async function MissionAreaPage({ params }: Props) {
         </Container>
       ) : null}
       <Container className="py-14">
-        <h2 className="mb-6 font-display text-3xl font-semibold">Stories</h2>
+        <h2 className="mb-6 font-display text-3xl font-semibold">Stories.</h2>
         {area.stories.length ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {area.stories.map((s) => (

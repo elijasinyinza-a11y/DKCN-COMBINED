@@ -31,7 +31,7 @@ async function guard(fd: FormData, table: string, max = 5): Promise<Guard> {
 
 const row = (label: string, value: string) =>
   value ? `<p style="margin:0 0 8px"><strong>${esc(label)}:</strong> ${esc(value)}</p>` : "";
-const block = (text: string) => `<p style="white-space:pre-line;background:#FBF8F2;padding:16px;border-radius:8px">${esc(text)}</p>`;
+const block = (text: string) => `<p style="white-space:pre-line;background:#F4F2ED;padding:16px;border-radius:2px">${esc(text)}</p>`;
 
 // ---------- Contact ----------
 
@@ -117,7 +117,7 @@ export async function subscribeNewsletter(_: FormResult, fd: FormData): Promise<
       "Confirm your subscription",
       `<p>Thank you for signing up for news from Divine Keys Christian Network: new episodes, daily keys and mission updates.</p>
        <p>Please confirm that this is your email address:</p>${button(confirmUrl, "Confirm my subscription")}
-       <p style="font-size:13px;color:#6b6257">If you didn't sign up, you can ignore this email and you won't hear from us.</p>`,
+       <p style="font-size:13px;color:#4F4F4F">If you didn't sign up, you can ignore this email and you won't hear from us.</p>`,
     ),
     text: `Thank you for signing up for news from DKCN. Confirm your subscription: ${confirmUrl}\n\nIf you didn't sign up, ignore this email.`,
   });

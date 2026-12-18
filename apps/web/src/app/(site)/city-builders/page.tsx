@@ -63,7 +63,7 @@ export default async function CityBuildersPage() {
                   <section
                     key={c.tier}
                     aria-labelledby={`tier-${c.tier}`}
-                    className={`flex flex-col gap-4 border-t bg-white py-6 ${c.tier === "premium" ? "border-gold" : "border-line"}`}
+                    className={`flex flex-col gap-4 border-t-2 bg-white px-6 py-6 ${c.tier === "premium" ? "border-gold-soft" : "border-line"}`}
                   >
                     <div className="flex flex-col gap-1">
                       <h3 id={`tier-${c.tier}`} className="font-display text-2xl font-semibold tracking-tight text-text">
@@ -122,7 +122,7 @@ export default async function CityBuildersPage() {
         <aside aria-labelledby="join" className="flex h-fit flex-col gap-5 rounded-sm border-t-4 border-gold-soft bg-ink p-7 text-white lg:sticky lg:top-28">
           <Eyebrow tone="ondark">Membership</Eyebrow>
           <h2 id="join" className="font-display text-3xl font-semibold">
-            Join the Circle
+            Join the Circle.
           </h2>
           {plans.length ? (
             <ul className="flex flex-col gap-2">

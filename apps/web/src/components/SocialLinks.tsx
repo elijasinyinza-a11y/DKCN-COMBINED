@@ -6,8 +6,8 @@ export function SocialLinks({ settings, tone = "light", label = "DKCN on social 
   if (!links.length) return null;
   const cls =
     tone === "dark"
-      ? "inline-flex min-h-10 items-center rounded-full border border-ink-line px-4 text-[13px] font-semibold text-cream hover:bg-white/5 hover:text-white"
-      : "inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text";
+      ? "inline-flex min-h-10 items-center rounded-sm border border-ink-line px-4 text-[13px] font-semibold text-cream hover:bg-white/5 hover:text-white"
+      : "inline-flex min-h-10 items-center rounded-sm border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text";
   return (
     <ul aria-label={label} className="flex flex-wrap gap-2">
       {links.map((l) => (

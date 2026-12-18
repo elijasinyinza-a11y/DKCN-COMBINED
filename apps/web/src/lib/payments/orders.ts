@@ -136,7 +136,7 @@ async function sendConfirmation(order: OrderRow) {
       `<p>${order.name ? `Dear ${esc(order.name.split(" ")[0])},` : "Dear reader,"}</p>
        <p>We have received your payment of <strong>${esc(formatKwacha(Number(order.amount)))}</strong>. ${what}</p>
        ${button(`${siteUrl}/read/volumes`, "Start reading")}
-       <p style="font-size:13px;color:#6b6257">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address to read. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
+       <p style="font-size:13px;color:#4F4F4F">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address to read. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
     ),
     text: `We have received your payment of ${formatKwacha(Number(order.amount))}. ${order.label}${until ? ` — active until ${until}` : ""}.\n\nStart reading: ${siteUrl}/read/volumes`,
   });
@@ -153,7 +153,7 @@ async function sendEbookConfirmation(order: OrderRow) {
        <p>We have received your payment of <strong>${esc(formatKwacha(Number(order.amount)))}</strong> for the ebook <strong>${esc(title)}</strong>.</p>
        <p>Download it from your account as an EPUB, which opens on any phone, tablet or e-reader. Your copy carries your name and is for your personal use. The book is also open to you in the online reader.</p>
        ${button(`${siteUrl}/account#ebooks`, "Download your ebook")}
-       <p style="font-size:13px;color:#6b6257">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address to download. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
+       <p style="font-size:13px;color:#4F4F4F">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address to download. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
     ),
     text: `We have received your payment of ${formatKwacha(Number(order.amount))} for the ebook ${title}.\n\nDownload it from your account: ${siteUrl}/account#ebooks`,
   });
@@ -192,7 +192,7 @@ async function sendCircleConfirmation(order: OrderRow) {
       `<p>${order.name ? `Dear ${esc(order.name.split(" ")[0])},` : "Dear member,"}</p>
        <p>We have received your payment of <strong>${esc(formatKwacha(Number(order.amount)))}</strong>. ${what}</p>
        ${button(`${siteUrl}/city-builders/members`, "Go to the members' area")}
-       <p style="font-size:13px;color:#6b6257">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
+       <p style="font-size:13px;color:#4F4F4F">Reference ${esc(order.id.slice(0, 8).toUpperCase())}. Sign in with this email address. Questions? Reply to this email or visit ${esc(siteUrl)}/contact.</p>`,
     ),
     text: `We have received your payment of ${formatKwacha(Number(order.amount))}. ${upgrade ? `You are now a ${tier} member` : `Your ${tier} membership is active`}${until ? ` until ${until}` : ""}.\n\nMembers' area: ${siteUrl}/city-builders/members`,
   });

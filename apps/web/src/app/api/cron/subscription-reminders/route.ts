@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
       const { data: profile } = await db.from("profiles").select("full_name").eq("id", period.user_id).maybeSingle();
       const greeting = profile?.full_name ? `Dear ${esc(profile.full_name.split(" ")[0])},` : "Dear reader,";
       const until = ends.toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Africa/Lusaka" });
-      const free = `<p style="font-size:13px;color:#6b6257">The daily key, the featured book, and the introduction and chapter 1 of every book stay free.</p>`;
+      const free = `<p style="font-size:13px;color:#4F4F4F">The daily key, the featured book, and the introduction and chapter 1 of every book stay free.</p>`;
       if (email) {
         const ok = isPass
           ? await sendEmail({

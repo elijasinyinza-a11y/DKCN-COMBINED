@@ -157,7 +157,7 @@ function BodyPreview({ body, pictures, onAlt }: { body: ManuscriptBlock[]; pictu
         const size = b.style === "h2" ? 3 : b.style === "h3" ? 2 : 1;
         const prefix = b.listItem ? `${"  ".repeat((b.level ?? 1) - 1)}${b.listItem === "bullet" ? "• " : `${numbers.get(b._key) ?? 1}. `}` : "";
         return (
-          <Box key={b._key} paddingLeft={b.style === "blockquote" ? 4 : b.listItem ? 3 * (b.level ?? 1) : 0} style={b.style === "blockquote" ? { borderLeft: "3px solid #92600A" } : undefined}>
+          <Box key={b._key} paddingLeft={b.style === "blockquote" ? 4 : b.listItem ? 3 * (b.level ?? 1) : 0} style={b.style === "blockquote" ? { borderLeft: "3px solid #A9262B" } : undefined}>
             <Text size={size} weight={b.style.startsWith("h") ? "semibold" : "regular"} style={{ whiteSpace: "pre-line" }}>
               {prefix}
               {text}

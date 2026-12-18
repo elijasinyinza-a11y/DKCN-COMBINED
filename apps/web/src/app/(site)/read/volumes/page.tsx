@@ -31,7 +31,7 @@ export default async function VolumesPage() {
         {books.length > 0 && (
           <section id="other-books" aria-labelledby="other-books-title" className="flex flex-col gap-8">
             <h2 id="other-books-title" className="font-display text-3xl font-semibold">
-              More books
+              More books.
             </h2>
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
               {books.map((b) => (

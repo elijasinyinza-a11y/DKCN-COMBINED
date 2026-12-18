@@ -3,19 +3,20 @@
 import { useActionState } from "react";
 import { subscribeNewsletter, type FormResult } from "@/lib/forms/actions";
 import { Honeypot } from "./FormParts";
+import { buttonClasses } from "@dkcn/ui";
 
 /** Home page "Stay connected" signup. Confirmed by email (double opt-in). */
 export function NewsletterForm() {
   const [state, action, pending] = useActionState<FormResult, FormData>(subscribeNewsletter, {});
   return (
     <form action={action} className="relative flex min-w-0 flex-[1_1_400px] flex-col gap-3.5" aria-labelledby="newsletter">
-      <h2 id="newsletter" className="font-display text-[34px] font-bold">
-        Stay connected
+      <h2 id="newsletter" className="font-display text-[34px] font-semibold">
+        Stay connected.
       </h2>
       <Honeypot />
       <input type="hidden" name="source" value="home" />
       {state.ok ? (
-        <p role="status" className="rounded-sm bg-[#e8f1e4] px-4 py-3 text-[15px] text-[#2d5a1f]">
+        <p role="status" className="rounded-sm bg-success-tint px-4 py-3 text-[15px] text-success">
           {state.message}
         </p>
       ) : (
@@ -37,13 +38,13 @@ export function NewsletterForm() {
             <button
               type="submit"
               disabled={pending}
-              className="min-h-11 rounded-sm bg-gold px-6 font-semibold text-white hover:bg-gold-deep disabled:cursor-wait disabled:opacity-70"
+              className={buttonClasses("primary", "disabled:cursor-wait disabled:opacity-70")}
             >
               {pending ? "Please wait…" : "Subscribe"}
             </button>
           </div>
           {state.error && (
-            <p role="alert" className="text-sm text-[#8a2a1a]">
+            <p role="alert" className="text-sm text-error">
               {state.error}
             </p>
           )}

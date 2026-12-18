@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Container, Eyebrow } from "@dkcn/ui";
+import { Container, Eyebrow, buttonClasses } from "@dkcn/ui";
 import {
   circleTierLabel,
   getCircleCommunityLink,
@@ -29,6 +29,7 @@ import { getAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { getTeamMember } from "@/lib/team";
+import { withStop } from "@/components/PageHeader";
 
 export const metadata: Metadata = { title: "Members' area · City Builders' Circle", robots: { index: false } };
 
@@ -63,7 +64,7 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow?: strin
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 id={`${id}-title`} className="mb-5 mt-1 font-display text-4xl font-semibold">
-        {title}
+        {withStop(title)}
       </h2>
       {children}
     </section>
@@ -167,7 +168,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
       <section className="bg-ink text-cream">
         <Container className="flex flex-col gap-3 py-14">
           <Eyebrow tone="light">City Builders&apos; Circle</Eyebrow>
-          <h1 className="font-display text-4xl font-semibold sm:text-5xl">Members&apos; area</h1>
+          <h1 className="font-display text-4xl font-semibold sm:text-5xl">Members&apos; area.</h1>
           <p className="text-cream-muted">
             {endsAt ? (
               <>
@@ -182,7 +183,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
           </p>
           <nav aria-label="Members' area sections" className="mt-3 flex flex-wrap gap-2">
             {nav.map((n) => (
-              <a key={n.href} href={n.href} className="inline-flex min-h-10 items-center rounded-full border border-ink-line px-4 text-sm font-semibold text-cream hover:bg-white/5 hover:text-cream">
+              <a key={n.href} href={n.href} className="inline-flex min-h-10 items-center rounded-sm border border-ink-line px-4 text-sm font-semibold text-cream hover:bg-white/5 hover:text-cream">
                 {n.label}
               </a>
             ))}
@@ -278,7 +279,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                           href={m.joinUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center rounded-sm bg-gold px-5 font-semibold text-white hover:bg-gold-deep hover:text-white"
+                          className={buttonClasses("primary", "hover:text-white")}
                         >
                           Join the meeting<span className="sr-only"> (opens in a new tab)</span>
                         </a>
@@ -356,7 +357,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                   <a
                     key={area.kind}
                     href={`#opp-${area.kind}`}
-                    className="inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text"
+                    className="inline-flex min-h-10 items-center rounded-sm border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text"
                   >
                     {area.title} ({items.length})
                   </a>
@@ -441,8 +442,8 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                     aria-current={current ? "page" : undefined}
                     className={
                       current
-                        ? "inline-flex min-h-10 items-center rounded-full bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
-                        : "inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text"
+                        ? "inline-flex min-h-10 items-center rounded-sm bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
+                        : "inline-flex min-h-10 items-center rounded-sm border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold-soft hover:text-text"
                     }
                   >
                     {s ?? "All sectors"}
@@ -492,7 +493,7 @@ export default async function CircleMembersPage({ searchParams }: { searchParams
                 href={community}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-sm bg-gold px-5 font-semibold text-white hover:bg-gold-deep hover:text-white"
+                className={buttonClasses("primary", "hover:text-white")}
               >
                 Join the WhatsApp community<span className="sr-only"> (opens in a new tab)</span>
               </a>

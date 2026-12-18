@@ -17,9 +17,9 @@ export default async function Page() {
   const hasSocials = activeSocials(settings).length > 0;
   const aside =
     chat || hasSocials ? (
-      <aside aria-labelledby="other-ways" className="flex flex-col gap-5 rounded-sm border border-line bg-white p-7">
-        <h2 id="other-ways" className="font-display text-2xl font-bold">
-          Other ways to reach us
+      <aside aria-labelledby="other-ways" className="flex flex-col gap-5 rounded-sm border-t-2 border-gold-soft bg-white p-7">
+        <h2 id="other-ways" className="font-display text-2xl font-semibold">
+          Other ways to reach us.
         </h2>
         {chat && (
           <div className="flex flex-col items-start gap-2">
@@ -38,7 +38,7 @@ export default async function Page() {
 
   return (
     <>
-      <PageHeader eyebrow="Contact" title="Contact Us" intro="Get in touch with Divine Keys Christian Network." />
+      <PageHeader eyebrow="Contact" title="Contact us" intro="Get in touch with Divine Keys Christian Network." />
       {isAdminConfigured ? (
         <Container className="grid items-start gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="max-w-2xl">

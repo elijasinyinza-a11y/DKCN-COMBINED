@@ -76,7 +76,7 @@ export function Turnstile() {
 export function SentNote({ children }: { children: React.ReactNode }) {
   return (
     <div role="status" className="rounded-sm border border-gold-soft bg-white p-8">
-      <p className="font-display text-2xl font-semibold text-text">Thank you</p>
+      <p className="font-display text-2xl font-semibold text-text">Thank you.</p>
       <p className="mt-2 leading-relaxed text-muted">{children}</p>
     </div>
   );

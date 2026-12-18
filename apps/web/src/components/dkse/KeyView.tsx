@@ -45,7 +45,7 @@ export function KeyView({ dailyKey, prev, next }: { dailyKey: DailyKey; prev?: D
 
         {dailyKey.body?.length ? (
           <section>
-            <h2 className="mb-4 font-display text-3xl font-semibold">Reflection</h2>
+            <h2 className="mb-4 font-display text-3xl font-semibold">Reflection.</h2>
             <RichText value={dailyKey.body} />
           </section>
         ) : null}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSubscriptionEnd } from "@/lib/reading/access";
 import { redirect } from "next/navigation";
-import { Container, Eyebrow } from "@dkcn/ui";
+import { Container, Eyebrow, buttonClasses } from "@dkcn/ui";
 import { circleTierLabel, formatDate, keyHref, progressChapterHref, tierHasLibrary } from "@dkcn/content";
 import { AccountsComingSoon } from "@/components/account/AuthCard";
 import { FormMessage } from "@/components/account/Field";
@@ -79,14 +79,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <Container className="flex flex-wrap items-end justify-between gap-6 py-14">
           <div className="flex flex-col gap-3">
             <Eyebrow tone="light">My account</Eyebrow>
-            <h1 className="font-display text-4xl font-semibold sm:text-5xl">{firstName ? `Welcome, ${firstName}` : "Welcome"}</h1>
+            <h1 className="font-display text-4xl font-semibold sm:text-5xl">{firstName ? `Welcome, ${firstName}.` : "Welcome."}</h1>
             <p className="text-cream-muted">{user.email}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {isTeamEmail(user.email) && (
               <Link
                 href="/admin"
-                className="inline-flex min-h-11 items-center rounded-sm bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
+                className={buttonClasses("outline-light")}
               >
                 Admin
               </Link>
@@ -94,13 +94,13 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             {isTeamEmail(user.email) && (
               <Link
                 href="/account/team"
-                className="inline-flex min-h-11 items-center rounded-sm bg-gold-pale px-5 text-sm font-semibold text-ink hover:text-ink"
+                className={buttonClasses("outline-light")}
               >
                 Team inbox
               </Link>
             )}
           <form action="/auth/sign-out" method="post">
-            <button type="submit" className="min-h-11 rounded-sm border border-ink-line px-5 text-sm font-semibold text-cream hover:bg-white/5">
+            <button type="submit" className={buttonClasses("outline-light")}>
               Sign out
             </button>
           </form>
@@ -116,7 +116,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
           <section aria-labelledby="continue">
             <h2 id="continue" className="mb-4 font-display text-3xl font-semibold">
-              Continue reading
+              Continue reading.
             </h2>
             {progress?.length ? (
               <ul className="grid gap-4 sm:grid-cols-2">
@@ -152,7 +152,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <section aria-labelledby="saved">
             {saved?.length ? <SaveForOffline urls={saved.map((k: { key_date: string }) => keyHref(k.key_date))} /> : null}
             <h2 id="saved" className="mb-4 font-display text-3xl font-semibold">
-              Saved keys
+              Saved keys.
             </h2>
             {saved?.length ? (
               <ul className="flex flex-col divide-y divide-line rounded-sm border border-line bg-white">
@@ -178,7 +178,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <section aria-labelledby="giving">
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
               <h2 id="giving" className="font-display text-3xl font-semibold">
-                My giving
+                My giving.
               </h2>
               {totalThisYear > 0 && <span className="text-sm text-muted">{formatKwacha(totalThisYear)} given in {yearNow}</span>}
             </div>
@@ -210,8 +210,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <aside className="flex flex-col gap-6">
           {(ebooks.length > 0 || (sp.ebook && EBOOK_MESSAGES[sp.ebook])) && (
             <section id="ebooks" aria-labelledby="ebooks-title" className="scroll-mt-28 rounded-sm border border-line bg-white p-7">
-              <h2 id="ebooks-title" className="mb-3 font-display text-2xl font-bold">
-                My ebooks
+              <h2 id="ebooks-title" className="mb-3 font-display text-2xl font-semibold">
+                My ebooks.
               </h2>
               {sp.ebook && EBOOK_MESSAGES[sp.ebook] && (
                 <div className="mb-4">
@@ -234,7 +234,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                           {left > 0 && (
                             <form action={downloadEbook}>
                               <input type="hidden" name="book" value={e.book_slug} />
-                              <button type="submit" className="min-h-11 rounded-sm bg-gold px-5 text-[15px] font-semibold text-white hover:bg-gold-deep">
+                              <button type="submit" className={buttonClasses("primary")}>
                                 Download EPUB<span className="sr-only">: {e.book_title}</span>
                               </button>
                             </form>
@@ -254,8 +254,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             </section>
           )}
           <section aria-labelledby="library" className="rounded-sm border border-line bg-white p-7">
-            <h2 id="library" className="mb-3 font-display text-2xl font-bold">
-              Library subscription
+            <h2 id="library" className="mb-3 font-display text-2xl font-semibold">
+              Library subscription.
             </h2>
             {subscriptionEnd ? (
               <>
@@ -284,8 +284,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           </section>
           {circle.member && (
             <section aria-labelledby="circle" className="rounded-sm border border-line bg-white p-7">
-              <h2 id="circle" className="mb-3 font-display text-2xl font-bold">
-                City Builders&apos; Circle
+              <h2 id="circle" className="mb-3 font-display text-2xl font-semibold">
+                City Builders&apos; Circle.
               </h2>
               <p className="text-[15px] text-muted">
                 {circle.endsAt ? (
@@ -308,8 +308,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             </section>
           )}
           <section aria-labelledby="details" className="rounded-sm border border-line bg-white p-7">
-            <h2 id="details" className="mb-5 font-display text-2xl font-bold">
-              Your details
+            <h2 id="details" className="mb-5 font-display text-2xl font-semibold">
+              Your details.
             </h2>
             <ProfileForm profile={profile ?? { full_name: null, phone: null, country: null }} />
             <Link href="/account/reset-password" className="mt-5 inline-block text-sm">
@@ -317,8 +317,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             </Link>
           </section>
           <section aria-labelledby="partnership" className="rounded-sm bg-ink p-7 text-cream">
-            <h2 id="partnership" className="font-display text-2xl font-bold">
-              Partnership
+            <h2 id="partnership" className="font-display text-2xl font-semibold">
+              Partnership.
             </h2>
             {(partnerships as Partnership[] | null)?.length ? (
               <ul className="mt-4 flex flex-col gap-4">

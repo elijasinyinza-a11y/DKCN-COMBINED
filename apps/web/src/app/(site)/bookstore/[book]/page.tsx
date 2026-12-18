@@ -84,7 +84,7 @@ export default async function BookPage({ params }: Props) {
               </span>
             )}
             {book.formats?.map((f) => (
-              <span key={f} className="rounded-full border border-line bg-white px-3 py-1 text-muted">
+              <span key={f} className="rounded-sm border border-line bg-white px-3 py-1 text-muted">
                 {formatLabel[f]}
               </span>
             ))}

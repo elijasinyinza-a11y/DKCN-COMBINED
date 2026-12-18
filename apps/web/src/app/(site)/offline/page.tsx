@@ -19,7 +19,7 @@ export default function OfflinePage() {
         intro="This page isn't saved on your device. You can still read the keys, chapters and articles you've already opened."
       />
       <Container className="max-w-[880px] py-14">
-        <h2 className="mb-4 font-display text-3xl font-semibold">Available offline</h2>
+        <h2 className="mb-4 font-display text-3xl font-semibold">Available offline.</h2>
         <OfflineList />
       </Container>
     </>

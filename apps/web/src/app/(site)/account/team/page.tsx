@@ -64,8 +64,8 @@ function Pill({ href: to, current, children }: { href: string; current: boolean;
       aria-current={current ? "page" : undefined}
       className={
         current
-          ? "inline-flex min-h-10 items-center rounded-full bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
-          : "inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
+          ? "inline-flex min-h-10 items-center rounded-sm bg-ink px-4 text-sm font-semibold text-cream hover:text-cream"
+          : "inline-flex min-h-10 items-center rounded-sm border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
       }
     >
       {children}
@@ -144,7 +144,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
         <Container className="flex flex-wrap items-end justify-between gap-6 py-14">
           <div className="flex flex-col gap-3">
             <Eyebrow tone="light">Team</Eyebrow>
-            <h1 className="font-display text-4xl font-semibold sm:text-5xl">Team inbox</h1>
+            <h1 className="font-display text-4xl font-semibold sm:text-5xl">Team inbox.</h1>
             <p className="text-cream-muted">Messages and testimonies sent through the site, and readers&apos; library access and ebooks, and City Builders&apos; Circle members.</p>
           </div>
           <Link href="/account" className="text-sm font-semibold text-red-ondark hover:text-white">

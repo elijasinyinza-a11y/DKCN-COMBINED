@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getOnlineBooks } from "@dkcn/content";
 import { FormMessage } from "@/components/account/Field";
 import { addEbookDownloads, grantEbookByHand, grantLibraryAccess } from "./actions";
+import { buttonClasses } from "@dkcn/ui";
 
 type Reader = { id: string; email: string; email_confirmed_at: string | null; created_at: string; full_name: string | null };
 
@@ -37,7 +38,7 @@ const ERRORS: Record<string, string> = {
 };
 
 const fieldClass = "min-h-11 rounded-sm border border-field bg-white px-4 text-[15px] text-text focus:border-gold";
-const buttonClass = "min-h-11 rounded-sm bg-gold px-5 font-semibold text-white hover:bg-gold-deep";
+const buttonClass = buttonClasses("primary");
 
 function Origin({ source, grantedBy, note }: { source: "purchase" | "manual"; grantedBy: string | null; note: string | null }) {
   return (

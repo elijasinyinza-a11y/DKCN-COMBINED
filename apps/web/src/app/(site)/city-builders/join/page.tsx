@@ -116,7 +116,7 @@ export default async function JoinCirclePage() {
         {upgrades.map((u) => (
           <section key={u.target} aria-labelledby={`up-${u.target}`} className="flex flex-col gap-3">
             <h2 id={`up-${u.target}`} className="mt-4 font-display text-2xl font-semibold text-text">
-              Move up to {circleTierLabel(u.target)}
+              Move up to {circleTierLabel(u.target)}.
             </h2>
             <p>
               {UPGRADE_ADDS[u.target]}
@@ -125,7 +125,7 @@ export default async function JoinCirclePage() {
             <CircleUpgradeForm target={u.target} label={circleTierLabel(u.target)} amount={u.amount} years={u.years} endsAt={longDate(endsAt)} open={open} />
           </section>
         ))}
-        <h2 className="mt-4 font-display text-2xl font-semibold text-text">Renew early</h2>
+        <h2 className="mt-4 font-display text-2xl font-semibold text-text">Renew early.</h2>
         <CirclePayForm plan={plan} open={open} renew />
       </Card>
     );

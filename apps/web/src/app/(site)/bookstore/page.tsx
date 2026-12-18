@@ -27,7 +27,7 @@ export default async function BookstorePage() {
               <a
                 key={s.key}
                 href={`#${s.slug}`}
-                className="inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
+                className="inline-flex min-h-10 items-center rounded-sm border border-line bg-white px-4 text-sm font-semibold text-text hover:border-gold hover:text-text"
               >
                 {s.title}
               </a>

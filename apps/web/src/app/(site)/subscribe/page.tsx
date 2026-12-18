@@ -24,7 +24,7 @@ export default async function SubscribePage() {
         intro={`One subscription opens every ebook in the library online, on any device. Pay for ${planLengthsText(plans)} at a time.`}
       />
       <Container className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="max-w-2xl rounded-sm border border-line bg-white p-6 sm:p-9">
+        <div className="h-fit max-w-2xl rounded-sm border border-line bg-white p-6 sm:p-9">
           {plans.length ? (
             <SubscribeForm plans={plans} open={open} />
           ) : (
@@ -34,13 +34,13 @@ export default async function SubscribePage() {
           )}
         </div>
         <aside className="flex flex-col gap-4 text-[15px] leading-relaxed text-muted">
-          <h2 className="font-display text-2xl font-bold text-text">What&apos;s included</h2>
+          <h2 className="font-display text-2xl font-semibold text-text">What&apos;s included.</h2>
           <ul className="flex list-disc flex-col gap-2 pl-5">
             <li>Every volume of Divine Keys for Spiritual Exploits, in full</li>
             <li>The other books in the library as they&apos;re added online</li>
             <li>Your reading place and saved keys on every device</li>
           </ul>
-          <h2 className="mt-4 font-display text-2xl font-bold text-text">Always free</h2>
+          <h2 className="mt-4 font-display text-2xl font-semibold text-text">Always free.</h2>
           <ul className="flex list-disc flex-col gap-2 pl-5">
             <li>The daily key</li>
             <li>The featured book, in full</li>
