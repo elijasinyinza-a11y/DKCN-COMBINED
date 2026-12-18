@@ -22,8 +22,10 @@ export type BookBundle = {
   books: Book[];
 };
 
+// The parentheses matter: books[]->[filter] filters each book on its own and
+// returns null for every one, which dropped every bundle from the site.
 const bundleFields = `_id, title, "slug": slug.current, "format": coalesce(format, "paperback"), description, priceZmw,
-  "books": books[]->[${listedBook()}]{${bookFields}}`;
+  "books": (books[]->)[${listedBook()}]{${bookFields}}`;
 
 const shownBundle = `_type == "bookBundle" && coalesce(visibility, "shown") == "shown" && defined(slug.current)`;
 
