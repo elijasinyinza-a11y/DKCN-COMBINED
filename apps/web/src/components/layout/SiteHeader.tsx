@@ -17,7 +17,7 @@ export function SiteHeader() {
               <li key={group.label} className="group relative">
                 <Link
                   href={group.href}
-                  className="block whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/85 transition hover:bg-white/10 hover:text-white"
+                  className="block whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] xl:px-3 text-white/85 transition hover:bg-white/10 hover:text-white"
                 >
                   {group.label}
                 </Link>
@@ -35,8 +35,8 @@ export function SiteHeader() {
               </li>
             ))}
             <li className="ml-2">
-              <Link href="/account/sign-up" className="inline-flex items-center justify-center bg-gold px-5 py-3 text-[12px] font-bold uppercase tracking-[0.13em] text-white transition hover:bg-gold-deep">
-                Join DKCN
+              <Link href="/partner/give" className="inline-flex items-center justify-center bg-gold px-6 py-3 text-[12px] font-bold uppercase tracking-[0.13em] text-white transition hover:bg-gold-deep hover:text-white">
+                Give
               </Link>
             </li>
           </ul>

@@ -56,13 +56,14 @@ export function MobileMenu({ groups }: { groups: NavGroup[] }) {
               </ul>
             </div>
           ))}
-          <Link href="/account/sign-up" className="mt-6 flex items-center justify-center whitespace-nowrap bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.13em] text-white transition hover:bg-gold-deep">
-            Join DKCN
+          <Link href="/partner/give" className="mt-6 flex items-center justify-center whitespace-nowrap bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.13em] text-white transition hover:bg-gold-deep hover:text-white">
+            Give
           </Link>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm text-white/60">
-            <Link href="/contact" className="hover:text-white">Contact</Link>
             <Link href="/account/sign-in" className="hover:text-white">Sign in</Link>
-            <Link href="/partner/give" className="hover:text-white">Give</Link>
+            <Link href="/about" className="hover:text-white">About</Link>
+            <Link href="/about/statement-of-faith" className="hover:text-white">Statement of Faith</Link>
+            <Link href="/contact" className="hover:text-white">Contact</Link>
           </div>
         </nav>
       )}

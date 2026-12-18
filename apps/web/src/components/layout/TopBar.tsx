@@ -12,13 +12,7 @@ export function TopBar() {
             {l.label}
           </Link>
         ))}
-        <AccountLink className="text-white/70 hover:text-white" />
-        <Link
-          href="/partner/give"
-          className="font-semibold uppercase tracking-[0.1em] text-red-ondark transition hover:text-white"
-        >
-          Give
-        </Link>
+        <AccountLink className="font-semibold text-white transition hover:text-red-ondark" />
       </Container>
     </nav>
   );
