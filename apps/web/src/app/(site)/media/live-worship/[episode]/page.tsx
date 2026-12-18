@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { getEpisode } from "@dkcn/content";
-import { EpisodeDetail } from "@/components/cms/EpisodeDetail";
+import { EpisodeDetail, episodeMetadata } from "@/components/cms/EpisodeDetail";
 
 type Props = { params: Promise<{ episode: string }> };
 
@@ -10,8 +9,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const e = await getEpisode((await params).episode);
-  return e ? { title: `${e.title} · Live Worship`, description: e.summary } : {};
+  return episodeMetadata((await params).episode, "Live Worship");
 }
 
 export default async function Page({ params }: Props) {

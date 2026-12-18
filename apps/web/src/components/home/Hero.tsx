@@ -46,7 +46,12 @@ export async function Hero() {
           <h1 className="font-display text-[clamp(2.6rem,5vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.03em]">{site.motto}</h1>
           <p className="max-w-[560px] text-base leading-relaxed text-white/80 sm:text-lg">{site.mission}</p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Button href="/watch/live">Watch Live</Button>
+            {/* Until DKCN-TV Live has a stream set in Site settings, the first button opens the latest episode, not a "coming soon" page. */}
+            {settings.liveStreamUrl || !episode ? (
+              <Button href="/watch/live">Watch Live</Button>
+            ) : (
+              <Button href={episodeHref(episode)}>Watch the latest</Button>
+            )}
             <Button href="/watch" variant="outline-light">
               Watch on demand
             </Button>

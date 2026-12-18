@@ -129,7 +129,7 @@ const volumeRef = `_id, number, title, "slug": slug.current`;
 const chapterLink = `number, "kind": coalesce(kind, "chapter"), title, "slug": slug.current, part`;
 // A key that points to a library quote uses the quote's text unless its own
 // fields are filled in, so corrections to a quote show on every day it's used.
-const keySummary = `_id, date,
+export const keySummary = `_id, date,
   "title": coalesce(title, "Wisdom Quote " + string(quote->number)),
   "key": coalesce(key, quote->quote),
   "scripture": coalesce(scripture, quote->scripture)`;

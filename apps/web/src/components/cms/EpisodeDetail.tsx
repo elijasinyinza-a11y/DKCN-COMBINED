@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@dkcn/ui";
-import { formatDate, getEpisode, getEpisodes, mediaProgrammes, programmeLabels } from "@dkcn/content";
+import { episodeHref, formatDate, getEpisode, getEpisodes, imageUrl, mediaProgrammes, programmeLabels, youtubeId, type Episode } from "@dkcn/content";
+import { JsonLd, siteUrl } from "@/components/JsonLd";
 import { EpisodeCard } from "./EpisodeCard";
 import { Media } from "./Media";
 import { RichText } from "./RichText";
@@ -9,13 +11,57 @@ import { YouTubeEmbed } from "./YouTubeEmbed";
 import { SectionHead } from "@/components/SectionHead";
 import { WeeklyKey } from "@/components/home/WeeklyKey";
 
+/** The episode's still: its own thumbnail, else YouTube's. */
+function episodeImage(e: Episode): string | null {
+  const id = youtubeId(e.videoUrl);
+  return imageUrl(e.thumbnail, 1280, 720) ?? (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
+}
+
+/** Page title, description and share preview for an episode page. `suffix` follows the title, e.g. "Music". */
+export async function episodeMetadata(slug: string, suffix?: string): Promise<Metadata> {
+  const e = await getEpisode(slug);
+  if (!e) return {};
+  const img = episodeImage(e);
+  const description = e.summary ?? `${programmeLabels[e.programme]} from Divine Keys Christian Network.`;
+  return {
+    title: suffix ? `${e.title} · ${suffix}` : e.title,
+    description,
+    alternates: { canonical: episodeHref(e) },
+    openGraph: { type: "video.episode", title: e.title, description, ...(img ? { images: [{ url: img, width: 1280, height: 720 }] } : {}) },
+  };
+}
+
+/** schema.org VideoObject, so search engines can show the episode as a video. Only for episodes with a YouTube video. */
+function videoLd(e: Episode): Record<string, unknown> | null {
+  const id = youtubeId(e.videoUrl);
+  const img = episodeImage(e);
+  if (!id || !img || !/^\d{4}-\d{2}-\d{2}/.test(e.date)) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: e.title,
+    description: e.summary ?? `${programmeLabels[e.programme]} from Divine Keys Christian Network.`,
+    thumbnailUrl: [img],
+    // A calendar day, given at noon Zambia time so no time zone moves it.
+    uploadDate: e.date.length === 10 ? `${e.date}T12:00:00+02:00` : e.date,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
+    url: `${siteUrl}${episodeHref(e)}`,
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: "Divine Keys Christian Network", url: siteUrl },
+    ...(e.artist ? { creator: { "@type": "PerformingGroup", name: e.artist } } : {}),
+  };
+}
+
 export async function EpisodeDetail({ slug, backHref, backLabel }: { slug: string; backHref: string; backLabel: string }) {
   const episode = await getEpisode(slug);
   if (!episode) notFound();
   const more = (await getEpisodes({ programme: episode.programme, limit: 4 })).filter((e) => e.slug !== slug).slice(0, 3);
 
+  const ld = videoLd(episode);
+
   return (
     <>
+      {ld && <JsonLd data={ld} />}
       <section className="bg-ink pb-12 pt-10 text-cream">
         <Container className="flex flex-col gap-6">
           <Link href={backHref} className="text-sm text-gold-soft hover:text-gold-pale">
