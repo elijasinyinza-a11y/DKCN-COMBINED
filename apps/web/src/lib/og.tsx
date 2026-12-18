@@ -44,12 +44,12 @@ export async function ogFonts(text: string) {
   return fonts.length ? { fonts } : {};
 }
 
-/** The DKCN wordmark (heavy sans) with a short bright-red rule under it. */
+/** The DKCN wordmark (heavy sans) followed by a bright-red vertical line. */
 function Mark() {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
       <div style={{ display: "flex", fontFamily: "InterHeavy", fontSize: 44, fontWeight: 800, letterSpacing: -2, lineHeight: 1, color: "#FFFFFF" }}>DKCN</div>
-      <div style={{ display: "flex", width: 48, height: 4, background: rule }} />
+      <div style={{ display: "flex", width: 5, height: 32, background: rule }} />
     </div>
   );
 }
